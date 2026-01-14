@@ -1,0 +1,142 @@
+ColumnPDP,DescriptionPDP,ColumnWSpacesPDP
+student_id,A unique ID number which is assigned to each student for PII purposes,student id
+cohort,Academic year in which the student first enrolled in at least one course in YYYY-YY format.,cohort
+cohort_term,The term a student first enrolled in at least one course at the institution,cohort term
+cohort_term_begin_date,Begin date of the term in which the student first enrolled in at least one course in YYYYMMDD format.,cohort term begin date
+cohort_term_end_date,End date of the term in which the student first enrolled in at least one course in YYYYMMDD format.,cohort term end date
+first_name,Student’s first name in the submission file.,first name
+middle_name,Student’s middle name or first initial of middle name in the submission file.,middle name
+last_name,Student’s last name in the submission file.,last name
+street_line_1,First line of student’s address in the submission file.,street line 1
+street_line_2,Second line of student’s address in the submission file.,street line 2
+city,City of student’s address in the submission file.,city
+state,State of student’s address in the submission file.,state
+zip_postal_code,Postal code of student’s address in the submission file.,zip postal code
+country,Country of student’s address in the submission file.,country
+date_of_birth,Student’s date of birth in the submission file in YYYYMMDD format.,date of birth
+ethnicity,Student ethnicity in the submission file.,ethnicity
+race,Student race in the cohort data submission file.,race
+institution_id_type,ID type used for institution_id.,institution id type
+institution_id,8-digit OPEID.,institution id
+hs_completion_status,High School completion status prior to first enrolled term,hs completion status
+hs_completion_year,High school completion year prior to first enrolled term,hs completion year
+hs_unweighted_gpa,High school unweighted GPA prior to first enrolled term,hs unweighted gpa
+hs_weighted_gpa,High school weighted GPA prior to first enrolled term,hs weighted gpa
+first_gen,First Generation Status: A student who is the first member of his or her immediate family to graduate from a college or university.,first gen
+dual_and_summer_enrollment,Student was a dual or concurrent high school enrollment student and/or enrolled in summer work prior to first enrolled term,dual and summer enrollment
+enrollment_type,"The student’s enrollment type at the time of their cohort (first-time admit, re-admit, or transfer-in)",enrollment type
+number_of_college_credits_attempted_to_transfer,Number of college transfer credits the student attempted to transfer in at time of first enrollment,number of college credits attempted to transfer
+number_of_college_transfer_credits_accepted,Number of college transfer credits the student had accepted at time of first enrollment,number of college transfer credits accepted
+math_placement,"Wheter student was college ready (C), not college ready (N), or of unknown readiness (NA) in math upon entry",math placement
+english_placement,"Whether student was college ready (C), not college ready (N), or of unknown readiness (NA) in English upon entry",english placement
+gateway_math_status,Indicates whether the student is required to complete a gateway math course at time of first enrollment.,gateway math status
+gateway_english_status,Indicates whether the student is required to complete a gateway English course at time of first enrollment.,gateway english status
+reading_placement,"Wheter student was college ready (C), not college ready (N), or of unknown readiness (NA) in reading upon entry",reading placement
+special_program,Student is participating in a special program as reported by the data submitter,special program
+naspa_first_generation,NASPA coding for the student’s first generation status. Does not impact the first generation filter in the dashboard.,naspa first generation
+gender,Student gender reported to the PDP.,gender
+incarcerated_status,Whether the student was reported as incarcerated or previously incarcerated when established in the cohort.,incarcerated status
+military_status,Whether the student was reported as a veteran or on active duty when the established in the cohort.,military status
+employment_status,Whether the student was reported as employed when the established in the cohort.,employment status
+disability_status,Whether the student was reported as having a disability when the established in the cohort,disability status
+cohort_year_start,Calender year in which the student first enrolled in at least one course,cohort year start
+retention,Retention is defined as either continued enrollment at the cohort institution in the second academic year or completion of any credential at the initial institution in the first or second academic year.,retention
+student_age,A student’s age is calculated as: Term Start Date of the institution term listed for the designated fall term in the cohort year minus Date of Birth divided by 365.25.,student age
+most_recent_bachelors_at_other_institution_state,The OPEID of the institution other than the cohort institution that awarded the student their most recent bachelor’s degree.,most recent bachelors at other institution state
+most_recent_associates_or_certificate_at_other_institution_state,The OPEID of the institution other than the cohort institution that awarded the student their most recent associate degree or certificate.,most recent associates or certificate at other institution state
+most_recent_last_enrollment_at_other_institution_state,The OPEID of the institution other than the cohort institution where the student was most recently enrolled.,most recent last enrollment at other institution state
+first_bachelors_at_other_institution_state,The state of the institution other than the cohort institution that awarded the student their first bachelor’s degree (after student’s start at the cohort institution),first bachelors at other institution state
+first_associates_or_certificate_at_other_institution_state,The state of the institution other than the cohort institution that awarded the student their first associate degree or certificate (after student’s start at the cohort institution).,first associates or certificate at other institution state
+most_recent_bachelors_at_other_institution_carnegie,The Carnegie classification (rolled up like the PDP benchmarking dashboards) of the institution other than the cohort institution that awarded the student their most recent bachelor’s degree.,most recent bachelors at other institution carnegie
+most_recent_associates_or_certificate_at_other_institution_carnegie,The Carnegie classification (rolled up like the PDP benchmarking dashboards) of the institution other than the cohort institution that awarded the student their most recent associate degree or certificate.,most recent associates or certificate at other institution carnegie
+most_recent_last_enrollment_at_other_institution_carnegie,The Carnegie classification (rolled up like the PDP benchmarking dashboards) of the institution other than the cohort institution where the student was most recently enrolled.,most recent last enrollment at other institution carnegie
+first_bachelors_at_other_institution_carnegie,The Carnegie classification (rolled up like the PDP benchmarking dashboards) of the institution other than the cohort institution that awarded the student their first bachelor’s degree (after student’s start at the cohort institution).,first bachelors at other institution carnegie
+first_associates_or_certificate_at_other_institution_carnegie,The Carnegie classification (rolled up like the PDP benchmarking dashboards) of the institution other than the cohort institution that awarded the student their first associate degree or certificate (after student’s start at the cohort institution).,first associates or certificate at other institution carnegie
+most_recent_bachelors_at_other_institution_locale,The locale of the institution other than the cohort institution that awarded the student their most recent bachelor’s degree.,most recent bachelors at other institution locale
+most_recent_associates_or_certificate_at_other_institution_locale,The locale of the institution other than the cohort institution that awarded the student their most recent associate degree or certificate.,most recent associates or certificate at other institution locale
+most_recent_last_enrollment_at_other_institution_locale,The locale of the institution other than the cohort institution where the student was most recently enrolled.,most recent last enrollment at other institution locale
+first_bachelors_at_other_institution_locale,The locale of the institution other than the cohort institution that awarded the student their first bachelor’s degree (after student’s start at the cohort institution).,first bachelors at other institution locale
+first_associates_or_certificate_at_other_institution_locale,The locale of the institution other than the cohort institution that awarded the student their first associate degree or certificate (after student’s start at the cohort institution).,first associates or certificate at other institution locale
+number_of_credits_attempted_year_1,Total number of academic credits a student attempted during their first year of enrollment,number of credits attempted year 1
+number_of_credits_attempted_year_2,Total number of academic credits a student attempted during their second year of enrollment,number of credits attempted year 2
+number_of_credits_attempted_year_3,Total number of academic credits a student attempted during their third year of enrollment,number of credits attempted year 3
+number_of_credits_attempted_year_4,Total number of academic credits a student attempted during their fourth year of enrollment,number of credits attempted year 4
+number_of_credits_earned_year_1,Total number of academic credits a student earned during their first year of enrollment,number of credits earned year 1
+number_of_credits_earned_year_2,Total number of academic credits a student earned during their second year of enrollment,number of credits earned year 2
+number_of_credits_earned_year_3,Total number of academic credits a student earned during their third year of enrollment,number of credits earned year 3
+number_of_credits_earned_year_4,Total number of academic credits a student earned during their fourth year of enrollment,number of credits earned year 4
+pell_status_first_year,If a student received a Pell Grant in any term within their first academic year.,pell status first year
+attempted_gateway_math_year_1,"If a student is required to complete a gateway math course in the first academic year and the number of credits attempted for a math gateway course are greater than 0, the student is considered to have attempted.",attempted gateway math year 1
+attempted_gateway_english_year_1,"If a student is required to complete a gateway English course in the first academic year and the number of credits attempted for an English gateway course are greater than 0, the student is considered to have attempted.",attempted gateway english year 1
+completed_gateway_math_year_1,"For students who are required to take gateway math, and who receive a grade greater than or equal to 1 on a 4-point scale, or a “P” if the course is Pass/Fail during their first academic year.",completed gateway math year 1
+completed_gateway_english_year_1,"Completed English Gateway Course First Year For students who are required to take gateway English, and who receive a grade greater than or equal to 1 on a 4-point scale, or a “P” if the course is Pass/Fail during their first academic year.",completed gateway english year 1
+completed_dev_math_y_1,"For students who were referred/placed into developmental math, whether the student completed final developmental Math requirement(s) during the term as reported in the submission file.",completed dev math y 1
+completed_dev_english_y_1,"For students who were referred/placed into developmental math, whether the student completed final developmental English requirement(s) during the term as reported in the submission file.",completed dev english y 1
+gateway_math_grade_y_1,For students who are required to take gateway math the highest grade they received in their attempted gateway math course in their first academic year.,gateway math grade y 1
+gateway_english_grade_y_1,"For students who are required to take gateway English, the highest grade they received in their attempted gateway English course in their first academic year.",gateway english grade y 1
+attempted_dev_math_y_1,"If in a student’s first academic year, the student is not considered college ready in math, and has at least one course in the Course Extended file with a course type that is developmental, remedial or preparatory, the student is assumed to have attempted developmental math.",attempted dev math y 1
+attempted_dev_english_y_1,"If in a student’s first academic year, the student is not considered college ready in English, and has at least one course in the Course Extended file with a course type that is developmental, remedial or preparatory, the student is assumed to have attempted developmental English.",attempted dev english y 1
+years_of_last_enrollment_at_cohort_institution,The year of the last term enrollment begin date that student was enrolled at the cohort institution.,years of last enrollment at cohort institution
+persistence,"A student is defined as having persisted if the student has a bachelor’s degree from another institution by second year, or an associate degree or certificate from another institution by second year, or is enrolled at other institution by second year.",persistence
+years_to_bachelors_at_cohort_inst,The number of years it took the cohort institution to award the first bachelor’s degree to the student (as determined by the student’s reported cohort start date).,years to bachelors at cohort inst
+years_to_associates_or_certificate_at_cohort_inst,The number of years it took the cohort institution to award the first associate degree or certificate to the student (as determined by the student’s reported cohort start date).,years to associates or certificate at cohort inst
+years_to_bachelor_at_other_inst,The number of years it took an institution other than the cohort institution to award the first bachelor’s degree to the student (as determined by the student’s reported cohort start date).,years to bachelor at other inst
+years_to_associates_or_certificate_at_other_inst,The number of years it took an institution other than the cohort institution to award the first associate degree or certificate to the student (as determined by the student’s reported cohort start date).,years to associates or certificate at other inst
+time_to_credential,"The time it took the student to earn their first credential (bachelor's, associate's, or certificate) from either the cohort institution or another institution.",time to credential
+first_year_to_bachelors_at_cohort_inst,The academic year in which the cohort institution awarded the first bachelor’s degree to the student (as determined by the student’s reported cohort start date).,first year to bachelors at cohort inst
+first_year_to_associates_or_certificate_at_cohort_inst,The academic year in which the cohort institution awarded the first associate degree or certificate to the student (as determined by the student’s reported cohort start date).,first year to associates or certificate at cohort inst
+first_year_to_bachelor_at_other_inst,The academic year in which an institution other than the cohort institution awarded the first bachelor’s degree to the student (as determined by the student’s reported cohort start date).,first year to bachelor at other inst
+first_year_to_associates_or_certificate_at_other_inst,The academic year in which an institution other than the cohort institution awarded the first associate degree or certificate to the student (as determined by the student’s reported cohort start date).,first year to associates or certificate at other inst
+attendance_status_term_1,"In a student’s first term of study, whether the student is a first-time freshman, a first-time transfer-in, or neither and whether the student is full-time or part-time.",attendance status term 1
+years_of_last_enrollment_at_other_institution,The year of the last term enrollment begin date that student was enrolled at an institution other than the cohort institution.,years of last enrollment at other institution
+academic_year,Academic year in which the student was enrolled in the course in YYYY–YY format.,academic year
+academic_term,"This feature labels each of a students' respective academic term enrollments as occuring during either: Fall, Winter, Spring, or Summer",academic term
+suffix,"Student’s suffix (such as Jr., II, III). Can include a period.",suffix
+current_street_1,First line of student’s current address in the submission file.,current street 1
+current_street_2,Second line of student’s current address in the submission file.,current street 2
+current_city,City of student’s current address in the submission file.,current city
+current_state,State of student’s current address in the submission file.,current state
+current_zip_postal_code,Postal code of student’s current address in the submission file.,current zip postal code
+current_country,Country of student’s current address in the submission file.,current country
+student_phone_number,Phone number of the student in the submission file.,student phone number
+pell_recipient,Whether the student received a Pell Grant during the term as reported in the submission file.,pell recipient
+student_email,Email address of the student in the submission file.,student email
+completedevmath,"For developmental math students, whether the student completed all developmental math requirements during the term. Valid codes: • C = Completed • D = Did not complete • NA = Not applicable",completedevmath
+completedevenglish,"For developmental English students, whether the student completed all developmental English requirements during the term. Valid codes: • C = Completed • D = Did not complete • NA = Not applicable",completedevenglish
+transferintent,"Student's educational objective. Report term-by-term if possible. If you collect student intent once per year or only on entry, enter the intent for the student’s initial entry term. Enter I for intent to transfer or N for no intent to transfer",transferintent
+degree_type_sought,"Degree that the student is currently seeking. If unknown, enter UK. This field is used to populate the Credential Seeking Status dashboard filter and the Degree Type Sought field in the analysis-ready file. If you enter UK in this field for all students, it will seriously impact your ability to filter and analyze data in the dashboards and analysis-ready file. Valid codes: • C1 = Less than 1-year certificate, less than associate’s degree • C2 = 1-2 year certificate, less than associate’s degree • C4 = 2-4 year certificate, less than bachelor’s degree • A = Associate's degree • B = Bachelor's degree • PB = Post Baccalaureate Certificate • M = Master's degree • D = Doctoral degree • FP = First professional degree • PC = Graduate/professional certificate • NC = Non-credential program (preparatory coursework/teach certification) • UK = Unknown",degree type sought
+course_prefix,Course prefix as it appears in your institution’s catalog.,course prefix
+course_number,Course number as it appears in your institution’s catalog.,course number
+section_id,Section ID as it appears in your institution’s catalog.,section id
+course_name,Course name as it appears in your institution’s catalog,course name
+course_description,Course description as it appears in your institution’s catalog.,course description
+course_type,Type of course.,course type
+math_or_english_gateway,Whether the course is considered a Math or English Gateway.,math or english gateway
+co_requisite_course,"Whether or not this course was a co-requisite, which enrolls students in developmental (remedial) education and college‐level courses in the same subject at the same time.",co requisite course
+course_begin_date,Date the student began enrollment in the course (not the registration date) in YYYYMMDD format.,course begin date
+course_end_date,Date the student ended enrollment in the course in YYYYMMDD format.,course end date
+grade,Grade the student earned for the course in the submission file.,grade
+number_of_credits_attempted,Attempted Number of credits the student attempted in the course. Should be a number between 0-20.,number of credits attempted
+number_of_credits_earned,Number of credits the student earned for the course. Should be a number between 0-20; cannot be greater than number of credits attempted,number of credits earned
+delivery_method,Describes how the course was administered between teacher and student.,delivery method
+core_course,Course is part of core competency/general education courses at the institution.,core course
+core_course_type,Type of core competency. Required if Core Course = Y. Can be up to 20 characters. ,core course type
+core_competency_completed,Student completed the core/general education course.,core competency completed
+purpose_of_course_exchange,Purpose of the course exchange.,purpose of course exchange
+certification_endorsed_curriculum_program,Certification or endorsed curriculum program associated with the course.,certification endorsed curriculum program
+certificate_endorsing_industry,Industry associated with the certificate or endorsed curriculum program.,certificate endorsing industry
+grade_effective_date,Date the grade was made effective in YYYYMMDD format.,grade effective date
+dgi_institution_id_type,"Originating system of the DGI ID (OPEID, FICE, NCES, ACT, etc.). Currently you can only enter OPEID. Required if Purpose of Course Exchange = 1. Used for reverse transfer.",dgi institution id type
+credential_engine_identifier,Course credential registry number or Credential Transparency Identifier (CTID).,credential engine identifier
+course_instructor_employment_status,Employment status of the course instructor reported when the student was established in the cohort (can be updated by the data submitter).,course instructor employment status
+course_instructor_rank,Academic rank of the course instructor reported when the student was established in the cohort (can be updated by the data submitter).,course instructor rank
+foreign_language_completion,Term and year in which the student completed a foreign language requirement,foreign language completion
+semester_session_gpa,GPA of the student for the academic term in which the course was taken,semester session gpa
+overall_gpa,Overall GPA of the student at the end of the academic term in which the course was taken,overall gpa
+total_combined_earned_and_transferred_credits,Credits a student has earned at the institution combined with credits transferred in from other institutions,total combined earned and transferred credits
+course_cip,Appropriate Course CIP Code.,course cip
+enrolled_at_other_institution_s,Whether or not the student was enrolled at another institution at the same time as this course or during this academic term (if a course record is not available).,enrolled at other institution s
+enrollment_record_at_other_institution_s_state_s,State or states where student was enrolled at the same time as this course or during this academic term.,enrollment record at other institution s state s
+enrollment_record_at_other_institution_s_carnegie_s,Carnegie classification or classifications where student was enrolled at the same time as this course or during this academic term.,enrollment record at other institution s carnegie s
+enrollment_record_at_other_institution_s_sector_s,Sector or sectors where student was enrolled at the same time as this course or during this academic term.,enrollment record at other institution s sector s
+enrollment_record_at_other_institution_s_locale_s,Locale or locales where student was enrolled at the same time as this course or during this academic term.,enrollment record at other institution s locale s

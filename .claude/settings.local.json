@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find:*)",
+      "Bash(wc:*)",
+      "Bash(uv init:*)",
+      "WebSearch",
+      "Bash(uv run python:*)",
+      "Bash(chmod:*)",
+      "Bash(csvtool col:*)",
+      "WebFetch(domain:www.anthropic.com)",
+      "WebFetch(domain:ai.google.dev)",
+      "WebFetch(domain:groq.com)",
+      "WebFetch(domain:platform.openai.com)",
+      "WebFetch(domain:claude.com)",
+      "WebFetch(domain:openai.com)"
+    ]
+  }
+}

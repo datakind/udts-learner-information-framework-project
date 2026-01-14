@@ -1,0 +1,105 @@
+{
+  "metadata": {
+    "unit": "USD per 1M tokens",
+    "last_verified": "2026-01-14",
+    "sources": {
+      "anthropic": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "google": "https://ai.google.dev/gemini-api/docs/pricing",
+      "groq": "https://groq.com/pricing",
+      "groq_caching": "https://console.groq.com/docs/prompt-caching#pricing",
+      "openai": "https://platform.openai.com/docs/pricing"
+    }
+  },
+  "models": {
+    "claude-opus-4-5-20251101": {
+      "provider": "anthropic",
+      "shortcut": "claude-opus",
+      "tier": 3,
+      "input": 5.00,
+      "output": 25.00,
+      "cache_write_5m": 6.25,
+      "cache_write_1h": 10.00,
+      "cache_hit": 0.50
+    },
+    "claude-sonnet-4-5-20250929": {
+      "provider": "anthropic",
+      "shortcut": "claude-sonnet",
+      "tier": 3,
+      "input": 3.00,
+      "output": 15.00,
+      "cache_write_5m": 3.75,
+      "cache_write_1h": 6.00,
+      "cache_hit": 0.30
+    },
+    "claude-haiku-4-5-20251001": {
+      "provider": "anthropic",
+      "shortcut": "claude-haiku",
+      "tier": 2,
+      "input": 1.00,
+      "output": 5.00,
+      "cache_write_5m": 1.25,
+      "cache_write_1h": 2.00,
+      "cache_hit": 0.10
+    },
+    "gemini-3-pro-preview": {
+      "provider": "google",
+      "shortcut": "gemini-pro",
+      "tier": 3,
+      "input": 2.00,
+      "input_long": 4.00,
+      "output": 12.00,
+      "output_long": 18.00,
+      "cache_hit": 0.20,
+      "cache_hit_long": 0.40,
+      "cache_storage_per_hour": 4.50,
+      "notes": "long = prompts > 200k tokens"
+    },
+    "gemini-3-flash-preview": {
+      "provider": "google",
+      "shortcut": "gemini-flash",
+      "tier": 2,
+      "input": 0.50,
+      "output": 3.00,
+      "cache_hit": 0.05,
+      "cache_storage_per_hour": 1.00
+    },
+    "openai/gpt-oss-120b": {
+      "provider": "groq",
+      "shortcut": "gpt-oss",
+      "tier": 2,
+      "input": 0.15,
+      "output": 0.60,
+      "cache_hit": 0.075,
+      "speed_tps": 500,
+      "context": "128k",
+      "notes": "Groq: 50% discount on cached tokens"
+    },
+    "meta-llama/llama-4-scout-17b-16e-instruct": {
+      "provider": "groq",
+      "shortcut": "llama-scout",
+      "tier": 2,
+      "input": 0.11,
+      "output": 0.34,
+      "cache_hit": 0.055,
+      "speed_tps": 594,
+      "context": "128k",
+      "notes": "Groq: 50% discount on cached tokens"
+    },
+    "gpt-5.2": {
+      "provider": "openai",
+      "shortcut": "gpt-5.2",
+      "tier": 3,
+      "input": 1.75,
+      "output": 14.00,
+      "cache_hit": 0.175
+    },
+    "gpt-5-mini": {
+      "provider": "openai",
+      "shortcut": "gpt-5-mini",
+      "tier": 2,
+      "input": 0.25,
+      "output": 2.00,
+      "cache_hit": 0.025
+    }
+  }
+}

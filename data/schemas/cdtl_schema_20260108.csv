@@ -1,0 +1,189 @@
+SchemaCDTL,SchemaTypeCDTL,PropertyCDTL,NameCDTL,UniqueNameCDTL,FullPathCDTL,DataTypeCDTL,ExampleCDTL,EnumCDTL,DescriptionCDTL,NameWSpacesCDTL
+AssessmentProfile,object,CTID,CTID,AssessmentProfile.CTID,AssessmentProfile.CTID,,,,Alphanumeric token that identifies this resource and information about the token's originating context or scheme.,C T I D
+AssessmentProfile,object,LifeCycleStatusType,LifeCycleStatusType,AssessmentProfile.LifeCycleStatusType,AssessmentProfile.LifeCycleStatusType,,,,Type of state of the resource in terms of its stage in a life cycle; select from an enumeration of such types.,Life Cycle Status Type
+AssessmentProfile,object,alternateName,alternateName,AssessmentProfile.alternateName,AssessmentProfile.alternateName,,,,"Alias for the entity including acronyms, alpha-numeric notations, and other forms of name abbreviations in common use such as PhD, MA, and BA.",alternate Name
+AssessmentProfile,object,approvedBy,approvedBy,AssessmentProfile.approvedBy,AssessmentProfile.approvedBy,,,,Organization that pronounces favorable judgment for this  assessment.,approved By
+AssessmentProfile,object,assessmentMethodDescription,assessmentMethodDescription,AssessmentProfile.assessmentMethodDescription,AssessmentProfile.assessmentMethodDescription,,,,Description of the methods used to conduct assessment.,assessment Method Description
+AssessmentProfile,object,assessmentUseType,assessmentUseType,AssessmentProfile.assessmentUseType,AssessmentProfile.assessmentUseType,,,,Type of intended use of the assessment; select from an existing enumeration of such types.,assessment Use Type
+AssessmentProfile,object,audienceLevelType,audienceLevelType,AssessmentProfile.audienceLevelType,AssessmentProfile.audienceLevelType,,,,"Type of level indicating a point in a progression through an educational or training context, for which the resource is intended;",audience Level Type
+AssessmentProfile,object,ceterms:assessmentDeliveryType,ceterms:assessmentDeliveryType,AssessmentProfile.ceterms:assessmentDeliveryType,AssessmentProfile.ceterms:assessmentDeliveryType,,,,Delivery type for the assessment for the credential.,ceterms:assessment Delivery Type
+AssessmentProfile,object,creditUnitTypeDescription,creditUnitTypeDescription,AssessmentProfile.creditUnitTypeDescription,AssessmentProfile.creditUnitTypeDescription,,,,Detailed description of credit unit type.,credit Unit Type Description
+AssessmentProfile,object,dateEffective,dateEffective,AssessmentProfile.dateEffective,AssessmentProfile.dateEffective,,,,Effective date of this resource's content.,date Effective
+AssessmentProfile,object,description,description,AssessmentProfile.description,AssessmentProfile.description,,,,"Statement, characterization or account of the entity.",description
+AssessmentProfile,object,expirationDate,expirationDate,AssessmentProfile.expirationDate,AssessmentProfile.expirationDate,,,,Date beyond which the resource is no longer offered or available.,expiration Date
+AssessmentProfile,object,inLanguage,inLanguage,AssessmentProfile.inLanguage,AssessmentProfile.inLanguage,,,,,in Language
+AssessmentProfile,object,industryType,industryType,AssessmentProfile.industryType,AssessmentProfile.industryType,,,,"Type of industry; select from an existing enumeration of such types such as the SIC, NAICS, and ISIC classifications.",industry Type
+AssessmentProfile,object,keyword,keyword,AssessmentProfile.keyword,AssessmentProfile.keyword,,,,Keyword or key phrase describing relevant aspects of an entity.,keyword
+AssessmentProfile,object,methodType,methodType,AssessmentProfile.methodType,AssessmentProfile.methodType,,,,Type of method used to conduct an assessment; select from an existing enumeration of such types.,method Type
+AssessmentProfile,object,name,name,AssessmentProfile.name,AssessmentProfile.name,,,,,name
+AssessmentProfile,object,occupationType,occupationType,AssessmentProfile.occupationType,AssessmentProfile.occupationType,,,,Type of occupation; select from an existing enumeration of such types.,occupation Type
+AssessmentProfile,object,offeredBy,offeredBy,AssessmentProfile.offeredBy,AssessmentProfile.offeredBy,,,,Agent that offers the resource.,offered By
+AssessmentProfile,object,ownedBy,ownedBy,AssessmentProfile.ownedBy,AssessmentProfile.ownedBy,,,,Organization or person with an enforceable claim or legal title to the resource.,owned By
+AssessmentProfile,object,scoringMethodDescription,scoringMethodDescription,AssessmentProfile.scoringMethodDescription,AssessmentProfile.scoringMethodDescription,,,,Textual description of the method used to score the assessment.,scoring Method Description
+AssessmentProfile,object,scoringMethodExample,scoringMethodExample,AssessmentProfile.scoringMethodExample,AssessmentProfile.scoringMethodExample,,,,Webpage or online document providing an example of the method or tool used to score the assessment.,scoring Method Example
+AssessmentProfile,object,subject,subject,AssessmentProfile.subject,AssessmentProfile.subject,,,,Words or brief phrases describing the topicality of the entity; select subject terms from an existing enumeration of such terms.,subject
+AssessmentProfile,object,subjectWebpage,subjectWebpage,AssessmentProfile.subjectWebpage,AssessmentProfile.subjectWebpage,,,,Webpage that describes this entity.,subject Webpage
+Competency,object,altCodedNotation,altCodedNotation,Competency.altCodedNotation,Competency.altCodedNotation,,,,An alphanumeric notation or ID code identifying this competency in common use among end-users.,alt Coded Notation
+Competency,object,ceasn:alignTo,ceasn:alignTo,Competency.ceasn:alignTo,Competency.ceasn:alignTo,,,,An alignment is an assertion of some degree of equivalency between the subject and the object of the assertion.,ceasn:align To
+Competency,object,ceasn:listID,ceasn:listID,Competency.ceasn:listID,Competency.ceasn:listID,,,,"An alphanumeric string indicating the relative position of a resource in an ordered list of resources such as ""A"", ""B"", or ""a"", ""b"", or ""I"", ""II"", or ""1"", ""2"".",ceasn:list I D
+Competency,object,ceterms:environmentalHazardType,ceterms:environmentalHazardType,Competency.ceterms:environmentalHazardType,Competency.ceterms:environmentalHazardType,,,,Type of condition in the physical work performance environment that entails risk exposures requiring mitigating processes; select from an existing enumeration of such types.,ceterms:environmental Hazard Type
+Competency,object,ceterms:physicalCapabilityType,ceterms:physicalCapabilityType,Competency.ceterms:physicalCapabilityType,Competency.ceterms:physicalCapabilityType,,,,Type of physical activity required or expected in performance; select from an existing enumeration of such types.,ceterms:physical Capability Type
+Competency,object,ceterms:sensoryCapabilityType,ceterms:sensoryCapabilityType,Competency.ceterms:sensoryCapabilityType,Competency.ceterms:sensoryCapabilityType,,,,Type of required or expected sensory capability; select from an existing enumeration of such types.,ceterms:sensory Capability Type
+Competency,object,codedNotation,codedNotation,Competency.codedNotation,Competency.codedNotation,,,,An alphanumeric notation or ID code as defined by the promulgating body to identify this resource.,coded Notation
+Competency,object,competencyLabel,competencyLabel,Competency.competencyLabel,Competency.competencyLabel,,,,Short identifying phrase or name applied to a competency by the creator of the competency framework.,competency Label
+Competency,object,competencyText,competencyText,Competency.competencyText,Competency.competencyText,,,,The text of the competency.,competency Text
+Competency,object,complexityLevel,complexityLevel,Competency.complexityLevel,Competency.complexityLevel,,,,The expected performance level of a learner or professional as defined by a competency.,complexity Level
+Competency,object,conceptKeyword,conceptKeyword,Competency.conceptKeyword,Competency.conceptKeyword,,,,A word or phrase used by the promulgating agency to refine and differentiate individual resources contextually.,concept Keyword
+Competency,object,conceptTerm,conceptTerm,Competency.conceptTerm,Competency.conceptTerm,,,,A term drawn from a controlled vocabulary used by the promulgating agency to refine and differentiate individual resources contextually.,concept Term
+Competency,object,educationLevelType,educationLevelType,Competency.educationLevelType,Competency.educationLevelType,,,,"A general statement describing the education or training context. Alternatively, a more specific statement of the location of the audience in terms of its progression through an education or training context.",education Level Type
+Competency,object,hasProgressionLevel,hasProgressionLevel,Competency.hasProgressionLevel,Competency.hasProgressionLevel,,,,Reference to a specific point in a progression model.,has Progression Level
+Competency,object,inLanguage,inLanguage,Competency.inLanguage,Competency.inLanguage,,,,The primary language used in or by this resource.,in Language
+Competency,object,performanceLevelType,performanceLevelType,Competency.performanceLevelType,Competency.performanceLevelType,,,,Type of required or expected human performance level;,performance Level Type
+CompetencyFramework,object,author,author,CompetencyFramework.author,CompetencyFramework.author,,,,A person or organization chiefly responsible for the intellectual or artistic content of this competency framework or competency.,author
+CompetencyFramework,object,"ceasn:localSubject and 
+ceterms:instructionalProgramType","ceasn:localSubject and 
+ceterms:instructionalProgramType","CompetencyFramework.ceasn:localSubject and 
+ceterms:instructionalProgramType","CompetencyFramework.ceasn:localSubject and 
+ceterms:instructionalProgramType",,,,"The text string denoting the subject of the competency framework or competency as designated by the promulgating agency.
+Type of instructional program; select from an existing enumeration of such types.","ceasn:local Subject and 
+ceterms:instructional Program Type"
+CompetencyFramework,object,dateValidFrom,dateValidFrom,CompetencyFramework.dateValidFrom,CompetencyFramework.dateValidFrom,,,,Beginning date of validity of this competency framework.,date Valid From
+CompetencyFramework,object,dateValidUntil,dateValidUntil,CompetencyFramework.dateValidUntil,CompetencyFramework.dateValidUntil,,,,End date of validity of this competency framework.,date Valid Until
+CompetencyFramework,object,description,description,CompetencyFramework.description,CompetencyFramework.description,,,,A short description of this resource.,description
+CompetencyFramework,object,inLanguage,inLanguage,CompetencyFramework.inLanguage,CompetencyFramework.inLanguage,,,,The primary language used in or by this resource.,in Language
+CompetencyFramework,object,license,license,CompetencyFramework.license,CompetencyFramework.license,,,,A legal document giving official permission to do something with this resource.,license
+CompetencyFramework,object,name,name,CompetencyFramework.name,CompetencyFramework.name,,,,The name or title of this resource.,name
+CompetencyFramework,object,publicationStatusType,publicationStatusType,CompetencyFramework.publicationStatusType,CompetencyFramework.publicationStatusType,,,,The publication status of the of this resource.,publication Status Type
+CompetencyFramework,object,publisher,publisher,CompetencyFramework.publisher,CompetencyFramework.publisher,,,,An agent responsible for making this resource available.,publisher
+CompetencyFramework,object,rights,rights,CompetencyFramework.rights,CompetencyFramework.rights,,,,Information about rights held in and over this resource.,rights
+CompetencyFramework,object,rightsHolder,rightsHolder,CompetencyFramework.rightsHolder,CompetencyFramework.rightsHolder,,,,An agent owning or managing rights over this resource.,rights Holder
+CompetencyFramework,object,source,source,CompetencyFramework.source,CompetencyFramework.source,,,,The original competency framework which this resource is based on or derived from.,source
+ConditionProfile,object,Requires ->minimumAge,Requires ->minimumAge,ConditionProfile.Requires ->minimumAge,ConditionProfile.Requires ->minimumAge,,,,Minimum allowed age at which a person is eligible for the credential.,Requires ->minimum Age
+ConditionProfile,object,Requires ->targetCompetency,Requires ->targetCompetency,ConditionProfile.Requires ->targetCompetency,ConditionProfile.Requires ->targetCompetency,,,,A competency relevant to the condition being described.,Requires ->target Competency
+Course,object,AvailableAt,AvailableAt,Course.AvailableAt,Course.AvailableAt,,,,Physical location where the course can be pursued.,Available At
+Course,object,accreditedBy,accreditedBy,Course.accreditedBy,Course.accreditedBy,,,,"Quality assurance organization that provides official authorization to, or approval of, a credential, organization, assessment, or learning opportunity.",accredited By
+Course,object,alternateName,alternateName,Course.alternateName,Course.alternateName,,,,"Alias for the entity including acronyms, alpha-numeric notations, and other forms of name abbreviations in common use such as PhD, MA, and BA.",alternate Name
+Course,object,approvedBy,approvedBy,Course.approvedBy,Course.approvedBy,,,,Organization that pronounces favorable judgment for this  assessment.,approved By
+Course,object,assessmentMethodDescription,assessmentMethodDescription,Course.assessmentMethodDescription,Course.assessmentMethodDescription,,,,Description of the methods used to conduct an assessment.,assessment Method Description
+Course,object,assessmentMethodType,assessmentMethodType,Course.assessmentMethodType,Course.assessmentMethodType,,,,Type of method used to conduct an assessment; select from an existing enumeration of such types.,assessment Method Type
+Course,object,audienceLevelType,audienceLevelType,Course.audienceLevelType,Course.audienceLevelType,,,,Type of level indicating a point in a progression through an educational or training context.,audience Level Type
+Course,object,audienceType,audienceType,Course.audienceType,Course.audienceType,,,,The type of credential seeker for whom the entity is applicable.,audience Type
+Course,object,availabilityListing,availabilityListing,Course.availabilityListing,Course.availabilityListing,,,,Entity describing an educational or training opportunity.,availability Listing
+Course,object,availableAt,availableAt,Course.availableAt,Course.availableAt,,,,"Physical location where the credential, assessment, or learning opportunity can be pursued.",available At
+Course,object,availableOnlineAt,availableOnlineAt,Course.availableOnlineAt,Course.availableOnlineAt,,,,Online location where the course can be pursued.,available Online At
+Course,object,codedNotation,codedNotation,Course.codedNotation,Course.codedNotation,,,,Set of alphanumeric symbols that uniquely identifies an item and supports its discovery and use.,coded Notation
+Course,object,creditUnitTypeDescription,creditUnitTypeDescription,Course.creditUnitTypeDescription,Course.creditUnitTypeDescription,,,,Detailed description of credit unit type.,credit Unit Type Description
+Course,object,creditValue,creditValue,Course.creditValue,Course.creditValue,,,,A credit-related value.,credit Value
+Course,object,dateEffective,dateEffective,Course.dateEffective,Course.dateEffective,,,,Effective date of this resource's content.,date Effective
+Course,object,deliveryType,deliveryType,Course.deliveryType,Course.deliveryType,,,,type of means by which a course is delivered to credential seekers and by which they interact; select from an existing enumeration of such types.,delivery Type
+Course,object,deliveryTypeDescription,deliveryTypeDescription,Course.deliveryTypeDescription,Course.deliveryTypeDescription,,,,Detailed description of the delivery type of an assessment or learning opportunity.,delivery Type Description
+Course,object,description,description,Course.description,Course.description,,,,"Statement, characterization or account of the entity.",description
+Course,object,estimatedCost,estimatedCost,Course.estimatedCost,Course.estimatedCost,,,,Estimated cost of a course.,estimated Cost
+Course,object,estimatedDuration,estimatedDuration,Course.estimatedDuration,Course.estimatedDuration,,,,Estimated time it will take to complete a course. [=>DurationProfile],estimated Duration
+Course,object,expirationDate,expirationDate,Course.expirationDate,Course.expirationDate,,,,Date beyond which the resource is no longer offered or available.,expiration Date
+Course,object,financialAssistance,financialAssistance,Course.financialAssistance,Course.financialAssistance,,,,Entity that describes financial assistance for which this course qualifies.,financial Assistance
+Course,object,inLanguage,inLanguage,Course.inLanguage,Course.inLanguage,,,,"The primary language or languages of the entity, even if it makes use of other languages; e.g., a course offered in English to teach Spanish would have an inLanguage of English, while a credential in Quebec could have an inLanguage of both French and English.",in Language
+Course,object,keyword,keyword,Course.keyword,Course.keyword,,,,Keyword or key phrase describing relevant aspects of an entity.,keyword
+Course,object,"learningMethodType
+learningMethodDescription","learningMethodType
+learningMethodDescription","Course.learningMethodType
+learningMethodDescription","Course.learningMethodType
+learningMethodDescription",,,,"- Types of methods used to conduct the learning opportunity; select from an existing enumeration of such types.
+- Description of the learning methods for a resource.","learning Method Type
+learning Method Description"
+Course,object,lifeCycleStatusType,lifeCycleStatusType,Course.lifeCycleStatusType,Course.lifeCycleStatusType,,,,Type of state of the resource in terms of its stage in a life cycle; select from an enumeration of such types.,life Cycle Status Type
+Course,object,name,name,Course.name,Course.name,,,,Name or title of the resource.,name
+Course,object,offerFrequencyType,offerFrequencyType,Course.offerFrequencyType,Course.offerFrequencyType,,,,Type of frequency at which a resource is offered; select from an existing enumeration of such types.,offer Frequency Type
+Course,object,offeredBy,offeredBy,Course.offeredBy,Course.offeredBy,,,,Agent that offers the resource.,offered By
+Course,object,ownedBy,ownedBy,Course.ownedBy,Course.ownedBy,,,,Organization or person with an enforceable claim or legal title to the resource.,owned By
+Course,object,recognizedBy,recognizedBy,Course.recognizedBy,Course.recognizedBy,,,,Agent that acknowledges the validity of the course.,recognized By
+Course,object,regulatedBy,regulatedBy,Course.regulatedBy,Course.regulatedBy,,,,Quality assurance organization that enforces the legal requirements of the course.,regulated By
+Course,object,subject,subject,Course.subject,Course.subject,,,,Words or brief phrases describing the topicality of the entity; select subject terms from an existing enumeration of such terms.,subject
+Course,object,subjectWebpage,subjectWebpage,Course.subjectWebpage,Course.subjectWebpage,,,,The webpage that describes this entity.,subject Webpage
+Course,object,targetAssessment,targetAssessment,Course.targetAssessment,Course.targetAssessment,,,,"Assessment that provides direct, indirect, formative or summative evaluation or estimation of the nature, ability, or quality for an entity.",target Assessment
+Course,object,targetLearningResource,targetLearningResource,Course.targetLearningResource,Course.targetLearningResource,,,,Learning object or resource that is used as part of an learning activity.,target Learning Resource
+Course,object,teaches,teaches,Course.teaches,Course.teaches,,,,Competency that the course is intended to teach.,teaches
+Course.ValueProfile,object,ceterms:creditLevelType,ceterms:creditLevelType,Course.ValueProfile.ceterms:creditLevelType,Course.ValueProfile.ceterms:creditLevelType,,,,Credit Level Type,ceterms:credit Level Type
+Course.ValueProfile,object,creditUnitType and value,creditUnitType and value,Course.ValueProfile.creditUnitType and value,Course.ValueProfile.creditUnitType and value,,,,"A description of value awarded for, required by, or otherwise related to the resource.",credit Unit Type and value
+Credential,object,@type,@type,Credential.@type,Credential.@type,,,,Type of credential,@type
+Credential,object,Expiration Date,Expiration Date,Credential.Expiration Date,Credential.Expiration Date,,,,Date beyond which the resource is no longer offered or available.,Expiration  Date
+Credential,object,alternateName,alternateName,Credential.alternateName,Credential.alternateName,,,,"Alias for the entity including acronyms, alphanumeric notations, and other forms of name abbreviations in common use such as PhD, MA, and BA.",alternate Name
+Credential,object,assessmentMethodType,assessmentMethodType,Credential.assessmentMethodType,Credential.assessmentMethodType,,,,Type of method used to conduct an assessment; select from an existing enumeration of such types.,assessment Method Type
+Credential,object,audienceLevelType,audienceLevelType,Credential.audienceLevelType,Credential.audienceLevelType,,,,"Type of level indicating a point in a progression through an educational or training context, for which the credential is intended; select from an existing enumeration of such types.",audience Level Type
+Credential,object,ceterms:credentialId,ceterms:credentialId,Credential.ceterms:credentialId,Credential.ceterms:credentialId,,,,"Globally unique identifier by which the creator, owner or provider of a credential recognizes that credential in transactions with the external environment (e.g., in verifiable claims involving the credential).",ceterms:credential Id
+Credential,object,credentialStatusType,credentialStatusType,Credential.credentialStatusType,Credential.credentialStatusType,,,,Type of official status of the credential; select from an enumeration of such types.,credential Status Type
+Credential,object,dateEffective,dateEffective,Credential.dateEffective,Credential.dateEffective,,,,"Effective date of the content of a credential, assessment or learning opportunity.",date Effective
+Credential,object,description,description,Credential.description,Credential.description,,,,"Statement, characterization or account of the entity.",description
+Credential,object,estimatedDuration,estimatedDuration,Credential.estimatedDuration,Credential.estimatedDuration,,,,"Estimated time it will take to complete a credential, learning opportunity or assessment.",estimated Duration
+Credential,object,image,image,Credential.image,Credential.image,,,,"Image, icon or logo that represents the entity including registered trade or service marks.",image
+Credential,object,instructionalProgramType,instructionalProgramType,Credential.instructionalProgramType,Credential.instructionalProgramType,,,,"Type of instructional program; select from an existing enumeration of such types. For U.S. credentials, best practice is to use a framework such as the CIP (Classification of Instructional Programs). Other credentials may use any framework of the class CTDL InstructionalProgramClassification.",instructional Program Type
+Credential,object,keyword,keyword,Credential.keyword,Credential.keyword,,,,Keyword or key phrase describing relevant aspects of an entity.,keyword
+Credential,object,naics,naics,Credential.naics,Credential.naics,,,,North American Industry Classification System (NAICS) code of an organization or business person.,naics
+Credential,object,name,name,Credential.name,Credential.name,,,,Name or title of the resource.,name
+Credential,object,occupationType,occupationType,Credential.occupationType,Credential.occupationType,,,,"Type of occupation; select from an existing enumeration of such types. For U.S. credentials, best practice is to identify an occupation using a framework such as the O*NET. Other credentials may use any framework of the class ceterms:OccupationClassification, such as the EU's ESCO, ISCO-08, and SOC 2010.",occupation Type
+Credential,object,requires,requires,Credential.requires,Credential.requires,,,,"Requirement or set of requirements for this credential, learning opportunity, or assessment.",requires
+Credential,object,subject,subject,Credential.subject,Credential.subject,,,,Words or brief phrases describing the topicality of the entity; select subject terms from an existing enumeration of such terms.,subject
+Credential,object,subjectWebpage,subjectWebpage,Credential.subjectWebpage,Credential.subjectWebpage,,,,Webpage that describes this entity.,subject Webpage
+"CredentialOrganization
+QACredentialOrganization",object,AccreditedBy,AccreditedBy,"CredentialOrganization
+QACredentialOrganization.AccreditedBy","CredentialOrganization
+QACredentialOrganization.AccreditedBy",,,,"Quality assurance relationships where an external org accredits/approves, etc the target organization",Accredited By
+"CredentialOrganization
+QACredentialOrganization",object,"AccreditedBy, ApprovedBy, recognizedBy, regulatedBy","AccreditedBy, ApprovedBy, recognizedBy, regulatedBy","CredentialOrganization
+QACredentialOrganization.AccreditedBy, ApprovedBy, recognizedBy, regulatedBy","CredentialOrganization
+QACredentialOrganization.AccreditedBy, ApprovedBy, recognizedBy, regulatedBy",,,,"Quality assurance relationships where an external org accredits/approves, etc the target organization","Accredited By,  Approved By, recognized By, regulated By"
+"CredentialOrganization
+QACredentialOrganization",object,"FEIN, DUNS, IPEDSID, ISICV4, LEI, NCESIS, OPEID","FEIN, DUNS, IPEDSID, ISICV4, LEI, NCESIS, OPEID","CredentialOrganization
+QACredentialOrganization.FEIN, DUNS, IPEDSID, ISICV4, LEI, NCESIS, OPEID","CredentialOrganization
+QACredentialOrganization.FEIN, DUNS, IPEDSID, ISICV4, LEI, NCESIS, OPEID",,,,There are concrete properties in CTDL for the references identifiers,"F E I N,  D U N S,  I P E D S I D,  I S I C V4,  L E I,  N C E S I S,  O P E I D"
+"CredentialOrganization
+QACredentialOrganization",object,LifeCycleStatusType,LifeCycleStatusType,"CredentialOrganization
+QACredentialOrganization.LifeCycleStatusType","CredentialOrganization
+QACredentialOrganization.LifeCycleStatusType",,,,Type of state of the resource in terms of its stage in a life cycle; select from an enumeration of such types.,Life Cycle Status Type
+"CredentialOrganization
+QACredentialOrganization",object,accreditedBy,accreditedBy,"CredentialOrganization
+QACredentialOrganization.accreditedBy","CredentialOrganization
+QACredentialOrganization.accreditedBy",,,,"Quality assurance organization that provides official authorization to, or approval of, a credential, organization, assessment, or learning opportunity.",accredited By
+"CredentialOrganization
+QACredentialOrganization",object,accreditedIn,accreditedIn,"CredentialOrganization
+QACredentialOrganization.accreditedIn","CredentialOrganization
+QACredentialOrganization.accreditedIn",,,,"Region or political jurisdiction such as a state, province or locale in which the credential, learning opportunity or assessment is accredited.",accredited In
+"CredentialOrganization
+QACredentialOrganization",object,agentType,agentType,"CredentialOrganization
+QACredentialOrganization.agentType","CredentialOrganization
+QACredentialOrganization.agentType",,,,"Type of organization such as educational institution, credentialing organization or quality assurance body",agent Type
+"CredentialOrganization
+QACredentialOrganization",object,alternateName,alternateName,"CredentialOrganization
+QACredentialOrganization.alternateName","CredentialOrganization
+QACredentialOrganization.alternateName",,,,"Alias for the entity including acronyms, alphanumeric notations, and other forms of name abbreviations in common use such as PhD, MA, and BA.",alternate Name
+"CredentialOrganization
+QACredentialOrganization",object,description,description,"CredentialOrganization
+QACredentialOrganization.description","CredentialOrganization
+QACredentialOrganization.description",,,,A description of the item.,description
+"CredentialOrganization
+QACredentialOrganization",object,image,image,"CredentialOrganization
+QACredentialOrganization.image","CredentialOrganization
+QACredentialOrganization.image",,,,"Image, icon or logo that represents the entity including registered trade or service marks.",image
+"CredentialOrganization
+QACredentialOrganization",object,naics,naics,"CredentialOrganization
+QACredentialOrganization.naics","CredentialOrganization
+QACredentialOrganization.naics",,,,North American Industry Classification System (NAICS) code of an organization or business person.,naics
+"CredentialOrganization
+QACredentialOrganization",object,name,name,"CredentialOrganization
+QACredentialOrganization.name","CredentialOrganization
+QACredentialOrganization.name",,,,Name or title of the resource.,name
+DurationProfile,object,estimatedDuration,estimatedDuration,DurationProfile.estimatedDuration,DurationProfile.estimatedDuration,,,,"Estimated time it will take to complete a credential, learning opportunity or assessment.",estimated Duration
+DurationProfile,object,maximumDuration,maximumDuration,DurationProfile.maximumDuration,DurationProfile.maximumDuration,,,,Maximum amount of time it will take to complete the activity.,maximum Duration
+DurationProfile,object,minimumDuration,minimumDuration,DurationProfile.minimumDuration,DurationProfile.minimumDuration,,,,Minimum amount of time it will take to complete the activity.,minimum Duration
+IdentifierValue,object,identifier,identifier,IdentifierValue.identifier,IdentifierValue.identifier,,,,Alphanumeric token that identifies this resource and information about the token's originating context or scheme.,identifier
+Learning Program,object,ceterms:learningMethodType->WorkBased,ceterms:learningMethodType->WorkBased,Learning Program.ceterms:learningMethodType->WorkBased,Learning Program.ceterms:learningMethodType->WorkBased,,,,Provides real-world work experiences that may be paid or unpaid and provided in group or individual formats normally outside the classroom.,ceterms:learning Method Type-> Work Based
+Learning Program,object,codedNotation,codedNotation,Learning Program.codedNotation,Learning Program.codedNotation,,,,Set of alphanumeric symbols that uniquely identifies an item and supports its discovery and use.,coded Notation
+Learning Program,object,deliveryType,deliveryType,Learning Program.deliveryType,Learning Program.deliveryType,,,,"- Type of means by which a learning program is delivered to credential seekers and by which they interact; select from an existing enumeration of such types.
+- Detailed description of the delivery type of an assessment or learning opportunity.",delivery Type
+Learning Program,object,instructionalProgramType,instructionalProgramType,Learning Program.instructionalProgramType,Learning Program.instructionalProgramType,,,,Type of instructional program; select from an existing enumeration of such types.,instructional Program Type
+Learning Program,object,name,name,Learning Program.name,Learning Program.name,,,,Name or title of the resource.,name
+QACredentialOrganization,object,accredits,accredits,QACredentialOrganization.accredits,QACredentialOrganization.accredits,,,,"Credential, assessment, organization, or learning opportunity for which this organization provides official authorization or approval based on prescribed standards or criteria.",accredits
+QuantitativeValue,object,creditValue,creditValue,QuantitativeValue.creditValue,QuantitativeValue.creditValue,,,,The value of the property value node.,credit Value
+ValueProfile,object,ceterms:creditUnitType,ceterms:creditUnitType,ValueProfile.ceterms:creditUnitType,ValueProfile.ceterms:creditUnitType,,,,The type of credit associated with the credit awarded or required.,ceterms:credit Unit Type
+ValueProfile,object,ceterms:creditValue,ceterms:creditValue,ValueProfile.ceterms:creditValue,ValueProfile.ceterms:creditValue,,,,A credit-related value.,ceterms:credit Value
+ValueProfile,object,creditValue,creditValue,ValueProfile.creditValue,ValueProfile.creditValue,,,,A credit-related value. [=>QuantitativeValue],credit Value

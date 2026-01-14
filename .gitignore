@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets/credentials
+.env
+*.key
+credentials.json
+
+# Large model files
+*.bin
+*.pt
+*.pth
+*.onnx
+
+# Logs (keep structure, ignore contents)
+*.log
+
+# Experiment outputs (uncomment if you want to ignore)
+# experiments/*/outputs/

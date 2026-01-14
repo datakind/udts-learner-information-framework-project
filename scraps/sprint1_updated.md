@@ -1,0 +1,710 @@
+# Sprint 1: Schema Mapping Experiment
+
+**Project:** AI-Enabled Schema Mapping for LIF  
+**Duration:** 5-7 working days | Target Completion: January 21, 2026  
+**Owner:** Olivier Mills (Baobab Tech)  
+**Status:** DRAFT v2 | Revised Draft (incorporating experimental design refinements from January 7 discussion) \- Updated January 7th, 2025
+
+---
+
+## Experiment Overview
+
+### Purpose
+
+This experiment establishes baseline measurements for AI-assisted schema mapping, comparing traditional NLP approaches against large language models of varying sizes. The goal is to determine the minimum viable model complexity required for reliable schema mapping, identifying where expensive models provide genuine value versus where simpler approaches suffice.
+
+**Rationale:** Previous experimentation in this space suffered from insufficient control over variables. Multiple factors changed between runs (prompts, model sizes, preprocessing steps), making it impossible to attribute improvements to specific changes. This experiment enforces strict variable isolation: when comparing models, prompts remain identical; when comparing prompts, models remain fixed.
+
+### Core Questions
+
+1. Can traditional embedding approaches achieve acceptable accuracy on field pairing tasks?  
+2. At what model tier do we observe diminishing returns on pairing accuracy?  
+3. Can models reliably classify mapping types (clean match, split, merge, no match)?  
+4. Does the transform flag (requiring data conversion logic) correlate with model capability?
+
+---
+
+## Mapping Type Framework
+
+### Types
+
+The relationship between any source field and target schema falls into exactly one of four categories:
+
+| Type | Definition | Example |
+| :---- | :---- | :---- |
+| **Clean Match** | Direct 1:1 correspondence; field semantics align | `first_name` → `Person.firstName` |
+| **Split** | One source field maps to multiple target fields | `full_name` → `firstName` \+ `lastName` |
+| **Merge** | Multiple source fields combine into one target | `street_1` \+ `street_2` → `fullAddress` |
+| **No Match** | Source field has no corresponding target | Field exists in PDP but not in LIF |
+
+**Design Decision:** We treat these as mutually exclusive categories. A field cannot be both a split and a merge.
+
+### Transform Flag
+
+Orthogonal to mapping type, any mapping may require transformation logic. This is captured as a binary flag, not a separate type.
+
+| Transform Required | Meaning | Example |
+| :---- | :---- | :---- |
+| **Yes** | Data conversion needed beyond renaming | Date format change, enum mapping, unit conversion |
+| **No** | Direct value transfer works | String to string, no format change |
+
+**Rationale:** Separating type from transform requirement allows cleaner analysis. A clean match that requires date format conversion is fundamentally different from a split that requires no transformation. Keeping these dimensions separate lets us measure model performance on each independently.
+
+---
+
+## Evaluation Framework
+
+### The Two-Tier Reality
+
+We face a practical constraint: the gold standard dataset only contains source-to-target pairings for clean matches. It does not classify mapping types or identify transform requirements. This creates two distinct evaluation tiers:
+
+| Tier | What We Evaluate | Ground Truth Source | Coverage |
+| :---- | :---- | :---- | :---- |
+| **Tier 1** | Field pairing accuracy | Tara's gold standard | \~400 fields |
+| **Tier 2** | Type classification \+ transform flag | Silver dataset (AI-generated, partially verified) | \~400 fields |
+
+**Rationale:** Rather than abandon type classification evaluation entirely, we generate a silver dataset using the most capable model (Claude Opus 4.5), then have Tara verify 30% of it. This gives us:
+
+- A verified subset (\~120 fields) that serves as true gold for type classification  
+- A larger unverified set for broader pattern analysis  
+- The ability to report metrics against both, flagging any divergence
+
+### Ground Truth Construction
+
+**Gold Dataset (Tier 1):**
+
+- Source: Tara's manual mapping work  
+- Contents: Source field, target field, explicit "no match" entries  
+- Verification: 100% human-verified  
+- Use: Pairing accuracy evaluation
+
+**Silver Dataset (Tier 2):**
+
+- Source: Claude Opus 4.5 generation  
+- Contents: Mapping type classification, transform flag, reasoning  
+- Verification: 30% human-verified by Tara  
+- Use: Type classification and transform detection evaluation
+
+**Reporting Approach:** All Tier 2 metrics will be reported twice:
+
+1. Against the 30% verified subset (smaller N, true gold standard)  
+2. Against the full silver dataset (larger N, potential bias toward Opus behavior)
+
+If these numbers diverge significantly, the silver dataset has systematic issues and we'll note this limitation.
+
+---
+
+## Metrics Framework
+
+### Tier 1: Field Pairing Metrics
+
+Since mappings are 1:1, each source field has exactly one correct answer (a specific target field or "no match"). The model proposes pairings, and we evaluate against gold.
+
+#### Confusion Matrix Components
+
+| Outcome | Definition |
+| :---- | :---- |
+| **True Positive (TP)** | Model proposes correct target for a source field |
+| **False Positive (FP)** | Model proposes wrong target, OR model proposes a target when gold says "no match" |
+| **False Negative (FN)** | Model proposes "no match" when gold has a target, OR model fails to propose anything for a mappable field |
+| **True Negative (TN)** | Model correctly identifies "no match" when gold says "no match" |
+| **Hallucination** | Model proposes a target field that doesn't exist in the target schema (subset of FP) |
+
+#### Primary Metrics
+
+**Precision**  
+![][image1]  
+*Interpretation:* "When the model makes a positive prediction (proposes a mapping), how often is it correct?"
+
+**Rationale for emphasis:** In the intended workflow, human reviewers will examine model suggestions. A wrong mapping that looks plausible can slip through review and cause downstream errors. A missing mapping (recall failure) is immediately visible and prompts manual investigation. Therefore, **false positives are more dangerous than false negatives**, and precision deserves emphasis.
+
+**Recall**  
+![][image2]
+
+*Interpretation:* "Of all the mappings that exist in gold, what fraction did the model find?"
+
+**F0.5 Score**
+
+![][image3]  
+*Interpretation:* Weighted harmonic mean that values precision twice as much as recall.
+
+**Rationale:** Standard F1 weights precision and recall equally. Given our assessment that false positives carry higher risk in this context, F0.5 provides a summary metric aligned with operational priorities. We will still report F1 for comparability with other work.
+
+**Hallucination Rate**
+
+![][image4]
+
+*Interpretation:* "How often does the model invent a field that doesn't exist?"
+
+**Rationale:** This captures a failure mode specific to generative models. Structured output controls can catch these, but the rate indicates model reliability. High hallucination rates suggest the model lacks grounding in the actual schema.
+
+**No-Match Precision**
+
+![][image5]
+
+*Interpretation:* "When the model says 'this field has no target,' how often is it correct?"
+
+**Rationale:** The ability to recognize unmappable fields is distinct from the ability to find correct mappings. A model that aggressively proposes mappings might have high recall but poor no-match precision.
+
+#### Secondary Metrics
+
+| Metric | Formula | Use Case |
+| :---- | :---- | :---- |
+| **Accuracy** | *(TP+TN)/(TP+TN+FP+FN)* | Overall correctness, but can be misleading if classes are imbalanced |
+| **F1 Score** | *2 x (P x R) / (P \+ R)* | Standard balanced metric for comparability |
+
+### Tier 2: Type Classification Metrics
+
+These metrics apply only to correctly paired fields (or when evaluating against silver's pairings).
+
+#### Type Classification Accuracy
+
+Type Accuracy \= Correctly classified mappingsTotal mappings evaluated
+
+*Interpretation:* "Given a source-target pair, did the model correctly identify whether it's a clean match, split, merge, or no match?"
+
+#### Per-Type Precision and Recall
+
+For each mapping type t  {clean, split, merge, no match}:
+
+Precisiont \=TPtTPt \+ FPt
+
+Recallt \=TPtTPt \+ FNt:
+
+*Interpretation:* Identifies which types the model handles well versus poorly.
+
+#### Partial Credit for Splits
+
+For split mappings, the model must identify that a split is required AND name the target fields. We apply partial credit:
+
+Split Score\=Correct targets identifiedTotal targets in gold
+
+*Example:* If gold says `full_name` splits into `firstName`, `lastName`, and `middleName`, and the model identifies `firstName` and `lastName` but misses `middleName`, the split score is 2/3 \= 0.67.
+
+**Rationale:** Requiring perfect identification of all split targets is overly punitive. Identifying that a split is needed and finding most targets is valuable, even if incomplete.
+
+#### Transform Flag Accuracy
+
+Transform Accuracy\=Correct transform flag predictionsTotal mappings evaluated
+
+*Interpretation:* "Did the model correctly identify which mappings require transformation logic?"
+
+This metric is independent of type classification. A model might correctly identify a clean match but incorrectly flag (or fail to flag) the need for transformation.
+
+### Cost-Efficiency Metrics
+
+**Cost Per Correct Mapping**
+
+Cost per Correct\=Total API costNumber of True Positives
+
+*Interpretation:* "How much did each correct mapping cost us?"
+
+**Rationale:** Raw cost per mapping doesn't account for accuracy. A cheap model that's wrong half the time may cost more per *useful* result than an expensive accurate model.
+
+**Accuracy-Cost Ratio**
+
+ACR\=F0.5 ScoreCost per mapping (normalized)
+
+Where cost is normalized to Opus 4.5 \= 1.0.
+
+*Interpretation:* Higher ACR indicates better value. Allows comparison across model tiers.
+
+**Important Caveat:** LLM pricing has dropped approximately 99.6% over the past 12 months. Any cost figures represent a snapshot and will become obsolete rapidly. Cost metrics should inform relative comparisons within this experiment, not long-term planning.
+
+---
+
+## Model Tiers
+
+### Tier Structure
+
+Based on meeting discussion, we consolidate into three tiers representing fundamentally different approaches:
+
+| Tier | Approach | Representative Methods | Characteristics |
+| :---- | :---- | :---- | :---- |
+| **Tier 1: Embedding/NLP** | Traditional ML | Sentence transformers, cosine similarity, fuzzy matching | Free, offline-capable, deterministic, fast |
+| **Tier 2: Small LLM** | Cloud-based small models | Claude Haiku 4.5, Gemini Flash 3, Llama 4 Scout | Low cost, fast inference, may struggle with nuance |
+| **Tier 3: Large LLM** | Cloud-based large models | Claude Sonnet 4.5, Claude Opus 4.5, Gemini Pro 3 | Higher cost, slower, strongest reasoning |
+
+**Rationale for three tiers:** The original draft included nine models. This creates combinatorial complexity and makes controlled comparison difficult. Three tiers with 2-3 representative models each allows meaningful comparison while maintaining manageable scope.
+
+### Tier 1: Embedding/NLP Methods
+
+| Method | Model/Library | Dimensionality | Notes |
+| :---- | :---- | :---- | :---- |
+| **Fuzzy Matching** | E.g RapidFuzz (Levenshtein) | N/A | String-based baseline, no semantic understanding |
+| **Static Embedding** | potion-base-8M  (by Minish) | 256 | Distilled static form bge\_base, newer approach embedding by Minish Lab: extremely fast on CPU. |
+| **Sentence Transformer A** | all-MiniLM-L6-v2 | 384 | Fast, widely used baseline |
+| **Sentence Transformer B** | bge-large-en-v1.5 | 1024 | Top performer on semantic benchmarks |
+
+**Selection Rationale:**
+
+- *all-MiniLM*: Industry standard, extremely fast, good baseline  
+- *bge-large*: Represents current state-of-art in open embeddings  
+- *Fuzzy matching*: Non-ML baseline; if this works well, we know the task is primarily syntactic  
+- *Static Embeddings*: a new technique from 2024 which is a pre-computed numerical representation of data that does not change with context, making it faster but less flexible than normal embedding models which use context-based computations to generate embeddings dynamically.
+
+### Tier 2: Small Cloud LLMs
+
+| Model | Provider | Active Params | Cost Factor | Notes |
+| :---- | :---- | :---- | :---- | :---- |
+| **GPT OSS 120b** | (Open) | \~5B | 1/35x Opus | Very Fast, Small and cheap |
+| **Gemini Flash 3** | Google | \~30B | 1/8x Opus | Optimized for speed |
+| **Claude Haiku 4.5** | Anthropic | \~20B | 1/5x Opus | Fast, good instruction following |
+
+**Selection Rationale:**
+
+- *Haiku*: Same family as Opus, allows controlled comparison of scale effects  
+- *Gemini Flash*: Different architecture/training, tests generalizability  
+- *OSS-120b*: Open weights, GPT architecture, distilled+RL from GPT v4 family 
+
+### Tier 3: Large Cloud LLMs
+
+| Model | Provider | Cost Factor | Notes |
+| :---- | :---- | :---- | :---- |
+| **Gemini Pro 3** | Google | 1/2.5x Opus | Google’s SOTA model as of Jan 2025 |
+| **Claude Sonnet 4.5** | Anthropic | 1/2x Opus | Strong reasoning, balanced cost |
+| **Claude Opus 4.5** | Anthropic | 1x (baseline) | Maximum capability, ceiling benchmark |
+
+**Selection Rationale:**
+
+- *Gemini:* Latest SOTA from Google, similar to sonnet per general benchmarks but cheaper  
+- *Sonnet*: Tests whether Opus-level capability is necessary  
+- *Opus*: Establishes ceiling performance; also generates silver dataset
+
+**Excluded Models with Justification:**
+
+- *There are 1000s of potential models, we intentionally chose within the spread of SOTA models from leading firms.*  
+- *The exclusion of GPT 5 series models was a preference decision by the developer but could be added if required.*
+
+---
+
+## Experimental Protocol
+
+### Variable Control
+
+**Frozen Before Execution:**
+
+- Schema versions (Tara's cleaned versions)  
+- Prompt templates (versioned, documented)  
+- Temperature setting (0.0 for all LLM runs)  
+- Max tokens (500)  
+- Evaluation dataset
+
+**Tracked Per Run:**
+
+- Model identifier  
+- Prompt version  
+- Timestamp  
+- Full input/output logs  
+- Cost incurred  
+- Latency measurements
+
+**Rationale:** Every decision point gets documented. When reviewers ask "why this model?" or "why this prompt?", the answer exists in version-controlled artifacts.
+
+### Prompt Template (v1.0)
+
+```
+You are a data schema mapping expert. Map the source field to the target schema.
+
+SOURCE SCHEMA: Postsecondary Data Partnership (PDP)
+TARGET SCHEMA: Learner Information Framework (LIF)
+
+TARGET SCHEMA FIELDS:
+{target_field_list}
+
+SOURCE FIELD:
+- Name: {source_field_name}
+- Description: {source_field_description}
+
+TASK:
+1. Identify the best matching target field(s), or indicate NO_MATCH if none exists
+2. Classify the mapping type: CLEAN_MATCH, SPLIT, MERGE, or NO_MATCH
+3. Indicate if data transformation is required (beyond simple renaming)
+
+Respond ONLY with valid JSON:
+{
+  "source_field": "{source_field_name}",
+  "mapping_type": "<CLEAN_MATCH|SPLIT|MERGE|NO_MATCH>",
+  "target_fields": ["<field1>", "<field2>"] or "NO_MATCH",
+  "requires_transform": <true|false>,
+  "transform_description": "<if applicable, otherwise null>",
+  "confidence": <1-5>,
+  "reasoning": "<brief explanation>"
+}
+
+IMPORTANT:
+- target_fields must contain ONLY fields from the TARGET SCHEMA FIELDS list above
+- If no match exists, use mapping_type "NO_MATCH" and target_fields "NO_MATCH"
+```
+
+**Rationale for Prompt Design:**
+
+- Explicit field list prevents hallucination (model can only propose listed fields)  
+- Structured JSON output enables automated parsing and validation  
+- Separation of mapping\_type and requires\_transform allows independent analysis  
+- Confidence score enables threshold-based filtering in production
+
+### Embedding Pipeline Protocol
+
+For Tier 1 methods:
+
+1. **Preprocessing:** Extract field name and description, concatenate with separator  
+2. **Embedding:** Generate embedding for source field  
+3. **Comparison:** Compute cosine similarity against all target field embeddings  
+4. **Ranking:** Sort by similarity score descending  
+5. **Decision:**  
+   - If top score \> threshold T: propose as match  
+   - If top score ≤ threshold T: propose "no match"  
+6. **Threshold Selection:** Test T ∈ {0.5, 0.6, 0.7, 0.8, 0.9}, report best
+
+**Rationale:** Threshold selection is a hyperparameter. We test multiple values and report results at optimal threshold, with sensitivity analysis showing performance across the range.
+
+---
+
+## Run Matrix
+
+### Phase 1: Embedding Baseline (All \~400 fields)
+
+| Run ID | Method | Threshold Range | Expected Duration |
+| :---- | :---- | :---- | :---- |
+| E-01 | all-MiniLM-L6-v2 | 0.5-0.9 | \~2 minutes |
+| E-02 | bge-large-en-v1.5 | 0.5-0.9 | \~3 minutes |
+| E-03 | Fuzzy matching | 0.5-0.9 | \~0.5 seconds |
+| E-04 | Static Embedding | 0.5-0.9 | \~1 second |
+
+### Phase 2: Small LLM (All \~400 fields)
+
+| Run ID | Model | Provider | Prompt Version |
+| :---- | :---- | :---- | :---- |
+| L-01 | Claude Haiku 4.5 | Anthropic | v1.0 |
+| L-02 | Gemini Flash 3 | Google | v1.0 |
+| L-03 | GPT OSS 120b | OpenAI (OSS) | v1.0 |
+
+### Phase 3: Large LLM (All \~400 fields)
+
+| Run ID | Model | Provider | Prompt Version |
+| :---- | :---- | :---- | :---- |
+| L-03 | Claude Sonnet 4.5 | Anthropic | v1.0 |
+| L-04 | Claude Opus 4.5 | Anthropic | v1.0 |
+| L-05 | Gemini Pro 3 | Google | v1.0 |
+
+### Phase 4: Silver Dataset Generation
+
+| Run ID | Purpose | Model |
+| :---- | :---- | :---- |
+| S-01 | Generate type classifications for all fields | Claude Opus 4.5 |
+
+### Total Runs
+
+- Embedding: 4 methods × 5 thresholds × 400 fields \= 8,000 evaluations  
+- LLM: 6 models × 400 fields \= 2,400 evaluations  
+- Silver generation: 400 fields
+
+---
+
+## Hypotheses
+
+### H1: Embedding Sufficiency for Clean Matches
+
+**Statement:** Embedding-based approaches (Tier 1\) will achieve precision \> 0.90 on clean match mappings where field names and descriptions have high semantic similarity.
+
+**Test:** Compare Tier 1 precision on clean matches (as identified by silver dataset) against Tier 2/3 precision.
+
+**Implications:**
+
+- If confirmed: Tier 1 methods can handle a substantial portion of mappings at zero marginal cost  
+- If refuted: Even simple mappings require language model reasoning
+
+### H2: Diminishing Returns at Scale
+
+**Statement:** The accuracy improvement from Tier 2 to Tier 3 will be smaller than from Tier 1 to Tier 2\.
+
+**Test:** Compare delta(F0.5) between tiers.
+
+**Implications:**
+
+- If confirmed: Tier 2 models offer best cost/accuracy tradeoff for most use cases  
+- If refuted: Complex schema mapping genuinely requires large model capabilities
+
+### H3: Transform Detection Requires Reasoning
+
+**Statement:** Tier 3 models will significantly outperform Tier 1 and Tier 2 on transform flag accuracy, even when pairing accuracy is similar.
+
+**Test:** Compare transform flag accuracy across tiers, controlling for pairing accuracy.
+
+**Implications:**
+
+- If confirmed: A two-stage pipeline (cheap model for pairing, expensive model for transform detection) may be optimal  
+- If refuted: Transform detection doesn't require sophisticated reasoning
+
+### H4: Type Classification Correlates with Model Scale
+
+**Statement:** Mapping type classification accuracy (clean/split/merge/no-match) will increase monotonically with model tier.
+
+**Test:** Compare type accuracy across tiers using silver dataset (30% verified subset).
+
+**Implications:**
+
+- If confirmed: Type classification is a reasoning-intensive task  
+- If refuted: Simpler pattern matching may suffice for type detection
+
+---
+
+## Implementation Plan
+
+### Phase 1: Setup (Days 1-2)
+
+**Activities:**
+
+- Finalize gold dataset format with Tara  
+- Prepare embedding infrastructure (local Python environment)  
+- Configure API access for all models  
+- Version and freeze prompt templates  
+- Create evaluation harness with automated scoring  
+- Set up experiment tracking (Weights & Biases or equivalent)
+
+**Checkpoint:** Review setup with DataKind before execution
+
+### Phase 2: Tier 1 Experiments (Days 2-3)
+
+**Activities:**
+
+- Run all embedding methods across threshold range  
+- Automated scoring against gold dataset  
+- Document accuracy ceiling for free methods
+
+**Output:** Tier 1 results CSV, optimal threshold identification
+
+### Phase 3: Tier 2-3 Experiments (Days 3-4)
+
+**Activities:**
+
+- Run all LLM models  
+- Track costs meticulously  
+- Automated scoring against gold dataset  
+- Generate silver dataset (Opus run)
+
+**Output:** Tier 2-3 results CSV, cost tracking spreadsheet, silver dataset
+
+### Phase 4: Silver Verification (Days 4-5)
+
+**Activities:**
+
+- Tara reviews 30% of silver dataset for type classification and transform flag  
+- Document disagreements between silver and Tara's assessment  
+- Create verified subset
+
+**Output:** Verified silver subset, discrepancy analysis
+
+### Phase 5: Tier 2 Evaluation (Day 5\)
+
+**Activities:**
+
+- Score all models on type classification using:  
+  - Full silver dataset  
+  - 30% verified subset  
+- Flag any significant divergence between the two
+
+**Output:** Tier 2 metrics with both ground truth sources
+
+### Phase 6: Analysis & Documentation (Days 6\)
+
+**Activities:**
+
+- Comparative analysis across all methods  
+- Cost/accuracy tradeoff visualization  
+- Hypothesis testing  
+- Recommendations for Sprint Two  
+- Package code and findings
+
+**Output:** Final report, reusable code, recommendations
+
+---
+
+## Expected Outputs
+
+### Artifacts
+
+| Deliverable | Format | Description |
+| :---- | :---- | :---- |
+| Gold dataset (final) | CSV | Source-target pairings with no-match entries |
+| Silver dataset | CSV | Type classifications, transform flags, reasoning |
+| Verified silver subset | CSV | 30% with Tara's verification |
+| Tier 1 results | CSV | Embedding method results at all thresholds |
+| Tier 2-3 results | CSV | LLM results with full outputs |
+| Cost tracking | Spreadsheet | Per-run and per-mapping costs |
+| Experiment code | Python | Reproducible pipeline |
+| Final report | Document | Analysis, findings, recommendations |
+
+### Key Visualizations
+
+1. **Precision-Recall curves** by model tier  
+2. **F0.5 vs. Cost scatter plot** (Pareto frontier)  
+3. **Accuracy by mapping type** (heatmap: model × type)  
+4. **Threshold sensitivity** for embedding methods  
+5. **Confusion matrices** for type classification
+
+---
+
+## Decision Points
+
+### After Tier 1 (Embedding Baseline)
+
+| Finding | Action |
+| :---- | :---- |
+| Precision \> 0.80 on clean matches | Viable for routing strategy; proceed with hybrid pipeline exploration |
+| Precision \< 0.50 everywhere | Skip Tier 1 in production; focus on LLM optimization |
+
+### After Tier 2-3 (LLM Experiments)
+
+| Finding | Action |
+| :---- | :---- |
+| Tier 2 ≈ Tier 3 performance | Recommend Tier 2 for cost efficiency |
+| Tier 3 \>\> Tier 2 on transforms | Recommend two-stage pipeline |
+| All tiers struggle with splits/merges | Flag as limitation; may require human-in-loop |
+
+### For Sprint Two Scope
+
+| Finding | Recommendation |
+| :---- | :---- |
+| Transform flag accuracy \> 0.80 | Proceed to JSONata generation experiment |
+| Type classification works well | Build routing pipeline |
+| Only Tier 3 works | Focus on cost optimization, prompt engineering |
+
+---
+
+## Cost Estimation
+
+### Embedding Methods
+
+Effectively free (local compute only). Runtime estimated at \< 10 minutes for all experiments.
+
+### LLM Methods
+
+**Pricing Reference (per million tokens, as of January 2026):**
+
+| Model | Input | Output | Provider |
+| :---- | :---- | :---- | :---- |
+| Claude Opus 4.5 | $5.00 | $25.00 | Anthropic |
+| Claude Sonnet 4.5 | $3.00 | $15.00 | Anthropic |
+| Gemini Pro 3 | $2.00 | $12.00 | Google |
+| Claude Haiku 4.5 | $1.00 | $5.00 | Anthropic |
+| Gemini Flash 3 | $0.50 | $3.00 | Google |
+| GPT OSS 120b (via Groq provider) | $0.15 | $0.60 | OpenAI (Open) \+ Groq for inference |
+
+**Estimated Costs (400 fields, \~500 tokens output each):**
+
+| Model | Est. Cost/Mapping | Est. Total |
+| :---- | :---- | :---- |
+| OSS-120b | \~$0.0003 | \~$0.15 |
+| Haiku 4.5 | \~$0.003 | \~$1.20 |
+| Gemini Flash 3 | \~$0.002 | \~$0.80 |
+| Sonnet 4.5 | \~$0.008 | \~$3.20 |
+| Opus 4.5 | \~$0.013 | \~$5.20 |
+
+**Total estimated experiment cost:** \~$15-25 (including silver generation and any reruns)
+
+**Note:** These estimates assume single runs. Budget ceiling should accommodate 3x for iterations and debugging.
+
+---
+
+## Risk Mitigation
+
+### Risk: Gold dataset contains errors
+
+**Mitigation:** Small data volumes allow rapid iteration. If errors surface, correct gold dataset and rerun affected experiments (\< 30 minutes, \< $5).
+
+### Risk: Silver dataset biased toward Opus behavior
+
+**Mitigation:** Report all Tier 2 metrics against both full silver and 30% verified subset. Flag divergence explicitly.
+
+### Risk: Prompt sensitivity affects results
+
+**Mitigation:** Freeze prompt before execution. If results suggest prompt issues, document as finding and note prompt refinement for future work rather than mid-experiment changes.
+
+### Risk: Model API changes during experiment
+
+**Mitigation:** Document exact model versions called. Complete all runs for a given model before moving to next.
+
+---
+
+## Appendix A: Metric Calculation Examples
+
+### Example: Tier 1 Metrics Calculation
+
+**Scenario:** 100 source fields evaluated
+
+| Outcome | Count |
+| :---- | :---- |
+| Correct target proposed | 72 |
+| Wrong target proposed | 8 |
+| "No match" when gold has target | 5 |
+| Correct "no match" | 10 |
+| No prediction made | 5 |
+
+**Calculations:**
+
+* TP \= 72  
+* FP \= 8  
+* FN \= 5 \+ 5 \= 10 (missed mappings \+ no predictions)  
+* TN \= 10
+
+![][image6]  
+![][image7]  
+![][image8]  
+![][image9]
+
+### Example: Split Partial Credit
+
+**Gold:** `full_address` → \[`streetLine1`, `streetLine2`, `city`, `state`, `postalCode`\] (5 targets)
+
+**Model prediction:** \[`streetLine1`, `city`, `postalCode`\] (3 targets)
+
+Split Score \= 35= 0.6
+
+---
+
+## Appendix B: Structured Output Validation
+
+All LLM responses undergo validation before scoring:
+
+1. **JSON Parse:** Response must be valid JSON  
+2. **Schema Validation:** Required fields present with correct types  
+3. **Target Field Validation:** All `target_fields` entries must exist in target schema  
+4. **Type Validation:** `mapping_type` must be one of allowed values
+
+**Failure Handling:**
+
+| Failure Type | Treatment |
+| :---- | :---- |
+| JSON parse failure | Count as system error, exclude from accuracy, log for analysis |
+| Invalid target field | Count as hallucination (FP) |
+| Invalid mapping type | Count as type classification error |
+
+---
+
+## Appendix C: Experiment Tracking Schema
+
+Each run logged with:
+
+```json
+{
+  "run_id": "L-03-2026-01-28-001",
+  "model": "claude-sonnet-4-5-20250929",
+  "prompt_version": "v1.0",
+  "timestamp": "2026-01-28T14:32:00Z",
+  "source_field": "enrollment_date",
+  "input_tokens": 1247,
+  "output_tokens": 312,
+  "latency_ms": 2341,
+  "cost_usd": 0.0084,
+  "raw_response": "...",
+  "parsed_response": {...},
+  "validation_status": "valid",
+  "tier1_correct": true,
+  "tier2_type_correct": true,
+  "tier2_transform_correct": false
+}
+```
+
+This enables post-hoc analysis by any dimension: model, field, time, cost, etc.  

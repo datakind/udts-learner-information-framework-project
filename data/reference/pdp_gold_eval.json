@@ -1,0 +1,241 @@
+{
+  "description": "Verified PDP to LIF mappings for evaluation",
+  "source_schema": "pdp",
+  "count": 29,
+  "mappings": [
+    {
+      "source": "current_street_1",
+      "source_description": "First line of student\u2019s current address in the submission file.",
+      "mapping_type": "CLEAN_MATCH",
+      "targets": [
+        "Person.Contact.Address.addressStreet"
+      ]
+    },
+    {
+      "source": "course_name",
+      "source_description": "Course name as it appears in your institution\u2019s catalog",
+      "mapping_type": "CLEAN_MATCH",
+      "targets": [
+        "Course.name"
+      ]
+    },
+    {
+      "source": "certification_endorsed_curriculum_program",
+      "source_description": "Certification or endorsed curriculum program associated with the course.",
+      "mapping_type": "CLEAN_MATCH",
+      "targets": [
+        "Course.courseCertificationDescription"
+      ]
+    },
+    {
+      "source": "number_of_credits_attempted",
+      "source_description": "Attempted Number of credits the student attempted in the course. Should be a number between 0-20.",
+      "mapping_type": "CLEAN_MATCH",
+      "targets": [
+        "Course.courseCreditValue"
+      ]
+    },
+    {
+      "source": "delivery_method",
+      "source_description": "Describes how the course was administered between teacher and student.",
+      "mapping_type": "CLEAN_MATCH",
+      "targets": [
+        "Course.instructionalDelivery"
+      ]
+    },
+    {
+      "source": "student_id",
+      "source_description": "A unique ID number which is assigned to each student for PII purposes",
+      "mapping_type": "CLEAN_MATCH",
+      "targets": [
+        "Person.Identifier.identifier"
+      ]
+    },
+    {
+      "source": "date_of_birth",
+      "source_description": "Student\u2019s date of birth in the submission file in YYYYMMDD format.",
+      "mapping_type": "CLEAN_MATCH",
+      "targets": [
+        "Person.Birth.birthDate"
+      ]
+    },
+    {
+      "source": "gender",
+      "source_description": "Student gender reported to the PDP.",
+      "mapping_type": "CLEAN_MATCH",
+      "targets": [
+        "Person.SexAndGender.gender"
+      ]
+    },
+    {
+      "source": "ethnicity",
+      "source_description": "Student ethnicity in the submission file.",
+      "mapping_type": "CLEAN_MATCH",
+      "targets": [
+        "Person.Culture.ethnicity"
+      ]
+    },
+    {
+      "source": "credential_engine_identifier",
+      "source_description": "Course credential registry number or Credential Transparency Identifier (CTID).",
+      "mapping_type": "SPLIT",
+      "targets": [
+        "Credential.identifier",
+        "Credential.Requirements.identifier",
+        "Course.identifier"
+      ]
+    },
+    {
+      "source": "course_description",
+      "source_description": "Course description as it appears in your institution\u2019s catalog.",
+      "mapping_type": "CLEAN_MATCH",
+      "targets": [
+        "Course.description"
+      ]
+    },
+    {
+      "source": "course_begin_date",
+      "source_description": "Date the student began enrollment in the course (not the registration date) in YYYYMMDD format.",
+      "mapping_type": "CLEAN_MATCH",
+      "targets": [
+        "Course.courseBeginDate"
+      ]
+    },
+    {
+      "source": "course_end_date",
+      "source_description": "Date the student ended enrollment in the course in YYYYMMDD format.",
+      "mapping_type": "CLEAN_MATCH",
+      "targets": [
+        "Course.courseEndDate"
+      ]
+    },
+    {
+      "source": "course_prefix",
+      "source_description": "Course prefix as it appears in your institution\u2019s catalog.",
+      "mapping_type": "CLEAN_MATCH",
+      "targets": [
+        "Course.courseSubjectAbbreviation"
+      ]
+    },
+    {
+      "source": "course_number",
+      "source_description": "Course number as it appears in your institution\u2019s catalog.",
+      "mapping_type": "CLEAN_MATCH",
+      "targets": [
+        "Course.courseNumber"
+      ]
+    },
+    {
+      "source": "first_name",
+      "source_description": "Student\u2019s first name in the submission file.",
+      "mapping_type": "CLEAN_MATCH",
+      "targets": [
+        "Person.Name.firstName"
+      ]
+    },
+    {
+      "source": "last_name",
+      "source_description": "Student\u2019s last name in the submission file.",
+      "mapping_type": "CLEAN_MATCH",
+      "targets": [
+        "Person.Name.lastName"
+      ]
+    },
+    {
+      "source": "middle_name",
+      "source_description": "Student\u2019s middle name or first initial of middle name in the submission file.",
+      "mapping_type": "CLEAN_MATCH",
+      "targets": [
+        "Person.Name.middleName"
+      ]
+    },
+    {
+      "source": "suffix",
+      "source_description": "Student\u2019s suffix (such as Jr., II, III). Can include a period.",
+      "mapping_type": "CLEAN_MATCH",
+      "targets": [
+        "Person.Name.nameSuffix"
+      ]
+    },
+    {
+      "source": "current_city",
+      "source_description": "City of student\u2019s current address in the submission file.",
+      "mapping_type": "CLEAN_MATCH",
+      "targets": [
+        "Person.Contact.Address.addressCity"
+      ]
+    },
+    {
+      "source": "current_state",
+      "source_description": "State of student\u2019s current address in the submission file.",
+      "mapping_type": "CLEAN_MATCH",
+      "targets": [
+        "Person.Contact.Address.addressState"
+      ]
+    },
+    {
+      "source": "country",
+      "source_description": "Country of student\u2019s address in the submission file.",
+      "mapping_type": "CLEAN_MATCH",
+      "targets": [
+        "Person.Contact.Address.residenceCountry"
+      ]
+    },
+    {
+      "source": "current_street_2",
+      "source_description": "Second line of student\u2019s current address in the submission file.",
+      "mapping_type": "CLEAN_MATCH",
+      "targets": [
+        "Person.Contact.Address.addressLine2"
+      ]
+    },
+    {
+      "source": "current_zip_postal_code",
+      "source_description": "Postal code of student\u2019s current address in the submission file.",
+      "mapping_type": "CLEAN_MATCH",
+      "targets": [
+        "Person.Contact.Address.addressPostalCode"
+      ]
+    },
+    {
+      "source": "current_country",
+      "source_description": "Country of student\u2019s current address in the submission file.",
+      "mapping_type": "CLEAN_MATCH",
+      "targets": [
+        "Person.Contact.Address.addressCountyName"
+      ]
+    },
+    {
+      "source": "student_email",
+      "source_description": "Email address of the student in the submission file.",
+      "mapping_type": "CLEAN_MATCH",
+      "targets": [
+        "Person.Contact.Email.emailAddress"
+      ]
+    },
+    {
+      "source": "student_phone_number",
+      "source_description": "Phone number of the student in the submission file.",
+      "mapping_type": "CLEAN_MATCH",
+      "targets": [
+        "Person.Contact.Telephone.telephoneNumber"
+      ]
+    },
+    {
+      "source": "degree_type_sought",
+      "source_description": "Degree that the student is currently seeking. If unknown, enter UK. This field is used to populate the Credential Seeking Status dashboard filter and the Degree Type Sought field in the analysis-ready file. If you enter UK in this field for all students, it will seriously impact your ability to filter and analyze data in the dashboards and analysis-ready file. Valid codes: \u2022 C1 = Less than 1-year certificate, less than associate\u2019s degree \u2022 C2 = 1-2 year certificate, less than associate\u2019s degree \u2022 C4 = 2-4 year certificate, less than bachelor\u2019s degree \u2022 A = Associate's degree \u2022 B = Bachelor's degree \u2022 PB = Post Baccalaureate Certificate \u2022 M = Master's degree \u2022 D = Doctoral degree \u2022 FP = First professional degree \u2022 PC = Graduate/professional certificate \u2022 NC = Non-credential program (preparatory coursework/teach certification) \u2022 UK = Unknown",
+      "mapping_type": "CLEAN_MATCH",
+      "targets": [
+        "Credential.abbreviation"
+      ]
+    },
+    {
+      "source": "institution_id",
+      "source_description": "8-digit OPEID.",
+      "mapping_type": "CLEAN_MATCH",
+      "targets": [
+        "Credential.issuedByRefOrganization.identifier"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,778 @@
+{
+  "source": "pdp_to_lif_mapping_20260109_w_manual_check.csv",
+  "total_lif_fields": 521,
+  "verified_mappings": 31,
+  "unique_pdp_fields_mapped": 29,
+  "skipped": {
+    "no_match": 256,
+    "empty_pdp": 234,
+    "not_verified": 0
+  },
+  "mappings_by_type": {
+    "CLEAN_MATCH": 28,
+    "SPLIT": 1
+  },
+  "mappings": [
+    {
+      "pdp_field": "current_street_1",
+      "pdp_description": "First line of student\u2019s current address in the submission file.",
+      "mapping_type": "CLEAN_MATCH",
+      "target_count": 1,
+      "targets": [
+        {
+          "lif_full_path": "Contact.Address.addressStreet",
+          "lif_field": "addressStreet",
+          "match_type": "manual",
+          "cosine_similarity": null
+        }
+      ]
+    },
+    {
+      "pdp_field": "course_name",
+      "pdp_description": "Course name as it appears in your institution\u2019s catalog",
+      "mapping_type": "CLEAN_MATCH",
+      "target_count": 1,
+      "targets": [
+        {
+          "lif_full_path": "name",
+          "lif_field": "name",
+          "match_type": "nlp",
+          "cosine_similarity": 0.576597631
+        }
+      ]
+    },
+    {
+      "pdp_field": "certification_endorsed_curriculum_program",
+      "pdp_description": "Certification or endorsed curriculum program associated with the course.",
+      "mapping_type": "CLEAN_MATCH",
+      "target_count": 1,
+      "targets": [
+        {
+          "lif_full_path": "courseCertificationDescription",
+          "lif_field": "courseCertificationDescription",
+          "match_type": "nlp",
+          "cosine_similarity": 0.67653501
+        }
+      ]
+    },
+    {
+      "pdp_field": "number_of_credits_attempted",
+      "pdp_description": "Attempted Number of credits the student attempted in the course. Should be a number between 0-20.",
+      "mapping_type": "CLEAN_MATCH",
+      "target_count": 1,
+      "targets": [
+        {
+          "lif_full_path": "courseCreditValue",
+          "lif_field": "courseCreditValue",
+          "match_type": "nlp",
+          "cosine_similarity": 0.669909596
+        }
+      ]
+    },
+    {
+      "pdp_field": "delivery_method",
+      "pdp_description": "Describes how the course was administered between teacher and student.",
+      "mapping_type": "CLEAN_MATCH",
+      "target_count": 1,
+      "targets": [
+        {
+          "lif_full_path": "instructionalDelivery",
+          "lif_field": "instructionalDelivery",
+          "match_type": "manual",
+          "cosine_similarity": null
+        }
+      ]
+    },
+    {
+      "pdp_field": "student_id",
+      "pdp_description": "A unique ID number which is assigned to each student for PII purposes",
+      "mapping_type": "CLEAN_MATCH",
+      "target_count": 1,
+      "targets": [
+        {
+          "lif_full_path": "Identifier.identifier",
+          "lif_field": "identifier",
+          "match_type": "manual",
+          "cosine_similarity": null
+        }
+      ]
+    },
+    {
+      "pdp_field": "date_of_birth",
+      "pdp_description": "Student\u2019s date of birth in the submission file in YYYYMMDD format.",
+      "mapping_type": "CLEAN_MATCH",
+      "target_count": 1,
+      "targets": [
+        {
+          "lif_full_path": "Birth.birthDate",
+          "lif_field": "birthDate",
+          "match_type": "fuzzy",
+          "cosine_similarity": null
+        }
+      ]
+    },
+    {
+      "pdp_field": "gender",
+      "pdp_description": "Student gender reported to the PDP.",
+      "mapping_type": "CLEAN_MATCH",
+      "target_count": 1,
+      "targets": [
+        {
+          "lif_full_path": "SexAndGender.gender",
+          "lif_field": "gender",
+          "match_type": "fuzzy",
+          "cosine_similarity": null
+        }
+      ]
+    },
+    {
+      "pdp_field": "ethnicity",
+      "pdp_description": "Student ethnicity in the submission file.",
+      "mapping_type": "CLEAN_MATCH",
+      "target_count": 1,
+      "targets": [
+        {
+          "lif_full_path": "Culture.ethnicity",
+          "lif_field": "ethnicity",
+          "match_type": "fuzzy",
+          "cosine_similarity": null
+        }
+      ]
+    },
+    {
+      "pdp_field": "credential_engine_identifier",
+      "pdp_description": "Course credential registry number or Credential Transparency Identifier (CTID).",
+      "mapping_type": "SPLIT",
+      "target_count": 3,
+      "targets": [
+        {
+          "lif_full_path": "identifier",
+          "lif_field": "identifier",
+          "match_type": "fuzzy",
+          "cosine_similarity": null
+        },
+        {
+          "lif_full_path": "Requirements.identifier",
+          "lif_field": "identifier",
+          "match_type": "fuzzy",
+          "cosine_similarity": null
+        },
+        {
+          "lif_full_path": "identifier",
+          "lif_field": "identifier",
+          "match_type": "fuzzy",
+          "cosine_similarity": null
+        }
+      ]
+    },
+    {
+      "pdp_field": "course_description",
+      "pdp_description": "Course description as it appears in your institution\u2019s catalog.",
+      "mapping_type": "CLEAN_MATCH",
+      "target_count": 1,
+      "targets": [
+        {
+          "lif_full_path": "description",
+          "lif_field": "description",
+          "match_type": "fuzzy",
+          "cosine_similarity": null
+        }
+      ]
+    },
+    {
+      "pdp_field": "course_begin_date",
+      "pdp_description": "Date the student began enrollment in the course (not the registration date) in YYYYMMDD format.",
+      "mapping_type": "CLEAN_MATCH",
+      "target_count": 1,
+      "targets": [
+        {
+          "lif_full_path": "courseBeginDate",
+          "lif_field": "courseBeginDate",
+          "match_type": "fuzzy",
+          "cosine_similarity": null
+        }
+      ]
+    },
+    {
+      "pdp_field": "course_end_date",
+      "pdp_description": "Date the student ended enrollment in the course in YYYYMMDD format.",
+      "mapping_type": "CLEAN_MATCH",
+      "target_count": 1,
+      "targets": [
+        {
+          "lif_full_path": "courseEndDate",
+          "lif_field": "courseEndDate",
+          "match_type": "fuzzy",
+          "cosine_similarity": null
+        }
+      ]
+    },
+    {
+      "pdp_field": "course_prefix",
+      "pdp_description": "Course prefix as it appears in your institution\u2019s catalog.",
+      "mapping_type": "CLEAN_MATCH",
+      "target_count": 1,
+      "targets": [
+        {
+          "lif_full_path": "courseSubjectAbbreviation",
+          "lif_field": "courseSubjectAbbreviation",
+          "match_type": "fuzzy",
+          "cosine_similarity": null
+        }
+      ]
+    },
+    {
+      "pdp_field": "course_number",
+      "pdp_description": "Course number as it appears in your institution\u2019s catalog.",
+      "mapping_type": "CLEAN_MATCH",
+      "target_count": 1,
+      "targets": [
+        {
+          "lif_full_path": "courseNumber",
+          "lif_field": "courseNumber",
+          "match_type": "fuzzy",
+          "cosine_similarity": null
+        }
+      ]
+    },
+    {
+      "pdp_field": "first_name",
+      "pdp_description": "Student\u2019s first name in the submission file.",
+      "mapping_type": "CLEAN_MATCH",
+      "target_count": 1,
+      "targets": [
+        {
+          "lif_full_path": "Name.firstName",
+          "lif_field": "firstName",
+          "match_type": "fuzzy",
+          "cosine_similarity": null
+        }
+      ]
+    },
+    {
+      "pdp_field": "last_name",
+      "pdp_description": "Student\u2019s last name in the submission file.",
+      "mapping_type": "CLEAN_MATCH",
+      "target_count": 1,
+      "targets": [
+        {
+          "lif_full_path": "Name.lastName",
+          "lif_field": "lastName",
+          "match_type": "fuzzy",
+          "cosine_similarity": null
+        }
+      ]
+    },
+    {
+      "pdp_field": "middle_name",
+      "pdp_description": "Student\u2019s middle name or first initial of middle name in the submission file.",
+      "mapping_type": "CLEAN_MATCH",
+      "target_count": 1,
+      "targets": [
+        {
+          "lif_full_path": "Name.middleName",
+          "lif_field": "middleName",
+          "match_type": "fuzzy",
+          "cosine_similarity": null
+        }
+      ]
+    },
+    {
+      "pdp_field": "suffix",
+      "pdp_description": "Student\u2019s suffix (such as Jr., II, III). Can include a period.",
+      "mapping_type": "CLEAN_MATCH",
+      "target_count": 1,
+      "targets": [
+        {
+          "lif_full_path": "Name.nameSuffix",
+          "lif_field": "nameSuffix",
+          "match_type": "fuzzy",
+          "cosine_similarity": null
+        }
+      ]
+    },
+    {
+      "pdp_field": "current_city",
+      "pdp_description": "City of student\u2019s current address in the submission file.",
+      "mapping_type": "CLEAN_MATCH",
+      "target_count": 1,
+      "targets": [
+        {
+          "lif_full_path": "Contact.Address.addressCity",
+          "lif_field": "addressCity",
+          "match_type": "fuzzy",
+          "cosine_similarity": null
+        }
+      ]
+    },
+    {
+      "pdp_field": "current_state",
+      "pdp_description": "State of student\u2019s current address in the submission file.",
+      "mapping_type": "CLEAN_MATCH",
+      "target_count": 1,
+      "targets": [
+        {
+          "lif_full_path": "Contact.Address.addressState",
+          "lif_field": "addressState",
+          "match_type": "fuzzy",
+          "cosine_similarity": null
+        }
+      ]
+    },
+    {
+      "pdp_field": "country",
+      "pdp_description": "Country of student\u2019s address in the submission file.",
+      "mapping_type": "CLEAN_MATCH",
+      "target_count": 1,
+      "targets": [
+        {
+          "lif_full_path": "Contact.Address.residenceCountry",
+          "lif_field": "residenceCountry",
+          "match_type": "fuzzy",
+          "cosine_similarity": null
+        }
+      ]
+    },
+    {
+      "pdp_field": "current_street_2",
+      "pdp_description": "Second line of student\u2019s current address in the submission file.",
+      "mapping_type": "CLEAN_MATCH",
+      "target_count": 1,
+      "targets": [
+        {
+          "lif_full_path": "Contact.Address.addressLine2",
+          "lif_field": "addressLine2",
+          "match_type": "manual",
+          "cosine_similarity": null
+        }
+      ]
+    },
+    {
+      "pdp_field": "current_zip_postal_code",
+      "pdp_description": "Postal code of student\u2019s current address in the submission file.",
+      "mapping_type": "CLEAN_MATCH",
+      "target_count": 1,
+      "targets": [
+        {
+          "lif_full_path": "Contact.Address.addressPostalCode",
+          "lif_field": "addressPostalCode",
+          "match_type": "manual",
+          "cosine_similarity": null
+        }
+      ]
+    },
+    {
+      "pdp_field": "current_country",
+      "pdp_description": "Country of student\u2019s current address in the submission file.",
+      "mapping_type": "CLEAN_MATCH",
+      "target_count": 1,
+      "targets": [
+        {
+          "lif_full_path": "Contact.Address.addressCountyName",
+          "lif_field": "addressCountyName",
+          "match_type": "manual",
+          "cosine_similarity": null
+        }
+      ]
+    },
+    {
+      "pdp_field": "student_email",
+      "pdp_description": "Email address of the student in the submission file.",
+      "mapping_type": "CLEAN_MATCH",
+      "target_count": 1,
+      "targets": [
+        {
+          "lif_full_path": "Contact.Email.emailAddress",
+          "lif_field": "emailAddress",
+          "match_type": "manual",
+          "cosine_similarity": null
+        }
+      ]
+    },
+    {
+      "pdp_field": "student_phone_number",
+      "pdp_description": "Phone number of the student in the submission file.",
+      "mapping_type": "CLEAN_MATCH",
+      "target_count": 1,
+      "targets": [
+        {
+          "lif_full_path": "Contact.Telephone.telephoneNumber",
+          "lif_field": "telephoneNumber",
+          "match_type": "manual",
+          "cosine_similarity": null
+        }
+      ]
+    },
+    {
+      "pdp_field": "degree_type_sought",
+      "pdp_description": "Degree that the student is currently seeking. If unknown, enter UK. This field is used to populate the Credential Seeking Status dashboard filter and the Degree Type Sought field in the analysis-ready file. If you enter UK in this field for all students, it will seriously impact your ability to filter and analyze data in the dashboards and analysis-ready file. Valid codes: \u2022 C1 = Less than 1-year certificate, less than associate\u2019s degree \u2022 C2 = 1-2 year certificate, less than associate\u2019s degree \u2022 C4 = 2-4 year certificate, less than bachelor\u2019s degree \u2022 A = Associate's degree \u2022 B = Bachelor's degree \u2022 PB = Post Baccalaureate Certificate \u2022 M = Master's degree \u2022 D = Doctoral degree \u2022 FP = First professional degree \u2022 PC = Graduate/professional certificate \u2022 NC = Non-credential program (preparatory coursework/teach certification) \u2022 UK = Unknown",
+      "mapping_type": "CLEAN_MATCH",
+      "target_count": 1,
+      "targets": [
+        {
+          "lif_full_path": "abbreviation",
+          "lif_field": "abbreviation",
+          "match_type": "manual",
+          "cosine_similarity": null
+        }
+      ]
+    },
+    {
+      "pdp_field": "institution_id",
+      "pdp_description": "8-digit OPEID.",
+      "mapping_type": "CLEAN_MATCH",
+      "target_count": 1,
+      "targets": [
+        {
+          "lif_full_path": "issuedByRefOrganization.identifier",
+          "lif_field": "identifier",
+          "match_type": "manual",
+          "cosine_similarity": null
+        }
+      ]
+    }
+  ],
+  "raw_verified": [
+    {
+      "pdp_field": "current_street_1",
+      "pdp_description": "First line of student\u2019s current address in the submission file.",
+      "lif_schema": "Person",
+      "lif_full_path": "Contact.Address.addressStreet",
+      "lif_field": "addressStreet",
+      "lif_description": "The street number and street name or post office box number of an address.",
+      "cosine_similarity": null,
+      "match_type": "manual",
+      "notes": null
+    },
+    {
+      "pdp_field": "course_name",
+      "pdp_description": "Course name as it appears in your institution\u2019s catalog",
+      "lif_schema": "Course",
+      "lif_full_path": "name",
+      "lif_field": "name",
+      "lif_description": "The descriptive name given to a course of study offered in a school or other institution or organization. In departmentalized classes at the elementary, secondary, and postsecondary levels (and for staff development activities), this refers to the name by which a course is identified (e.g., American History, English III). For elementary and other non-departmentalized classes, it refers to any portion of the instruction for which a grade or report is assigned (e.g., reading, composition, spelling, and language arts).",
+      "cosine_similarity": 0.576597631,
+      "match_type": "nlp",
+      "notes": null
+    },
+    {
+      "pdp_field": "certification_endorsed_curriculum_program",
+      "pdp_description": "Certification or endorsed curriculum program associated with the course.",
+      "lif_schema": "Course",
+      "lif_full_path": "courseCertificationDescription",
+      "lif_field": "courseCertificationDescription",
+      "lif_description": "A description of the certification or recognition associated with this course (ex. Networking, CAD, etc.).",
+      "cosine_similarity": 0.67653501,
+      "match_type": "nlp",
+      "notes": null
+    },
+    {
+      "pdp_field": "number_of_credits_attempted",
+      "pdp_description": "Attempted Number of credits the student attempted in the course. Should be a number between 0-20.",
+      "lif_schema": "Course",
+      "lif_full_path": "courseCreditValue",
+      "lif_field": "courseCreditValue",
+      "lif_description": "Number indicating the credit hours that may be earned in the course.",
+      "cosine_similarity": 0.669909596,
+      "match_type": "nlp",
+      "notes": "In rare cases, like when a student officially enrolls as an auditor for a class, the PDP and LIF columns would have different values, but in the vast majority of cases, these columns would contain the same information."
+    },
+    {
+      "pdp_field": "delivery_method",
+      "pdp_description": "Describes how the course was administered between teacher and student.",
+      "lif_schema": "Course",
+      "lif_full_path": "instructionalDelivery",
+      "lif_field": "instructionalDelivery",
+      "lif_description": "The primary setting or medium of delivery for the course.",
+      "cosine_similarity": null,
+      "match_type": "manual",
+      "notes": null
+    },
+    {
+      "pdp_field": "student_id",
+      "pdp_description": "A unique ID number which is assigned to each student for PII purposes",
+      "lif_schema": "Person",
+      "lif_full_path": "Identifier.identifier",
+      "lif_field": "identifier",
+      "lif_description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
+      "cosine_similarity": null,
+      "match_type": "manual",
+      "notes": null
+    },
+    {
+      "pdp_field": "date_of_birth",
+      "pdp_description": "Student\u2019s date of birth in the submission file in YYYYMMDD format.",
+      "lif_schema": "Person",
+      "lif_full_path": "Birth.birthDate",
+      "lif_field": "birthDate",
+      "lif_description": "The year, month, and day on which a person or individual identifies as their date of birth.",
+      "cosine_similarity": null,
+      "match_type": "fuzzy",
+      "notes": null
+    },
+    {
+      "pdp_field": "gender",
+      "pdp_description": "Student gender reported to the PDP.",
+      "lif_schema": "Person",
+      "lif_full_path": "SexAndGender.gender",
+      "lif_field": "gender",
+      "lif_description": "The persons gender",
+      "cosine_similarity": null,
+      "match_type": "fuzzy",
+      "notes": null
+    },
+    {
+      "pdp_field": "ethnicity",
+      "pdp_description": "Student ethnicity in the submission file.",
+      "lif_schema": "Person",
+      "lif_full_path": "Culture.ethnicity",
+      "lif_field": "ethnicity",
+      "lif_description": "An indication that the person traces his or her origin or descent to Mexico, Puerto Rico, Cuba, Central and South America, and other Spanish cultures, regardless of race.",
+      "cosine_similarity": null,
+      "match_type": "fuzzy",
+      "notes": null
+    },
+    {
+      "pdp_field": "credential_engine_identifier",
+      "pdp_description": "Course credential registry number or Credential Transparency Identifier (CTID).",
+      "lif_schema": "Credential",
+      "lif_full_path": "identifier",
+      "lif_field": "identifier",
+      "lif_description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
+      "cosine_similarity": null,
+      "match_type": "fuzzy",
+      "notes": null
+    },
+    {
+      "pdp_field": "credential_engine_identifier",
+      "pdp_description": "Course credential registry number or Credential Transparency Identifier (CTID).",
+      "lif_schema": "Credential",
+      "lif_full_path": "Requirements.identifier",
+      "lif_field": "identifier",
+      "lif_description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
+      "cosine_similarity": null,
+      "match_type": "fuzzy",
+      "notes": "PDP column is more specific than LIF column but PDP column would satisfy LIF column requirements."
+    },
+    {
+      "pdp_field": "credential_engine_identifier",
+      "pdp_description": "Course credential registry number or Credential Transparency Identifier (CTID).",
+      "lif_schema": "Course",
+      "lif_full_path": "identifier",
+      "lif_field": "identifier",
+      "lif_description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
+      "cosine_similarity": null,
+      "match_type": "fuzzy",
+      "notes": "The PDP column seems more specific than the LIF column but should still fit the requirements for the LIF column."
+    },
+    {
+      "pdp_field": "course_description",
+      "pdp_description": "Course description as it appears in your institution\u2019s catalog.",
+      "lif_schema": "Course",
+      "lif_full_path": "description",
+      "lif_field": "description",
+      "lif_description": "A description of the course content and/or goals. Reference may be made to state or national content standards.",
+      "cosine_similarity": null,
+      "match_type": "fuzzy",
+      "notes": null
+    },
+    {
+      "pdp_field": "course_begin_date",
+      "pdp_description": "Date the student began enrollment in the course (not the registration date) in YYYYMMDD format.",
+      "lif_schema": "Course",
+      "lif_full_path": "courseBeginDate",
+      "lif_field": "courseBeginDate",
+      "lif_description": "The year, month and day an instance of a course officially began. This is the start date for the specific instance that was attended by the learner. If no official start data, please note \"Not Applicable\".",
+      "cosine_similarity": null,
+      "match_type": "fuzzy",
+      "notes": null
+    },
+    {
+      "pdp_field": "course_end_date",
+      "pdp_description": "Date the student ended enrollment in the course in YYYYMMDD format.",
+      "lif_schema": "Course",
+      "lif_full_path": "courseEndDate",
+      "lif_field": "courseEndDate",
+      "lif_description": "The year, month and day an instance of a course ends. This is the end date for the specific instance that was attended by the learner. If no official start data, please note \"Not Applicable\".",
+      "cosine_similarity": null,
+      "match_type": "fuzzy",
+      "notes": null
+    },
+    {
+      "pdp_field": "course_prefix",
+      "pdp_description": "Course prefix as it appears in your institution\u2019s catalog.",
+      "lif_schema": "Course",
+      "lif_full_path": "courseSubjectAbbreviation",
+      "lif_field": "courseSubjectAbbreviation",
+      "lif_description": "The alphabetic abbreviation of the academic department or discipline offering the course. It is one part of the total course identifier number.",
+      "cosine_similarity": null,
+      "match_type": "fuzzy",
+      "notes": "Match if course prefix gives abbreviated suject and if abbreviated subjrt is at beginning of course code. Was the case at my schools, so counting as a match."
+    },
+    {
+      "pdp_field": "course_number",
+      "pdp_description": "Course number as it appears in your institution\u2019s catalog.",
+      "lif_schema": "Course",
+      "lif_full_path": "courseNumber",
+      "lif_field": "courseNumber",
+      "lif_description": "The official reference number portion of a course identifier. This number normally designates the level of the course as well as the level of the individual expected to enroll in the course.",
+      "cosine_similarity": null,
+      "match_type": "fuzzy",
+      "notes": null
+    },
+    {
+      "pdp_field": "first_name",
+      "pdp_description": "Student\u2019s first name in the submission file.",
+      "lif_schema": "Person",
+      "lif_full_path": "Name.firstName",
+      "lif_field": "firstName",
+      "lif_description": "The first name of a person or individual, further defined by nameType",
+      "cosine_similarity": null,
+      "match_type": "fuzzy",
+      "notes": null
+    },
+    {
+      "pdp_field": "last_name",
+      "pdp_description": "Student\u2019s last name in the submission file.",
+      "lif_schema": "Person",
+      "lif_full_path": "Name.lastName",
+      "lif_field": "lastName",
+      "lif_description": "The last name of a person or individual",
+      "cosine_similarity": null,
+      "match_type": "fuzzy",
+      "notes": null
+    },
+    {
+      "pdp_field": "middle_name",
+      "pdp_description": "Student\u2019s middle name or first initial of middle name in the submission file.",
+      "lif_schema": "Person",
+      "lif_full_path": "Name.middleName",
+      "lif_field": "middleName",
+      "lif_description": "A middle or additional given name of a person, further defined using nameType.",
+      "cosine_similarity": null,
+      "match_type": "fuzzy",
+      "notes": null
+    },
+    {
+      "pdp_field": "suffix",
+      "pdp_description": "Student\u2019s suffix (such as Jr., II, III). Can include a period.",
+      "lif_schema": "Person",
+      "lif_full_path": "Name.nameSuffix",
+      "lif_field": "nameSuffix",
+      "lif_description": "A designation attached to the end of a person's name to indicate generation in a family (e.g, Jr., Sr., II, III).",
+      "cosine_similarity": null,
+      "match_type": "fuzzy",
+      "notes": null
+    },
+    {
+      "pdp_field": "current_city",
+      "pdp_description": "City of student\u2019s current address in the submission file.",
+      "lif_schema": "Person",
+      "lif_full_path": "Contact.Address.addressCity",
+      "lif_field": "addressCity",
+      "lif_description": "The name of the city in which an address is located.",
+      "cosine_similarity": null,
+      "match_type": "fuzzy",
+      "notes": "Ambiguity with ColumnPDP city"
+    },
+    {
+      "pdp_field": "current_state",
+      "pdp_description": "State of student\u2019s current address in the submission file.",
+      "lif_schema": "Person",
+      "lif_full_path": "Contact.Address.addressState",
+      "lif_field": "addressState",
+      "lif_description": "The abbreviation for the state (within the United States) or outlying area in which an address is located.",
+      "cosine_similarity": null,
+      "match_type": "fuzzy",
+      "notes": "Ambiguity with ColumnPDP state"
+    },
+    {
+      "pdp_field": "country",
+      "pdp_description": "Country of student\u2019s address in the submission file.",
+      "lif_schema": "Person",
+      "lif_full_path": "Contact.Address.residenceCountry",
+      "lif_field": "residenceCountry",
+      "lif_description": "The country (or countries) where a person currently resides.",
+      "cosine_similarity": null,
+      "match_type": "fuzzy",
+      "notes": "Some ambiguity, unclear whether ColumnPDP is country or country code."
+    },
+    {
+      "pdp_field": "current_street_2",
+      "pdp_description": "Second line of student\u2019s current address in the submission file.",
+      "lif_schema": "Person",
+      "lif_full_path": "Contact.Address.addressLine2",
+      "lif_field": "addressLine2",
+      "lif_description": "The apartment, room, or suite number of an address.",
+      "cosine_similarity": null,
+      "match_type": "manual",
+      "notes": null
+    },
+    {
+      "pdp_field": "current_zip_postal_code",
+      "pdp_description": "Postal code of student\u2019s current address in the submission file.",
+      "lif_schema": "Person",
+      "lif_full_path": "Contact.Address.addressPostalCode",
+      "lif_field": "addressPostalCode",
+      "lif_description": "A number that identifies each postal delivery area in a country used as a portion of an address.",
+      "cosine_similarity": null,
+      "match_type": "manual",
+      "notes": null
+    },
+    {
+      "pdp_field": "current_country",
+      "pdp_description": "Country of student\u2019s current address in the submission file.",
+      "lif_schema": "Person",
+      "lif_full_path": "Contact.Address.addressCountyName",
+      "lif_field": "addressCountyName",
+      "lif_description": "The name of the county, parish, borough, or comparable unit (within a state) in which an address is located.",
+      "cosine_similarity": null,
+      "match_type": "manual",
+      "notes": null
+    },
+    {
+      "pdp_field": "student_email",
+      "pdp_description": "Email address of the student in the submission file.",
+      "lif_schema": "Person",
+      "lif_full_path": "Contact.Email.emailAddress",
+      "lif_field": "emailAddress",
+      "lif_description": "The numbers, letters, and symbols used to identify an electronic mail (Email) address of an individual or person.",
+      "cosine_similarity": null,
+      "match_type": "manual",
+      "notes": null
+    },
+    {
+      "pdp_field": "student_phone_number",
+      "pdp_description": "Phone number of the student in the submission file.",
+      "lif_schema": "Person",
+      "lif_full_path": "Contact.Telephone.telephoneNumber",
+      "lif_field": "telephoneNumber",
+      "lif_description": "The telephone number including the area code, and extension, if applicable.",
+      "cosine_similarity": null,
+      "match_type": "manual",
+      "notes": null
+    },
+    {
+      "pdp_field": "degree_type_sought",
+      "pdp_description": "Degree that the student is currently seeking. If unknown, enter UK. This field is used to populate the Credential Seeking Status dashboard filter and the Degree Type Sought field in the analysis-ready file. If you enter UK in this field for all students, it will seriously impact your ability to filter and analyze data in the dashboards and analysis-ready file. Valid codes: \u2022 C1 = Less than 1-year certificate, less than associate\u2019s degree \u2022 C2 = 1-2 year certificate, less than associate\u2019s degree \u2022 C4 = 2-4 year certificate, less than bachelor\u2019s degree \u2022 A = Associate's degree \u2022 B = Bachelor's degree \u2022 PB = Post Baccalaureate Certificate \u2022 M = Master's degree \u2022 D = Doctoral degree \u2022 FP = First professional degree \u2022 PC = Graduate/professional certificate \u2022 NC = Non-credential program (preparatory coursework/teach certification) \u2022 UK = Unknown",
+      "lif_schema": "Credential",
+      "lif_full_path": "abbreviation",
+      "lif_field": "abbreviation",
+      "lif_description": "Abbreviated name of the credential.",
+      "cosine_similarity": null,
+      "match_type": "manual",
+      "notes": "This is the degree type sought for PDP and so presumably is not a credential that has been completed; for LIF, the credential may have been completed."
+    },
+    {
+      "pdp_field": "institution_id",
+      "pdp_description": "8-digit OPEID.",
+      "lif_schema": "Credential",
+      "lif_full_path": "issuedByRefOrganization.identifier",
+      "lif_field": "identifier",
+      "lif_description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
+      "cosine_similarity": null,
+      "match_type": "manual",
+      "notes": "In the PDP schema, this gives the ID of the institution for the credential currently being pursued; for LIF, could be an in-progress credential or completed credential."
+    }
+  ]
+}

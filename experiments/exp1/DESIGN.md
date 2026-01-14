@@ -1,0 +1,245 @@
+# Experiment 1: Schema Mapping Baseline
+
+## Objective
+
+Compare embedding/NLP methods against LLMs for mapping PDP fields to LIF schema. Determine minimum viable model complexity for reliable schema mapping.
+
+## Data Files
+
+**Raw CSV** (in `/data/schemas/` and `/data/gold/`):
+- `pdp_schema_20260108.csv` - Source schema (141 fields)
+- `reduced_lif_schema_20260108.csv` - Target schema (521 fields)
+- `pdp_to_lif_mapping_20260109_w_manual_check.csv` - Ground truth
+
+**Clean JSON** (in `/data/processed/`, run `python lib/convert_schemas.py`):
+```
+/data/processed/
+├── pdp_schema.json      # 141 source fields
+├── lif_schema.json      # 521 target fields
+└── gold_mappings.json   # 31 verified mappings (29 unique PDP fields)
+```
+
+**Gold mapping stats:**
+- Verified matches: 31
+- CLEAN_MATCH: 28
+- SPLIT: 1 (credential_engine_identifier → 3 LIF fields)
+- PDP fields with no verified mapping: 112 (may be NO_MATCH or not yet annotated)
+
+## Mapping Types
+
+| Type | Definition |
+|------|------------|
+| CLEAN_MATCH | Direct 1:1 correspondence |
+| SPLIT | One source → multiple targets |
+| MERGE | Multiple sources → one target |
+| NO_MATCH | No corresponding target |
+
+## Model Tiers to Test
+
+### Tier 1: Embedding/NLP (Free, Local)
+
+| ID | Method | Library | Notes |
+|----|--------|---------|-------|
+| E-01 | Fuzzy Matching | RapidFuzz | String-based baseline |
+| E-02 | Static Embedding | potion-base-8M | CPU-fast, 256-dim |
+| E-03 | Sentence Transformer A | all-MiniLM-L6-v2 | 384-dim, fast |
+| E-04 | Sentence Transformer B | bge-large-en-v1.5 | 1024-dim, SOTA |
+
+**Protocol:**
+1. Concatenate field name + description for source and target
+2. Generate embeddings
+3. Compute cosine similarity matrix
+4. For each source, rank targets by similarity
+5. Apply threshold T ∈ {0.5, 0.6, 0.7, 0.8, 0.9}
+6. If top score > T: propose match; else: NO_MATCH
+
+### Tier 2: Small LLMs
+
+| ID | Model | Provider | Notes |
+|----|-------|----------|-------|
+| L-01 | Claude Haiku 4.5 | Anthropic | Fast, good instruction following |
+| L-02 | Gemini Flash 3 | Google | Optimized for speed |
+| L-03 | GPT OSS 120b | OpenAI (OSS) | Very fast, small and cheap |
+| L-04 | GPT-5-mini | OpenAI | Efficient small model, strong reasoning for size |
+| L-05 | Llama 4 Scout | Meta (Groq) | 17Bx16E MoE, 128k context, 594 TPS |
+
+### Tier 3: Large LLMs
+
+| ID | Model | Provider | Notes |
+|----|-------|----------|-------|
+| L-06 | Claude Sonnet 4.5 | Anthropic | Strong reasoning, balanced cost |
+| L-07 | Claude Opus 4.5 | Anthropic | Maximum capability, ceiling benchmark |
+| L-08 | Gemini Pro 3 | Google | Google's SOTA model |
+| L-09 | GPT-5.2 | OpenAI | OpenAI's flagship, strongest GPT reasoning |
+
+**LLM Protocol:**
+- Temperature: 0.0
+- Max tokens: 500
+- Output: Structured JSON
+
+## Prompt Template (v1.0)
+
+```
+You are a data schema mapping expert. Map the source field to the target schema.
+
+SOURCE SCHEMA: Postsecondary Data Partnership (PDP)
+TARGET SCHEMA: Learner Information Framework (LIF)
+
+TARGET SCHEMA FIELDS:
+{target_field_list}
+
+SOURCE FIELD:
+- Name: {source_field_name}
+- Description: {source_field_description}
+
+TASK:
+1. Identify the best matching target field(s), or indicate NO_MATCH if none exists
+2. Classify the mapping type: CLEAN_MATCH, SPLIT, MERGE, or NO_MATCH
+3. Indicate if data transformation is required (beyond simple renaming)
+
+Respond ONLY with valid JSON:
+{
+  "source_field": "{source_field_name}",
+  "mapping_type": "<CLEAN_MATCH|SPLIT|MERGE|NO_MATCH>",
+  "target_fields": ["<field1>", "<field2>"] or "NO_MATCH",
+  "requires_transform": <true|false>,
+  "transform_description": "<if applicable, otherwise null>",
+  "confidence": <1-5>,
+  "reasoning": "<brief explanation>"
+}
+
+IMPORTANT:
+- target_fields must contain ONLY fields from the TARGET SCHEMA FIELDS list above
+- If no match exists, use mapping_type "NO_MATCH" and target_fields "NO_MATCH"
+```
+
+## Metrics
+
+### Primary (Tier 1 Evaluation)
+
+| Metric | Formula | Priority |
+|--------|---------|----------|
+| **Precision** | TP / (TP + FP) | High - false positives are dangerous |
+| **Recall** | TP / (TP + FN) | Medium |
+| **F0.5** | 1.25 × P × R / (0.25P + R) | Primary summary metric |
+| **Hallucination Rate** | Invalid targets / Total predictions | High |
+| **No-Match Precision** | Correct no-match / All no-match predictions | Medium |
+
+### Confusion Matrix Definitions
+
+| Outcome | Definition |
+|---------|------------|
+| TP | Correct target proposed |
+| FP | Wrong target OR target when gold says NO_MATCH |
+| FN | NO_MATCH when gold has target OR no prediction made |
+| TN | Correct NO_MATCH identification |
+| Hallucination | Target field doesn't exist in schema (subset of FP) |
+
+### Cost Metrics
+
+- **Cost per Correct Mapping:** Total API cost / TP count
+- **ACR (Accuracy-Cost Ratio):** F0.5 / normalized cost (Opus = 1.0)
+
+## Output Schema
+
+Each run produces:
+
+```json
+{
+  "run_id": "E-01-2026-01-15-001",
+  "method": "all-MiniLM-L6-v2",
+  "threshold": 0.7,
+  "timestamp": "2026-01-15T10:00:00Z",
+  "results": [
+    {
+      "source_field": "student_id",
+      "predicted_target": "Person.identifier",
+      "predicted_type": "CLEAN_MATCH",
+      "confidence": 0.89,
+      "gold_target": "Person.identifier",
+      "gold_match": true,
+      "is_hallucination": false
+    }
+  ],
+  "metrics": {
+    "precision": 0.85,
+    "recall": 0.78,
+    "f05": 0.83,
+    "f1": 0.81,
+    "hallucination_rate": 0.02,
+    "no_match_precision": 0.70
+  },
+  "cost_usd": 0.0,
+  "latency_ms": 1234
+}
+```
+
+## Implementation Modules
+
+```
+code/
+├── config.py           # Paths, model configs, thresholds
+├── data_loader.py      # Load schemas and gold dataset
+├── embeddings.py       # Tier 1: embedding methods
+├── llm_mapper.py       # Tier 2-3: LLM API calls
+├── evaluator.py        # Compute metrics against gold
+├── run_experiment.py   # Main orchestrator
+└── utils.py            # JSON validation, logging
+```
+
+## Run Order
+
+1. **Phase 1:** Run all Tier 1 methods (E-01 to E-04) across all thresholds
+2. **Phase 2:** Run Tier 2 LLMs (L-01 to L-04)
+3. **Phase 3:** Run Tier 3 LLMs (L-05 to L-08)
+4. **Phase 4:** Generate silver dataset with Opus (type classifications)
+5. **Analysis:** Compare results, generate visualizations
+
+**Total Evaluations:**
+- Embedding: 4 methods × 5 thresholds × 141 fields = 2,820 evaluations
+- LLM: 9 models × 141 fields = 1,269 evaluations
+- Silver generation: 141 fields
+
+## Success Criteria
+
+| Hypothesis | Test |
+|------------|------|
+| H1: Embeddings sufficient for clean matches | Tier 1 precision > 0.90 on clean matches |
+| H2: Diminishing returns at scale | Δ(F0.5) T1→T2 > Δ(F0.5) T2→T3 |
+| H3: Transform detection needs reasoning | Tier 3 >> Tier 1/2 on transform accuracy |
+| H4: Type classification scales with model | Type accuracy increases T1 → T2 → T3 |
+
+## LLM Pricing (per million tokens, as of January 2026)
+
+| Model | Input | Output | Cached | Provider |
+|-------|-------|--------|--------|----------|
+| Claude Opus 4.5 | $5.00 | $25.00 | $0.50 | Anthropic |
+| Claude Sonnet 4.5 | $3.00 | $15.00 | $0.30 | Anthropic |
+| Gemini Pro 3 | $2.00 | $12.00 | $0.20 | Google |
+| GPT-5.2 | $1.75 | $14.00 | $0.175 | OpenAI |
+| Claude Haiku 4.5 | $1.00 | $5.00 | $0.10 | Anthropic |
+| Gemini Flash 3 | $0.50 | $3.00 | $0.05 | Google |
+| GPT-5-mini | $0.25 | $2.00 | $0.025 | OpenAI |
+| GPT OSS 120b (Groq) | $0.15 | $0.60 | $0.075 | OpenAI (Open) |
+| Llama 4 Scout (Groq) | $0.11 | $0.34 | $0.055 | Meta (Open) |
+
+## Dependencies
+
+```
+# Core
+pandas
+numpy
+
+# Embeddings
+sentence-transformers
+rapidfuzz
+model2vec  # for potion-base-8M
+
+# LLM APIs
+anthropic
+google-generativeai
+openai
+
+# Evaluation
+scikit-learn
+```
