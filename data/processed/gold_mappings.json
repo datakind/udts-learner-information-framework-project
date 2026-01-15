@@ -20,6 +20,8 @@
       "target_count": 1,
       "targets": [
         {
+          "lif_key": "Person.Contact.Address.addressStreet",
+          "lif_schema": "Person",
           "lif_full_path": "Contact.Address.addressStreet",
           "lif_field": "addressStreet",
           "match_type": "manual",
@@ -34,6 +36,8 @@
       "target_count": 1,
       "targets": [
         {
+          "lif_key": "Course.name",
+          "lif_schema": "Course",
           "lif_full_path": "name",
           "lif_field": "name",
           "match_type": "nlp",
@@ -48,6 +52,8 @@
       "target_count": 1,
       "targets": [
         {
+          "lif_key": "Course.courseCertificationDescription",
+          "lif_schema": "Course",
           "lif_full_path": "courseCertificationDescription",
           "lif_field": "courseCertificationDescription",
           "match_type": "nlp",
@@ -62,6 +68,8 @@
       "target_count": 1,
       "targets": [
         {
+          "lif_key": "Course.courseCreditValue",
+          "lif_schema": "Course",
           "lif_full_path": "courseCreditValue",
           "lif_field": "courseCreditValue",
           "match_type": "nlp",
@@ -76,6 +84,8 @@
       "target_count": 1,
       "targets": [
         {
+          "lif_key": "Course.instructionalDelivery",
+          "lif_schema": "Course",
           "lif_full_path": "instructionalDelivery",
           "lif_field": "instructionalDelivery",
           "match_type": "manual",
@@ -90,6 +100,8 @@
       "target_count": 1,
       "targets": [
         {
+          "lif_key": "Person.Identifier.identifier",
+          "lif_schema": "Person",
           "lif_full_path": "Identifier.identifier",
           "lif_field": "identifier",
           "match_type": "manual",
@@ -104,6 +116,8 @@
       "target_count": 1,
       "targets": [
         {
+          "lif_key": "Person.Birth.birthDate",
+          "lif_schema": "Person",
           "lif_full_path": "Birth.birthDate",
           "lif_field": "birthDate",
           "match_type": "fuzzy",
@@ -118,6 +132,8 @@
       "target_count": 1,
       "targets": [
         {
+          "lif_key": "Person.SexAndGender.gender",
+          "lif_schema": "Person",
           "lif_full_path": "SexAndGender.gender",
           "lif_field": "gender",
           "match_type": "fuzzy",
@@ -132,6 +148,8 @@
       "target_count": 1,
       "targets": [
         {
+          "lif_key": "Person.Culture.ethnicity",
+          "lif_schema": "Person",
           "lif_full_path": "Culture.ethnicity",
           "lif_field": "ethnicity",
           "match_type": "fuzzy",
@@ -146,18 +164,24 @@
       "target_count": 3,
       "targets": [
         {
+          "lif_key": "Credential.identifier",
+          "lif_schema": "Credential",
           "lif_full_path": "identifier",
           "lif_field": "identifier",
           "match_type": "fuzzy",
           "cosine_similarity": null
         },
         {
+          "lif_key": "Credential.Requirements.identifier",
+          "lif_schema": "Credential",
           "lif_full_path": "Requirements.identifier",
           "lif_field": "identifier",
           "match_type": "fuzzy",
           "cosine_similarity": null
         },
         {
+          "lif_key": "Course.identifier",
+          "lif_schema": "Course",
           "lif_full_path": "identifier",
           "lif_field": "identifier",
           "match_type": "fuzzy",
@@ -172,6 +196,8 @@
       "target_count": 1,
       "targets": [
         {
+          "lif_key": "Course.description",
+          "lif_schema": "Course",
           "lif_full_path": "description",
           "lif_field": "description",
           "match_type": "fuzzy",
@@ -186,6 +212,8 @@
       "target_count": 1,
       "targets": [
         {
+          "lif_key": "Course.courseBeginDate",
+          "lif_schema": "Course",
           "lif_full_path": "courseBeginDate",
           "lif_field": "courseBeginDate",
           "match_type": "fuzzy",
@@ -200,6 +228,8 @@
       "target_count": 1,
       "targets": [
         {
+          "lif_key": "Course.courseEndDate",
+          "lif_schema": "Course",
           "lif_full_path": "courseEndDate",
           "lif_field": "courseEndDate",
           "match_type": "fuzzy",
@@ -214,6 +244,8 @@
       "target_count": 1,
       "targets": [
         {
+          "lif_key": "Course.courseSubjectAbbreviation",
+          "lif_schema": "Course",
           "lif_full_path": "courseSubjectAbbreviation",
           "lif_field": "courseSubjectAbbreviation",
           "match_type": "fuzzy",
@@ -228,6 +260,8 @@
       "target_count": 1,
       "targets": [
         {
+          "lif_key": "Course.courseNumber",
+          "lif_schema": "Course",
           "lif_full_path": "courseNumber",
           "lif_field": "courseNumber",
           "match_type": "fuzzy",
@@ -242,6 +276,8 @@
       "target_count": 1,
       "targets": [
         {
+          "lif_key": "Person.Name.firstName",
+          "lif_schema": "Person",
           "lif_full_path": "Name.firstName",
           "lif_field": "firstName",
           "match_type": "fuzzy",
@@ -256,6 +292,8 @@
       "target_count": 1,
       "targets": [
         {
+          "lif_key": "Person.Name.lastName",
+          "lif_schema": "Person",
           "lif_full_path": "Name.lastName",
           "lif_field": "lastName",
           "match_type": "fuzzy",
@@ -270,6 +308,8 @@
       "target_count": 1,
       "targets": [
         {
+          "lif_key": "Person.Name.middleName",
+          "lif_schema": "Person",
           "lif_full_path": "Name.middleName",
           "lif_field": "middleName",
           "match_type": "fuzzy",
@@ -284,6 +324,8 @@
       "target_count": 1,
       "targets": [
         {
+          "lif_key": "Person.Name.nameSuffix",
+          "lif_schema": "Person",
           "lif_full_path": "Name.nameSuffix",
           "lif_field": "nameSuffix",
           "match_type": "fuzzy",
@@ -298,6 +340,8 @@
       "target_count": 1,
       "targets": [
         {
+          "lif_key": "Person.Contact.Address.addressCity",
+          "lif_schema": "Person",
           "lif_full_path": "Contact.Address.addressCity",
           "lif_field": "addressCity",
           "match_type": "fuzzy",
@@ -312,6 +356,8 @@
       "target_count": 1,
       "targets": [
         {
+          "lif_key": "Person.Contact.Address.addressState",
+          "lif_schema": "Person",
           "lif_full_path": "Contact.Address.addressState",
           "lif_field": "addressState",
           "match_type": "fuzzy",
@@ -326,6 +372,8 @@
       "target_count": 1,
       "targets": [
         {
+          "lif_key": "Person.Contact.Address.residenceCountry",
+          "lif_schema": "Person",
           "lif_full_path": "Contact.Address.residenceCountry",
           "lif_field": "residenceCountry",
           "match_type": "fuzzy",
@@ -340,6 +388,8 @@
       "target_count": 1,
       "targets": [
         {
+          "lif_key": "Person.Contact.Address.addressLine2",
+          "lif_schema": "Person",
           "lif_full_path": "Contact.Address.addressLine2",
           "lif_field": "addressLine2",
           "match_type": "manual",
@@ -354,6 +404,8 @@
       "target_count": 1,
       "targets": [
         {
+          "lif_key": "Person.Contact.Address.addressPostalCode",
+          "lif_schema": "Person",
           "lif_full_path": "Contact.Address.addressPostalCode",
           "lif_field": "addressPostalCode",
           "match_type": "manual",
@@ -368,6 +420,8 @@
       "target_count": 1,
       "targets": [
         {
+          "lif_key": "Person.Contact.Address.addressCountyName",
+          "lif_schema": "Person",
           "lif_full_path": "Contact.Address.addressCountyName",
           "lif_field": "addressCountyName",
           "match_type": "manual",
@@ -382,6 +436,8 @@
       "target_count": 1,
       "targets": [
         {
+          "lif_key": "Person.Contact.Email.emailAddress",
+          "lif_schema": "Person",
           "lif_full_path": "Contact.Email.emailAddress",
           "lif_field": "emailAddress",
           "match_type": "manual",
@@ -396,6 +452,8 @@
       "target_count": 1,
       "targets": [
         {
+          "lif_key": "Person.Contact.Telephone.telephoneNumber",
+          "lif_schema": "Person",
           "lif_full_path": "Contact.Telephone.telephoneNumber",
           "lif_field": "telephoneNumber",
           "match_type": "manual",
@@ -410,6 +468,8 @@
       "target_count": 1,
       "targets": [
         {
+          "lif_key": "Credential.abbreviation",
+          "lif_schema": "Credential",
           "lif_full_path": "abbreviation",
           "lif_field": "abbreviation",
           "match_type": "manual",
@@ -424,6 +484,8 @@
       "target_count": 1,
       "targets": [
         {
+          "lif_key": "Credential.issuedByRefOrganization.identifier",
+          "lif_schema": "Credential",
           "lif_full_path": "issuedByRefOrganization.identifier",
           "lif_field": "identifier",
           "match_type": "manual",

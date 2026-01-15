@@ -1,0 +1,1118 @@
+{
+  "schema": "CDTL",
+  "field_count": 139,
+  "fields": [
+    {
+      "field": "CTID",
+      "description": "Alphanumeric token that identifies this resource and information about the token's originating context or scheme.",
+      "field_normalized": "C T I D",
+      "schema": "AssessmentProfile",
+      "full_path": "AssessmentProfile.CTID",
+      "type": null
+    },
+    {
+      "field": "LifeCycleStatusType",
+      "description": "Type of state of the resource in terms of its stage in a life cycle; select from an enumeration of such types.",
+      "field_normalized": "Life Cycle Status Type",
+      "schema": "AssessmentProfile",
+      "full_path": "AssessmentProfile.LifeCycleStatusType",
+      "type": null
+    },
+    {
+      "field": "alternateName",
+      "description": "Alias for the entity including acronyms, alpha-numeric notations, and other forms of name abbreviations in common use such as PhD, MA, and BA.",
+      "field_normalized": "alternate Name",
+      "schema": "AssessmentProfile",
+      "full_path": "AssessmentProfile.alternateName",
+      "type": null
+    },
+    {
+      "field": "approvedBy",
+      "description": "Organization that pronounces favorable judgment for this  assessment.",
+      "field_normalized": "approved By",
+      "schema": "AssessmentProfile",
+      "full_path": "AssessmentProfile.approvedBy",
+      "type": null
+    },
+    {
+      "field": "assessmentMethodDescription",
+      "description": "Description of the methods used to conduct assessment.",
+      "field_normalized": "assessment Method Description",
+      "schema": "AssessmentProfile",
+      "full_path": "AssessmentProfile.assessmentMethodDescription",
+      "type": null
+    },
+    {
+      "field": "assessmentUseType",
+      "description": "Type of intended use of the assessment; select from an existing enumeration of such types.",
+      "field_normalized": "assessment Use Type",
+      "schema": "AssessmentProfile",
+      "full_path": "AssessmentProfile.assessmentUseType",
+      "type": null
+    },
+    {
+      "field": "audienceLevelType",
+      "description": "Type of level indicating a point in a progression through an educational or training context, for which the resource is intended;",
+      "field_normalized": "audience Level Type",
+      "schema": "AssessmentProfile",
+      "full_path": "AssessmentProfile.audienceLevelType",
+      "type": null
+    },
+    {
+      "field": "ceterms:assessmentDeliveryType",
+      "description": "Delivery type for the assessment for the credential.",
+      "field_normalized": "ceterms:assessment Delivery Type",
+      "schema": "AssessmentProfile",
+      "full_path": "AssessmentProfile.ceterms:assessmentDeliveryType",
+      "type": null
+    },
+    {
+      "field": "creditUnitTypeDescription",
+      "description": "Detailed description of credit unit type.",
+      "field_normalized": "credit Unit Type Description",
+      "schema": "AssessmentProfile",
+      "full_path": "AssessmentProfile.creditUnitTypeDescription",
+      "type": null
+    },
+    {
+      "field": "dateEffective",
+      "description": "Effective date of this resource's content.",
+      "field_normalized": "date Effective",
+      "schema": "AssessmentProfile",
+      "full_path": "AssessmentProfile.dateEffective",
+      "type": null
+    },
+    {
+      "field": "description",
+      "description": "Statement, characterization or account of the entity.",
+      "field_normalized": "description",
+      "schema": "AssessmentProfile",
+      "full_path": "AssessmentProfile.description",
+      "type": null
+    },
+    {
+      "field": "expirationDate",
+      "description": "Date beyond which the resource is no longer offered or available.",
+      "field_normalized": "expiration Date",
+      "schema": "AssessmentProfile",
+      "full_path": "AssessmentProfile.expirationDate",
+      "type": null
+    },
+    {
+      "field": "inLanguage",
+      "description": "",
+      "field_normalized": "in Language",
+      "schema": "AssessmentProfile",
+      "full_path": "AssessmentProfile.inLanguage",
+      "type": null
+    },
+    {
+      "field": "industryType",
+      "description": "Type of industry; select from an existing enumeration of such types such as the SIC, NAICS, and ISIC classifications.",
+      "field_normalized": "industry Type",
+      "schema": "AssessmentProfile",
+      "full_path": "AssessmentProfile.industryType",
+      "type": null
+    },
+    {
+      "field": "keyword",
+      "description": "Keyword or key phrase describing relevant aspects of an entity.",
+      "field_normalized": "keyword",
+      "schema": "AssessmentProfile",
+      "full_path": "AssessmentProfile.keyword",
+      "type": null
+    },
+    {
+      "field": "methodType",
+      "description": "Type of method used to conduct an assessment; select from an existing enumeration of such types.",
+      "field_normalized": "method Type",
+      "schema": "AssessmentProfile",
+      "full_path": "AssessmentProfile.methodType",
+      "type": null
+    },
+    {
+      "field": "name",
+      "description": "",
+      "field_normalized": "name",
+      "schema": "AssessmentProfile",
+      "full_path": "AssessmentProfile.name",
+      "type": null
+    },
+    {
+      "field": "occupationType",
+      "description": "Type of occupation; select from an existing enumeration of such types.",
+      "field_normalized": "occupation Type",
+      "schema": "AssessmentProfile",
+      "full_path": "AssessmentProfile.occupationType",
+      "type": null
+    },
+    {
+      "field": "offeredBy",
+      "description": "Agent that offers the resource.",
+      "field_normalized": "offered By",
+      "schema": "AssessmentProfile",
+      "full_path": "AssessmentProfile.offeredBy",
+      "type": null
+    },
+    {
+      "field": "ownedBy",
+      "description": "Organization or person with an enforceable claim or legal title to the resource.",
+      "field_normalized": "owned By",
+      "schema": "AssessmentProfile",
+      "full_path": "AssessmentProfile.ownedBy",
+      "type": null
+    },
+    {
+      "field": "scoringMethodDescription",
+      "description": "Textual description of the method used to score the assessment.",
+      "field_normalized": "scoring Method Description",
+      "schema": "AssessmentProfile",
+      "full_path": "AssessmentProfile.scoringMethodDescription",
+      "type": null
+    },
+    {
+      "field": "scoringMethodExample",
+      "description": "Webpage or online document providing an example of the method or tool used to score the assessment.",
+      "field_normalized": "scoring Method Example",
+      "schema": "AssessmentProfile",
+      "full_path": "AssessmentProfile.scoringMethodExample",
+      "type": null
+    },
+    {
+      "field": "subject",
+      "description": "Words or brief phrases describing the topicality of the entity; select subject terms from an existing enumeration of such terms.",
+      "field_normalized": "subject",
+      "schema": "AssessmentProfile",
+      "full_path": "AssessmentProfile.subject",
+      "type": null
+    },
+    {
+      "field": "subjectWebpage",
+      "description": "Webpage that describes this entity.",
+      "field_normalized": "subject Webpage",
+      "schema": "AssessmentProfile",
+      "full_path": "AssessmentProfile.subjectWebpage",
+      "type": null
+    },
+    {
+      "field": "altCodedNotation",
+      "description": "An alphanumeric notation or ID code identifying this competency in common use among end-users.",
+      "field_normalized": "alt Coded Notation",
+      "schema": "Competency",
+      "full_path": "Competency.altCodedNotation",
+      "type": null
+    },
+    {
+      "field": "ceasn:alignTo",
+      "description": "An alignment is an assertion of some degree of equivalency between the subject and the object of the assertion.",
+      "field_normalized": "ceasn:align To",
+      "schema": "Competency",
+      "full_path": "Competency.ceasn:alignTo",
+      "type": null
+    },
+    {
+      "field": "ceasn:listID",
+      "description": "An alphanumeric string indicating the relative position of a resource in an ordered list of resources such as \"A\", \"B\", or \"a\", \"b\", or \"I\", \"II\", or \"1\", \"2\".",
+      "field_normalized": "ceasn:list I D",
+      "schema": "Competency",
+      "full_path": "Competency.ceasn:listID",
+      "type": null
+    },
+    {
+      "field": "ceterms:environmentalHazardType",
+      "description": "Type of condition in the physical work performance environment that entails risk exposures requiring mitigating processes; select from an existing enumeration of such types.",
+      "field_normalized": "ceterms:environmental Hazard Type",
+      "schema": "Competency",
+      "full_path": "Competency.ceterms:environmentalHazardType",
+      "type": null
+    },
+    {
+      "field": "ceterms:physicalCapabilityType",
+      "description": "Type of physical activity required or expected in performance; select from an existing enumeration of such types.",
+      "field_normalized": "ceterms:physical Capability Type",
+      "schema": "Competency",
+      "full_path": "Competency.ceterms:physicalCapabilityType",
+      "type": null
+    },
+    {
+      "field": "ceterms:sensoryCapabilityType",
+      "description": "Type of required or expected sensory capability; select from an existing enumeration of such types.",
+      "field_normalized": "ceterms:sensory Capability Type",
+      "schema": "Competency",
+      "full_path": "Competency.ceterms:sensoryCapabilityType",
+      "type": null
+    },
+    {
+      "field": "codedNotation",
+      "description": "An alphanumeric notation or ID code as defined by the promulgating body to identify this resource.",
+      "field_normalized": "coded Notation",
+      "schema": "Competency",
+      "full_path": "Competency.codedNotation",
+      "type": null
+    },
+    {
+      "field": "competencyLabel",
+      "description": "Short identifying phrase or name applied to a competency by the creator of the competency framework.",
+      "field_normalized": "competency Label",
+      "schema": "Competency",
+      "full_path": "Competency.competencyLabel",
+      "type": null
+    },
+    {
+      "field": "competencyText",
+      "description": "The text of the competency.",
+      "field_normalized": "competency Text",
+      "schema": "Competency",
+      "full_path": "Competency.competencyText",
+      "type": null
+    },
+    {
+      "field": "complexityLevel",
+      "description": "The expected performance level of a learner or professional as defined by a competency.",
+      "field_normalized": "complexity Level",
+      "schema": "Competency",
+      "full_path": "Competency.complexityLevel",
+      "type": null
+    },
+    {
+      "field": "conceptKeyword",
+      "description": "A word or phrase used by the promulgating agency to refine and differentiate individual resources contextually.",
+      "field_normalized": "concept Keyword",
+      "schema": "Competency",
+      "full_path": "Competency.conceptKeyword",
+      "type": null
+    },
+    {
+      "field": "conceptTerm",
+      "description": "A term drawn from a controlled vocabulary used by the promulgating agency to refine and differentiate individual resources contextually.",
+      "field_normalized": "concept Term",
+      "schema": "Competency",
+      "full_path": "Competency.conceptTerm",
+      "type": null
+    },
+    {
+      "field": "educationLevelType",
+      "description": "A general statement describing the education or training context. Alternatively, a more specific statement of the location of the audience in terms of its progression through an education or training context.",
+      "field_normalized": "education Level Type",
+      "schema": "Competency",
+      "full_path": "Competency.educationLevelType",
+      "type": null
+    },
+    {
+      "field": "hasProgressionLevel",
+      "description": "Reference to a specific point in a progression model.",
+      "field_normalized": "has Progression Level",
+      "schema": "Competency",
+      "full_path": "Competency.hasProgressionLevel",
+      "type": null
+    },
+    {
+      "field": "inLanguage",
+      "description": "The primary language used in or by this resource.",
+      "field_normalized": "in Language",
+      "schema": "Competency",
+      "full_path": "Competency.inLanguage",
+      "type": null
+    },
+    {
+      "field": "performanceLevelType",
+      "description": "Type of required or expected human performance level;",
+      "field_normalized": "performance Level Type",
+      "schema": "Competency",
+      "full_path": "Competency.performanceLevelType",
+      "type": null
+    },
+    {
+      "field": "author",
+      "description": "A person or organization chiefly responsible for the intellectual or artistic content of this competency framework or competency.",
+      "field_normalized": "author",
+      "schema": "CompetencyFramework",
+      "full_path": "CompetencyFramework.author",
+      "type": null
+    },
+    {
+      "field": "ceasn:localSubject and \nceterms:instructionalProgramType",
+      "description": "The text string denoting the subject of the competency framework or competency as designated by the promulgating agency.\nType of instructional program; select from an existing enumeration of such types.",
+      "field_normalized": "ceasn:local Subject and \nceterms:instructional Program Type",
+      "schema": "CompetencyFramework",
+      "full_path": "CompetencyFramework.ceasn:localSubject and \nceterms:instructionalProgramType",
+      "type": null
+    },
+    {
+      "field": "dateValidFrom",
+      "description": "Beginning date of validity of this competency framework.",
+      "field_normalized": "date Valid From",
+      "schema": "CompetencyFramework",
+      "full_path": "CompetencyFramework.dateValidFrom",
+      "type": null
+    },
+    {
+      "field": "dateValidUntil",
+      "description": "End date of validity of this competency framework.",
+      "field_normalized": "date Valid Until",
+      "schema": "CompetencyFramework",
+      "full_path": "CompetencyFramework.dateValidUntil",
+      "type": null
+    },
+    {
+      "field": "description",
+      "description": "A short description of this resource.",
+      "field_normalized": "description",
+      "schema": "CompetencyFramework",
+      "full_path": "CompetencyFramework.description",
+      "type": null
+    },
+    {
+      "field": "inLanguage",
+      "description": "The primary language used in or by this resource.",
+      "field_normalized": "in Language",
+      "schema": "CompetencyFramework",
+      "full_path": "CompetencyFramework.inLanguage",
+      "type": null
+    },
+    {
+      "field": "license",
+      "description": "A legal document giving official permission to do something with this resource.",
+      "field_normalized": "license",
+      "schema": "CompetencyFramework",
+      "full_path": "CompetencyFramework.license",
+      "type": null
+    },
+    {
+      "field": "name",
+      "description": "The name or title of this resource.",
+      "field_normalized": "name",
+      "schema": "CompetencyFramework",
+      "full_path": "CompetencyFramework.name",
+      "type": null
+    },
+    {
+      "field": "publicationStatusType",
+      "description": "The publication status of the of this resource.",
+      "field_normalized": "publication Status Type",
+      "schema": "CompetencyFramework",
+      "full_path": "CompetencyFramework.publicationStatusType",
+      "type": null
+    },
+    {
+      "field": "publisher",
+      "description": "An agent responsible for making this resource available.",
+      "field_normalized": "publisher",
+      "schema": "CompetencyFramework",
+      "full_path": "CompetencyFramework.publisher",
+      "type": null
+    },
+    {
+      "field": "rights",
+      "description": "Information about rights held in and over this resource.",
+      "field_normalized": "rights",
+      "schema": "CompetencyFramework",
+      "full_path": "CompetencyFramework.rights",
+      "type": null
+    },
+    {
+      "field": "rightsHolder",
+      "description": "An agent owning or managing rights over this resource.",
+      "field_normalized": "rights Holder",
+      "schema": "CompetencyFramework",
+      "full_path": "CompetencyFramework.rightsHolder",
+      "type": null
+    },
+    {
+      "field": "source",
+      "description": "The original competency framework which this resource is based on or derived from.",
+      "field_normalized": "source",
+      "schema": "CompetencyFramework",
+      "full_path": "CompetencyFramework.source",
+      "type": null
+    },
+    {
+      "field": "Requires ->minimumAge",
+      "description": "Minimum allowed age at which a person is eligible for the credential.",
+      "field_normalized": "Requires ->minimum Age",
+      "schema": "ConditionProfile",
+      "full_path": "ConditionProfile.Requires ->minimumAge",
+      "type": null
+    },
+    {
+      "field": "Requires ->targetCompetency",
+      "description": "A competency relevant to the condition being described.",
+      "field_normalized": "Requires ->target Competency",
+      "schema": "ConditionProfile",
+      "full_path": "ConditionProfile.Requires ->targetCompetency",
+      "type": null
+    },
+    {
+      "field": "AvailableAt",
+      "description": "Physical location where the course can be pursued.",
+      "field_normalized": "Available At",
+      "schema": "Course",
+      "full_path": "Course.AvailableAt",
+      "type": null
+    },
+    {
+      "field": "accreditedBy",
+      "description": "Quality assurance organization that provides official authorization to, or approval of, a credential, organization, assessment, or learning opportunity.",
+      "field_normalized": "accredited By",
+      "schema": "Course",
+      "full_path": "Course.accreditedBy",
+      "type": null
+    },
+    {
+      "field": "alternateName",
+      "description": "Alias for the entity including acronyms, alpha-numeric notations, and other forms of name abbreviations in common use such as PhD, MA, and BA.",
+      "field_normalized": "alternate Name",
+      "schema": "Course",
+      "full_path": "Course.alternateName",
+      "type": null
+    },
+    {
+      "field": "approvedBy",
+      "description": "Organization that pronounces favorable judgment for this  assessment.",
+      "field_normalized": "approved By",
+      "schema": "Course",
+      "full_path": "Course.approvedBy",
+      "type": null
+    },
+    {
+      "field": "assessmentMethodDescription",
+      "description": "Description of the methods used to conduct an assessment.",
+      "field_normalized": "assessment Method Description",
+      "schema": "Course",
+      "full_path": "Course.assessmentMethodDescription",
+      "type": null
+    },
+    {
+      "field": "assessmentMethodType",
+      "description": "Type of method used to conduct an assessment; select from an existing enumeration of such types.",
+      "field_normalized": "assessment Method Type",
+      "schema": "Course",
+      "full_path": "Course.assessmentMethodType",
+      "type": null
+    },
+    {
+      "field": "audienceLevelType",
+      "description": "Type of level indicating a point in a progression through an educational or training context.",
+      "field_normalized": "audience Level Type",
+      "schema": "Course",
+      "full_path": "Course.audienceLevelType",
+      "type": null
+    },
+    {
+      "field": "audienceType",
+      "description": "The type of credential seeker for whom the entity is applicable.",
+      "field_normalized": "audience Type",
+      "schema": "Course",
+      "full_path": "Course.audienceType",
+      "type": null
+    },
+    {
+      "field": "availabilityListing",
+      "description": "Entity describing an educational or training opportunity.",
+      "field_normalized": "availability Listing",
+      "schema": "Course",
+      "full_path": "Course.availabilityListing",
+      "type": null
+    },
+    {
+      "field": "availableAt",
+      "description": "Physical location where the credential, assessment, or learning opportunity can be pursued.",
+      "field_normalized": "available At",
+      "schema": "Course",
+      "full_path": "Course.availableAt",
+      "type": null
+    },
+    {
+      "field": "availableOnlineAt",
+      "description": "Online location where the course can be pursued.",
+      "field_normalized": "available Online At",
+      "schema": "Course",
+      "full_path": "Course.availableOnlineAt",
+      "type": null
+    },
+    {
+      "field": "codedNotation",
+      "description": "Set of alphanumeric symbols that uniquely identifies an item and supports its discovery and use.",
+      "field_normalized": "coded Notation",
+      "schema": "Course",
+      "full_path": "Course.codedNotation",
+      "type": null
+    },
+    {
+      "field": "creditUnitTypeDescription",
+      "description": "Detailed description of credit unit type.",
+      "field_normalized": "credit Unit Type Description",
+      "schema": "Course",
+      "full_path": "Course.creditUnitTypeDescription",
+      "type": null
+    },
+    {
+      "field": "creditValue",
+      "description": "A credit-related value.",
+      "field_normalized": "credit Value",
+      "schema": "Course",
+      "full_path": "Course.creditValue",
+      "type": null
+    },
+    {
+      "field": "dateEffective",
+      "description": "Effective date of this resource's content.",
+      "field_normalized": "date Effective",
+      "schema": "Course",
+      "full_path": "Course.dateEffective",
+      "type": null
+    },
+    {
+      "field": "deliveryType",
+      "description": "type of means by which a course is delivered to credential seekers and by which they interact; select from an existing enumeration of such types.",
+      "field_normalized": "delivery Type",
+      "schema": "Course",
+      "full_path": "Course.deliveryType",
+      "type": null
+    },
+    {
+      "field": "deliveryTypeDescription",
+      "description": "Detailed description of the delivery type of an assessment or learning opportunity.",
+      "field_normalized": "delivery Type Description",
+      "schema": "Course",
+      "full_path": "Course.deliveryTypeDescription",
+      "type": null
+    },
+    {
+      "field": "description",
+      "description": "Statement, characterization or account of the entity.",
+      "field_normalized": "description",
+      "schema": "Course",
+      "full_path": "Course.description",
+      "type": null
+    },
+    {
+      "field": "estimatedCost",
+      "description": "Estimated cost of a course.",
+      "field_normalized": "estimated Cost",
+      "schema": "Course",
+      "full_path": "Course.estimatedCost",
+      "type": null
+    },
+    {
+      "field": "estimatedDuration",
+      "description": "Estimated time it will take to complete a course. [=>DurationProfile]",
+      "field_normalized": "estimated Duration",
+      "schema": "Course",
+      "full_path": "Course.estimatedDuration",
+      "type": null
+    },
+    {
+      "field": "expirationDate",
+      "description": "Date beyond which the resource is no longer offered or available.",
+      "field_normalized": "expiration Date",
+      "schema": "Course",
+      "full_path": "Course.expirationDate",
+      "type": null
+    },
+    {
+      "field": "financialAssistance",
+      "description": "Entity that describes financial assistance for which this course qualifies.",
+      "field_normalized": "financial Assistance",
+      "schema": "Course",
+      "full_path": "Course.financialAssistance",
+      "type": null
+    },
+    {
+      "field": "inLanguage",
+      "description": "The primary language or languages of the entity, even if it makes use of other languages; e.g., a course offered in English to teach Spanish would have an inLanguage of English, while a credential in Quebec could have an inLanguage of both French and English.",
+      "field_normalized": "in Language",
+      "schema": "Course",
+      "full_path": "Course.inLanguage",
+      "type": null
+    },
+    {
+      "field": "keyword",
+      "description": "Keyword or key phrase describing relevant aspects of an entity.",
+      "field_normalized": "keyword",
+      "schema": "Course",
+      "full_path": "Course.keyword",
+      "type": null
+    },
+    {
+      "field": "learningMethodType\nlearningMethodDescription",
+      "description": "- Types of methods used to conduct the learning opportunity; select from an existing enumeration of such types.\n- Description of the learning methods for a resource.",
+      "field_normalized": "learning Method Type\nlearning Method Description",
+      "schema": "Course",
+      "full_path": "Course.learningMethodType\nlearningMethodDescription",
+      "type": null
+    },
+    {
+      "field": "lifeCycleStatusType",
+      "description": "Type of state of the resource in terms of its stage in a life cycle; select from an enumeration of such types.",
+      "field_normalized": "life Cycle Status Type",
+      "schema": "Course",
+      "full_path": "Course.lifeCycleStatusType",
+      "type": null
+    },
+    {
+      "field": "name",
+      "description": "Name or title of the resource.",
+      "field_normalized": "name",
+      "schema": "Course",
+      "full_path": "Course.name",
+      "type": null
+    },
+    {
+      "field": "offerFrequencyType",
+      "description": "Type of frequency at which a resource is offered; select from an existing enumeration of such types.",
+      "field_normalized": "offer Frequency Type",
+      "schema": "Course",
+      "full_path": "Course.offerFrequencyType",
+      "type": null
+    },
+    {
+      "field": "offeredBy",
+      "description": "Agent that offers the resource.",
+      "field_normalized": "offered By",
+      "schema": "Course",
+      "full_path": "Course.offeredBy",
+      "type": null
+    },
+    {
+      "field": "ownedBy",
+      "description": "Organization or person with an enforceable claim or legal title to the resource.",
+      "field_normalized": "owned By",
+      "schema": "Course",
+      "full_path": "Course.ownedBy",
+      "type": null
+    },
+    {
+      "field": "recognizedBy",
+      "description": "Agent that acknowledges the validity of the course.",
+      "field_normalized": "recognized By",
+      "schema": "Course",
+      "full_path": "Course.recognizedBy",
+      "type": null
+    },
+    {
+      "field": "regulatedBy",
+      "description": "Quality assurance organization that enforces the legal requirements of the course.",
+      "field_normalized": "regulated By",
+      "schema": "Course",
+      "full_path": "Course.regulatedBy",
+      "type": null
+    },
+    {
+      "field": "subject",
+      "description": "Words or brief phrases describing the topicality of the entity; select subject terms from an existing enumeration of such terms.",
+      "field_normalized": "subject",
+      "schema": "Course",
+      "full_path": "Course.subject",
+      "type": null
+    },
+    {
+      "field": "subjectWebpage",
+      "description": "The webpage that describes this entity.",
+      "field_normalized": "subject Webpage",
+      "schema": "Course",
+      "full_path": "Course.subjectWebpage",
+      "type": null
+    },
+    {
+      "field": "targetAssessment",
+      "description": "Assessment that provides direct, indirect, formative or summative evaluation or estimation of the nature, ability, or quality for an entity.",
+      "field_normalized": "target Assessment",
+      "schema": "Course",
+      "full_path": "Course.targetAssessment",
+      "type": null
+    },
+    {
+      "field": "targetLearningResource",
+      "description": "Learning object or resource that is used as part of an learning activity.",
+      "field_normalized": "target Learning Resource",
+      "schema": "Course",
+      "full_path": "Course.targetLearningResource",
+      "type": null
+    },
+    {
+      "field": "teaches",
+      "description": "Competency that the course is intended to teach.",
+      "field_normalized": "teaches",
+      "schema": "Course",
+      "full_path": "Course.teaches",
+      "type": null
+    },
+    {
+      "field": "ceterms:creditLevelType",
+      "description": "Credit Level Type",
+      "field_normalized": "ceterms:credit Level Type",
+      "schema": "Course.ValueProfile",
+      "full_path": "Course.ValueProfile.ceterms:creditLevelType",
+      "type": null
+    },
+    {
+      "field": "creditUnitType and value",
+      "description": "A description of value awarded for, required by, or otherwise related to the resource.",
+      "field_normalized": "credit Unit Type and value",
+      "schema": "Course.ValueProfile",
+      "full_path": "Course.ValueProfile.creditUnitType and value",
+      "type": null
+    },
+    {
+      "field": "@type",
+      "description": "Type of credential",
+      "field_normalized": "@type",
+      "schema": "Credential",
+      "full_path": "Credential.@type",
+      "type": null
+    },
+    {
+      "field": "Expiration Date",
+      "description": "Date beyond which the resource is no longer offered or available.",
+      "field_normalized": "Expiration  Date",
+      "schema": "Credential",
+      "full_path": "Credential.Expiration Date",
+      "type": null
+    },
+    {
+      "field": "alternateName",
+      "description": "Alias for the entity including acronyms, alphanumeric notations, and other forms of name abbreviations in common use such as PhD, MA, and BA.",
+      "field_normalized": "alternate Name",
+      "schema": "Credential",
+      "full_path": "Credential.alternateName",
+      "type": null
+    },
+    {
+      "field": "assessmentMethodType",
+      "description": "Type of method used to conduct an assessment; select from an existing enumeration of such types.",
+      "field_normalized": "assessment Method Type",
+      "schema": "Credential",
+      "full_path": "Credential.assessmentMethodType",
+      "type": null
+    },
+    {
+      "field": "audienceLevelType",
+      "description": "Type of level indicating a point in a progression through an educational or training context, for which the credential is intended; select from an existing enumeration of such types.",
+      "field_normalized": "audience Level Type",
+      "schema": "Credential",
+      "full_path": "Credential.audienceLevelType",
+      "type": null
+    },
+    {
+      "field": "ceterms:credentialId",
+      "description": "Globally unique identifier by which the creator, owner or provider of a credential recognizes that credential in transactions with the external environment (e.g., in verifiable claims involving the credential).",
+      "field_normalized": "ceterms:credential Id",
+      "schema": "Credential",
+      "full_path": "Credential.ceterms:credentialId",
+      "type": null
+    },
+    {
+      "field": "credentialStatusType",
+      "description": "Type of official status of the credential; select from an enumeration of such types.",
+      "field_normalized": "credential Status Type",
+      "schema": "Credential",
+      "full_path": "Credential.credentialStatusType",
+      "type": null
+    },
+    {
+      "field": "dateEffective",
+      "description": "Effective date of the content of a credential, assessment or learning opportunity.",
+      "field_normalized": "date Effective",
+      "schema": "Credential",
+      "full_path": "Credential.dateEffective",
+      "type": null
+    },
+    {
+      "field": "description",
+      "description": "Statement, characterization or account of the entity.",
+      "field_normalized": "description",
+      "schema": "Credential",
+      "full_path": "Credential.description",
+      "type": null
+    },
+    {
+      "field": "estimatedDuration",
+      "description": "Estimated time it will take to complete a credential, learning opportunity or assessment.",
+      "field_normalized": "estimated Duration",
+      "schema": "Credential",
+      "full_path": "Credential.estimatedDuration",
+      "type": null
+    },
+    {
+      "field": "image",
+      "description": "Image, icon or logo that represents the entity including registered trade or service marks.",
+      "field_normalized": "image",
+      "schema": "Credential",
+      "full_path": "Credential.image",
+      "type": null
+    },
+    {
+      "field": "instructionalProgramType",
+      "description": "Type of instructional program; select from an existing enumeration of such types. For U.S. credentials, best practice is to use a framework such as the CIP (Classification of Instructional Programs). Other credentials may use any framework of the class CTDL InstructionalProgramClassification.",
+      "field_normalized": "instructional Program Type",
+      "schema": "Credential",
+      "full_path": "Credential.instructionalProgramType",
+      "type": null
+    },
+    {
+      "field": "keyword",
+      "description": "Keyword or key phrase describing relevant aspects of an entity.",
+      "field_normalized": "keyword",
+      "schema": "Credential",
+      "full_path": "Credential.keyword",
+      "type": null
+    },
+    {
+      "field": "naics",
+      "description": "North American Industry Classification System (NAICS) code of an organization or business person.",
+      "field_normalized": "naics",
+      "schema": "Credential",
+      "full_path": "Credential.naics",
+      "type": null
+    },
+    {
+      "field": "name",
+      "description": "Name or title of the resource.",
+      "field_normalized": "name",
+      "schema": "Credential",
+      "full_path": "Credential.name",
+      "type": null
+    },
+    {
+      "field": "occupationType",
+      "description": "Type of occupation; select from an existing enumeration of such types. For U.S. credentials, best practice is to identify an occupation using a framework such as the O*NET. Other credentials may use any framework of the class ceterms:OccupationClassification, such as the EU's ESCO, ISCO-08, and SOC 2010.",
+      "field_normalized": "occupation Type",
+      "schema": "Credential",
+      "full_path": "Credential.occupationType",
+      "type": null
+    },
+    {
+      "field": "requires",
+      "description": "Requirement or set of requirements for this credential, learning opportunity, or assessment.",
+      "field_normalized": "requires",
+      "schema": "Credential",
+      "full_path": "Credential.requires",
+      "type": null
+    },
+    {
+      "field": "subject",
+      "description": "Words or brief phrases describing the topicality of the entity; select subject terms from an existing enumeration of such terms.",
+      "field_normalized": "subject",
+      "schema": "Credential",
+      "full_path": "Credential.subject",
+      "type": null
+    },
+    {
+      "field": "subjectWebpage",
+      "description": "Webpage that describes this entity.",
+      "field_normalized": "subject Webpage",
+      "schema": "Credential",
+      "full_path": "Credential.subjectWebpage",
+      "type": null
+    },
+    {
+      "field": "AccreditedBy",
+      "description": "Quality assurance relationships where an external org accredits/approves, etc the target organization",
+      "field_normalized": "Accredited By",
+      "schema": "CredentialOrganization\nQACredentialOrganization",
+      "full_path": "CredentialOrganization\nQACredentialOrganization.AccreditedBy",
+      "type": null
+    },
+    {
+      "field": "AccreditedBy, ApprovedBy, recognizedBy, regulatedBy",
+      "description": "Quality assurance relationships where an external org accredits/approves, etc the target organization",
+      "field_normalized": "Accredited By,  Approved By, recognized By, regulated By",
+      "schema": "CredentialOrganization\nQACredentialOrganization",
+      "full_path": "CredentialOrganization\nQACredentialOrganization.AccreditedBy, ApprovedBy, recognizedBy, regulatedBy",
+      "type": null
+    },
+    {
+      "field": "FEIN, DUNS, IPEDSID, ISICV4, LEI, NCESIS, OPEID",
+      "description": "There are concrete properties in CTDL for the references identifiers",
+      "field_normalized": "F E I N,  D U N S,  I P E D S I D,  I S I C V4,  L E I,  N C E S I S,  O P E I D",
+      "schema": "CredentialOrganization\nQACredentialOrganization",
+      "full_path": "CredentialOrganization\nQACredentialOrganization.FEIN, DUNS, IPEDSID, ISICV4, LEI, NCESIS, OPEID",
+      "type": null
+    },
+    {
+      "field": "LifeCycleStatusType",
+      "description": "Type of state of the resource in terms of its stage in a life cycle; select from an enumeration of such types.",
+      "field_normalized": "Life Cycle Status Type",
+      "schema": "CredentialOrganization\nQACredentialOrganization",
+      "full_path": "CredentialOrganization\nQACredentialOrganization.LifeCycleStatusType",
+      "type": null
+    },
+    {
+      "field": "accreditedBy",
+      "description": "Quality assurance organization that provides official authorization to, or approval of, a credential, organization, assessment, or learning opportunity.",
+      "field_normalized": "accredited By",
+      "schema": "CredentialOrganization\nQACredentialOrganization",
+      "full_path": "CredentialOrganization\nQACredentialOrganization.accreditedBy",
+      "type": null
+    },
+    {
+      "field": "accreditedIn",
+      "description": "Region or political jurisdiction such as a state, province or locale in which the credential, learning opportunity or assessment is accredited.",
+      "field_normalized": "accredited In",
+      "schema": "CredentialOrganization\nQACredentialOrganization",
+      "full_path": "CredentialOrganization\nQACredentialOrganization.accreditedIn",
+      "type": null
+    },
+    {
+      "field": "agentType",
+      "description": "Type of organization such as educational institution, credentialing organization or quality assurance body",
+      "field_normalized": "agent Type",
+      "schema": "CredentialOrganization\nQACredentialOrganization",
+      "full_path": "CredentialOrganization\nQACredentialOrganization.agentType",
+      "type": null
+    },
+    {
+      "field": "alternateName",
+      "description": "Alias for the entity including acronyms, alphanumeric notations, and other forms of name abbreviations in common use such as PhD, MA, and BA.",
+      "field_normalized": "alternate Name",
+      "schema": "CredentialOrganization\nQACredentialOrganization",
+      "full_path": "CredentialOrganization\nQACredentialOrganization.alternateName",
+      "type": null
+    },
+    {
+      "field": "description",
+      "description": "A description of the item.",
+      "field_normalized": "description",
+      "schema": "CredentialOrganization\nQACredentialOrganization",
+      "full_path": "CredentialOrganization\nQACredentialOrganization.description",
+      "type": null
+    },
+    {
+      "field": "image",
+      "description": "Image, icon or logo that represents the entity including registered trade or service marks.",
+      "field_normalized": "image",
+      "schema": "CredentialOrganization\nQACredentialOrganization",
+      "full_path": "CredentialOrganization\nQACredentialOrganization.image",
+      "type": null
+    },
+    {
+      "field": "naics",
+      "description": "North American Industry Classification System (NAICS) code of an organization or business person.",
+      "field_normalized": "naics",
+      "schema": "CredentialOrganization\nQACredentialOrganization",
+      "full_path": "CredentialOrganization\nQACredentialOrganization.naics",
+      "type": null
+    },
+    {
+      "field": "name",
+      "description": "Name or title of the resource.",
+      "field_normalized": "name",
+      "schema": "CredentialOrganization\nQACredentialOrganization",
+      "full_path": "CredentialOrganization\nQACredentialOrganization.name",
+      "type": null
+    },
+    {
+      "field": "estimatedDuration",
+      "description": "Estimated time it will take to complete a credential, learning opportunity or assessment.",
+      "field_normalized": "estimated Duration",
+      "schema": "DurationProfile",
+      "full_path": "DurationProfile.estimatedDuration",
+      "type": null
+    },
+    {
+      "field": "maximumDuration",
+      "description": "Maximum amount of time it will take to complete the activity.",
+      "field_normalized": "maximum Duration",
+      "schema": "DurationProfile",
+      "full_path": "DurationProfile.maximumDuration",
+      "type": null
+    },
+    {
+      "field": "minimumDuration",
+      "description": "Minimum amount of time it will take to complete the activity.",
+      "field_normalized": "minimum Duration",
+      "schema": "DurationProfile",
+      "full_path": "DurationProfile.minimumDuration",
+      "type": null
+    },
+    {
+      "field": "identifier",
+      "description": "Alphanumeric token that identifies this resource and information about the token's originating context or scheme.",
+      "field_normalized": "identifier",
+      "schema": "IdentifierValue",
+      "full_path": "IdentifierValue.identifier",
+      "type": null
+    },
+    {
+      "field": "ceterms:learningMethodType->WorkBased",
+      "description": "Provides real-world work experiences that may be paid or unpaid and provided in group or individual formats normally outside the classroom.",
+      "field_normalized": "ceterms:learning Method Type-> Work Based",
+      "schema": "Learning Program",
+      "full_path": "Learning Program.ceterms:learningMethodType->WorkBased",
+      "type": null
+    },
+    {
+      "field": "codedNotation",
+      "description": "Set of alphanumeric symbols that uniquely identifies an item and supports its discovery and use.",
+      "field_normalized": "coded Notation",
+      "schema": "Learning Program",
+      "full_path": "Learning Program.codedNotation",
+      "type": null
+    },
+    {
+      "field": "deliveryType",
+      "description": "- Type of means by which a learning program is delivered to credential seekers and by which they interact; select from an existing enumeration of such types.\n- Detailed description of the delivery type of an assessment or learning opportunity.",
+      "field_normalized": "delivery Type",
+      "schema": "Learning Program",
+      "full_path": "Learning Program.deliveryType",
+      "type": null
+    },
+    {
+      "field": "instructionalProgramType",
+      "description": "Type of instructional program; select from an existing enumeration of such types.",
+      "field_normalized": "instructional Program Type",
+      "schema": "Learning Program",
+      "full_path": "Learning Program.instructionalProgramType",
+      "type": null
+    },
+    {
+      "field": "name",
+      "description": "Name or title of the resource.",
+      "field_normalized": "name",
+      "schema": "Learning Program",
+      "full_path": "Learning Program.name",
+      "type": null
+    },
+    {
+      "field": "accredits",
+      "description": "Credential, assessment, organization, or learning opportunity for which this organization provides official authorization or approval based on prescribed standards or criteria.",
+      "field_normalized": "accredits",
+      "schema": "QACredentialOrganization",
+      "full_path": "QACredentialOrganization.accredits",
+      "type": null
+    },
+    {
+      "field": "creditValue",
+      "description": "The value of the property value node.",
+      "field_normalized": "credit Value",
+      "schema": "QuantitativeValue",
+      "full_path": "QuantitativeValue.creditValue",
+      "type": null
+    },
+    {
+      "field": "ceterms:creditUnitType",
+      "description": "The type of credit associated with the credit awarded or required.",
+      "field_normalized": "ceterms:credit Unit Type",
+      "schema": "ValueProfile",
+      "full_path": "ValueProfile.ceterms:creditUnitType",
+      "type": null
+    },
+    {
+      "field": "ceterms:creditValue",
+      "description": "A credit-related value.",
+      "field_normalized": "ceterms:credit Value",
+      "schema": "ValueProfile",
+      "full_path": "ValueProfile.ceterms:creditValue",
+      "type": null
+    },
+    {
+      "field": "creditValue",
+      "description": "A credit-related value. [=>QuantitativeValue]",
+      "field_normalized": "credit Value",
+      "schema": "ValueProfile",
+      "full_path": "ValueProfile.creditValue",
+      "type": null
+    }
+  ]
+}

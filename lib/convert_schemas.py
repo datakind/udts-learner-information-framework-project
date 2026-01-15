@@ -38,6 +38,31 @@ def convert_pdp_schema():
     return fields
 
 
+def convert_cdtl_schema():
+    """Convert CDTL schema CSV to JSON."""
+    input_file = SCHEMAS_DIR / "cdtl_schema_20260108.csv"
+    output_file = OUTPUT_DIR / "cdtl_schema.json"
+
+    fields = []
+    with open(input_file, "r", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            fields.append({
+                "field": row["NameCDTL"],
+                "description": row["DescriptionCDTL"],
+                "field_normalized": row["NameWSpacesCDTL"],
+                "schema": row["SchemaCDTL"],
+                "full_path": row["FullPathCDTL"],
+                "type": row["DataTypeCDTL"] if row["DataTypeCDTL"] else None,
+            })
+
+    with open(output_file, "w", encoding="utf-8") as f:
+        json.dump({"schema": "CDTL", "field_count": len(fields), "fields": fields}, f, indent=2)
+
+    print(f"CDTL schema: {len(fields)} fields -> {output_file}")
+    return fields
+
+
 def convert_lif_schema():
     """Convert LIF schema CSV to JSON."""
     input_file = SCHEMAS_DIR / "reduced_lif_schema_20260108.csv"
@@ -149,6 +174,9 @@ def convert_gold_mappings():
             "target_count": len(mappings),
             "targets": [
                 {
+                    # Use Schema.Path.Field format for consistency with lif_fields.json
+                    "lif_key": f"{m['lif_schema']}.{m['lif_full_path']}" if m['lif_full_path'] else f"{m['lif_schema']}.{m['lif_field']}",
+                    "lif_schema": m["lif_schema"],
                     "lif_full_path": m["lif_full_path"],
                     "lif_field": m["lif_field"],
                     "match_type": m["match_type"],
@@ -191,6 +219,9 @@ def main():
     print("Converting schemas to JSON...\n")
 
     pdp = convert_pdp_schema()
+    print()
+
+    cdtl = convert_cdtl_schema()
     print()
 
     lif = convert_lif_schema()
