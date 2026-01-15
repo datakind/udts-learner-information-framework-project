@@ -1,521 +1,853 @@
 {
-  "description": "Verified CDTL to LIF mappings for evaluation",
+  "description": "Evaluation data for CDTL\u2192LIF mapping",
   "source_schema": "cdtl",
-  "count": 64,
-  "mappings": [
-    {
-      "source": "AssessmentProfile.assessmentUseType",
-      "source_description": "Type of intended use of the assessment; select from an existing enumeration of such types.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Assessment.purpose"
-      ]
-    },
-    {
-      "source": "AssessmentProfile.assessmentMethodDescription",
-      "source_description": "Description of the methods used to conduct assessment.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Assessment.methodDescription"
-      ]
-    },
-    {
-      "source": "AssessmentProfile.expirationDate",
-      "source_description": "Date beyond which the resource is no longer offered or available.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Assessment.expirationDate"
-      ]
-    },
-    {
-      "source": "CompetencyFramework.author",
-      "source_description": "A person or organization chiefly responsible for the intellectual or artistic content of this competency framework or competency.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "CompetencyFramework.creator"
-      ]
-    },
-    {
-      "source": "CompetencyFramework.dateValidFrom",
-      "source_description": "Beginning date of validity of this competency framework.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "CompetencyFramework.validStartDate"
-      ]
-    },
-    {
-      "source": "CompetencyFramework.dateValidUntil",
-      "source_description": "End date of validity of this competency framework.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "CompetencyFramework.validEndDate"
-      ]
-    },
-    {
-      "source": "Credential.naics",
-      "source_description": "North American Industry Classification System (NAICS) code of an organization or business person.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Credential.industryCode"
-      ]
-    },
-    {
-      "source": "Credential.ceterms:credentialId",
-      "source_description": "Globally unique identifier by which the creator, owner or provider of a credential recognizes that credential in transactions with the external environment (e.g., in verifiable claims involving the credential).",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Credential.Accreditation.ctid"
-      ]
-    },
-    {
-      "source": "Credential.requires",
-      "source_description": "Requirement or set of requirements for this credential, learning opportunity, or assessment.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Credential.Requirements.Criteria.narrative"
-      ]
-    },
-    {
-      "source": "AssessmentProfile.name",
-      "source_description": "",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Assessment.name"
-      ]
-    },
-    {
-      "source": "AssessmentProfile.description",
-      "source_description": "Statement, characterization or account of the entity.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Assessment.description"
-      ]
-    },
-    {
-      "source": "AssessmentProfile.methodType",
-      "source_description": "Type of method used to conduct an assessment; select from an existing enumeration of such types.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Assessment.assessmentTypeAdministered"
-      ]
-    },
-    {
-      "source": "AssessmentProfile.subjectWebpage",
-      "source_description": "Webpage that describes this entity.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Assessment.subjectWebpage"
-      ]
-    },
-    {
-      "source": "AssessmentProfile.alternateName",
-      "source_description": "Alias for the entity including acronyms, alpha-numeric notations, and other forms of name abbreviations in common use such as PhD, MA, and BA.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Assessment.alternateName"
-      ]
-    },
-    {
-      "source": "AssessmentProfile.audienceLevelType",
-      "source_description": "Type of level indicating a point in a progression through an educational or training context, for which the resource is intended;",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Assessment.audienceLevelType"
-      ]
-    },
-    {
-      "source": "AssessmentProfile.creditUnitTypeDescription",
-      "source_description": "Detailed description of credit unit type.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Assessment.creditUnitTypeDescription"
-      ]
-    },
-    {
-      "source": "AssessmentProfile.dateEffective",
-      "source_description": "Effective date of this resource's content.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Assessment.dateEffective"
-      ]
-    },
-    {
-      "source": "AssessmentProfile.ownedBy",
-      "source_description": "Organization or person with an enforceable claim or legal title to the resource.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Assessment.ownedBy"
-      ]
-    },
-    {
-      "source": "AssessmentProfile.scoringMethodDescription",
-      "source_description": "Textual description of the method used to score the assessment.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Assessment.scoringMethodDescription"
-      ]
-    },
-    {
-      "source": "AssessmentProfile.scoringMethodExample",
-      "source_description": "Webpage or online document providing an example of the method or tool used to score the assessment.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Assessment.scoringMethodExample"
-      ]
-    },
-    {
-      "source": "AssessmentProfile.offeredBy",
-      "source_description": "Agent that offers the resource.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Assessment.offeredByRefOrganization.name"
-      ]
-    },
-    {
-      "source": "CompetencyFramework.name",
-      "source_description": "The name or title of this resource.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "CompetencyFramework.name"
-      ]
-    },
-    {
-      "source": "CompetencyFramework.description",
-      "source_description": "A short description of this resource.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "CompetencyFramework.description"
-      ]
-    },
-    {
-      "source": "CompetencyFramework.publisher",
-      "source_description": "An agent responsible for making this resource available.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "CompetencyFramework.publisher"
-      ]
-    },
-    {
-      "source": "CompetencyFramework.publicationStatusType",
-      "source_description": "The publication status of the of this resource.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "CompetencyFramework.publicationStatus"
-      ]
-    },
-    {
-      "source": "CompetencyFramework.inLanguage",
-      "source_description": "The primary language used in or by this resource.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "CompetencyFramework.language"
-      ]
-    },
-    {
-      "source": "CompetencyFramework.license",
-      "source_description": "A legal document giving official permission to do something with this resource.",
-      "mapping_type": "SPLIT",
-      "targets": [
-        "CompetencyFramework.license",
-        "CompetencyFramework.Competency.license"
-      ]
-    },
-    {
-      "source": "CompetencyFramework.rights",
-      "source_description": "Information about rights held in and over this resource.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "CompetencyFramework.rights"
-      ]
-    },
-    {
-      "source": "CompetencyFramework.rightsHolder",
-      "source_description": "An agent owning or managing rights over this resource.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "CompetencyFramework.Competency.rightsHolder"
-      ]
-    },
-    {
-      "source": "Credential.name",
-      "source_description": "Name or title of the resource.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Credential.name"
-      ]
-    },
-    {
-      "source": "Credential.description",
-      "source_description": "Statement, characterization or account of the entity.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Credential.description"
-      ]
-    },
-    {
-      "source": "Credential.dateEffective",
-      "source_description": "Effective date of the content of a credential, assessment or learning opportunity.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Credential.effectiveDate"
-      ]
-    },
-    {
-      "source": "Credential.Expiration Date",
-      "source_description": "Date beyond which the resource is no longer offered or available.",
-      "mapping_type": "SPLIT",
-      "targets": [
-        "Credential.expirationDate",
-        "Credential.Accreditation.accreditationExpirationDate"
-      ]
-    },
-    {
-      "source": "Credential.assessmentMethodType",
-      "source_description": "Type of method used to conduct an assessment; select from an existing enumeration of such types.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Credential.Requirements.assessmentMethodType"
-      ]
-    },
-    {
-      "source": "Credential.estimatedDuration",
-      "source_description": "Estimated time it will take to complete a credential, learning opportunity or assessment.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Credential.Requirements.estimatedDuration"
-      ]
-    },
-    {
-      "source": "Course.name",
-      "source_description": "Name or title of the resource.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Course.name"
-      ]
-    },
-    {
-      "source": "Course.description",
-      "source_description": "Statement, characterization or account of the entity.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Course.description"
-      ]
-    },
-    {
-      "source": "Course.creditValue",
-      "source_description": "A credit-related value.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Course.courseCreditValue"
-      ]
-    },
-    {
-      "source": "Course.creditUnitTypeDescription",
-      "source_description": "Detailed description of credit unit type.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Course.creditUnitTypeDescription"
-      ]
-    },
-    {
-      "source": "Course.learningMethodType\nlearningMethodDescription",
-      "source_description": "- Types of methods used to conduct the learning opportunity; select from an existing enumeration of such types.\n- Description of the learning methods for a resource.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Course.courseInstructionMethod"
-      ]
-    },
-    {
-      "source": "Course.deliveryType",
-      "source_description": "type of means by which a course is delivered to credential seekers and by which they interact; select from an existing enumeration of such types.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Course.instructionalDelivery"
-      ]
-    },
-    {
-      "source": "Course.assessmentMethodDescription",
-      "source_description": "Description of the methods used to conduct an assessment.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Course.assessmentMethodDescription"
-      ]
-    },
-    {
-      "source": "Course.lifeCycleStatusType",
-      "source_description": "Type of state of the resource in terms of its stage in a life cycle; select from an enumeration of such types.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Course.lifeCycleStatusType"
-      ]
-    },
-    {
-      "source": "Course.subjectWebpage",
-      "source_description": "The webpage that describes this entity.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Course.subjectWebpage"
-      ]
-    },
-    {
-      "source": "Course.approvedBy",
-      "source_description": "Organization that pronounces favorable judgment for this  assessment.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Course.approvedByRefOrganization"
-      ]
-    },
-    {
-      "source": "Course.accreditedBy",
-      "source_description": "Quality assurance organization that provides official authorization to, or approval of, a credential, organization, assessment, or learning opportunity.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Course.accreditedByRefOrganization.name"
-      ]
-    },
-    {
-      "source": "AssessmentProfile.subject",
-      "source_description": "Words or brief phrases describing the topicality of the entity; select subject terms from an existing enumeration of such terms.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Assessment.category"
-      ]
-    },
-    {
-      "source": "AssessmentProfile.CTID",
-      "source_description": "Alphanumeric token that identifies this resource and information about the token's originating context or scheme.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Assessment.ctid"
-      ]
-    },
-    {
-      "source": "Competency.competencyLabel",
-      "source_description": "Short identifying phrase or name applied to a competency by the creator of the competency framework.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "CompetencyFramework.Competency.name"
-      ]
-    },
-    {
-      "source": "Competency.complexityLevel",
-      "source_description": "The expected performance level of a learner or professional as defined by a competency.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "CompetencyFramework.Competency.level"
-      ]
-    },
-    {
-      "source": "Competency.inLanguage",
-      "source_description": "The primary language used in or by this resource.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "CompetencyFramework.Competency.language"
-      ]
-    },
-    {
-      "source": "Competency.conceptKeyword",
-      "source_description": "A word or phrase used by the promulgating agency to refine and differentiate individual resources contextually.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "CompetencyFramework.Competency.keywords"
-      ]
-    },
-    {
-      "source": "Competency.hasProgressionLevel",
-      "source_description": "Reference to a specific point in a progression model.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "CompetencyFramework.Competency.hasProgressionLevel"
-      ]
-    },
-    {
-      "source": "Competency.altCodedNotation",
-      "source_description": "An alphanumeric notation or ID code identifying this competency in common use among end-users.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "CompetencyFramework.Competency.altCodedNotation"
-      ]
-    },
-    {
-      "source": "Competency.ceterms:physicalCapabilityType",
-      "source_description": "Type of physical activity required or expected in performance; select from an existing enumeration of such types.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "CompetencyFramework.Competency.Accessibility.physicalCapabilityType"
-      ]
-    },
-    {
-      "source": "Competency.ceterms:sensoryCapabilityType",
-      "source_description": "Type of required or expected sensory capability; select from an existing enumeration of such types.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "CompetencyFramework.Competency.Accessibility.sensoryCapabilityType"
-      ]
-    },
-    {
-      "source": "Credential.subject",
-      "source_description": "Words or brief phrases describing the topicality of the entity; select subject terms from an existing enumeration of such terms.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Credential.fieldOfStudy"
-      ]
-    },
-    {
-      "source": "CredentialOrganization\nQACredentialOrganization.name",
-      "source_description": "Name or title of the resource.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Credential.informationSourceOrganization"
-      ]
-    },
-    {
-      "source": "CredentialOrganization\nQACredentialOrganization.agentType",
-      "source_description": "Type of organization such as educational institution, credentialing organization or quality assurance body",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Credential.Accreditation.ctdlOrganizationType"
-      ]
-    },
-    {
-      "source": "CredentialOrganization\nQACredentialOrganization.accreditedIn",
-      "source_description": "Region or political jurisdiction such as a state, province or locale in which the credential, learning opportunity or assessment is accredited.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Credential.Accreditation.accreditedIn"
-      ]
-    },
-    {
-      "source": "Course.recognizedBy",
-      "source_description": "Agent that acknowledges the validity of the course.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Course.approvedByRefOrganization.name"
-      ]
-    },
-    {
-      "source": "Course.regulatedBy",
-      "source_description": "Quality assurance organization that enforces the legal requirements of the course.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Course.accreditedByRefOrganization.informationSourceId"
-      ]
-    },
-    {
-      "source": "DurationProfile.estimatedDuration",
-      "source_description": "Estimated time it will take to complete a credential, learning opportunity or assessment.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Program.programDuration"
-      ]
-    },
-    {
-      "source": "Learning Program.codedNotation",
-      "source_description": "Set of alphanumeric symbols that uniquely identifies an item and supports its discovery and use.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Program.codedNotation"
-      ]
-    }
-  ]
+  "positive_mappings": {
+    "description": "Verified source\u2192target mappings (TP if predicted correctly)",
+    "count": 64,
+    "mappings": [
+      {
+        "source": "AssessmentProfile.assessmentUseType",
+        "source_description": "Type of intended use of the assessment; select from an existing enumeration of such types.",
+        "targets": [
+          "Assessment.purpose"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "AssessmentProfile.assessmentMethodDescription",
+        "source_description": "Description of the methods used to conduct assessment.",
+        "targets": [
+          "Assessment.methodDescription"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "AssessmentProfile.expirationDate",
+        "source_description": "Date beyond which the resource is no longer offered or available.",
+        "targets": [
+          "Assessment.expirationDate"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "CompetencyFramework.author",
+        "source_description": "A person or organization chiefly responsible for the intellectual or artistic content of this competency framework or competency.",
+        "targets": [
+          "CompetencyFramework.creator"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "CompetencyFramework.dateValidFrom",
+        "source_description": "Beginning date of validity of this competency framework.",
+        "targets": [
+          "CompetencyFramework.validStartDate"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "CompetencyFramework.dateValidUntil",
+        "source_description": "End date of validity of this competency framework.",
+        "targets": [
+          "CompetencyFramework.validEndDate"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "Credential.naics",
+        "source_description": "North American Industry Classification System (NAICS) code of an organization or business person.",
+        "targets": [
+          "Credential.industryCode"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "Credential.ceterms:credentialId",
+        "source_description": "Globally unique identifier by which the creator, owner or provider of a credential recognizes that credential in transactions with the external environment (e.g., in verifiable claims involving the credential).",
+        "targets": [
+          "Credential.Accreditation.ctid"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "Credential.requires",
+        "source_description": "Requirement or set of requirements for this credential, learning opportunity, or assessment.",
+        "targets": [
+          "Credential.Requirements.Criteria.narrative"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "AssessmentProfile.name",
+        "source_description": "",
+        "targets": [
+          "Assessment.name"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "AssessmentProfile.description",
+        "source_description": "Statement, characterization or account of the entity.",
+        "targets": [
+          "Assessment.description"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "AssessmentProfile.methodType",
+        "source_description": "Type of method used to conduct an assessment; select from an existing enumeration of such types.",
+        "targets": [
+          "Assessment.assessmentTypeAdministered"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "AssessmentProfile.subjectWebpage",
+        "source_description": "Webpage that describes this entity.",
+        "targets": [
+          "Assessment.subjectWebpage"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "AssessmentProfile.alternateName",
+        "source_description": "Alias for the entity including acronyms, alpha-numeric notations, and other forms of name abbreviations in common use such as PhD, MA, and BA.",
+        "targets": [
+          "Assessment.alternateName"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "AssessmentProfile.audienceLevelType",
+        "source_description": "Type of level indicating a point in a progression through an educational or training context, for which the resource is intended;",
+        "targets": [
+          "Assessment.audienceLevelType"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "AssessmentProfile.creditUnitTypeDescription",
+        "source_description": "Detailed description of credit unit type.",
+        "targets": [
+          "Assessment.creditUnitTypeDescription"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "AssessmentProfile.dateEffective",
+        "source_description": "Effective date of this resource's content.",
+        "targets": [
+          "Assessment.dateEffective"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "AssessmentProfile.ownedBy",
+        "source_description": "Organization or person with an enforceable claim or legal title to the resource.",
+        "targets": [
+          "Assessment.ownedBy"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "AssessmentProfile.scoringMethodDescription",
+        "source_description": "Textual description of the method used to score the assessment.",
+        "targets": [
+          "Assessment.scoringMethodDescription"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "AssessmentProfile.scoringMethodExample",
+        "source_description": "Webpage or online document providing an example of the method or tool used to score the assessment.",
+        "targets": [
+          "Assessment.scoringMethodExample"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "AssessmentProfile.offeredBy",
+        "source_description": "Agent that offers the resource.",
+        "targets": [
+          "Assessment.offeredByRefOrganization.name"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "CompetencyFramework.name",
+        "source_description": "The name or title of this resource.",
+        "targets": [
+          "CompetencyFramework.name"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "CompetencyFramework.description",
+        "source_description": "A short description of this resource.",
+        "targets": [
+          "CompetencyFramework.description"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "CompetencyFramework.publisher",
+        "source_description": "An agent responsible for making this resource available.",
+        "targets": [
+          "CompetencyFramework.publisher"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "CompetencyFramework.publicationStatusType",
+        "source_description": "The publication status of the of this resource.",
+        "targets": [
+          "CompetencyFramework.publicationStatus"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "CompetencyFramework.inLanguage",
+        "source_description": "The primary language used in or by this resource.",
+        "targets": [
+          "CompetencyFramework.language"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "CompetencyFramework.license",
+        "source_description": "A legal document giving official permission to do something with this resource.",
+        "targets": [
+          "CompetencyFramework.license",
+          "CompetencyFramework.Competency.license"
+        ],
+        "mapping_type": "SPLIT"
+      },
+      {
+        "source": "CompetencyFramework.rights",
+        "source_description": "Information about rights held in and over this resource.",
+        "targets": [
+          "CompetencyFramework.rights"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "CompetencyFramework.rightsHolder",
+        "source_description": "An agent owning or managing rights over this resource.",
+        "targets": [
+          "CompetencyFramework.Competency.rightsHolder"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "Credential.name",
+        "source_description": "Name or title of the resource.",
+        "targets": [
+          "Credential.name"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "Credential.description",
+        "source_description": "Statement, characterization or account of the entity.",
+        "targets": [
+          "Credential.description"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "Credential.dateEffective",
+        "source_description": "Effective date of the content of a credential, assessment or learning opportunity.",
+        "targets": [
+          "Credential.effectiveDate"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "Credential.Expiration Date",
+        "source_description": "Date beyond which the resource is no longer offered or available.",
+        "targets": [
+          "Credential.expirationDate",
+          "Credential.Accreditation.accreditationExpirationDate"
+        ],
+        "mapping_type": "SPLIT"
+      },
+      {
+        "source": "Credential.assessmentMethodType",
+        "source_description": "Type of method used to conduct an assessment; select from an existing enumeration of such types.",
+        "targets": [
+          "Credential.Requirements.assessmentMethodType"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "Credential.estimatedDuration",
+        "source_description": "Estimated time it will take to complete a credential, learning opportunity or assessment.",
+        "targets": [
+          "Credential.Requirements.estimatedDuration"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "Course.name",
+        "source_description": "Name or title of the resource.",
+        "targets": [
+          "Course.name"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "Course.description",
+        "source_description": "Statement, characterization or account of the entity.",
+        "targets": [
+          "Course.description"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "Course.creditValue",
+        "source_description": "A credit-related value.",
+        "targets": [
+          "Course.courseCreditValue"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "Course.creditUnitTypeDescription",
+        "source_description": "Detailed description of credit unit type.",
+        "targets": [
+          "Course.creditUnitTypeDescription"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "Course.learningMethodType\nlearningMethodDescription",
+        "source_description": "- Types of methods used to conduct the learning opportunity; select from an existing enumeration of such types.\n- Description of the learning methods for a resource.",
+        "targets": [
+          "Course.courseInstructionMethod"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "Course.deliveryType",
+        "source_description": "type of means by which a course is delivered to credential seekers and by which they interact; select from an existing enumeration of such types.",
+        "targets": [
+          "Course.instructionalDelivery"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "Course.assessmentMethodDescription",
+        "source_description": "Description of the methods used to conduct an assessment.",
+        "targets": [
+          "Course.assessmentMethodDescription"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "Course.lifeCycleStatusType",
+        "source_description": "Type of state of the resource in terms of its stage in a life cycle; select from an enumeration of such types.",
+        "targets": [
+          "Course.lifeCycleStatusType"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "Course.subjectWebpage",
+        "source_description": "The webpage that describes this entity.",
+        "targets": [
+          "Course.subjectWebpage"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "Course.approvedBy",
+        "source_description": "Organization that pronounces favorable judgment for this  assessment.",
+        "targets": [
+          "Course.approvedByRefOrganization"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "Course.accreditedBy",
+        "source_description": "Quality assurance organization that provides official authorization to, or approval of, a credential, organization, assessment, or learning opportunity.",
+        "targets": [
+          "Course.accreditedByRefOrganization.name"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "AssessmentProfile.subject",
+        "source_description": "Words or brief phrases describing the topicality of the entity; select subject terms from an existing enumeration of such terms.",
+        "targets": [
+          "Assessment.category"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "AssessmentProfile.CTID",
+        "source_description": "Alphanumeric token that identifies this resource and information about the token's originating context or scheme.",
+        "targets": [
+          "Assessment.ctid"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "Competency.competencyLabel",
+        "source_description": "Short identifying phrase or name applied to a competency by the creator of the competency framework.",
+        "targets": [
+          "CompetencyFramework.Competency.name"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "Competency.complexityLevel",
+        "source_description": "The expected performance level of a learner or professional as defined by a competency.",
+        "targets": [
+          "CompetencyFramework.Competency.level"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "Competency.inLanguage",
+        "source_description": "The primary language used in or by this resource.",
+        "targets": [
+          "CompetencyFramework.Competency.language"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "Competency.conceptKeyword",
+        "source_description": "A word or phrase used by the promulgating agency to refine and differentiate individual resources contextually.",
+        "targets": [
+          "CompetencyFramework.Competency.keywords"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "Competency.hasProgressionLevel",
+        "source_description": "Reference to a specific point in a progression model.",
+        "targets": [
+          "CompetencyFramework.Competency.hasProgressionLevel"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "Competency.altCodedNotation",
+        "source_description": "An alphanumeric notation or ID code identifying this competency in common use among end-users.",
+        "targets": [
+          "CompetencyFramework.Competency.altCodedNotation"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "Competency.ceterms:physicalCapabilityType",
+        "source_description": "Type of physical activity required or expected in performance; select from an existing enumeration of such types.",
+        "targets": [
+          "CompetencyFramework.Competency.Accessibility.physicalCapabilityType"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "Competency.ceterms:sensoryCapabilityType",
+        "source_description": "Type of required or expected sensory capability; select from an existing enumeration of such types.",
+        "targets": [
+          "CompetencyFramework.Competency.Accessibility.sensoryCapabilityType"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "Credential.subject",
+        "source_description": "Words or brief phrases describing the topicality of the entity; select subject terms from an existing enumeration of such terms.",
+        "targets": [
+          "Credential.fieldOfStudy"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "CredentialOrganization\nQACredentialOrganization.name",
+        "source_description": "Name or title of the resource.",
+        "targets": [
+          "Credential.informationSourceOrganization"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "CredentialOrganization\nQACredentialOrganization.agentType",
+        "source_description": "Type of organization such as educational institution, credentialing organization or quality assurance body",
+        "targets": [
+          "Credential.Accreditation.ctdlOrganizationType"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "CredentialOrganization\nQACredentialOrganization.accreditedIn",
+        "source_description": "Region or political jurisdiction such as a state, province or locale in which the credential, learning opportunity or assessment is accredited.",
+        "targets": [
+          "Credential.Accreditation.accreditedIn"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "Course.recognizedBy",
+        "source_description": "Agent that acknowledges the validity of the course.",
+        "targets": [
+          "Course.approvedByRefOrganization.name"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "Course.regulatedBy",
+        "source_description": "Quality assurance organization that enforces the legal requirements of the course.",
+        "targets": [
+          "Course.accreditedByRefOrganization.informationSourceId"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "DurationProfile.estimatedDuration",
+        "source_description": "Estimated time it will take to complete a credential, learning opportunity or assessment.",
+        "targets": [
+          "Program.programDuration"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "Learning Program.codedNotation",
+        "source_description": "Set of alphanumeric symbols that uniquely identifies an item and supports its discovery and use.",
+        "targets": [
+          "Program.codedNotation"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      }
+    ]
+  },
+  "invalid_targets": {
+    "description": "LIF fields with NO source from this schema (FP if predicted)",
+    "count": 323,
+    "targets": [
+      "Assessment.shortName",
+      "Assessment.provider",
+      "Assessment.revisionDate",
+      "Assessment.type",
+      "Assessment.assessmentObjective",
+      "Assessment.goalDescription",
+      "Assessment.assessmentLevel",
+      "Assessment.assessmentLevelOther",
+      "Assessment.scoreMetricType",
+      "Assessment.generalizationOf",
+      "Assessment.moreInformation",
+      "Assessment.otherDocuments",
+      "Assessment.specialisationOf",
+      "Assessment.status",
+      "Assessment.dateIssued",
+      "Assessment.creditValue",
+      "Assessment.contentStandard",
+      "Assessment.contentStandardStatus",
+      "Assessment.isPartOfSubtest",
+      "Assessment.deletedDate",
+      "Assessment.deletedStatus",
+      "Assessment.informationSourceId",
+      "Assessment.informationSourceOrganization",
+      "Assessment.informationSourceSystem",
+      "Assessment.AssessmentPerformanceLevel.identifier",
+      "Assessment.AssessmentPerformanceLevel.label",
+      "Assessment.AssessmentPerformanceLevel.performanceLowerLevel",
+      "Assessment.AssessmentPerformanceLevel.performanceUpperLevel",
+      "Assessment.AssessmentPerformanceLevel.descriptiveFeedback",
+      "Assessment.AssessmentPerformanceLevel.deletedDate",
+      "Assessment.AssessmentPerformanceLevel.deletedStatus",
+      "Assessment.AssessmentPerformanceLevel.informationSourceId",
+      "Assessment.AssessmentPerformanceLevel.informationSourceOrganization",
+      "Assessment.AssessmentPerformanceLevel.informationSourceSystem",
+      "Assessment.demonstratesRefCompetency",
+      "Assessment.demonstratesRefCompetency.name",
+      "Assessment.demonstratesRefCompetency.informationSourceId",
+      "Assessment.demonstratesRefCompetency.informationSourceOrganization",
+      "Assessment.demonstratesRefCompetency.identifier",
+      "Assessment.awardedByRefOrganization",
+      "Assessment.awardedByRefOrganization.name",
+      "Assessment.awardedByRefOrganization.informationSourceId",
+      "Assessment.awardedByRefOrganization.informationSourceOrganization",
+      "Assessment.awardedByRefOrganization.identifier",
+      "Assessment.offeredByRefOrganization.informationSourceId",
+      "Assessment.offeredByRefOrganization.informationSourceOrganization",
+      "Assessment.offeredByRefOrganization.identifier",
+      "CompetencyFramework.subject",
+      "CompetencyFramework.publicationDate",
+      "CompetencyFramework.jurisdiction",
+      "CompetencyFramework.validStartDateStatus",
+      "CompetencyFramework.validEndDateStatus",
+      "CompetencyFramework.version",
+      "CompetencyFramework.lastChangeDateTime",
+      "CompetencyFramework.officialSourceUrl",
+      "CompetencyFramework.deletedDate",
+      "CompetencyFramework.deletedStatus",
+      "CompetencyFramework.informationSourceId",
+      "CompetencyFramework.informationSourceOrganization",
+      "CompetencyFramework.informationSourceSystem",
+      "CompetencyFramework.Competency.uri",
+      "CompetencyFramework.Competency.code",
+      "CompetencyFramework.Competency.abbreviatedStatement",
+      "CompetencyFramework.Competency.typeUrl",
+      "CompetencyFramework.Competency.ageRangeMin",
+      "CompetencyFramework.Competency.ageRangeMax",
+      "CompetencyFramework.Competency.version",
+      "CompetencyFramework.Competency.currentVersionIndicator",
+      "CompetencyFramework.Competency.alternativeNode",
+      "CompetencyFramework.Competency.testibilityType",
+      "CompetencyFramework.Competency.textComplexityMaximumValue",
+      "CompetencyFramework.Competency.textComplexityMinimumValue",
+      "CompetencyFramework.Competency.textComplexitySystem",
+      "CompetencyFramework.Competency.validEndDate",
+      "CompetencyFramework.Competency.validStartDate",
+      "CompetencyFramework.Competency.weight",
+      "CompetencyFramework.Competency.deletedDate",
+      "CompetencyFramework.Competency.deletedStatus",
+      "CompetencyFramework.Competency.informationSourceId",
+      "CompetencyFramework.Competency.informationSourceOrganization",
+      "CompetencyFramework.Competency.informationSourceSystem",
+      "CompetencyFramework.Competency.identifier",
+      "CompetencyFramework.Competency.ProficiencyDefinition",
+      "CompetencyFramework.Competency.ProficiencyDefinition.identifier",
+      "CompetencyFramework.Competency.ProficiencyDefinition.competencyUri",
+      "CompetencyFramework.Competency.ProficiencyDefinition.requiredProficiencyLevelUri",
+      "CompetencyFramework.Competency.ProficiencyDefinition.desiredProficiencyLevelUri",
+      "CompetencyFramework.Competency.ProficiencyDefinition.proficiencyScaleType",
+      "CompetencyFramework.Competency.ProficiencyDefinition.allowedValues",
+      "CompetencyFramework.Competency.ProficiencyDefinition.requiredValue",
+      "CompetencyFramework.Competency.ProficiencyDefinition.valueMax",
+      "CompetencyFramework.Competency.ProficiencyDefinition.valueMin",
+      "CompetencyFramework.Competency.ProficiencyDefinition.deletedDate",
+      "CompetencyFramework.Competency.ProficiencyDefinition.deletedStatus",
+      "CompetencyFramework.Competency.ProficiencyDefinition.informationSourceId",
+      "CompetencyFramework.Competency.ProficiencyDefinition.informationSourceOrganization",
+      "CompetencyFramework.Competency.ProficiencyDefinition.informationSourceSystem",
+      "CompetencyFramework.Competency.ProficiencyDefinition.ProficiencyLevel",
+      "CompetencyFramework.Competency.ProficiencyDefinition.ProficiencyLevel.uri",
+      "CompetencyFramework.Competency.ProficiencyDefinition.ProficiencyLevel.order",
+      "CompetencyFramework.Competency.ProficiencyDefinition.ProficiencyLevel.value",
+      "CompetencyFramework.Competency.ProficiencyDefinition.ProficiencyLevel.proficiencyStatement",
+      "CompetencyFramework.Competency.ProficiencyDefinition.ProficiencyLevel.deletedDate",
+      "CompetencyFramework.Competency.ProficiencyDefinition.ProficiencyLevel.deletedStatus",
+      "CompetencyFramework.Competency.ProficiencyDefinition.ProficiencyLevel.informationSourceId",
+      "CompetencyFramework.Competency.ProficiencyDefinition.ProficiencyLevel.informationSourceOrganization",
+      "CompetencyFramework.Competency.ProficiencyDefinition.ProficiencyLevel.informationSourceSystem",
+      "CompetencyFramework.Competency.ProficiencyDefinition.ProficiencyLevel.identifier",
+      "CompetencyFramework.Competency.CompetencyAlignments",
+      "CompetencyFramework.Competency.CompetencyAlignments.alignmentType",
+      "CompetencyFramework.Competency.CompetencyAlignments.uri",
+      "CompetencyFramework.Competency.CompetencyAlignments.identifier",
+      "CompetencyFramework.Competency.CompetencyAlignments.alignsToUri",
+      "CompetencyFramework.Competency.CompetencyAlignments.alignsToText",
+      "CompetencyFramework.Competency.CompetencyAlignments.alignsToType",
+      "CompetencyFramework.Competency.CompetencyAlignments.deletedDate",
+      "CompetencyFramework.Competency.CompetencyAlignments.deletedStatus",
+      "CompetencyFramework.Competency.CompetencyAlignments.informationSourceId",
+      "CompetencyFramework.Competency.CompetencyAlignments.informationSourceOrganization",
+      "CompetencyFramework.Competency.CompetencyAlignments.informationSourceSystem",
+      "CompetencyFramework.Competency.Accessibility",
+      "CompetencyFramework.Competency.Accessibility.deletedDate",
+      "CompetencyFramework.Competency.Accessibility.deletedStatus",
+      "CompetencyFramework.Competency.Accessibility.informationSourceId",
+      "CompetencyFramework.Competency.Accessibility.informationSourceOrganization",
+      "CompetencyFramework.Competency.Accessibility.informationSourceSystem",
+      "CompetencyFramework.Competency.Accessibility.identifier",
+      "CompetencyFramework.Competency.Identifier",
+      "CompetencyFramework.Competency.Identifier.identifier",
+      "CompetencyFramework.Competency.Identifier.identifierType",
+      "CompetencyFramework.Competency.Identifier.identifierVerification",
+      "CompetencyFramework.Competency.Identifier.deletedDate",
+      "CompetencyFramework.Competency.Identifier.deletedStatus",
+      "CompetencyFramework.Competency.Identifier.informationSourceId",
+      "CompetencyFramework.Competency.Identifier.informationSourceOrganization",
+      "CompetencyFramework.Competency.Identifier.informationSourceSystem",
+      "CompetencyFramework.Competency.Identifier.issuedByRefOrganization",
+      "CompetencyFramework.Competency.Identifier.issuedByRefOrganization.name",
+      "CompetencyFramework.Competency.Identifier.issuedByRefOrganization.informationSourceId",
+      "CompetencyFramework.Competency.Identifier.issuedByRefOrganization.informationSourceOrganization",
+      "CompetencyFramework.Competency.Identifier.issuedByRefOrganization.identifier",
+      "CompetencyFramework.Competency.requiresRefCredential",
+      "CompetencyFramework.Competency.requiresRefCredential.identifier",
+      "CompetencyFramework.Competency.requiresRefCredential.name",
+      "CompetencyFramework.Competency.requiresRefCredential.informationSourceId",
+      "CompetencyFramework.Competency.requiresRefCredential.informationSourceOrganization",
+      "CompetencyFramework.Competency.entailedRefCompetency",
+      "CompetencyFramework.Competency.entailedRefCompetency.name",
+      "CompetencyFramework.Competency.entailedRefCompetency.informationSourceId",
+      "CompetencyFramework.Competency.entailedRefCompetency.informationSourceOrganization",
+      "CompetencyFramework.Competency.entailedRefCompetency.identifier",
+      "CompetencyFramework.Association.competencyAssociationUri",
+      "CompetencyFramework.Association.competencyAssociationType",
+      "CompetencyFramework.Association.competencyAssociationConnectionCitation",
+      "CompetencyFramework.Association.competencyAssociationDestinationName",
+      "CompetencyFramework.Association.competencyAssociationDestinationUri",
+      "CompetencyFramework.Association.competencyAssociationOriginName",
+      "CompetencyFramework.Association.competencyAssociationOriginUri",
+      "CompetencyFramework.Association.competencyAssociationWeight",
+      "CompetencyFramework.Association.deletedDate",
+      "CompetencyFramework.Association.deletedStatus",
+      "CompetencyFramework.Association.informationSourceId",
+      "CompetencyFramework.Association.informationSourceOrganization",
+      "CompetencyFramework.Association.informationSourceSystem",
+      "CompetencyFramework.Association.identifier",
+      "CompetencyFramework.Association.offeredByRefOrganization",
+      "CompetencyFramework.Association.offeredByRefOrganization.name",
+      "CompetencyFramework.Association.offeredByRefOrganization.informationSourceId",
+      "CompetencyFramework.Association.offeredByRefOrganization.informationSourceOrganization",
+      "CompetencyFramework.Association.offeredByRefOrganization.identifier",
+      "CompetencyFramework.CompetencyAlignments.alignmentType",
+      "CompetencyFramework.CompetencyAlignments.uri",
+      "CompetencyFramework.CompetencyAlignments.identifier",
+      "CompetencyFramework.CompetencyAlignments.alignsToUri",
+      "CompetencyFramework.CompetencyAlignments.alignsToText",
+      "CompetencyFramework.CompetencyAlignments.alignsToType",
+      "CompetencyFramework.CompetencyAlignments.deletedDate",
+      "CompetencyFramework.CompetencyAlignments.deletedStatus",
+      "CompetencyFramework.CompetencyAlignments.informationSourceId",
+      "CompetencyFramework.CompetencyAlignments.informationSourceOrganization",
+      "CompetencyFramework.CompetencyAlignments.informationSourceSystem",
+      "Credential.idSystem",
+      "Credential.identifier",
+      "Credential.uri",
+      "Credential.idType",
+      "Credential.abbreviation",
+      "Credential.status",
+      "Credential.creditsAvailable",
+      "Credential.schema",
+      "Credential.level",
+      "Credential.humanCode",
+      "Credential.deletedDate",
+      "Credential.deletedStatus",
+      "Credential.informationSourceId",
+      "Credential.informationSourceSystem",
+      "Credential.Requirements.minimumDuration",
+      "Credential.Requirements.maximumDuration",
+      "Credential.Requirements.minimumAge",
+      "Credential.Requirements.deletedDate",
+      "Credential.Requirements.deletedStatus",
+      "Credential.Requirements.informationSourceId",
+      "Credential.Requirements.informationSourceOrganization",
+      "Credential.Requirements.informationSourceSystem",
+      "Credential.Requirements.identifier",
+      "Credential.Requirements.Criteria",
+      "Credential.Requirements.Criteria.uri",
+      "Credential.Requirements.Criteria.deletedDate",
+      "Credential.Requirements.Criteria.deletedStatus",
+      "Credential.Requirements.Criteria.informationSourceId",
+      "Credential.Requirements.Criteria.informationSourceOrganization",
+      "Credential.Requirements.Criteria.informationSourceSystem",
+      "Credential.Requirements.Criteria.identifier",
+      "Credential.CredentialAlignments.url",
+      "Credential.CredentialAlignments.name",
+      "Credential.CredentialAlignments.description",
+      "Credential.CredentialAlignments.framework",
+      "Credential.CredentialAlignments.code",
+      "Credential.CredentialAlignments.alignmentType",
+      "Credential.CredentialAlignments.deletedDate",
+      "Credential.CredentialAlignments.deletedStatus",
+      "Credential.CredentialAlignments.informationSourceId",
+      "Credential.CredentialAlignments.informationSourceOrganization",
+      "Credential.CredentialAlignments.informationSourceSystem",
+      "Credential.CredentialAlignments.identifier",
+      "Credential.Accreditation.accreditationAwardDate",
+      "Credential.Accreditation.seekingAccreditationDate",
+      "Credential.Accreditation.accredits",
+      "Credential.Accreditation.deletedDate",
+      "Credential.Accreditation.deletedStatus",
+      "Credential.Accreditation.informationSourceId",
+      "Credential.Accreditation.informationSourceOrganization",
+      "Credential.Accreditation.informationSourceSystem",
+      "Credential.Accreditation.identifier",
+      "Credential.alignedRefProgram",
+      "Credential.alignedRefProgram.name",
+      "Credential.alignedRefProgram.identifier",
+      "Credential.alignedRefProgram.informationSourceId",
+      "Credential.alignedRefProgram.informationSourceOrganization",
+      "Credential.issuedByRefOrganization",
+      "Credential.issuedByRefOrganization.name",
+      "Credential.issuedByRefOrganization.informationSourceId",
+      "Credential.issuedByRefOrganization.informationSourceOrganization",
+      "Credential.issuedByRefOrganization.identifier",
+      "Course.identifier",
+      "Course.courseGPAApplicability",
+      "Course.courseAcademicGradeScaleCode",
+      "Course.resultType",
+      "Course.courseStandardAlignment",
+      "Course.courseCodeSystem",
+      "Course.courseLevelCharacteristic",
+      "Course.courseCertificationDescription",
+      "Course.courseLevelType",
+      "Course.courseNumber",
+      "Course.courseDepartmentName",
+      "Course.courseRepeatabilityMaximumNumber",
+      "Course.courseCreditLevelType",
+      "Course.courseCreditUnits",
+      "Course.assessmentReportingMethod",
+      "Course.courseCreditBasisType",
+      "Course.courseFundingProgram",
+      "Course.courseHonorsType",
+      "Course.courseInstructionSiteType",
+      "Course.courseInteractionMode",
+      "Course.ctid",
+      "Course.deletedDate",
+      "Course.deletedStatus",
+      "Course.informationSourceId",
+      "Course.informationSourceOrganization",
+      "Course.informationSourceSystem",
+      "Course.Identifier.identifier",
+      "Course.Identifier.identifierType",
+      "Course.Identifier.identifierVerification",
+      "Course.Identifier.deletedDate",
+      "Course.Identifier.deletedStatus",
+      "Course.Identifier.informationSourceId",
+      "Course.Identifier.informationSourceOrganization",
+      "Course.Identifier.informationSourceSystem",
+      "Course.Identifier.issuedByRefOrganization",
+      "Course.Identifier.issuedByRefOrganization.name",
+      "Course.Identifier.issuedByRefOrganization.informationSourceId",
+      "Course.Identifier.issuedByRefOrganization.informationSourceOrganization",
+      "Course.Identifier.issuedByRefOrganization.identifier",
+      "Course.approvedByRefOrganization.informationSourceId",
+      "Course.approvedByRefOrganization.informationSourceOrganization",
+      "Course.approvedByRefOrganization.identifier",
+      "Course.accreditedByRefOrganization.informationSourceOrganization",
+      "Course.accreditedByRefOrganization.identifier",
+      "Program.instructionalProgramUse",
+      "Program.instructionalProgramVersion",
+      "Program.programVersion",
+      "Program.creditsRequired",
+      "Program.distanceEducationProgram",
+      "Program.normalTimeCompletion",
+      "Program.description",
+      "Program.subjectWebpage",
+      "Program.identifier",
+      "Program.programIdentifierSystem",
+      "Program.programDurationType",
+      "Program.postSecondaryProgramLevel",
+      "Program.accreditedBy",
+      "Program.approvedBy",
+      "Program.ctid",
+      "Program.creditUnitTypeDescription",
+      "Program.dateEffective",
+      "Program.expirationDate",
+      "Program.lifeCycleStatusType",
+      "Program.offerFrequencyType",
+      "Program.specialization",
+      "Program.deletedDate",
+      "Program.deletedStatus",
+      "Program.informationSourceId",
+      "Program.informationSourceOrganization",
+      "Program.informationSourceSystem",
+      "Program.demonstratesRefCompetency",
+      "Program.demonstratesRefCompetency.name",
+      "Program.demonstratesRefCompetency.informationSourceId",
+      "Program.demonstratesRefCompetency.informationSourceOrganization",
+      "Program.demonstratesRefCompetency.identifier",
+      "Program.offeredByRefOrganization",
+      "Program.offeredByRefOrganization.name",
+      "Program.offeredByRefOrganization.informationSourceId",
+      "Program.offeredByRefOrganization.informationSourceOrganization",
+      "Program.offeredByRefOrganization.identifier"
+    ]
+  }
 }

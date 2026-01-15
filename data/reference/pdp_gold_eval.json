@@ -1,241 +1,729 @@
 {
-  "description": "Verified PDP to LIF mappings for evaluation",
+  "description": "Evaluation data for PDP\u2192LIF mapping",
   "source_schema": "pdp",
-  "count": 29,
-  "mappings": [
-    {
-      "source": "current_street_1",
-      "source_description": "First line of student\u2019s current address in the submission file.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Person.Contact.Address.addressStreet"
-      ]
-    },
-    {
-      "source": "course_name",
-      "source_description": "Course name as it appears in your institution\u2019s catalog",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Course.name"
-      ]
-    },
-    {
-      "source": "certification_endorsed_curriculum_program",
-      "source_description": "Certification or endorsed curriculum program associated with the course.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Course.courseCertificationDescription"
-      ]
-    },
-    {
-      "source": "number_of_credits_attempted",
-      "source_description": "Attempted Number of credits the student attempted in the course. Should be a number between 0-20.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Course.courseCreditValue"
-      ]
-    },
-    {
-      "source": "delivery_method",
-      "source_description": "Describes how the course was administered between teacher and student.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Course.instructionalDelivery"
-      ]
-    },
-    {
-      "source": "student_id",
-      "source_description": "A unique ID number which is assigned to each student for PII purposes",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Person.Identifier.identifier"
-      ]
-    },
-    {
-      "source": "date_of_birth",
-      "source_description": "Student\u2019s date of birth in the submission file in YYYYMMDD format.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Person.Birth.birthDate"
-      ]
-    },
-    {
-      "source": "gender",
-      "source_description": "Student gender reported to the PDP.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Person.SexAndGender.gender"
-      ]
-    },
-    {
-      "source": "ethnicity",
-      "source_description": "Student ethnicity in the submission file.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Person.Culture.ethnicity"
-      ]
-    },
-    {
-      "source": "credential_engine_identifier",
-      "source_description": "Course credential registry number or Credential Transparency Identifier (CTID).",
-      "mapping_type": "SPLIT",
-      "targets": [
-        "Credential.identifier",
-        "Credential.Requirements.identifier",
-        "Course.identifier"
-      ]
-    },
-    {
-      "source": "course_description",
-      "source_description": "Course description as it appears in your institution\u2019s catalog.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Course.description"
-      ]
-    },
-    {
-      "source": "course_begin_date",
-      "source_description": "Date the student began enrollment in the course (not the registration date) in YYYYMMDD format.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Course.courseBeginDate"
-      ]
-    },
-    {
-      "source": "course_end_date",
-      "source_description": "Date the student ended enrollment in the course in YYYYMMDD format.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Course.courseEndDate"
-      ]
-    },
-    {
-      "source": "course_prefix",
-      "source_description": "Course prefix as it appears in your institution\u2019s catalog.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Course.courseSubjectAbbreviation"
-      ]
-    },
-    {
-      "source": "course_number",
-      "source_description": "Course number as it appears in your institution\u2019s catalog.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Course.courseNumber"
-      ]
-    },
-    {
-      "source": "first_name",
-      "source_description": "Student\u2019s first name in the submission file.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Person.Name.firstName"
-      ]
-    },
-    {
-      "source": "last_name",
-      "source_description": "Student\u2019s last name in the submission file.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Person.Name.lastName"
-      ]
-    },
-    {
-      "source": "middle_name",
-      "source_description": "Student\u2019s middle name or first initial of middle name in the submission file.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Person.Name.middleName"
-      ]
-    },
-    {
-      "source": "suffix",
-      "source_description": "Student\u2019s suffix (such as Jr., II, III). Can include a period.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Person.Name.nameSuffix"
-      ]
-    },
-    {
-      "source": "current_city",
-      "source_description": "City of student\u2019s current address in the submission file.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Person.Contact.Address.addressCity"
-      ]
-    },
-    {
-      "source": "current_state",
-      "source_description": "State of student\u2019s current address in the submission file.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Person.Contact.Address.addressState"
-      ]
-    },
-    {
-      "source": "country",
-      "source_description": "Country of student\u2019s address in the submission file.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Person.Contact.Address.residenceCountry"
-      ]
-    },
-    {
-      "source": "current_street_2",
-      "source_description": "Second line of student\u2019s current address in the submission file.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Person.Contact.Address.addressLine2"
-      ]
-    },
-    {
-      "source": "current_zip_postal_code",
-      "source_description": "Postal code of student\u2019s current address in the submission file.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Person.Contact.Address.addressPostalCode"
-      ]
-    },
-    {
-      "source": "current_country",
-      "source_description": "Country of student\u2019s current address in the submission file.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Person.Contact.Address.addressCountyName"
-      ]
-    },
-    {
-      "source": "student_email",
-      "source_description": "Email address of the student in the submission file.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Person.Contact.Email.emailAddress"
-      ]
-    },
-    {
-      "source": "student_phone_number",
-      "source_description": "Phone number of the student in the submission file.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Person.Contact.Telephone.telephoneNumber"
-      ]
-    },
-    {
-      "source": "degree_type_sought",
-      "source_description": "Degree that the student is currently seeking. If unknown, enter UK. This field is used to populate the Credential Seeking Status dashboard filter and the Degree Type Sought field in the analysis-ready file. If you enter UK in this field for all students, it will seriously impact your ability to filter and analyze data in the dashboards and analysis-ready file. Valid codes: \u2022 C1 = Less than 1-year certificate, less than associate\u2019s degree \u2022 C2 = 1-2 year certificate, less than associate\u2019s degree \u2022 C4 = 2-4 year certificate, less than bachelor\u2019s degree \u2022 A = Associate's degree \u2022 B = Bachelor's degree \u2022 PB = Post Baccalaureate Certificate \u2022 M = Master's degree \u2022 D = Doctoral degree \u2022 FP = First professional degree \u2022 PC = Graduate/professional certificate \u2022 NC = Non-credential program (preparatory coursework/teach certification) \u2022 UK = Unknown",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Credential.abbreviation"
-      ]
-    },
-    {
-      "source": "institution_id",
-      "source_description": "8-digit OPEID.",
-      "mapping_type": "CLEAN_MATCH",
-      "targets": [
-        "Credential.issuedByRefOrganization.identifier"
-      ]
-    }
-  ]
+  "positive_mappings": {
+    "description": "Verified source\u2192target mappings (TP if predicted correctly)",
+    "count": 29,
+    "mappings": [
+      {
+        "source": "current_street_1",
+        "source_description": "First line of student\u2019s current address in the submission file.",
+        "targets": [
+          "Person.Contact.Address.addressStreet"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "course_name",
+        "source_description": "Course name as it appears in your institution\u2019s catalog",
+        "targets": [
+          "Course.name"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "certification_endorsed_curriculum_program",
+        "source_description": "Certification or endorsed curriculum program associated with the course.",
+        "targets": [
+          "Course.courseCertificationDescription"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "number_of_credits_attempted",
+        "source_description": "Attempted Number of credits the student attempted in the course. Should be a number between 0-20.",
+        "targets": [
+          "Course.courseCreditValue"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "delivery_method",
+        "source_description": "Describes how the course was administered between teacher and student.",
+        "targets": [
+          "Course.instructionalDelivery"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "student_id",
+        "source_description": "A unique ID number which is assigned to each student for PII purposes",
+        "targets": [
+          "Person.Identifier.identifier"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "date_of_birth",
+        "source_description": "Student\u2019s date of birth in the submission file in YYYYMMDD format.",
+        "targets": [
+          "Person.Birth.birthDate"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "gender",
+        "source_description": "Student gender reported to the PDP.",
+        "targets": [
+          "Person.SexAndGender.gender"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "ethnicity",
+        "source_description": "Student ethnicity in the submission file.",
+        "targets": [
+          "Person.Culture.ethnicity"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "credential_engine_identifier",
+        "source_description": "Course credential registry number or Credential Transparency Identifier (CTID).",
+        "targets": [
+          "Credential.identifier",
+          "Credential.Requirements.identifier",
+          "Course.identifier"
+        ],
+        "mapping_type": "SPLIT"
+      },
+      {
+        "source": "course_description",
+        "source_description": "Course description as it appears in your institution\u2019s catalog.",
+        "targets": [
+          "Course.description"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "course_begin_date",
+        "source_description": "Date the student began enrollment in the course (not the registration date) in YYYYMMDD format.",
+        "targets": [
+          "Course.courseBeginDate"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "course_end_date",
+        "source_description": "Date the student ended enrollment in the course in YYYYMMDD format.",
+        "targets": [
+          "Course.courseEndDate"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "course_prefix",
+        "source_description": "Course prefix as it appears in your institution\u2019s catalog.",
+        "targets": [
+          "Course.courseSubjectAbbreviation"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "course_number",
+        "source_description": "Course number as it appears in your institution\u2019s catalog.",
+        "targets": [
+          "Course.courseNumber"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "first_name",
+        "source_description": "Student\u2019s first name in the submission file.",
+        "targets": [
+          "Person.Name.firstName"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "last_name",
+        "source_description": "Student\u2019s last name in the submission file.",
+        "targets": [
+          "Person.Name.lastName"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "middle_name",
+        "source_description": "Student\u2019s middle name or first initial of middle name in the submission file.",
+        "targets": [
+          "Person.Name.middleName"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "suffix",
+        "source_description": "Student\u2019s suffix (such as Jr., II, III). Can include a period.",
+        "targets": [
+          "Person.Name.nameSuffix"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "current_city",
+        "source_description": "City of student\u2019s current address in the submission file.",
+        "targets": [
+          "Person.Contact.Address.addressCity"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "current_state",
+        "source_description": "State of student\u2019s current address in the submission file.",
+        "targets": [
+          "Person.Contact.Address.addressState"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "country",
+        "source_description": "Country of student\u2019s address in the submission file.",
+        "targets": [
+          "Person.Contact.Address.residenceCountry"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "current_street_2",
+        "source_description": "Second line of student\u2019s current address in the submission file.",
+        "targets": [
+          "Person.Contact.Address.addressLine2"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "current_zip_postal_code",
+        "source_description": "Postal code of student\u2019s current address in the submission file.",
+        "targets": [
+          "Person.Contact.Address.addressPostalCode"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "current_country",
+        "source_description": "Country of student\u2019s current address in the submission file.",
+        "targets": [
+          "Person.Contact.Address.addressCountyName"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "student_email",
+        "source_description": "Email address of the student in the submission file.",
+        "targets": [
+          "Person.Contact.Email.emailAddress"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "student_phone_number",
+        "source_description": "Phone number of the student in the submission file.",
+        "targets": [
+          "Person.Contact.Telephone.telephoneNumber"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "degree_type_sought",
+        "source_description": "Degree that the student is currently seeking. If unknown, enter UK. This field is used to populate the Credential Seeking Status dashboard filter and the Degree Type Sought field in the analysis-ready file. If you enter UK in this field for all students, it will seriously impact your ability to filter and analyze data in the dashboards and analysis-ready file. Valid codes: \u2022 C1 = Less than 1-year certificate, less than associate\u2019s degree \u2022 C2 = 1-2 year certificate, less than associate\u2019s degree \u2022 C4 = 2-4 year certificate, less than bachelor\u2019s degree \u2022 A = Associate's degree \u2022 B = Bachelor's degree \u2022 PB = Post Baccalaureate Certificate \u2022 M = Master's degree \u2022 D = Doctoral degree \u2022 FP = First professional degree \u2022 PC = Graduate/professional certificate \u2022 NC = Non-credential program (preparatory coursework/teach certification) \u2022 UK = Unknown",
+        "targets": [
+          "Credential.abbreviation"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "institution_id",
+        "source_description": "8-digit OPEID.",
+        "targets": [
+          "Credential.issuedByRefOrganization.identifier"
+        ],
+        "mapping_type": "CLEAN_MATCH"
+      }
+    ]
+  },
+  "invalid_targets": {
+    "description": "LIF fields with NO source from this schema (FP if predicted)",
+    "count": 479,
+    "targets": [
+      "Person.Contact.Address.formattedAddress",
+      "Person.Contact.Address.countryCode",
+      "Assessment.shortName",
+      "Assessment.name",
+      "Assessment.provider",
+      "Assessment.revisionDate",
+      "Assessment.type",
+      "Assessment.description",
+      "Assessment.assessmentObjective",
+      "Assessment.goalDescription",
+      "Assessment.purpose",
+      "Assessment.assessmentLevel",
+      "Assessment.assessmentLevelOther",
+      "Assessment.assessmentTypeAdministered",
+      "Assessment.scoreMetricType",
+      "Assessment.category",
+      "Assessment.generalizationOf",
+      "Assessment.subjectWebpage",
+      "Assessment.moreInformation",
+      "Assessment.otherDocuments",
+      "Assessment.specialisationOf",
+      "Assessment.status",
+      "Assessment.dateIssued",
+      "Assessment.alternateName",
+      "Assessment.methodDescription",
+      "Assessment.audienceLevelType",
+      "Assessment.creditUnitTypeDescription",
+      "Assessment.creditValue",
+      "Assessment.ctid",
+      "Assessment.dateEffective",
+      "Assessment.expirationDate",
+      "Assessment.ownedBy",
+      "Assessment.scoringMethodDescription",
+      "Assessment.scoringMethodExample",
+      "Assessment.contentStandard",
+      "Assessment.contentStandardStatus",
+      "Assessment.isPartOfSubtest",
+      "Assessment.deletedDate",
+      "Assessment.deletedStatus",
+      "Assessment.informationSourceId",
+      "Assessment.informationSourceOrganization",
+      "Assessment.informationSourceSystem",
+      "Assessment.AssessmentPerformanceLevel.identifier",
+      "Assessment.AssessmentPerformanceLevel.label",
+      "Assessment.AssessmentPerformanceLevel.performanceLowerLevel",
+      "Assessment.AssessmentPerformanceLevel.performanceUpperLevel",
+      "Assessment.AssessmentPerformanceLevel.descriptiveFeedback",
+      "Assessment.AssessmentPerformanceLevel.deletedDate",
+      "Assessment.AssessmentPerformanceLevel.deletedStatus",
+      "Assessment.AssessmentPerformanceLevel.informationSourceId",
+      "Assessment.AssessmentPerformanceLevel.informationSourceOrganization",
+      "Assessment.AssessmentPerformanceLevel.informationSourceSystem",
+      "Assessment.demonstratesRefCompetency",
+      "Assessment.demonstratesRefCompetency.name",
+      "Assessment.demonstratesRefCompetency.informationSourceId",
+      "Assessment.demonstratesRefCompetency.informationSourceOrganization",
+      "Assessment.demonstratesRefCompetency.identifier",
+      "Assessment.awardedByRefOrganization",
+      "Assessment.awardedByRefOrganization.name",
+      "Assessment.awardedByRefOrganization.informationSourceId",
+      "Assessment.awardedByRefOrganization.informationSourceOrganization",
+      "Assessment.awardedByRefOrganization.identifier",
+      "Assessment.offeredByRefOrganization",
+      "Assessment.offeredByRefOrganization.name",
+      "Assessment.offeredByRefOrganization.informationSourceId",
+      "Assessment.offeredByRefOrganization.informationSourceOrganization",
+      "Assessment.offeredByRefOrganization.identifier",
+      "Person.Name.nameType",
+      "Person.Name.startDate",
+      "Person.Name.endDate",
+      "Person.Name.lastModificationDate",
+      "Person.Name.titleAffixCode",
+      "Person.Name.namePrefix",
+      "Person.Name.qualficationAffix",
+      "Person.Name.initials",
+      "Person.Name.deletedDate",
+      "Person.Name.deletedStatus",
+      "Person.Name.informationSourceId",
+      "Person.Name.informationSourceOrganization",
+      "Person.Name.informationSourceSystem",
+      "Person.Name.identifier",
+      "Person.Birth.cityOfBirth",
+      "Person.Birth.stateOfBirth",
+      "Person.Birth.birthCode",
+      "Person.Birth.birthVerification",
+      "Person.Birth.birthIndicator",
+      "Person.Birth.birthInternationalProvince",
+      "Person.Birth.dateEnteredUS",
+      "Person.Birth.visa",
+      "Person.Birth.deletedDate",
+      "Person.Birth.deletedStatus",
+      "Person.Birth.informationSourceId",
+      "Person.Birth.informationSourceOrganization",
+      "Person.Birth.informationSourceSystem",
+      "Person.Birth.identifier",
+      "Person.SexAndGender.sex",
+      "Person.SexAndGender.pronouns",
+      "Person.SexAndGender.deletedDate",
+      "Person.SexAndGender.deletedStatus",
+      "Person.SexAndGender.informationSourceId",
+      "Person.SexAndGender.informationSourceOrganization",
+      "Person.SexAndGender.informationSourceSystem",
+      "Person.SexAndGender.identifier",
+      "Person.Culture.deletedDate",
+      "Person.Culture.deletedStatus",
+      "Person.Culture.informationSourceId",
+      "Person.Culture.informationSourceOrganization",
+      "Person.Culture.informationSourceSystem",
+      "Person.Culture.identifier",
+      "Person.Contact.websiteAddress",
+      "Person.Contact.dateEffective",
+      "Person.Contact.dateExpired",
+      "Person.Contact.deletedDate",
+      "Person.Contact.deletedStatus",
+      "Person.Contact.informationSourceId",
+      "Person.Contact.informationSourceOrganization",
+      "Person.Contact.informationSourceSystem",
+      "Person.Contact.identifier",
+      "Person.Contact.Address",
+      "Person.Contact.Address.addressType",
+      "Person.Contact.Address.latitude",
+      "Person.Contact.Address.longitude",
+      "Person.Contact.Address.deletedDate",
+      "Person.Contact.Address.deletedStatus",
+      "Person.Contact.Address.informationSourceId",
+      "Person.Contact.Address.informationSourceOrganization",
+      "Person.Contact.Address.informationSourceSystem",
+      "Person.Contact.Address.identifier",
+      "Person.Contact.Email.emailAddressType",
+      "Person.Contact.Email.primaryEmailAddressIndicator",
+      "Person.Contact.Email.startPeriod",
+      "Person.Contact.Email.endPeriod",
+      "Person.Contact.Email.deletedDate",
+      "Person.Contact.Email.deletedStatus",
+      "Person.Contact.Email.informationSourceId",
+      "Person.Contact.Email.informationSourceOrganization",
+      "Person.Contact.Email.informationSourceSystem",
+      "Person.Contact.Email.identifier",
+      "Person.Contact.Telephone.telephoneNumberType",
+      "Person.Contact.Telephone.primaryNumber",
+      "Person.Contact.Telephone.orderOfPriority",
+      "Person.Contact.Telephone.doNotPublishIndicator",
+      "Person.Contact.Telephone.textMessageCapabilityIndicator",
+      "Person.Contact.Telephone.dateEffective",
+      "Person.Contact.Telephone.dateExpired",
+      "Person.Contact.Telephone.deletedDate",
+      "Person.Contact.Telephone.deletedStatus",
+      "Person.Contact.Telephone.informationSourceId",
+      "Person.Contact.Telephone.informationSourceOrganization",
+      "Person.Contact.Telephone.informationSourceSystem",
+      "Person.Contact.Telephone.identifier",
+      "Person.Identifier.identifierType",
+      "Person.Identifier.identifierVerification",
+      "Person.Identifier.deletedDate",
+      "Person.Identifier.deletedStatus",
+      "Person.Identifier.informationSourceId",
+      "Person.Identifier.informationSourceOrganization",
+      "Person.Identifier.informationSourceSystem",
+      "Person.Identifier.issuedByRefOrganization",
+      "Person.Identifier.issuedByRefOrganization.name",
+      "Person.Identifier.issuedByRefOrganization.informationSourceId",
+      "Person.Identifier.issuedByRefOrganization.informationSourceOrganization",
+      "Person.Identifier.issuedByRefOrganization.identifier",
+      "CompetencyFramework.uri",
+      "CompetencyFramework.name",
+      "CompetencyFramework.description",
+      "CompetencyFramework.subject",
+      "CompetencyFramework.creator",
+      "CompetencyFramework.publisher",
+      "CompetencyFramework.publicationStatus",
+      "CompetencyFramework.publicationDate",
+      "CompetencyFramework.jurisdiction",
+      "CompetencyFramework.validStartDate",
+      "CompetencyFramework.validStartDateStatus",
+      "CompetencyFramework.validEndDate",
+      "CompetencyFramework.validEndDateStatus",
+      "CompetencyFramework.version",
+      "CompetencyFramework.language",
+      "CompetencyFramework.license",
+      "CompetencyFramework.rights",
+      "CompetencyFramework.lastChangeDateTime",
+      "CompetencyFramework.officialSourceUrl",
+      "CompetencyFramework.identifier",
+      "CompetencyFramework.deletedDate",
+      "CompetencyFramework.deletedStatus",
+      "CompetencyFramework.informationSourceId",
+      "CompetencyFramework.informationSourceOrganization",
+      "CompetencyFramework.informationSourceSystem",
+      "CompetencyFramework.Competency.uri",
+      "CompetencyFramework.Competency.code",
+      "CompetencyFramework.Competency.statement",
+      "CompetencyFramework.Competency.name",
+      "CompetencyFramework.Competency.abbreviatedStatement",
+      "CompetencyFramework.Competency.rightsHolder",
+      "CompetencyFramework.Competency.typeUrl",
+      "CompetencyFramework.Competency.level",
+      "CompetencyFramework.Competency.ageRangeMin",
+      "CompetencyFramework.Competency.ageRangeMax",
+      "CompetencyFramework.Competency.language",
+      "CompetencyFramework.Competency.keywords",
+      "CompetencyFramework.Competency.version",
+      "CompetencyFramework.Competency.hasProgressionLevel",
+      "CompetencyFramework.Competency.currentVersionIndicator",
+      "CompetencyFramework.Competency.license",
+      "CompetencyFramework.Competency.alternativeNode",
+      "CompetencyFramework.Competency.testibilityType",
+      "CompetencyFramework.Competency.textComplexityMaximumValue",
+      "CompetencyFramework.Competency.textComplexityMinimumValue",
+      "CompetencyFramework.Competency.textComplexitySystem",
+      "CompetencyFramework.Competency.validEndDate",
+      "CompetencyFramework.Competency.validStartDate",
+      "CompetencyFramework.Competency.altCodedNotation",
+      "CompetencyFramework.Competency.weight",
+      "CompetencyFramework.Competency.environmentalHazard",
+      "CompetencyFramework.Competency.deletedDate",
+      "CompetencyFramework.Competency.deletedStatus",
+      "CompetencyFramework.Competency.informationSourceId",
+      "CompetencyFramework.Competency.informationSourceOrganization",
+      "CompetencyFramework.Competency.informationSourceSystem",
+      "CompetencyFramework.Competency.identifier",
+      "CompetencyFramework.Competency.ProficiencyDefinition",
+      "CompetencyFramework.Competency.ProficiencyDefinition.identifier",
+      "CompetencyFramework.Competency.ProficiencyDefinition.competencyUri",
+      "CompetencyFramework.Competency.ProficiencyDefinition.requiredProficiencyLevelUri",
+      "CompetencyFramework.Competency.ProficiencyDefinition.desiredProficiencyLevelUri",
+      "CompetencyFramework.Competency.ProficiencyDefinition.proficiencyScaleType",
+      "CompetencyFramework.Competency.ProficiencyDefinition.allowedValues",
+      "CompetencyFramework.Competency.ProficiencyDefinition.requiredValue",
+      "CompetencyFramework.Competency.ProficiencyDefinition.valueMax",
+      "CompetencyFramework.Competency.ProficiencyDefinition.valueMin",
+      "CompetencyFramework.Competency.ProficiencyDefinition.deletedDate",
+      "CompetencyFramework.Competency.ProficiencyDefinition.deletedStatus",
+      "CompetencyFramework.Competency.ProficiencyDefinition.informationSourceId",
+      "CompetencyFramework.Competency.ProficiencyDefinition.informationSourceOrganization",
+      "CompetencyFramework.Competency.ProficiencyDefinition.informationSourceSystem",
+      "CompetencyFramework.Competency.ProficiencyDefinition.ProficiencyLevel",
+      "CompetencyFramework.Competency.ProficiencyDefinition.ProficiencyLevel.uri",
+      "CompetencyFramework.Competency.ProficiencyDefinition.ProficiencyLevel.order",
+      "CompetencyFramework.Competency.ProficiencyDefinition.ProficiencyLevel.value",
+      "CompetencyFramework.Competency.ProficiencyDefinition.ProficiencyLevel.proficiencyStatement",
+      "CompetencyFramework.Competency.ProficiencyDefinition.ProficiencyLevel.deletedDate",
+      "CompetencyFramework.Competency.ProficiencyDefinition.ProficiencyLevel.deletedStatus",
+      "CompetencyFramework.Competency.ProficiencyDefinition.ProficiencyLevel.informationSourceId",
+      "CompetencyFramework.Competency.ProficiencyDefinition.ProficiencyLevel.informationSourceOrganization",
+      "CompetencyFramework.Competency.ProficiencyDefinition.ProficiencyLevel.informationSourceSystem",
+      "CompetencyFramework.Competency.ProficiencyDefinition.ProficiencyLevel.identifier",
+      "CompetencyFramework.Competency.CompetencyAlignments",
+      "CompetencyFramework.Competency.CompetencyAlignments.alignmentType",
+      "CompetencyFramework.Competency.CompetencyAlignments.uri",
+      "CompetencyFramework.Competency.CompetencyAlignments.identifier",
+      "CompetencyFramework.Competency.CompetencyAlignments.alignsToUri",
+      "CompetencyFramework.Competency.CompetencyAlignments.alignsToText",
+      "CompetencyFramework.Competency.CompetencyAlignments.alignsToType",
+      "CompetencyFramework.Competency.CompetencyAlignments.deletedDate",
+      "CompetencyFramework.Competency.CompetencyAlignments.deletedStatus",
+      "CompetencyFramework.Competency.CompetencyAlignments.informationSourceId",
+      "CompetencyFramework.Competency.CompetencyAlignments.informationSourceOrganization",
+      "CompetencyFramework.Competency.CompetencyAlignments.informationSourceSystem",
+      "CompetencyFramework.Competency.Accessibility",
+      "CompetencyFramework.Competency.Accessibility.physicalCapabilityType",
+      "CompetencyFramework.Competency.Accessibility.sensoryCapabilityType",
+      "CompetencyFramework.Competency.Accessibility.deletedDate",
+      "CompetencyFramework.Competency.Accessibility.deletedStatus",
+      "CompetencyFramework.Competency.Accessibility.informationSourceId",
+      "CompetencyFramework.Competency.Accessibility.informationSourceOrganization",
+      "CompetencyFramework.Competency.Accessibility.informationSourceSystem",
+      "CompetencyFramework.Competency.Accessibility.identifier",
+      "CompetencyFramework.Competency.Identifier",
+      "CompetencyFramework.Competency.Identifier.identifier",
+      "CompetencyFramework.Competency.Identifier.identifierType",
+      "CompetencyFramework.Competency.Identifier.identifierVerification",
+      "CompetencyFramework.Competency.Identifier.deletedDate",
+      "CompetencyFramework.Competency.Identifier.deletedStatus",
+      "CompetencyFramework.Competency.Identifier.informationSourceId",
+      "CompetencyFramework.Competency.Identifier.informationSourceOrganization",
+      "CompetencyFramework.Competency.Identifier.informationSourceSystem",
+      "CompetencyFramework.Competency.Identifier.issuedByRefOrganization",
+      "CompetencyFramework.Competency.Identifier.issuedByRefOrganization.name",
+      "CompetencyFramework.Competency.Identifier.issuedByRefOrganization.informationSourceId",
+      "CompetencyFramework.Competency.Identifier.issuedByRefOrganization.informationSourceOrganization",
+      "CompetencyFramework.Competency.Identifier.issuedByRefOrganization.identifier",
+      "CompetencyFramework.Competency.requiresRefCredential",
+      "CompetencyFramework.Competency.requiresRefCredential.identifier",
+      "CompetencyFramework.Competency.requiresRefCredential.name",
+      "CompetencyFramework.Competency.requiresRefCredential.informationSourceId",
+      "CompetencyFramework.Competency.requiresRefCredential.informationSourceOrganization",
+      "CompetencyFramework.Competency.entailedRefCompetency",
+      "CompetencyFramework.Competency.entailedRefCompetency.name",
+      "CompetencyFramework.Competency.entailedRefCompetency.informationSourceId",
+      "CompetencyFramework.Competency.entailedRefCompetency.informationSourceOrganization",
+      "CompetencyFramework.Competency.entailedRefCompetency.identifier",
+      "CompetencyFramework.Association.competencyAssociationUri",
+      "CompetencyFramework.Association.competencyAssociationType",
+      "CompetencyFramework.Association.competencyAssociationConnectionCitation",
+      "CompetencyFramework.Association.competencyAssociationDestinationName",
+      "CompetencyFramework.Association.competencyAssociationDestinationUri",
+      "CompetencyFramework.Association.competencyAssociationOriginName",
+      "CompetencyFramework.Association.competencyAssociationOriginUri",
+      "CompetencyFramework.Association.competencyAssociationWeight",
+      "CompetencyFramework.Association.deletedDate",
+      "CompetencyFramework.Association.deletedStatus",
+      "CompetencyFramework.Association.informationSourceId",
+      "CompetencyFramework.Association.informationSourceOrganization",
+      "CompetencyFramework.Association.informationSourceSystem",
+      "CompetencyFramework.Association.identifier",
+      "CompetencyFramework.Association.offeredByRefOrganization",
+      "CompetencyFramework.Association.offeredByRefOrganization.name",
+      "CompetencyFramework.Association.offeredByRefOrganization.informationSourceId",
+      "CompetencyFramework.Association.offeredByRefOrganization.informationSourceOrganization",
+      "CompetencyFramework.Association.offeredByRefOrganization.identifier",
+      "CompetencyFramework.CompetencyAlignments.alignmentType",
+      "CompetencyFramework.CompetencyAlignments.uri",
+      "CompetencyFramework.CompetencyAlignments.identifier",
+      "CompetencyFramework.CompetencyAlignments.alignsToUri",
+      "CompetencyFramework.CompetencyAlignments.alignsToText",
+      "CompetencyFramework.CompetencyAlignments.alignsToType",
+      "CompetencyFramework.CompetencyAlignments.deletedDate",
+      "CompetencyFramework.CompetencyAlignments.deletedStatus",
+      "CompetencyFramework.CompetencyAlignments.informationSourceId",
+      "CompetencyFramework.CompetencyAlignments.informationSourceOrganization",
+      "CompetencyFramework.CompetencyAlignments.informationSourceSystem",
+      "Credential.idSystem",
+      "Credential.uri",
+      "Credential.idType",
+      "Credential.name",
+      "Credential.description",
+      "Credential.status",
+      "Credential.effectiveDate",
+      "Credential.expirationDate",
+      "Credential.creditsAvailable",
+      "Credential.schema",
+      "Credential.industryCode",
+      "Credential.fieldOfStudy",
+      "Credential.level",
+      "Credential.humanCode",
+      "Credential.deletedDate",
+      "Credential.deletedStatus",
+      "Credential.informationSourceId",
+      "Credential.informationSourceOrganization",
+      "Credential.informationSourceSystem",
+      "Credential.Requirements.assessmentMethodType",
+      "Credential.Requirements.estimatedDuration",
+      "Credential.Requirements.minimumDuration",
+      "Credential.Requirements.maximumDuration",
+      "Credential.Requirements.minimumAge",
+      "Credential.Requirements.deletedDate",
+      "Credential.Requirements.deletedStatus",
+      "Credential.Requirements.informationSourceId",
+      "Credential.Requirements.informationSourceOrganization",
+      "Credential.Requirements.informationSourceSystem",
+      "Credential.Requirements.Criteria",
+      "Credential.Requirements.Criteria.uri",
+      "Credential.Requirements.Criteria.narrative",
+      "Credential.Requirements.Criteria.deletedDate",
+      "Credential.Requirements.Criteria.deletedStatus",
+      "Credential.Requirements.Criteria.informationSourceId",
+      "Credential.Requirements.Criteria.informationSourceOrganization",
+      "Credential.Requirements.Criteria.informationSourceSystem",
+      "Credential.Requirements.Criteria.identifier",
+      "Credential.CredentialAlignments.url",
+      "Credential.CredentialAlignments.name",
+      "Credential.CredentialAlignments.description",
+      "Credential.CredentialAlignments.framework",
+      "Credential.CredentialAlignments.code",
+      "Credential.CredentialAlignments.alignmentType",
+      "Credential.CredentialAlignments.deletedDate",
+      "Credential.CredentialAlignments.deletedStatus",
+      "Credential.CredentialAlignments.informationSourceId",
+      "Credential.CredentialAlignments.informationSourceOrganization",
+      "Credential.CredentialAlignments.informationSourceSystem",
+      "Credential.CredentialAlignments.identifier",
+      "Credential.Accreditation.accreditationAwardDate",
+      "Credential.Accreditation.accreditationExpirationDate",
+      "Credential.Accreditation.ctid",
+      "Credential.Accreditation.ctdlOrganizationType",
+      "Credential.Accreditation.seekingAccreditationDate",
+      "Credential.Accreditation.accreditedBy",
+      "Credential.Accreditation.accredits",
+      "Credential.Accreditation.accreditedIn",
+      "Credential.Accreditation.deletedDate",
+      "Credential.Accreditation.deletedStatus",
+      "Credential.Accreditation.informationSourceId",
+      "Credential.Accreditation.informationSourceOrganization",
+      "Credential.Accreditation.informationSourceSystem",
+      "Credential.Accreditation.identifier",
+      "Credential.alignedRefProgram",
+      "Credential.alignedRefProgram.name",
+      "Credential.alignedRefProgram.identifier",
+      "Credential.alignedRefProgram.informationSourceId",
+      "Credential.alignedRefProgram.informationSourceOrganization",
+      "Credential.issuedByRefOrganization",
+      "Credential.issuedByRefOrganization.name",
+      "Credential.issuedByRefOrganization.informationSourceId",
+      "Credential.issuedByRefOrganization.informationSourceOrganization",
+      "Course.courseGPAApplicability",
+      "Course.courseSectionTimeRequiredFor",
+      "Course.courseAcademicGradeScaleCode",
+      "Course.resultType",
+      "Course.courseStandardAlignment",
+      "Course.courseCodeSystem",
+      "Course.courseLevelCharacteristic",
+      "Course.courseLevelType",
+      "Course.courseDepartmentName",
+      "Course.courseRepeatabilityMaximumNumber",
+      "Course.courseCreditLevelType",
+      "Course.courseCreditUnits",
+      "Course.assessmentReportingMethod",
+      "Course.creditUnitTypeDescription",
+      "Course.courseCreditBasisType",
+      "Course.courseFundingProgram",
+      "Course.courseHonorsType",
+      "Course.courseInteractionMode",
+      "Course.assessmentMethodDescription",
+      "Course.ctid",
+      "Course.lifeCycleStatusType",
+      "Course.subjectWebpage",
+      "Course.deletedDate",
+      "Course.deletedStatus",
+      "Course.informationSourceId",
+      "Course.informationSourceOrganization",
+      "Course.informationSourceSystem",
+      "Course.Identifier.identifierType",
+      "Course.Identifier.identifierVerification",
+      "Course.Identifier.deletedDate",
+      "Course.Identifier.deletedStatus",
+      "Course.Identifier.informationSourceId",
+      "Course.Identifier.informationSourceOrganization",
+      "Course.Identifier.informationSourceSystem",
+      "Course.Identifier.issuedByRefOrganization",
+      "Course.Identifier.issuedByRefOrganization.name",
+      "Course.Identifier.issuedByRefOrganization.informationSourceId",
+      "Course.Identifier.issuedByRefOrganization.informationSourceOrganization",
+      "Course.Identifier.issuedByRefOrganization.identifier",
+      "Course.approvedByRefOrganization.name",
+      "Course.approvedByRefOrganization.informationSourceId",
+      "Course.approvedByRefOrganization.informationSourceOrganization",
+      "Course.accreditedByRefOrganization.name",
+      "Course.accreditedByRefOrganization.informationSourceId",
+      "Course.accreditedByRefOrganization.informationSourceOrganization",
+      "Course.accreditedByRefOrganization.identifier",
+      "Program.instructionalProgramUse",
+      "Program.instructionalProgramVersion",
+      "Program.programVersion",
+      "Program.creditsRequired",
+      "Program.distanceEducationProgram",
+      "Program.normalTimeCompletion",
+      "Program.normalTimeCompletionUnits",
+      "Program.description",
+      "Program.subjectWebpage",
+      "Program.identifier",
+      "Program.programIdentifierSystem",
+      "Program.programDuration",
+      "Program.programDurationType",
+      "Program.postSecondaryProgramLevel",
+      "Program.accreditedBy",
+      "Program.approvedBy",
+      "Program.codedNotation",
+      "Program.ctid",
+      "Program.creditUnitTypeDescription",
+      "Program.dateEffective",
+      "Program.expirationDate",
+      "Program.lifeCycleStatusType",
+      "Program.offerFrequencyType",
+      "Program.specialization",
+      "Program.deletedDate",
+      "Program.deletedStatus",
+      "Program.informationSourceId",
+      "Program.informationSourceOrganization",
+      "Program.informationSourceSystem",
+      "Program.demonstratesRefCompetency",
+      "Program.demonstratesRefCompetency.name",
+      "Program.demonstratesRefCompetency.informationSourceId",
+      "Program.demonstratesRefCompetency.informationSourceOrganization",
+      "Program.demonstratesRefCompetency.identifier",
+      "Program.offeredByRefOrganization",
+      "Program.offeredByRefOrganization.name",
+      "Program.offeredByRefOrganization.informationSourceId",
+      "Program.offeredByRefOrganization.informationSourceOrganization",
+      "Program.offeredByRefOrganization.identifier"
+    ]
+  }
 }
