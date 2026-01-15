@@ -1,0 +1,16 @@
+{
+  "run_id": "pdp-silver-2026-01-15-013646",
+  "source": "pdp",
+  "model": "claude-opus-4-5-20251101",
+  "prompt_version": "v1.0",
+  "started_at": "2026-01-15T01:36:46.522185+00:00",
+  "completed_at": "2026-01-15T01:40:57.691758+00:00",
+  "total_fields": 141,
+  "successful": 141,
+  "failed": 0,
+  "total_input_tokens": 9666,
+  "total_output_tokens": 13920,
+  "total_cached_tokens": 3715209,
+  "total_cost_usd": 2.2056,
+  "errors": []
+}
