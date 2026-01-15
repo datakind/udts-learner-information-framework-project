@@ -23,8 +23,9 @@ dependencies = [
     # ML utilities
     "scikit-learn>=1.5",        # Metrics, cosine similarity
 
-    # Experiment tracking
+    # Experiment tracking & observability
     "wandb>=0.18",
+    "langfuse>=2.0",            # LLM observability & tracing
 
     # Visualization
     "matplotlib>=3.8",
