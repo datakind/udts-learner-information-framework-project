@@ -56,27 +56,25 @@ Orthogonal to mapping type, any mapping may require transformation logic. This i
 
 ### The Two-Tier Reality
 
-We face a practical constraint: the gold standard dataset only contains source-to-target pairings for clean matches. It does not classify mapping types or identify transform requirements. This creates two distinct evaluation tiers:
+The gold dataset provides two types of ground truth for evaluation:
 
-| Tier | What We Evaluate | Ground Truth Source | Coverage |
-| :---- | :---- | :---- | :---- |
-| **Tier 1** | Field pairing accuracy | Tara's gold standard | \~400 fields |
-| **Tier 2** | Type classification \+ transform flag | Silver dataset (AI-generated, partially verified) | \~400 fields |
+| Data Type | Count (PDP) | Description |
+| :---- | :---- | :---- |
+| **Positive mappings** | 29 | Verified source→target pairs (TP if matched) |
+| **Invalid targets** | 479 | LIF fields with NO source (FP if predicted) |
 
-**Rationale:** Rather than abandon type classification evaluation entirely, we generate a silver dataset using the most capable model (Claude Opus 4.5), then have Tara verify 30% of it. This gives us:
-
-- A verified subset (\~120 fields) that serves as true gold for type classification
-- A larger unverified set for broader pattern analysis
-- The ability to report metrics against both, flagging any divergence
+This gives us 508 evaluation data points for PDP (29 + 479). Any prediction to an invalid target is definitively wrong.
 
 ### Ground Truth Construction
 
-**Gold Dataset (Tier 1):**
+**Gold Dataset (from `*_gold_eval.json`):**
 
 - Source: Tara's manual mapping work
-- Contents: Source field, target field, explicit "no match" entries
+- Contents:
+  - `positive_mappings`: Verified source→target pairs
+  - `invalid_targets`: LIF fields reviewed as having no source
 - Verification: 100% human-verified
-- Use: Pairing accuracy evaluation
+- Use: Pairing accuracy evaluation (TP/FP detection)
 
 **Silver Dataset (Tier 2):**
 
@@ -104,11 +102,13 @@ Since mappings are 1:1, each source field has exactly one correct answer (a spec
 
 | Outcome | Definition |
 | :---- | :---- |
-| **True Positive (TP)** | Model proposes correct target for a source field |
-| **False Positive (FP)** | Model proposes wrong target, OR model proposes a target when gold says "no match" |
+| **True Positive (TP)** | Model proposes correct target for a source field (matches `positive_mappings`) |
+| **False Positive (FP)** | Model proposes wrong target, OR proposes a target in `invalid_targets` |
 | **False Negative (FN)** | Model proposes "no match" when gold has a target, OR model fails to propose anything for a mappable field |
-| **True Negative (TN)** | Model correctly identifies "no match" when gold says "no match" |
-| **Hallucination** | Model proposes a target field that doesn't exist in the target schema (subset of FP) |
+| **True Negative (TN)** | Model correctly identifies "no match" (limited: we lack verified NO_MATCH source fields) |
+| **Hallucination** | Model proposes a target field that doesn't exist in the LIF schema (subset of FP) |
+
+**Note on TN:** The gold data tells us which LIF targets have no source (479 invalid targets), but not which source fields have no valid target. TN measurement is limited to sources not in `positive_mappings` where model correctly predicts NO_MATCH.
 
 #### Primary Metrics
 
@@ -194,6 +194,19 @@ $$\text{Transform Accuracy} = \frac{\text{Correct transform flag predictions}}{\
 *Interpretation:* "Did the model correctly identify which mappings require transformation logic?"
 
 This metric is independent of type classification. A model might correctly identify a clean match but incorrectly flag (or fail to flag) the need for transformation.
+
+### Statistical Reporting Requirements
+
+Given the limited gold dataset size (29 unique PDP fields, 28 CLEAN_MATCH cases), all metrics will be reported with confidence intervals:
+
+**Confidence Interval Method:** Wilson score interval (95% confidence level)
+
+**Reporting Format:** All precision, recall, and F-scores will be reported as:
+- Point estimate with 95% CI: e.g., "Precision: 0.82 [0.64, 0.93]"
+
+**Bootstrap Resampling:** For composite metrics like F0.5 and ACR, we will use bootstrap resampling (n=1000) to estimate confidence intervals.
+
+**Rationale:** With small sample sizes, point estimates alone can be misleading. A model at 90% accuracy (26/29) vs 79% (23/29) may not be statistically distinguishable. Reporting CIs allows stakeholders to make informed decisions about the reliability of observed differences.
 
 ### Cost-Efficiency Metrics
 
@@ -371,7 +384,7 @@ For Tier 1 methods:
 
 ## Run Matrix
 
-### Phase 1: Embedding Baseline (All \~400 fields)
+### Phase 1: Embedding Baseline (141 PDP fields)
 
 | Run ID | Method | Threshold Range | Expected Duration |
 | :---- | :---- | :---- | :---- |
@@ -380,7 +393,7 @@ For Tier 1 methods:
 | E-03 | Fuzzy matching | 0.5-0.9 | \~0.5 seconds |
 | E-04 | Static Embedding | 0.5-0.9 | \~1 second |
 
-### Phase 2: Small LLM (All \~400 fields)
+### Phase 2: Small LLM (141 PDP fields)
 
 | Run ID | Model | Provider | Prompt Version |
 | :---- | :---- | :---- | :---- |
@@ -390,7 +403,7 @@ For Tier 1 methods:
 | L-04 | GPT-5-mini | OpenAI | v1.0 |
 | L-05 | Llama 4 Scout | Meta (Groq) | v1.0 |
 
-### Phase 3: Large LLM (All \~400 fields)
+### Phase 3: Large LLM (141 PDP fields)
 
 | Run ID | Model | Provider | Prompt Version |
 | :---- | :---- | :---- | :---- |
@@ -407,9 +420,9 @@ For Tier 1 methods:
 
 ### Total Runs
 
-- Embedding: 4 methods × 5 thresholds × 400 fields \= 8,000 evaluations
-- LLM: 9 models × 400 fields \= 3,600 evaluations
-- Silver generation: 400 fields
+- Embedding: 4 methods × 5 thresholds × 141 fields = 2,820 evaluations
+- LLM: 9 models × 141 fields = 1,269 evaluations
+- Silver generation: 141 fields
 
 ---
 
@@ -417,9 +430,11 @@ For Tier 1 methods:
 
 ### H1: Embedding Sufficiency for Clean Matches
 
-**Statement:** Embedding-based approaches (Tier 1\) will achieve precision \> 0.90 on clean match mappings where field names and descriptions have high semantic similarity.
+**Statement:** Embedding-based approaches (Tier 1\) will achieve precision \> 0.80 on clean match mappings where field names and descriptions have high semantic similarity.
 
 **Test:** Compare Tier 1 precision on clean matches (as identified by silver dataset) against Tier 2/3 precision.
+
+**Statistical Note:** With only 28 CLEAN_MATCH cases in the gold dataset, our statistical power is limited. A model achieving 23/28 correct (82%) has a 95% Wilson confidence interval of approximately [64%, 93%]. We will report confidence intervals alongside point estimates to convey uncertainty appropriately. The threshold was lowered from 0.90 to 0.80 to account for this sample size limitation.
 
 **Implications:**
 
@@ -563,7 +578,7 @@ For Tier 1 methods:
 
 | Finding | Action |
 | :---- | :---- |
-| Precision \> 0.80 on clean matches | Viable for routing strategy; proceed with hybrid pipeline exploration |
+| Precision \> 0.80 on clean matches (lower bound of 95% CI \> 0.60) | Viable for routing strategy; proceed with hybrid pipeline exploration |
 | Precision \< 0.50 everywhere | Skip Tier 1 in production; focus on LLM optimization |
 
 ### After Tier 2-3 (LLM Experiments)
@@ -606,7 +621,7 @@ Effectively free (local compute only). Runtime estimated at \< 10 minutes for al
 | GPT OSS 120b (via Groq) | $0.15 | $0.60 | $0.075 | OpenAI (Open) |
 | Llama 4 Scout (via Groq) | $0.11 | $0.34 | $0.055 | Meta (Open) |
 
-**Estimated Costs (400 fields, \~500 tokens output each):**
+**Estimated Costs (141 fields, ~500 tokens output each):**
 
 | Model | Est. Cost/Mapping | Est. Total |
 | :---- | :---- | :---- |

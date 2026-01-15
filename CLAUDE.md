@@ -14,8 +14,13 @@ ed-schema/
 ├── data/            # Source data
 │   ├── schemas/     # Raw CSV: PDP, LIF, CDTL schema definitions
 │   ├── gold/        # Raw CSV: Human-verified mapping ground truth
-│   └── processed/   # Clean JSON outputs from lib/convert_schemas.py
+│   ├── reference/   # Reference files for evaluation (gold_eval.json, lif_fields.json)
+│   ├── processed/   # Clean JSON outputs from lib/convert_schemas.py
+│   └── silver/      # AI-generated mappings (intermediate quality)
 ├── lib/             # Shared utilities (not experiment-specific)
+│   ├── ai.py        # LLM wrapper with Langfuse tracing
+│   └── convert_schemas.py  # Schema conversion utilities
+├── synthetic/       # Synthetic data generation scripts and outputs
 ├── scraps/          # Working documents - discussions, meeting notes, drafts
 ├── docs/            # Finalized documentation - locked/approved content
 ├── experiments/     # Experiment code, outputs, and documentation
@@ -25,6 +30,84 @@ ed-schema/
 │       └── DESIGN.md # Experiment design spec
 └── CLAUDE.md        # This file
 ```
+
+## Development Setup
+
+This project uses **uv** for Python package management.
+
+```bash
+# Install dependencies
+uv sync
+
+# Add a new dependency
+uv add <package>
+
+# Add a dev dependency
+uv add --dev <package>
+
+# Run a script
+uv run python script.py
+
+# Run tests
+uv run pytest
+```
+
+### Environment Variables
+
+Copy `.env.example` to `.env` and fill in your API keys:
+
+```bash
+cp .env.example .env
+```
+
+Required for LLM experiments:
+- `ANTHROPIC_API_KEY` - Claude models
+- `GOOGLE_API_KEY` - Gemini models
+- `GROQ_API_KEY` - Groq inference (OSS models)
+
+Optional for observability:
+- `LANGFUSE_SECRET_KEY`, `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_HOST` - LLM tracing
+
+### Using lib/ai.py
+
+Unified LLM interface with automatic provider detection, prompt caching, and Langfuse tracing:
+
+```python
+from lib.ai import generate_text, TraceMetadata, flush_traces
+
+# Basic usage (provider auto-detected from model name)
+result = generate_text("What is 2+2?", model="claude-haiku")
+print(result.text, result.cost_usd)
+
+# With prompt caching (Anthropic only, system must be >1024 tokens)
+result = generate_text(
+    prompt="Map this field to LIF schema",
+    model="claude-opus",
+    system=large_system_prompt,  # >1024 tokens
+    cache_system=True,  # Enable caching
+)
+print(f"Cached tokens: {result.usage.cached_tokens}")
+
+# With tracing for experiments
+result = generate_text(
+    prompt="Map field X to LIF",
+    model="claude-sonnet",
+    cache_system=True,
+    trace=TraceMetadata(
+        name="schema-mapping",
+        session_id="run-001",
+        tags=["exp1", "silver"],
+        metadata={"source": "pdp", "run": 1}
+    )
+)
+
+# Always flush at end of scripts
+flush_traces()
+```
+
+**Model shortcuts:** `claude-opus`, `claude-sonnet`, `claude-haiku`, `gemini-pro`, `gemini-flash`, `gpt-oss`, `llama-scout`
+
+**Prompt caching:** Use `cache_system=True` to cache the system prompt. First call creates cache, subsequent calls read from cache (10x cheaper). Requires Anthropic models and system prompt >1024 tokens. See [Anthropic caching docs](https://platform.claude.com/docs/en/build-with-claude/prompt-caching).
 
 ### /scraps
 Working area for in-progress documentation:

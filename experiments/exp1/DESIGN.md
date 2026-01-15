@@ -11,19 +11,29 @@ Compare embedding/NLP methods against LLMs for mapping PDP fields to LIF schema.
 - `reduced_lif_schema_20260108.csv` - Target schema (521 fields)
 - `pdp_to_lif_mapping_20260109_w_manual_check.csv` - Ground truth
 
-**Clean JSON** (in `/data/processed/`, run `python lib/convert_schemas.py`):
+**Reference JSON** (in `/data/reference/`, run `python data/scripts/build_reference.py`):
 ```
-/data/processed/
-├── pdp_schema.json      # 141 source fields
-├── lif_schema.json      # 521 target fields
-└── gold_mappings.json   # 31 verified mappings (29 unique PDP fields)
+/data/reference/
+├── pdp_gold_eval.json   # 29 positive + 479 invalid targets
+├── cdtl_gold_eval.json  # 64 positive + 323 invalid targets
+└── lif_fields.json      # 521 LIF fields with has_source flag
 ```
 
-**Gold mapping stats:**
-- Verified matches: 31
-- CLEAN_MATCH: 28
-- SPLIT: 1 (credential_engine_identifier → 3 LIF fields)
-- PDP fields with no verified mapping: 112 (may be NO_MATCH or not yet annotated)
+**Evaluation data:**
+| Schema | Positive Mappings | Invalid Targets | Total Eval Points |
+|--------|-------------------|-----------------|-------------------|
+| PDP    | 29 (28 CLEAN, 1 SPLIT) | 479 | 508 |
+| CDTL   | 64 (62 CLEAN, 2 SPLIT) | 323 | 387 |
+
+- **Positive mappings:** Verified source→target pairs (TP if matched)
+- **Invalid targets:** LIF fields with NO source (FP if predicted)
+
+**LIF combined status (`lif_fields.json`):**
+- `has_source=true`: 92 fields
+- `has_source=false`: 422 fields
+- `has_source=null`: 7 fields
+
+**Path format:** `Schema.Path.Field` (e.g., `Person.Name.firstName`).
 
 ## Mapping Types
 
@@ -204,10 +214,40 @@ code/
 
 | Hypothesis | Test |
 |------------|------|
-| H1: Embeddings sufficient for clean matches | Tier 1 precision > 0.90 on clean matches |
+| H1: Embeddings sufficient for clean matches | Tier 1 precision > 0.80 on clean matches (lower bound 95% CI > 0.60) |
 | H2: Diminishing returns at scale | Δ(F0.5) T1→T2 > Δ(F0.5) T2→T3 |
-| H3: Transform detection needs reasoning | Tier 3 >> Tier 1/2 on transform accuracy |
-| H4: Type classification scales with model | Type accuracy increases T1 → T2 → T3 |
+| H3: Transform detection needs reasoning | Tier 3 >> Tier 1/2 on transform accuracy (see `/synthetic/h3_transforms/`) |
+| H4: Type classification scales with model | Type accuracy increases T1 → T2 → T3 (479 invalid targets for FP detection) |
+
+### Statistical Considerations
+
+**Sample Size Limitation:** The gold dataset contains only 29 verified mappings (28 CLEAN_MATCH, 1 SPLIT). This limits statistical power:
+- A model at 90% (26/29) vs 79% (23/29) is not statistically distinguishable at α=0.05
+- All metrics will be reported with 95% Wilson confidence intervals
+- H1 threshold lowered from 0.90 to 0.80 to account for sample size
+
+**Reporting Requirements:**
+- Point estimates with 95% CI: e.g., "Precision: 0.82 [0.64, 0.93]"
+- Bootstrap resampling (n=1000) for composite metrics (F0.5, ACR)
+- Explicit acknowledgment when differences are not statistically significant
+
+## H3 Synthetic Transform Labels
+
+The gold dataset lacks transform ground truth. To enable H3 testing, we generate synthetic labels using Opus:
+
+```bash
+# Generate transform labels (cost: ~$0.15 for 31 mappings)
+python synthetic/h3_transforms/generate.py
+```
+
+**Output:** `synthetic/h3_transforms/transform_labels.json`
+
+**Validation Protocol:**
+1. Generate labels with Opus (oracle model)
+2. Human-verify 30% (~10 labels), prioritizing low-confidence cases
+3. Report metrics against both full synthetic and verified subset
+
+**Caveat:** Testing models against Opus-generated labels may favor Opus-like behavior. The 30% human verification provides a true gold subset for comparison.
 
 ## LLM Pricing (per million tokens, as of January 2026)
 
