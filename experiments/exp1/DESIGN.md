@@ -20,6 +20,7 @@ Compare embedding/NLP methods against LLMs for mapping PDP fields to LIF schema.
 ```
 
 **Evaluation data:**
+
 | Schema | Positive Mappings | Invalid Targets | Total Eval Points |
 |--------|-------------------|-----------------|-------------------|
 | PDP    | 29 (28 CLEAN, 1 SPLIT) | 492 | 521 |
