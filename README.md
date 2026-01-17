@@ -1,67 +1,52 @@
-# Ed-Schema
+# LIF Schema AI-Powered Schema Mapping
 
-AI-enabled schema mapping for the Learner Information Framework (LIF).
+Exploring AI-assisted schema mapping between education data standards (PDP, CDTL) and the Learner Information Framework (LIF). Comparing traditional NLP/embedding approaches against LLMs to determine minimum viable model complexity for reliable schema mapping.
 
-## Setup
-
-```bash
-# Install dependencies
-uv sync
-
-# Copy and configure API keys
-cp .env.example .env
-```
-
-## Usage
-
-```python
-from lib import generate_text, get_pricing
-
-# Generate text with any supported model
-result = generate_text("Your prompt", model="claude-haiku")
-print(result.text)
-print(result.usage.input_tokens, result.usage.output_tokens)
-print(f"Cost: ${result.cost_usd:.6f}")
-
-# View pricing
-get_pricing()
-```
-
-### Supported Models
-
-| Shortcut | Provider | Model |
-|----------|----------|-------|
-| `claude-opus` | Anthropic | claude-opus-4-5-20251101 |
-| `claude-sonnet` | Anthropic | claude-sonnet-4-5-20250929 |
-| `claude-haiku` | Anthropic | claude-haiku-4-5-20251001 |
-| `gemini-pro` | Google | gemini-3-pro-preview |
-| `gemini-flash` | Google | gemini-3-flash-preview |
-| `gpt-oss` | Groq | openai/gpt-oss-120b |
-| `llama-70b` | Groq | llama-3.3-70b-versatile |
-| `gpt-4o` | OpenAI | gpt-4o |
-| `gpt-4o-mini` | OpenAI | gpt-4o-mini |
-
-## Tests
-
-```bash
-# Run unit tests
-uv run --extra dev pytest -v -m "not integration"
-
-# Run integration tests (requires API keys)
-uv run --extra dev pytest -v -m "integration"
-
-# Run all tests
-uv run --extra dev pytest -v
-```
+**Owner:** Olivier Mills (Baobab Tech)
+**Client:** DataKind
 
 ## Project Structure
 
 ```
 ed-schema/
-├── lib/             # Shared utilities
-├── tests/           # Test suite
-├── data/            # Schemas and gold mappings
-├── experiments/     # Experiment code and outputs
-├── scraps/          # Working documents
-└── docs/            # Finalized documentation
+├── experiments/          # Main work area
+│   └── exp1/             # Schema Mapping Baseline
+│       ├── DESIGN.md     # Experiment design & methodology
+│       ├── code/         # Implementation scripts
+│       └── outputs/      # Results and artifacts
+├── data/
+│   ├── schemas/          # Raw PDP, LIF, CDTL schema CSVs
+│   ├── gold/             # Human-verified mapping ground truth
+│   ├── reference/        # Evaluation JSONs (gold_eval, lif_fields)
+│   └── silver/           # AI-generated intermediate mappings
+├── docs/                 # Finalized reports
+│   └── Sprint1.md        # Sprint 1 overview & findings
+├── lib/                  # Shared utilities
+│   └── ai.py             # LLM wrapper with tracing
+└── scraps/               # Working notes & drafts
+```
+
+## Key Documents
+
+- **[Experiment 1 Design](experiments/exp1/DESIGN.md)** - Schema mapping baseline methodology
+- **[Sprint 1 Report](docs/Sprint1.md)** - Current sprint overview and findings
+
+## Setup
+
+```bash
+uv sync                    # Install dependencies
+cp .env.example .env       # Configure API keys
+```
+
+## Running Experiments
+
+```bash
+# Run Tier 1 (embedding) experiments
+uv run python -m experiments.exp1.code.run_experiment --tier 1 --all-schemas
+
+# Compare results across tiers
+uv run python -m experiments.exp1.code.run_experiment --compare
+
+# List recent runs
+uv run python -m experiments.exp1.code.run_experiment --list
 ```
