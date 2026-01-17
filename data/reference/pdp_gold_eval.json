@@ -78,16 +78,6 @@
         "mapping_type": "CLEAN_MATCH"
       },
       {
-        "source": "credential_engine_identifier",
-        "source_description": "Course credential registry number or Credential Transparency Identifier (CTID).",
-        "targets": [
-          "Credential.identifier",
-          "Credential.Requirements.identifier",
-          "Course.identifier"
-        ],
-        "mapping_type": "SPLIT"
-      },
-      {
         "source": "course_description",
         "source_description": "Course description as it appears in your institution\u2019s catalog.",
         "targets": [
@@ -238,15 +228,27 @@
           "Credential.issuedByRefOrganization.identifier"
         ],
         "mapping_type": "CLEAN_MATCH"
+      },
+      {
+        "source": "credential_engine_identifier",
+        "source_description": "Course credential registry number or Credential Transparency Identifier (CTID).",
+        "targets": [
+          "Course.ctid"
+        ],
+        "mapping_type": "CLEAN_MATCH"
       }
     ]
   },
   "invalid_targets": {
     "description": "LIF fields with NO source from this schema (FP if predicted)",
-    "count": 479,
+    "count": 492,
     "targets": [
       "Person.Contact.Address.formattedAddress",
+      "Credential.identifier",
+      "Credential.Requirements.identifier",
+      "Course.identifier",
       "Person.Contact.Address.countryCode",
+      "Person.Contact.Email",
       "Assessment.shortName",
       "Assessment.name",
       "Assessment.provider",
@@ -348,6 +350,11 @@
       "Person.SexAndGender.informationSourceOrganization",
       "Person.SexAndGender.informationSourceSystem",
       "Person.SexAndGender.identifier",
+      "Person.Culture.americanIndianOrAlaskan",
+      "Person.Culture.asian",
+      "Person.Culture.blackOrAfricanAmerican",
+      "Person.Culture.nativeHawaiianOrOtherPacificIslander",
+      "Person.Culture.white",
       "Person.Culture.deletedDate",
       "Person.Culture.deletedStatus",
       "Person.Culture.informationSourceId",
@@ -383,6 +390,7 @@
       "Person.Contact.Email.informationSourceOrganization",
       "Person.Contact.Email.informationSourceSystem",
       "Person.Contact.Email.identifier",
+      "Person.Contact.Telephone",
       "Person.Contact.Telephone.telephoneNumberType",
       "Person.Contact.Telephone.primaryNumber",
       "Person.Contact.Telephone.orderOfPriority",
@@ -656,9 +664,10 @@
       "Course.courseCreditBasisType",
       "Course.courseFundingProgram",
       "Course.courseHonorsType",
+      "Course.courseInstructionMethod",
+      "Course.courseInstructionSiteType",
       "Course.courseInteractionMode",
       "Course.assessmentMethodDescription",
-      "Course.ctid",
       "Course.lifeCycleStatusType",
       "Course.subjectWebpage",
       "Course.deletedDate",
@@ -666,6 +675,7 @@
       "Course.informationSourceId",
       "Course.informationSourceOrganization",
       "Course.informationSourceSystem",
+      "Course.Identifier.identifier",
       "Course.Identifier.identifierType",
       "Course.Identifier.identifierVerification",
       "Course.Identifier.deletedDate",
@@ -681,6 +691,7 @@
       "Course.approvedByRefOrganization.name",
       "Course.approvedByRefOrganization.informationSourceId",
       "Course.approvedByRefOrganization.informationSourceOrganization",
+      "Course.approvedByRefOrganization.identifier",
       "Course.accreditedByRefOrganization.name",
       "Course.accreditedByRefOrganization.informationSourceId",
       "Course.accreditedByRefOrganization.informationSourceOrganization",

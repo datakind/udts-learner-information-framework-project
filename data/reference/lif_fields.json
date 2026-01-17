@@ -2,9 +2,9 @@
   "description": "LIF target fields with combined source mapping status",
   "count": 521,
   "stats": {
-    "has_source": 92,
-    "no_source": 422,
-    "not_reviewed": 7
+    "has_source": 91,
+    "no_source": 430,
+    "not_reviewed": 0
   },
   "fields": [
     {
@@ -761,35 +761,35 @@
       "schema": "Person",
       "field": "americanIndianOrAlaskan",
       "description": "A person having origins in any of the original peoples of North and South America (including Central America), and who maintains cultural identification through tribal affiliation or community attachment.",
-      "has_source": null
+      "has_source": false
     },
     {
       "key": "Person.Culture.asian",
       "schema": "Person",
       "field": "asian",
       "description": "A person having origins in any of the original peoples of the Far East, Southeast Asia, or the Indian Subcontinent. This area includes, for example, Cambodia, China, India, Japan, Korea, Malaysia, Pakistan, the Philippine Islands, Thailand, and Vietnam.",
-      "has_source": null
+      "has_source": false
     },
     {
       "key": "Person.Culture.blackOrAfricanAmerican",
       "schema": "Person",
       "field": "blackOrAfricanAmerican",
       "description": "A person having origins in any of the black racial groups of Africa.",
-      "has_source": null
+      "has_source": false
     },
     {
       "key": "Person.Culture.nativeHawaiianOrOtherPacificIslander",
       "schema": "Person",
       "field": "nativeHawaiianOrOtherPacificIslander",
       "description": "A person having origins in any of the original peoples of Hawaii, Guam, Samoa, or other Pacific Islands.",
-      "has_source": null
+      "has_source": false
     },
     {
       "key": "Person.Culture.white",
       "schema": "Person",
       "field": "white",
       "description": "A person having origins in any of the original peoples of Europe, Middle East, or North Africa.",
-      "has_source": null
+      "has_source": false
     },
     {
       "key": "Person.Culture.ethnicity",
@@ -1041,7 +1041,7 @@
       "schema": "Person",
       "field": "Email",
       "description": "",
-      "has_source": null
+      "has_source": false
     },
     {
       "key": "Person.Contact.Email.emailAddress",
@@ -1125,7 +1125,7 @@
       "schema": "Person",
       "field": "Telephone",
       "description": "",
-      "has_source": null
+      "has_source": false
     },
     {
       "key": "Person.Contact.Telephone.telephoneNumber",
@@ -1671,7 +1671,7 @@
       "schema": "CompetencyFramework",
       "field": "environmentalHazard",
       "description": "",
-      "has_source": false
+      "has_source": true
     },
     {
       "key": "CompetencyFramework.Competency.deletedDate",
@@ -2434,7 +2434,7 @@
       "schema": "Credential",
       "field": "identifier",
       "description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
-      "has_source": true
+      "has_source": false
     },
     {
       "key": "Credential.uri",
@@ -2644,7 +2644,7 @@
       "schema": "Credential",
       "field": "identifier",
       "description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
-      "has_source": true
+      "has_source": false
     },
     {
       "key": "Credential.Requirements.Criteria",
@@ -2805,7 +2805,7 @@
       "schema": "Credential",
       "field": "accreditationExpirationDate",
       "description": "The year, month and day when an accreditation expires.",
-      "has_source": true
+      "has_source": false
     },
     {
       "key": "Credential.Accreditation.ctid",
@@ -2833,7 +2833,7 @@
       "schema": "Credential",
       "field": "accreditedBy",
       "description": "Quality assurance organization that provides official authorization to, or approval of, a credential, organization, assessment, or learning opportunity. This can be any international value. Use \"missing at will\" and \"not applicable\" for missng data to avoid skewed outcomes.",
-      "has_source": false
+      "has_source": true
     },
     {
       "key": "Credential.Accreditation.accredits",
@@ -2966,7 +2966,7 @@
       "schema": "Course",
       "field": "identifier",
       "description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
-      "has_source": true
+      "has_source": false
     },
     {
       "key": "Course.courseGPAApplicability",
@@ -3183,7 +3183,7 @@
       "schema": "Course",
       "field": "ctid",
       "description": "Globally unique Credential Transparency Identifier (CTID) by which the creator, owner or provider of a resource recognizes it in transactions with the external environment (e.g., in verifiable claims involving the resource).",
-      "has_source": false
+      "has_source": true
     },
     {
       "key": "Course.lifeCycleStatusType",

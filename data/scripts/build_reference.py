@@ -22,25 +22,16 @@ OUTPUT_DIR = DATA_DIR / "reference"
 
 SCHEMAS = {
     "pdp": {
-        "gold_file": "pdp_to_lif_mapping_20260109_w_manual_check.csv",
+        "gold_file": "pdp_to_lif_mapping_20260115_w_manual_check_w_manual_check_mapping_type.csv",
         "field_col": "ColumnPDP",
         "desc_col": "DescriptionPDP",
     },
     "cdtl": {
-        "gold_file": "cdtl_to_lif_mapping_20260109_w_manual_check.csv",
+        "gold_file": "cdtl_to_lif_mapping_20260115_w_manual_check_mapping_type.csv",
         "field_col": "UniqueNameCDTL",
         "desc_col": "DescriptionCDTL",
     }
 }
-
-NO_MATCH_PATTERNS = ["no match found", "no match", "reviewed, no match", "no apparent"]
-
-
-def is_no_match_note(notes: str) -> bool:
-    if not notes:
-        return False
-    notes_lower = notes.lower()
-    return any(p in notes_lower for p in NO_MATCH_PATTERNS)
 
 
 def load_lif_schema():
@@ -87,18 +78,17 @@ def process_gold_file(config, lif_fields):
 
             lif_key = f"{schema}.{full_path or field}"
             source_field = row.get(field_col, "").strip()
-            deemed_match = row.get("DeemedMatch", "").strip()
-            notes = row.get("Notes", "").strip()
+            mapping_type = row.get("MappingType", "").strip()
 
-            # Track LIF field status for this schema
-            if deemed_match == "Yes" and source_field:
+            # Track LIF field status for this schema using MappingType column
+            if mapping_type == "CLEAN_MATCH" and source_field:
                 lif_has_source[lif_key] = True
-            elif is_no_match_note(notes):
+            elif mapping_type == "NO_MATCH":
                 lif_has_source[lif_key] = False
                 invalid_targets.append(lif_key)
 
             # Build source mappings (only verified matches)
-            if source_field and deemed_match == "Yes":
+            if source_field and mapping_type == "CLEAN_MATCH":
                 if source_field not in source_mappings:
                     source_mappings[source_field] = {
                         "source": source_field,

@@ -25,8 +25,10 @@ def convert_pdp_schema():
     with open(input_file, "r", encoding="utf-8") as f:
         reader = csv.DictReader(f)
         for row in reader:
+            field_name = row["ColumnPDP"]
             fields.append({
-                "field": row["ColumnPDP"],
+                "field": field_name,
+                "full_path": field_name,  # PDP is flat, so field = full_path
                 "description": row["DescriptionPDP"],
                 "field_normalized": row["ColumnWSpacesPDP"]
             })
@@ -100,14 +102,14 @@ def convert_gold_mappings():
     """Convert gold mapping CSV to clean JSON format.
 
     Restructures from LIF-centric to mapping-centric format.
-    Only includes verified matches (DeemedMatch=Yes).
+    Only includes verified matches (MappingType=CLEAN_MATCH).
     """
-    input_file = GOLD_DIR / "pdp_to_lif_mapping_20260109_w_manual_check.csv"
+    input_file = GOLD_DIR / "pdp_to_lif_mapping_20260115_w_manual_check_w_manual_check_mapping_type.csv"
     output_file = OUTPUT_DIR / "gold_mappings.json"
 
     verified_mappings = []
     all_lif_fields = []
-    skipped = {"no_match": 0, "empty_pdp": 0, "not_verified": 0}
+    skipped = {"no_match": 0, "empty_pdp": 0}
 
     with open(input_file, "r", encoding="utf-8") as f:
         reader = csv.DictReader(f)
@@ -121,15 +123,13 @@ def convert_gold_mappings():
             }
             all_lif_fields.append(lif_info)
 
-            # Only process verified matches
-            deemed_match = row.get("DeemedMatch", "").strip()
-            if deemed_match != "Yes":
-                if "no match" in row.get("Notes", "").lower():
+            # Use MappingType column to determine match status
+            mapping_type = row.get("MappingType", "").strip()
+            if mapping_type != "CLEAN_MATCH":
+                if mapping_type == "NO_MATCH":
                     skipped["no_match"] += 1
-                elif not row.get("ColumnPDP", "").strip():
-                    skipped["empty_pdp"] += 1
                 else:
-                    skipped["not_verified"] += 1
+                    skipped["empty_pdp"] += 1
                 continue
 
             pdp_field = row.get("ColumnPDP", "").strip()
@@ -187,7 +187,7 @@ def convert_gold_mappings():
         })
 
     output = {
-        "source": "pdp_to_lif_mapping_20260109_w_manual_check.csv",
+        "source": "pdp_to_lif_mapping_20260115_w_manual_check_w_manual_check_mapping_type.csv",
         "total_lif_fields": len(all_lif_fields),
         "verified_mappings": len(verified_mappings),
         "unique_pdp_fields_mapped": len(pdp_to_lif),

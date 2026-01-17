@@ -1,0 +1,403 @@
+"""
+Experiment tracking with SQLite + JSON.
+
+SQLite stores queryable metadata, metrics, and costs.
+JSON files store detailed predictions for each run.
+"""
+
+import json
+import sqlite3
+import subprocess
+from dataclasses import asdict
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+from .config import OUTPUT_DIR, PROMPT_VERSION
+
+
+def get_git_commit() -> str | None:
+    """Get current git commit hash."""
+    try:
+        result = subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            capture_output=True,
+            text=True,
+            cwd=OUTPUT_DIR.parent.parent.parent
+        )
+        return result.stdout.strip()[:8] if result.returncode == 0 else None
+    except Exception:
+        return None
+
+
+class ExperimentTracker:
+    """SQLite-based experiment tracker with JSON detail files."""
+
+    def __init__(self, db_path: Path | None = None):
+        """Initialize tracker.
+
+        Args:
+            db_path: Path to SQLite database. Defaults to OUTPUT_DIR/experiment.db
+        """
+        self.db_path = db_path or (OUTPUT_DIR / "experiment.db")
+        self.runs_dir = OUTPUT_DIR / "runs"
+        self.db_path.parent.mkdir(parents=True, exist_ok=True)
+        self.runs_dir.mkdir(parents=True, exist_ok=True)
+        self._init_db()
+
+    def _init_db(self):
+        """Initialize database schema."""
+        with sqlite3.connect(self.db_path) as conn:
+            conn.executescript("""
+                CREATE TABLE IF NOT EXISTS runs (
+                    run_id TEXT PRIMARY KEY,
+                    model_id TEXT NOT NULL,
+                    model_name TEXT NOT NULL,
+                    tier INTEGER,
+                    source_schema TEXT NOT NULL,
+                    timestamp TEXT NOT NULL,
+                    git_commit TEXT,
+                    prompt_version TEXT,
+                    field_count INTEGER,
+                    status TEXT DEFAULT 'running',
+                    json_file TEXT
+                );
+
+                CREATE TABLE IF NOT EXISTS metrics (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    run_id TEXT NOT NULL,
+                    threshold REAL,
+                    precision REAL,
+                    precision_lower REAL,
+                    precision_upper REAL,
+                    recall REAL,
+                    recall_lower REAL,
+                    recall_upper REAL,
+                    f05 REAL,
+                    f1 REAL,
+                    accuracy REAL,
+                    balanced_accuracy REAL,
+                    mcc REAL,
+                    specificity REAL,
+                    hallucination_rate REAL,
+                    tp INTEGER,
+                    fp INTEGER,
+                    fn INTEGER,
+                    tn INTEGER,
+                    hallucinations INTEGER,
+                    FOREIGN KEY (run_id) REFERENCES runs(run_id)
+                );
+
+                CREATE TABLE IF NOT EXISTS costs (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    run_id TEXT NOT NULL,
+                    total_usd REAL,
+                    cost_per_correct REAL,
+                    total_input_tokens INTEGER,
+                    total_output_tokens INTEGER,
+                    total_cached_tokens INTEGER,
+                    FOREIGN KEY (run_id) REFERENCES runs(run_id)
+                );
+
+                CREATE TABLE IF NOT EXISTS predictions (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    run_id TEXT NOT NULL,
+                    source_field TEXT NOT NULL,
+                    predicted_target TEXT,
+                    mapping_type TEXT,
+                    confidence REAL,
+                    similarity_score REAL,
+                    input_tokens INTEGER,
+                    output_tokens INTEGER,
+                    cached_tokens INTEGER,
+                    cost_usd REAL,
+                    is_correct INTEGER,
+                    is_hallucination INTEGER,
+                    FOREIGN KEY (run_id) REFERENCES runs(run_id)
+                );
+
+                CREATE INDEX IF NOT EXISTS idx_runs_model ON runs(model_id);
+                CREATE INDEX IF NOT EXISTS idx_runs_tier ON runs(tier);
+                CREATE INDEX IF NOT EXISTS idx_metrics_run ON metrics(run_id);
+                CREATE INDEX IF NOT EXISTS idx_predictions_run ON predictions(run_id);
+            """)
+
+    def start_run(
+        self,
+        run_id: str,
+        model_id: str,
+        model_name: str,
+        source_schema: str,
+        tier: int | None = None,
+        field_count: int = 0
+    ) -> str:
+        """Start a new experiment run.
+
+        Returns:
+            run_id
+        """
+        timestamp = datetime.now().isoformat()
+        git_commit = get_git_commit()
+        json_file = f"{run_id}.json"
+
+        with sqlite3.connect(self.db_path) as conn:
+            conn.execute("""
+                INSERT INTO runs (run_id, model_id, model_name, tier, source_schema,
+                                  timestamp, git_commit, prompt_version, field_count, json_file)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """, (run_id, model_id, model_name, tier, source_schema,
+                  timestamp, git_commit, PROMPT_VERSION, field_count, json_file))
+
+        return run_id
+
+    def log_prediction(
+        self,
+        run_id: str,
+        source_field: str,
+        predicted_target: str | None,
+        mapping_type: str | None = None,
+        confidence: float | None = None,
+        similarity_score: float | None = None,
+        input_tokens: int = 0,
+        output_tokens: int = 0,
+        cached_tokens: int = 0,
+        cost_usd: float = 0.0,
+        is_correct: bool | None = None,
+        is_hallucination: bool = False
+    ):
+        """Log a single prediction."""
+        with sqlite3.connect(self.db_path) as conn:
+            conn.execute("""
+                INSERT INTO predictions (run_id, source_field, predicted_target, mapping_type,
+                                         confidence, similarity_score, input_tokens, output_tokens,
+                                         cached_tokens, cost_usd, is_correct, is_hallucination)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """, (run_id, source_field, predicted_target, mapping_type,
+                  confidence, similarity_score, input_tokens, output_tokens,
+                  cached_tokens, cost_usd,
+                  1 if is_correct else (0 if is_correct is False else None),
+                  1 if is_hallucination else 0))
+
+    def log_metrics(
+        self,
+        run_id: str,
+        metrics: dict,
+        threshold: float | None = None
+    ):
+        """Log evaluation metrics for a run."""
+        with sqlite3.connect(self.db_path) as conn:
+            conn.execute("""
+                INSERT INTO metrics (run_id, threshold, precision, precision_lower, precision_upper,
+                                     recall, recall_lower, recall_upper, f05, f1,
+                                     accuracy, balanced_accuracy, mcc, specificity,
+                                     hallucination_rate, tp, fp, fn, tn, hallucinations)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """, (
+                run_id, threshold,
+                metrics.get("precision"), metrics.get("precision_ci", [None, None])[0],
+                metrics.get("precision_ci", [None, None])[1],
+                metrics.get("recall"), metrics.get("recall_ci", [None, None])[0],
+                metrics.get("recall_ci", [None, None])[1],
+                metrics.get("f05"), metrics.get("f1"),
+                metrics.get("accuracy"), metrics.get("balanced_accuracy"),
+                metrics.get("mcc"), metrics.get("specificity"),
+                metrics.get("hallucination_rate"),
+                metrics.get("confusion", {}).get("tp"),
+                metrics.get("confusion", {}).get("fp"),
+                metrics.get("confusion", {}).get("fn"),
+                metrics.get("confusion", {}).get("tn"),
+                metrics.get("confusion", {}).get("hallucinations")
+            ))
+
+    def log_costs(
+        self,
+        run_id: str,
+        total_usd: float,
+        cost_per_correct: float | None,
+        input_tokens: int,
+        output_tokens: int,
+        cached_tokens: int
+    ):
+        """Log cost information for a run."""
+        with sqlite3.connect(self.db_path) as conn:
+            conn.execute("""
+                INSERT INTO costs (run_id, total_usd, cost_per_correct,
+                                   total_input_tokens, total_output_tokens, total_cached_tokens)
+                VALUES (?, ?, ?, ?, ?, ?)
+            """, (run_id, total_usd, cost_per_correct, input_tokens, output_tokens, cached_tokens))
+
+    def complete_run(self, run_id: str, status: str = "completed"):
+        """Mark run as completed."""
+        with sqlite3.connect(self.db_path) as conn:
+            conn.execute("UPDATE runs SET status = ? WHERE run_id = ?", (status, run_id))
+
+    def save_run_json(self, run_id: str, data: dict):
+        """Save detailed run data to JSON file."""
+        json_path = self.runs_dir / f"{run_id}.json"
+        with open(json_path, "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=2, default=str)
+        return json_path
+
+    def get_run(self, run_id: str) -> dict | None:
+        """Get run metadata."""
+        with sqlite3.connect(self.db_path) as conn:
+            conn.row_factory = sqlite3.Row
+            row = conn.execute("SELECT * FROM runs WHERE run_id = ?", (run_id,)).fetchone()
+            return dict(row) if row else None
+
+    def get_run_predictions(self, run_id: str) -> list[dict]:
+        """Get all predictions for a run."""
+        with sqlite3.connect(self.db_path) as conn:
+            conn.row_factory = sqlite3.Row
+            rows = conn.execute(
+                "SELECT * FROM predictions WHERE run_id = ? ORDER BY id", (run_id,)
+            ).fetchall()
+            return [dict(row) for row in rows]
+
+    def compare_runs(
+        self,
+        model_ids: list[str] | None = None,
+        tier: int | None = None,
+        source_schema: str | None = None
+    ) -> list[dict]:
+        """Compare runs with optional filters.
+
+        Returns list of runs with their best metrics.
+        """
+        query = """
+            SELECT r.run_id, r.model_id, r.model_name, r.tier, r.source_schema,
+                   r.timestamp, r.status,
+                   m.threshold, m.precision, m.recall, m.f05, m.f1,
+                   m.accuracy, m.balanced_accuracy, m.mcc, m.specificity,
+                   m.hallucination_rate, m.tp, m.fp, m.fn, m.tn,
+                   c.total_usd, c.cost_per_correct, c.total_input_tokens,
+                   c.total_output_tokens, c.total_cached_tokens
+            FROM runs r
+            LEFT JOIN metrics m ON r.run_id = m.run_id
+            LEFT JOIN costs c ON r.run_id = c.run_id
+            WHERE r.status = 'completed'
+        """
+        params = []
+
+        if model_ids:
+            query += f" AND r.model_id IN ({','.join('?' * len(model_ids))})"
+            params.extend(model_ids)
+        if tier is not None:
+            query += " AND r.tier = ?"
+            params.append(tier)
+        if source_schema:
+            query += " AND r.source_schema = ?"
+            params.append(source_schema)
+
+        query += " ORDER BY m.f05 DESC"
+
+        with sqlite3.connect(self.db_path) as conn:
+            conn.row_factory = sqlite3.Row
+            rows = conn.execute(query, params).fetchall()
+            return [dict(row) for row in rows]
+
+    def get_total_costs(self, since: str | None = None) -> dict:
+        """Get total costs, optionally since a date."""
+        query = """
+            SELECT SUM(total_usd) as total_cost,
+                   SUM(total_input_tokens) as total_input,
+                   SUM(total_output_tokens) as total_output,
+                   SUM(total_cached_tokens) as total_cached,
+                   COUNT(DISTINCT run_id) as run_count
+            FROM costs c
+            JOIN runs r ON c.run_id = r.run_id
+            WHERE r.status = 'completed'
+        """
+        params = []
+        if since:
+            query += " AND r.timestamp >= ?"
+            params.append(since)
+
+        with sqlite3.connect(self.db_path) as conn:
+            conn.row_factory = sqlite3.Row
+            row = conn.execute(query, params).fetchone()
+            return dict(row) if row else {}
+
+    def export_summary_csv(self, output_path: Path | None = None) -> Path:
+        """Export run summary to CSV."""
+        import csv
+
+        output_path = output_path or (OUTPUT_DIR / "runs_summary.csv")
+        runs = self.compare_runs()
+
+        if not runs:
+            return output_path
+
+        with open(output_path, "w", newline="", encoding="utf-8") as f:
+            writer = csv.DictWriter(f, fieldnames=runs[0].keys())
+            writer.writeheader()
+            writer.writerows(runs)
+
+        return output_path
+
+    def delete_run(self, run_id: str) -> bool:
+        """Delete a run and all associated data.
+
+        Args:
+            run_id: Run ID to delete
+
+        Returns:
+            True if run was deleted, False if not found
+        """
+        # Check if run exists
+        run = self.get_run(run_id)
+        if not run:
+            return False
+
+        # Delete from all tables
+        with sqlite3.connect(self.db_path) as conn:
+            conn.execute("DELETE FROM predictions WHERE run_id = ?", (run_id,))
+            conn.execute("DELETE FROM metrics WHERE run_id = ?", (run_id,))
+            conn.execute("DELETE FROM costs WHERE run_id = ?", (run_id,))
+            conn.execute("DELETE FROM runs WHERE run_id = ?", (run_id,))
+
+        # Delete JSON file
+        json_path = self.runs_dir / f"{run_id}.json"
+        if json_path.exists():
+            json_path.unlink()
+
+        return True
+
+    def delete_all_runs(self) -> int:
+        """Delete all runs. Use with caution.
+
+        Returns:
+            Number of runs deleted
+        """
+        with sqlite3.connect(self.db_path) as conn:
+            count = conn.execute("SELECT COUNT(*) FROM runs").fetchone()[0]
+            conn.execute("DELETE FROM predictions")
+            conn.execute("DELETE FROM metrics")
+            conn.execute("DELETE FROM costs")
+            conn.execute("DELETE FROM runs")
+
+        # Delete all JSON files
+        for json_file in self.runs_dir.glob("*.json"):
+            json_file.unlink()
+
+        return count
+
+    def list_runs(self, limit: int = 20) -> list[dict]:
+        """List recent runs.
+
+        Args:
+            limit: Maximum number of runs to return
+
+        Returns:
+            List of run metadata dicts
+        """
+        with sqlite3.connect(self.db_path) as conn:
+            conn.row_factory = sqlite3.Row
+            rows = conn.execute("""
+                SELECT run_id, model_id, model_name, tier, source_schema,
+                       timestamp, status
+                FROM runs
+                ORDER BY timestamp DESC
+                LIMIT ?
+            """, (limit,)).fetchall()
+            return [dict(row) for row in rows]

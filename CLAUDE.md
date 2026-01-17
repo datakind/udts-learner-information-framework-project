@@ -20,6 +20,8 @@ ed-schema/
 ├── lib/             # Shared utilities (not experiment-specific)
 │   ├── ai.py        # LLM wrapper with Langfuse tracing
 │   └── convert_schemas.py  # Schema conversion utilities
+├── scripts/         # Standalone utility scripts
+│   └── md2docx.py   # Markdown to DOCX with table borders
 ├── synthetic/       # Synthetic data generation scripts and outputs
 ├── scraps/          # Working documents - discussions, meeting notes, drafts
 ├── docs/            # Finalized documentation - locked/approved content
@@ -152,6 +154,23 @@ Core questions:
 - **Primary:** Precision, Recall, F0.5 (precision-weighted), Hallucination Rate
 - **Secondary:** Accuracy, F1, Type Classification Accuracy, Transform Flag Accuracy
 - **Cost:** Cost per correct mapping, Accuracy-Cost Ratio
+
+## Useful Commands
+
+```bash
+# Convert markdown to DOCX (handles LaTeX math, light grey table borders)
+uv run python scripts/md2docx.py docs/Sprint1.md
+uv run python scripts/md2docx.py path/to/any.md  # works with any markdown file
+
+# Run Tier 1 experiments on both schemas
+uv run python -m experiments.exp1.code.run_experiment --tier 1 --all-schemas
+
+# Compare experiment results
+uv run python -m experiments.exp1.code.run_experiment --compare
+
+# List recent runs
+uv run python -m experiments.exp1.code.run_experiment --list
+```
 
 ## Conventions
 

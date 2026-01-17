@@ -1,0 +1,87 @@
+"""
+Experiment 1 Visualization Package.
+
+Generates interactive HTML reports with Plotly.js charts and Tailwind CSS.
+
+Usage:
+    uv run python -m experiments.exp1.code.visualize
+    uv run python -m experiments.exp1.code.visualize --tier 1
+    uv run python -m experiments.exp1.code.visualize --output custom_report.html
+"""
+
+import argparse
+import json
+from datetime import datetime
+from pathlib import Path
+
+from ..config import OUTPUT_DIR
+from ..tracker import ExperimentTracker
+from .html import generate_html, load_documentation
+
+
+def load_run_data(run_id: str) -> dict | None:
+    """Load run data from JSON file."""
+    runs_dir = OUTPUT_DIR / "runs"
+    for f in runs_dir.glob(f"{run_id}*.json"):
+        with open(f) as fp:
+            return json.load(fp)
+    return None
+
+
+def get_completed_runs(tracker: ExperimentTracker, tier: int | None = None) -> list[dict]:
+    """Get completed runs with full data."""
+    runs = tracker.compare_runs(tier=tier)
+
+    seen = set()
+    unique_runs = []
+    for run in runs:
+        if run['run_id'] not in seen:
+            seen.add(run['run_id'])
+            unique_runs.append(run)
+
+    enriched = []
+    for run in unique_runs:
+        data = load_run_data(run['run_id'])
+        if data:
+            # Assign tier to embedding methods
+            if data['model_id'].startswith('E-'):
+                run['tier'] = 1
+            enriched.append({**run, 'data': data})
+    return enriched
+
+
+def generate_report(output_path: Path | None = None, tier_filter: int | None = None):
+    """Generate the full HTML report."""
+    tracker = ExperimentTracker()
+    runs = get_completed_runs(tracker, tier=tier_filter)
+
+    if not runs:
+        print("No completed runs found.")
+        return
+
+    timestamp = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+    docs = load_documentation()
+
+    html = generate_html(runs, docs, timestamp)
+
+    if output_path is None:
+        output_path = OUTPUT_DIR / 'report.html'
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(html)
+    print(f"Report generated: {output_path}")
+    print(f"  Runs included: {len(runs)}")
+    print(f"  Documentation sections: {len(docs)}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Generate interactive visualization report")
+    parser.add_argument('--output', '-o', type=Path, help="Output HTML path")
+    parser.add_argument('--tier', type=int, choices=[1, 2, 3], help="Filter to specific tier")
+    args = parser.parse_args()
+
+    generate_report(output_path=args.output, tier_filter=args.tier)
+
+
+if __name__ == '__main__':
+    main()

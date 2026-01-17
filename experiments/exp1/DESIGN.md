@@ -22,8 +22,8 @@ Compare embedding/NLP methods against LLMs for mapping PDP fields to LIF schema.
 **Evaluation data:**
 | Schema | Positive Mappings | Invalid Targets | Total Eval Points |
 |--------|-------------------|-----------------|-------------------|
-| PDP    | 29 (28 CLEAN, 1 SPLIT) | 479 | 508 |
-| CDTL   | 64 (62 CLEAN, 2 SPLIT) | 323 | 387 |
+| PDP    | 29 (28 CLEAN, 1 SPLIT) | 492 | 521 |
+| CDTL   | 66 (64 CLEAN, 2 SPLIT) | 454 | 520 |
 
 - **Positive mappings:** Verified source→target pairs (TP if matched)
 - **Invalid targets:** LIF fields with NO source (FP if predicted)
@@ -50,18 +50,27 @@ Compare embedding/NLP methods against LLMs for mapping PDP fields to LIF schema.
 
 | ID | Method | Library | Notes |
 |----|--------|---------|-------|
-| E-01 | Fuzzy Matching | RapidFuzz | String-based baseline |
-| E-02 | Static Embedding | potion-base-8M | CPU-fast, 256-dim |
+| E-01 | Fuzzy Matching | RapidFuzz | Multi-algorithm ensemble (6 algorithms incl. Jaro-Winkler, best score wins) with component-weighted scoring |
+| E-02 | Static Embedding | potion-retrieval-32M | CPU-fast, 512-dim, retrieval-optimized |
 | E-03 | Sentence Transformer A | all-MiniLM-L6-v2 | 384-dim, fast |
 | E-04 | Sentence Transformer B | bge-large-en-v1.5 | 1024-dim, SOTA |
 
-**Protocol:**
-1. Concatenate field name + description for source and target
-2. Generate embeddings
+**Protocol (Embeddings E-02 to E-04):**
+1. **Field representation:** Simplify LIF paths to reduce noise:
+   - Source: normalize field name (expand abbreviations, split underscores) + description
+   - Target: schema + leaf field name + description (e.g., `Person.Identifier.identifier` → `Person identifier`)
+   - Rationale: Deep paths like `CompetencyFramework.Competency.ProficiencyDefinition.identifier` add token noise without semantic value
+2. Generate embeddings for source and target representations
 3. Compute cosine similarity matrix
 4. For each source, rank targets by similarity
-5. Apply threshold T ∈ {0.5, 0.6, 0.7, 0.8, 0.9}
+5. Apply threshold T ∈ {0.5, 0.6, 0.7, 0.8, 0.9, 0.95}
 6. If top score > T: propose match; else: NO_MATCH
+
+**Protocol (Fuzzy Matching E-01):**
+1. Normalize text: split camelCase, expand abbreviations (e.g., `id` → `identifier`)
+2. Score each source-target pair using 6 RapidFuzz algorithms (ratio, partial_ratio, token_sort_ratio, token_set_ratio, WRatio, Jaro-Winkler), take maximum
+3. Compute weighted combination: 70% field name match + 15% description + 10% schema context + 5% full text
+4. Apply threshold (typically 0.90-0.95 for fuzzy vs 0.7-0.8 for embeddings—fuzzy scores reflect character overlap, not semantic similarity)
 
 ### Tier 2: Small LLMs
 
@@ -135,6 +144,26 @@ IMPORTANT:
 | **Hallucination Rate** | Invalid targets / Total predictions | High |
 | **No-Match Precision** | Correct no-match / All no-match predictions | Medium |
 
+### Class-Imbalance Metrics
+
+These metrics account for the imbalanced dataset (29 positives vs 112 negatives):
+
+| Metric | Formula | What It Measures |
+|--------|---------|------------------|
+| **Accuracy** | (TP + TN) / Total | Overall correctness including "no match" |
+| **Specificity** | TN / (TN + FP) | How well model rejects non-matches |
+| **Balanced Accuracy** | (Recall + Specificity) / 2 | Average of finding matches AND rejecting non-matches |
+| **MCC** | (TP×TN - FP×FN) / √(...) | Correlation coefficient, -1 to +1 (0 = random) |
+
+**Why these matter:** A model that always says "no match" achieves 79.4% accuracy but 0% recall and 0 MCC. High accuracy alone doesn't indicate useful performance. MCC and Balanced Accuracy penalize this degenerate strategy.
+
+**Interpreting MCC:**
+- MCC = +1: Perfect prediction
+- MCC = 0: No better than random
+- MCC = -1: Perfect inverse (always wrong)
+
+For this task, MCC > 0.3 indicates the model is learning meaningful patterns beyond just being conservative.
+
 ### Confusion Matrix Definitions
 
 | Outcome | Definition |
@@ -142,7 +171,7 @@ IMPORTANT:
 | TP | Correct target proposed |
 | FP | Wrong target OR target when gold says NO_MATCH |
 | FN | NO_MATCH when gold has target OR no prediction made |
-| TN | Correct NO_MATCH identification |
+| TN | Correct NO_MATCH identification (source has no valid target, model says NO_MATCH) |
 | Hallucination | Target field doesn't exist in schema (subset of FP) |
 
 ### Cost Metrics
@@ -214,20 +243,22 @@ code/
 
 | Hypothesis | Test |
 |------------|------|
-| H1: Embeddings sufficient for clean matches | Tier 1 precision > 0.80 on clean matches (lower bound 95% CI > 0.60) |
+| H1: Embeddings sufficient for clean matches | Tier 1 MCC > 0.5 (indicates reliable classification beyond chance) |
 | H2: Diminishing returns at scale | Δ(F0.5) T1→T2 > Δ(F0.5) T2→T3 |
 | H3: Transform detection needs reasoning | Tier 3 >> Tier 1/2 on transform accuracy (see `/synthetic/h3_transforms/`) |
 | H4: Type classification scales with model | Type accuracy increases T1 → T2 → T3 (479 invalid targets for FP detection) |
 
 ### Statistical Considerations
 
-**Sample Size Limitation:** The gold dataset contains only 29 verified mappings (28 CLEAN_MATCH, 1 SPLIT). This limits statistical power:
-- A model at 90% (26/29) vs 79% (23/29) is not statistically distinguishable at α=0.05
-- All metrics will be reported with 95% Wilson confidence intervals
-- H1 threshold lowered from 0.90 to 0.80 to account for sample size
+**Sample Size Limitation:** The gold dataset contains only 29 PDP mappings (28 CLEAN_MATCH, 1 SPLIT) and 66 CDTL mappings. This limits statistical power.
+
+**Why MCC for H1:** Precision alone is misleading with imbalanced data—a model can achieve 100% precision by being extremely conservative (few predictions). MCC captures overall classification quality:
+- MCC > 0.3: Model learning patterns beyond chance
+- MCC > 0.5: Practically useful classification performance
+- MCC = 1.0: Perfect classification
 
 **Reporting Requirements:**
-- Point estimates with 95% CI: e.g., "Precision: 0.82 [0.64, 0.93]"
+- Point estimates with 95% CI where applicable
 - Bootstrap resampling (n=1000) for composite metrics (F0.5, ACR)
 - Explicit acknowledgment when differences are not statistically significant
 
@@ -273,7 +304,7 @@ numpy
 # Embeddings
 sentence-transformers
 rapidfuzz
-model2vec  # for potion-base-8M
+model2vec  # for potion-base-32M
 
 # LLM APIs
 anthropic

@@ -6,35 +6,30 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     # Tier 1: Embedding/NLP
-    "rapidfuzz>=3.0",           # Fuzzy string matching
+    "rapidfuzz>=3.0", # Fuzzy string matching
     "sentence-transformers>=3.0", # Sentence embeddings (all-MiniLM, bge-large)
-    "model2vec>=0.3",           # Static embeddings (potion-base-8M)
-
+    "model2vec>=0.3", # Static embeddings (potion-base-32M)
     # LLM API clients
-    "anthropic>=0.76",          # Claude models (latest: 0.76.0)
-    "google-genai>=1.57",       # Gemini models (google-generativeai deprecated Aug 2025)
-    "openai>=2.15",             # OpenAI API (latest: 2.15.0)
-    "groq>=0.33",               # Groq inference for OSS models (latest: 0.33.0)
-
+    "anthropic>=0.76", # Claude models (latest: 0.76.0)
+    "google-genai>=1.57", # Gemini models (google-generativeai deprecated Aug 2025)
+    "openai>=2.15", # OpenAI API (latest: 2.15.0)
+    "groq>=0.33", # Groq inference for OSS models (latest: 0.33.0)
     # Data handling
     "pandas>=2.0",
     "numpy>=1.26",
-
     # ML utilities
-    "scikit-learn>=1.5",        # Metrics, cosine similarity
-
+    "scikit-learn>=1.5", # Metrics, cosine similarity
     # Experiment tracking & observability
     "wandb>=0.18",
-    "langfuse>=2.0",            # LLM observability & tracing
-
+    "langfuse>=2.0", # LLM observability & tracing
     # Visualization
     "matplotlib>=3.8",
     "seaborn>=0.13",
-
     # Validation & utilities
-    "pydantic>=2.0",            # Structured output validation
-    "python-dotenv>=1.0",       # Environment variables
-    "tqdm>=4.66",               # Progress bars
+    "pydantic>=2.0", # Structured output validation
+    "python-dotenv>=1.0", # Environment variables
+    "tqdm>=4.66", # Progress bars
+    "questionary>=2.1.1",
 ]
 
 [project.optional-dependencies]
@@ -52,6 +47,11 @@ markers = [
 ]
 filterwarnings = [
     "ignore::DeprecationWarning",
+]
+
+[dependency-groups]
+dev = [
+    "python-docx>=1.2.0",
 ]
 
 [project.scripts]

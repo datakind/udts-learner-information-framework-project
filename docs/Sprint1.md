@@ -58,12 +58,13 @@ Orthogonal to mapping type, any mapping may require transformation logic. This i
 
 The gold dataset provides two types of ground truth for evaluation:
 
-| Data Type | Count (PDP) | Description |
-| :---- | :---- | :---- |
-| **Positive mappings** | 29 | Verified source→target pairs (TP if matched) |
-| **Invalid targets** | 479 | LIF fields with NO source (FP if predicted) |
+| Data Type | PDP | CDTL | Description |
+| :---- | :---- | :---- | :---- |
+| **Positive mappings** | 29 | 66 | Verified source→target pairs (TP if matched) |
+| **Invalid targets** | 492 | 454 | LIF fields with NO source (FP if predicted) |
+| **Source fields** | 141 | 139 | Total fields to map |
 
-This gives us 508 evaluation data points for PDP (29 + 479). Any prediction to an invalid target is definitively wrong.
+We evaluate on both schemas to ensure methods generalize. Any prediction to an invalid target is definitively wrong.
 
 ### Ground Truth Construction
 
@@ -105,10 +106,15 @@ Since mappings are 1:1, each source field has exactly one correct answer (a spec
 | **True Positive (TP)** | Model proposes correct target for a source field (matches `positive_mappings`) |
 | **False Positive (FP)** | Model proposes wrong target, OR proposes a target in `invalid_targets` |
 | **False Negative (FN)** | Model proposes "no match" when gold has a target, OR model fails to propose anything for a mappable field |
-| **True Negative (TN)** | Model correctly identifies "no match" (limited: we lack verified NO_MATCH source fields) |
+| **True Negative (TN)** | Model correctly identifies "no match" for a source field with no valid target |
 | **Hallucination** | Model proposes a target field that doesn't exist in the LIF schema (subset of FP) |
 
-**Note on TN:** The gold data tells us which LIF targets have no source (479 invalid targets), but not which source fields have no valid target. TN measurement is limited to sources not in `positive_mappings` where model correctly predicts NO_MATCH.
+**Note on class balance:** Both schemas are imbalanced—PDP has 29 positives vs 112 no-match fields; CDTL has 66 positives vs 73 no-match fields. A conservative model that rarely proposes matches can achieve high accuracy by correctly rejecting non-matches while missing most real mappings. Both perspectives matter:
+- **Precision/Recall/F0.5:** How well does the model find correct mappings?
+- **Overall Accuracy:** How often is the model right (including correct "no match" predictions)?
+- **MCC:** Balanced measure that penalizes both over-conservative and over-aggressive strategies
+
+A model with 80% accuracy but 14% recall is correctly handling "no match" cases but missing most real mappings.
 
 #### Primary Metrics
 
@@ -154,12 +160,42 @@ $$\text{No-Match Precision} = \frac{\text{True no-match predictions}}{\text{All 
 
 | Metric | Formula | Use Case |
 | :---- | :---- | :---- |
-| **Accuracy** | $(TP + TN) / (TP + TN + FP + FN)$ | Overall correctness, but can be misleading if classes are imbalanced |
+| **Accuracy** | $(TP + TN) / (TP + TN + FP + FN)$ | Overall correctness including "no match" predictions |
 | **F1 Score** | $2 \times (P \times R) / (P + R)$ | Standard balanced metric for comparability |
+
+#### Class-Imbalance Metrics
+
+Given the severe class imbalance (29 positives vs 112 negatives), we add metrics that account for both finding matches AND correctly rejecting non-matches:
+
+| Metric | Formula | Interpretation |
+| :---- | :---- | :---- |
+| **Specificity** | $TN / (TN + FP)$ | How well model rejects fields with no valid mapping |
+| **Balanced Accuracy** | $(Recall + Specificity) / 2$ | Average of finding matches and rejecting non-matches |
+| **MCC** | $(TP \times TN - FP \times FN) / \sqrt{...}$ | Matthews Correlation Coefficient, -1 to +1 |
+
+**Matthews Correlation Coefficient (MCC):**
+
+$$\text{MCC} = \frac{TP \times TN - FP \times FN}{\sqrt{(TP+FP)(TP+FN)(TN+FP)(TN+FN)}}$$
+
+*Interpretation:* MCC considers all four quadrants of the confusion matrix and is robust to class imbalance:
+- MCC = +1: Perfect prediction
+- MCC = 0: No better than random guessing
+- MCC = -1: Perfect inverse (always wrong)
+
+**Rationale:** A model that always predicts "no match" achieves 79.4% accuracy (112/141) but MCC = 0 and Balanced Accuracy = 50%. These metrics correctly identify such degenerate strategies. For this task, **MCC > 0.3** indicates the model is learning meaningful patterns beyond conservatism.
+
+**Interpreting the Metrics Together:**
+
+| Scenario | Accuracy | Recall | MCC | What's Happening |
+| :---- | :---- | :---- | :---- | :---- |
+| Always "no match" | 79% | 0% | 0.00 | Degenerate strategy |
+| Conservative | 82% | 14% | 0.25 | Mostly rejecting, few correct matches |
+| Balanced | 75% | 40% | 0.45 | Good trade-off |
+| Aggressive | 60% | 80% | 0.35 | Finds matches but many false positives |
 
 ### Tier 2: Type Classification Metrics
 
-These metrics apply only to correctly paired fields (or when evaluating against silver's pairings).
+**Note:** These metrics apply only to LLM runs (L-01 to L-09), which output structured JSON with mapping type and transform flags. Embedding methods (E-01 to E-04) only predict field pairings, not types.
 
 #### Type Classification Accuracy
 
@@ -197,7 +233,7 @@ This metric is independent of type classification. A model might correctly ident
 
 ### Statistical Reporting Requirements
 
-Given the limited gold dataset size (29 unique PDP fields, 28 CLEAN_MATCH cases), all metrics will be reported with confidence intervals:
+Given the limited gold dataset sizes (29 PDP mappings, 66 CDTL mappings), all metrics will be reported with confidence intervals:
 
 **Confidence Interval Method:** Wilson score interval (95% confidence level)
 
@@ -248,8 +284,8 @@ Based on meeting discussion, we consolidate into three tiers representing fundam
 
 | Method | Model/Library | Dimensionality | Notes |
 | :---- | :---- | :---- | :---- |
-| **Fuzzy Matching** | E.g RapidFuzz (Levenshtein) | N/A | String-based baseline, no semantic understanding |
-| **Static Embedding** | potion-base-8M  (by Minish) | 256 | Distilled static form bge\_base, newer approach embedding by Minish Lab: extremely fast on CPU. |
+| **Fuzzy Matching** | RapidFuzz (multi-algorithm) | N/A | Ensemble of 6 algorithms (incl. Jaro-Winkler) with component-weighted scoring; no semantic understanding |
+| **Static Embedding** | potion-retrieval-32M (by Minish) | 512 | Retrieval-optimized static model from Minish Lab: extremely fast on CPU. |
 | **Sentence Transformer A** | all-MiniLM-L6-v2 | 384 | Fast, widely used baseline |
 | **Sentence Transformer B** | bge-large-en-v1.5 | 1024 | Top performer on semantic benchmarks |
 
@@ -257,8 +293,8 @@ Based on meeting discussion, we consolidate into three tiers representing fundam
 
 - *all-MiniLM*: Industry standard, extremely fast, good baseline
 - *bge-large*: Represents current state-of-art in open embeddings
-- *Fuzzy matching*: Non-ML baseline; if this works well, we know the task is primarily syntactic
-- *Static Embeddings*: a new technique from 2024 which is a pre-computed numerical representation of data that does not change with context, making it faster but less flexible than normal embedding models which use context-based computations to generate embeddings dynamically.
+- *Fuzzy matching*: Non-ML baseline using multi-algorithm ensemble (ratio, partial_ratio, token_sort_ratio, token_set_ratio, WRatio, Jaro-Winkler) with component-weighted scoring (70% field name, 15% description, 10% context, 5% full text); if this works well at high thresholds (0.90+), we know the task is primarily syntactic
+- *Static Embeddings*: Using retrieval-optimized potion-retrieval-32M (pre-computed numerical representations that don't change with context), making it faster but less flexible than contextual embedding models.
 
 ### Tier 2: Small Cloud LLMs
 
@@ -367,33 +403,45 @@ IMPORTANT:
 
 ### Embedding Pipeline Protocol
 
-For Tier 1 methods:
+For Tier 1 embedding methods (E-02 to E-04):
 
-1. **Preprocessing:** Extract field name and description, concatenate with separator
-2. **Embedding:** Generate embedding for source field
+1. **Field Representation:** Simplify field text to reduce noise from deep schema paths:
+   - **Source fields:** Normalize name (expand abbreviations like `id` → `identifier`, split underscores) + description
+   - **Target fields:** Schema + leaf field name + description (e.g., `Person.Identifier.identifier` → `Person identifier: <description>`)
+   - **Rationale:** Deep paths like `CompetencyFramework.Competency.ProficiencyDefinition.identifier` add token noise without semantic value
+2. **Embedding:** Generate embeddings for source and target field representations
 3. **Comparison:** Compute cosine similarity against all target field embeddings
 4. **Ranking:** Sort by similarity score descending
 5. **Decision:**
-   - If top score \> threshold T: propose as match
+   - If top score > threshold T: propose as match
    - If top score ≤ threshold T: propose "no match"
-6. **Threshold Selection:** Test T ∈ {0.5, 0.6, 0.7, 0.8, 0.9}, report best
+6. **Threshold Selection:** Test multiple thresholds (standard: 0.5-0.95; BGE: 0.70-0.85), report best by F0.5
 
-**Rationale:** Threshold selection is a hyperparameter. We test multiple values and report results at optimal threshold, with sensitivity analysis showing performance across the range.
+### Fuzzy Matching Protocol
+
+For E-01 (RapidFuzz):
+
+1. **Normalization:** Split camelCase, replace underscores/dots, expand abbreviations (e.g., `id` → `identifier`, `dob` → `date of birth`)
+2. **Multi-Algorithm Scoring:** For each source-target pair, compute scores using 6 RapidFuzz algorithms (ratio, partial_ratio, token_sort_ratio, token_set_ratio, WRatio, Jaro-Winkler) and take the maximum
+3. **Component Weighting:** Combine scores: 70% field name match + 15% description match + 10% schema context + 5% full text
+4. **Threshold Selection:** Fuzzy scores represent character overlap, not semantic similarity—optimal thresholds are typically higher (0.90-0.95) than for embeddings (0.7-0.8)
+
+**Rationale:** Threshold selection is a hyperparameter. We test multiple values and report results at optimal threshold, with sensitivity analysis showing performance across the range. Fuzzy matching requires higher thresholds because its scores reflect string similarity rather than conceptual relatedness.
 
 ---
 
 ## Run Matrix
 
-### Phase 1: Embedding Baseline (141 PDP fields)
+### Phase 1: Embedding Baseline (PDP and CDTL)
 
-| Run ID | Method | Threshold Range | Expected Duration |
-| :---- | :---- | :---- | :---- |
-| E-01 | all-MiniLM-L6-v2 | 0.5-0.9 | \~2 minutes |
-| E-02 | bge-large-en-v1.5 | 0.5-0.9 | \~3 minutes |
-| E-03 | Fuzzy matching | 0.5-0.9 | \~0.5 seconds |
-| E-04 | Static Embedding | 0.5-0.9 | \~1 second |
+| Run ID | Method | Model/Library | Threshold Range | Notes |
+| :---- | :---- | :---- | :---- | :---- |
+| E-01 | Fuzzy Matching | RapidFuzz | 0.5-0.95 | Multi-algorithm ensemble |
+| E-02 | Static Embedding | potion-retrieval-32M | 0.5-0.95 | CPU-fast, 512-dim |
+| E-03 | Sentence Transformer A | all-MiniLM-L6-v2 | 0.5-0.95 | 384-dim, fast baseline |
+| E-04 | Sentence Transformer B | bge-large-en-v1.5 | 0.70-0.85 | 1024-dim, requires higher thresholds |
 
-### Phase 2: Small LLM (141 PDP fields)
+### Phase 2: Small LLM (PDP and CDTL)
 
 | Run ID | Model | Provider | Prompt Version |
 | :---- | :---- | :---- | :---- |
@@ -403,7 +451,7 @@ For Tier 1 methods:
 | L-04 | GPT-5-mini | OpenAI | v1.0 |
 | L-05 | Llama 4 Scout | Meta (Groq) | v1.0 |
 
-### Phase 3: Large LLM (141 PDP fields)
+### Phase 3: Large LLM (PDP and CDTL)
 
 | Run ID | Model | Provider | Prompt Version |
 | :---- | :---- | :---- | :---- |
@@ -420,9 +468,9 @@ For Tier 1 methods:
 
 ### Total Runs
 
-- Embedding: 4 methods × 5 thresholds × 141 fields = 2,820 evaluations
-- LLM: 9 models × 141 fields = 1,269 evaluations
-- Silver generation: 141 fields
+- Embedding: 4 methods × 6 thresholds × 2 schemas × ~140 fields = ~6,720 evaluations
+- LLM: 9 models × 2 schemas × ~140 fields = ~2,520 evaluations
+- Silver generation: 280 fields (both schemas)
 
 ---
 
@@ -430,16 +478,18 @@ For Tier 1 methods:
 
 ### H1: Embedding Sufficiency for Clean Matches
 
-**Statement:** Embedding-based approaches (Tier 1\) will achieve precision \> 0.80 on clean match mappings where field names and descriptions have high semantic similarity.
+**Statement:** Embedding-based approaches (Tier 1) will achieve MCC > 0.5 on the mapping task, indicating they can reliably distinguish mappable from non-mappable fields.
 
-**Test:** Compare Tier 1 precision on clean matches (as identified by silver dataset) against Tier 2/3 precision.
+**Test:** Compare Tier 1 MCC scores against Tier 2/3 MCC scores across threshold ranges.
 
-**Statistical Note:** With only 28 CLEAN_MATCH cases in the gold dataset, our statistical power is limited. A model achieving 23/28 correct (82%) has a 95% Wilson confidence interval of approximately [64%, 93%]. We will report confidence intervals alongside point estimates to convey uncertainty appropriately. The threshold was lowered from 0.90 to 0.80 to account for this sample size limitation.
+**Rationale for MCC:** Precision alone can be misleading with imbalanced data—a model achieving 100% precision by making only 3 predictions (10% recall) isn't "sufficient." MCC captures overall correlation between predictions and ground truth, penalizing both overly conservative and overly aggressive strategies. An MCC of 0.5 indicates moderate-to-good classification performance.
+
+**Statistical Note:** With limited gold dataset size (29 PDP mappings, 66 CDTL mappings), we will report confidence intervals alongside point estimates. MCC > 0.3 indicates the model is learning patterns beyond chance; MCC > 0.5 indicates practically useful performance.
 
 **Implications:**
 
-- If confirmed: Tier 1 methods can handle a substantial portion of mappings at zero marginal cost
-- If refuted: Even simple mappings require language model reasoning
+- If confirmed: Tier 1 methods can handle the mapping task at zero marginal cost
+- If refuted: Even conceptually simple mappings require language model reasoning to navigate schema complexity
 
 ### H2: Diminishing Returns at Scale
 
@@ -578,8 +628,9 @@ For Tier 1 methods:
 
 | Finding | Action |
 | :---- | :---- |
-| Precision \> 0.80 on clean matches (lower bound of 95% CI \> 0.60) | Viable for routing strategy; proceed with hybrid pipeline exploration |
-| Precision \< 0.50 everywhere | Skip Tier 1 in production; focus on LLM optimization |
+| MCC > 0.5 on either schema | Tier 1 viable for production; explore hybrid pipeline |
+| MCC 0.3-0.5 | Tier 1 learns patterns but insufficient alone; use as pre-filter for LLMs |
+| MCC < 0.3 everywhere | Skip Tier 1 in production; focus on LLM optimization |
 
 ### After Tier 2-3 (LLM Experiments)
 
@@ -621,21 +672,21 @@ Effectively free (local compute only). Runtime estimated at \< 10 minutes for al
 | GPT OSS 120b (via Groq) | $0.15 | $0.60 | $0.075 | OpenAI (Open) |
 | Llama 4 Scout (via Groq) | $0.11 | $0.34 | $0.055 | Meta (Open) |
 
-**Estimated Costs (141 fields, ~500 tokens output each):**
+**Estimated Costs (280 fields across both schemas, ~500 tokens output each):**
 
-| Model | Est. Cost/Mapping | Est. Total |
+| Model | Est. Cost/Mapping | Est. Total (280 fields) |
 | :---- | :---- | :---- |
-| Llama 4 Scout | \~$0.0002 | \~$0.08 |
-| OSS-120b | \~$0.0003 | \~$0.12 |
-| GPT-5-mini | \~$0.001 | \~$0.40 |
-| Gemini Flash 3 | \~$0.002 | \~$0.80 |
-| Haiku 4.5 | \~$0.003 | \~$1.20 |
-| Gemini Pro 3 | \~$0.006 | \~$2.40 |
-| GPT-5.2 | \~$0.007 | \~$2.80 |
-| Sonnet 4.5 | \~$0.008 | \~$3.20 |
-| Opus 4.5 | \~$0.013 | \~$5.20 |
+| Llama 4 Scout | ~$0.0002 | ~$0.06 |
+| OSS-120b | ~$0.0003 | ~$0.08 |
+| GPT-5-mini | ~$0.001 | ~$0.28 |
+| Gemini Flash 3 | ~$0.002 | ~$0.56 |
+| Haiku 4.5 | ~$0.003 | ~$0.84 |
+| Gemini Pro 3 | ~$0.006 | ~$1.68 |
+| GPT-5.2 | ~$0.007 | ~$1.96 |
+| Sonnet 4.5 | ~$0.008 | ~$2.24 |
+| Opus 4.5 | ~$0.013 | ~$3.64 |
 
-**Total estimated experiment cost:** \~$20-35 (including silver generation and any reruns)
+**Total estimated experiment cost:** ~$15-25 (including silver generation and any reruns)
 
 **Note:** These estimates assume single runs. Budget ceiling should accommodate 3x for iterations and debugging.
 

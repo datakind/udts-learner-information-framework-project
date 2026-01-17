@@ -18,7 +18,8 @@
       "mcp__plugin_context7_context7__query-docs",
       "Bash(git add:*)",
       "Bash(git commit -m \"$\\(cat <<''EOF''\nAdd Langfuse tracing and native Anthropic client to lib/ai.py\n\n- Rewrite ai.py to use native Anthropic client for prompt caching support\n- Add Langfuse integration for LLM observability and experiment tracking\n- Add TraceMetadata dataclass for passing trace context\n- Add langfuse>=2.0 dependency\n- Update .env.example with Langfuse config variables\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>\nEOF\n\\)\")",
-      "Bash(git commit:*)"
+      "Bash(git commit:*)",
+      "Bash(sqlite3:*)"
     ]
   }
 }

@@ -1,16 +1,15 @@
 {
-  "source": "pdp_to_lif_mapping_20260109_w_manual_check.csv",
+  "source": "pdp_to_lif_mapping_20260115_w_manual_check_w_manual_check_mapping_type.csv",
   "total_lif_fields": 521,
-  "verified_mappings": 31,
+  "verified_mappings": 29,
   "unique_pdp_fields_mapped": 29,
   "skipped": {
-    "no_match": 256,
-    "empty_pdp": 234,
-    "not_verified": 0
+    "no_match": 492,
+    "empty_pdp": 0
   },
   "mappings_by_type": {
-    "CLEAN_MATCH": 28,
-    "SPLIT": 1
+    "CLEAN_MATCH": 29,
+    "SPLIT": 0
   },
   "mappings": [
     {
@@ -152,38 +151,6 @@
           "lif_schema": "Person",
           "lif_full_path": "Culture.ethnicity",
           "lif_field": "ethnicity",
-          "match_type": "fuzzy",
-          "cosine_similarity": null
-        }
-      ]
-    },
-    {
-      "pdp_field": "credential_engine_identifier",
-      "pdp_description": "Course credential registry number or Credential Transparency Identifier (CTID).",
-      "mapping_type": "SPLIT",
-      "target_count": 3,
-      "targets": [
-        {
-          "lif_key": "Credential.identifier",
-          "lif_schema": "Credential",
-          "lif_full_path": "identifier",
-          "lif_field": "identifier",
-          "match_type": "fuzzy",
-          "cosine_similarity": null
-        },
-        {
-          "lif_key": "Credential.Requirements.identifier",
-          "lif_schema": "Credential",
-          "lif_full_path": "Requirements.identifier",
-          "lif_field": "identifier",
-          "match_type": "fuzzy",
-          "cosine_similarity": null
-        },
-        {
-          "lif_key": "Course.identifier",
-          "lif_schema": "Course",
-          "lif_full_path": "identifier",
-          "lif_field": "identifier",
           "match_type": "fuzzy",
           "cosine_similarity": null
         }
@@ -492,6 +459,22 @@
           "cosine_similarity": null
         }
       ]
+    },
+    {
+      "pdp_field": "credential_engine_identifier",
+      "pdp_description": "Course credential registry number or Credential Transparency Identifier (CTID).",
+      "mapping_type": "CLEAN_MATCH",
+      "target_count": 1,
+      "targets": [
+        {
+          "lif_key": "Course.ctid",
+          "lif_schema": "Course",
+          "lif_full_path": "ctid",
+          "lif_field": "ctid",
+          "match_type": "manual",
+          "cosine_similarity": null
+        }
+      ]
     }
   ],
   "raw_verified": [
@@ -593,39 +576,6 @@
       "cosine_similarity": null,
       "match_type": "fuzzy",
       "notes": null
-    },
-    {
-      "pdp_field": "credential_engine_identifier",
-      "pdp_description": "Course credential registry number or Credential Transparency Identifier (CTID).",
-      "lif_schema": "Credential",
-      "lif_full_path": "identifier",
-      "lif_field": "identifier",
-      "lif_description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
-      "cosine_similarity": null,
-      "match_type": "fuzzy",
-      "notes": null
-    },
-    {
-      "pdp_field": "credential_engine_identifier",
-      "pdp_description": "Course credential registry number or Credential Transparency Identifier (CTID).",
-      "lif_schema": "Credential",
-      "lif_full_path": "Requirements.identifier",
-      "lif_field": "identifier",
-      "lif_description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
-      "cosine_similarity": null,
-      "match_type": "fuzzy",
-      "notes": "PDP column is more specific than LIF column but PDP column would satisfy LIF column requirements."
-    },
-    {
-      "pdp_field": "credential_engine_identifier",
-      "pdp_description": "Course credential registry number or Credential Transparency Identifier (CTID).",
-      "lif_schema": "Course",
-      "lif_full_path": "identifier",
-      "lif_field": "identifier",
-      "lif_description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
-      "cosine_similarity": null,
-      "match_type": "fuzzy",
-      "notes": "The PDP column seems more specific than the LIF column but should still fit the requirements for the LIF column."
     },
     {
       "pdp_field": "course_description",
@@ -835,6 +785,17 @@
       "cosine_similarity": null,
       "match_type": "manual",
       "notes": "In the PDP schema, this gives the ID of the institution for the credential currently being pursued; for LIF, could be an in-progress credential or completed credential."
+    },
+    {
+      "pdp_field": "credential_engine_identifier",
+      "pdp_description": "Course credential registry number or Credential Transparency Identifier (CTID).",
+      "lif_schema": "Course",
+      "lif_full_path": "ctid",
+      "lif_field": "ctid",
+      "lif_description": "Globally unique Credential Transparency Identifier (CTID) by which the creator, owner or provider of a resource recognizes it in transactions with the external environment (e.g., in verifiable claims involving the resource).",
+      "cosine_similarity": null,
+      "match_type": "manual",
+      "notes": null
     }
   ]
 }

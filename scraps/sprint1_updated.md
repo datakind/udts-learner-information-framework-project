@@ -232,7 +232,7 @@ Based on meeting discussion, we consolidate into three tiers representing fundam
 | Method | Model/Library | Dimensionality | Notes |
 | :---- | :---- | :---- | :---- |
 | **Fuzzy Matching** | E.g RapidFuzz (Levenshtein) | N/A | String-based baseline, no semantic understanding |
-| **Static Embedding** | potion-base-8M  (by Minish) | 256 | Distilled static form bge\_base, newer approach embedding by Minish Lab: extremely fast on CPU. |
+| **Static Embedding** | potion-base-32M  (by Minish) | 512 | Distilled static model, top performer from Minish Lab: bge\_base, newer approach embedding by Minish Lab: extremely fast on CPU. |
 | **Sentence Transformer A** | all-MiniLM-L6-v2 | 384 | Fast, widely used baseline |
 | **Sentence Transformer B** | bge-large-en-v1.5 | 1024 | Top performer on semantic benchmarks |
 

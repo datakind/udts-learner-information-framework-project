@@ -1,0 +1,234 @@
+#!/usr/bin/env python3
+"""
+CLI for Experiment 1: Schema Mapping Baseline.
+
+Usage:
+    # Run experiments
+    uv run python -m experiments.exp1.code.run_experiment --embedding E-01
+    uv run python -m experiments.exp1.code.run_experiment --llm L-01
+    uv run python -m experiments.exp1.code.run_experiment --tier 1
+    uv run python -m experiments.exp1.code.run_experiment --all
+
+    # View results
+    uv run python -m experiments.exp1.code.run_experiment --list
+    uv run python -m experiments.exp1.code.run_experiment --compare
+    uv run python -m experiments.exp1.code.run_experiment --costs
+
+    # Manage runs
+    uv run python -m experiments.exp1.code.run_experiment --delete
+    uv run python -m experiments.exp1.code.run_experiment --clear --force
+"""
+
+import argparse
+import sys
+
+from .config import OUTPUT_DIR, EMBEDDING_MODELS, LLM_MODELS
+from .tracker import ExperimentTracker
+from .runners import run_embedding_experiment, run_llm_experiment, run_tier
+
+
+# ============================================================================
+# Display Commands
+# ============================================================================
+
+def cmd_list(limit: int = 20):
+    """List recent runs."""
+    tracker = ExperimentTracker()
+    runs = tracker.list_runs(limit=limit)
+
+    if not runs:
+        print("No runs found.")
+        return
+
+    print(f"\n{'='*90}")
+    print(f"Recent Runs (last {limit})")
+    print(f"{'='*90}")
+    print(f"{'Run ID':<45} {'Model':<20} {'Tier':<6} {'Status':<10}")
+    print("-" * 90)
+
+    for run in runs:
+        print(f"{run['run_id']:<45} {run['model_name']:<20} {run['tier'] or '-':<6} {run['status']:<10}")
+
+
+def cmd_compare(tier: int | None = None, source_schema: str | None = None):
+    """Compare completed runs."""
+    tracker = ExperimentTracker()
+    runs = tracker.compare_runs(tier=tier, source_schema=source_schema)
+
+    if not runs:
+        print("No completed runs found.")
+        return
+
+    print(f"\n{'='*110}")
+    print(f"Run Comparison{f' (Tier {tier})' if tier else ''}{f' ({source_schema})' if source_schema else ''}")
+    print(f"{'='*110}")
+    print(f"{'Model':<25} {'F0.5':>7} {'MCC':>7} {'BalAcc':>7} {'Prec':>7} {'Recall':>7} {'Cost':>10} {'TP':>4} {'TN':>4}")
+    print("-" * 110)
+
+    for run in runs:
+        cost_str = f"${run['total_usd']:.4f}" if run['total_usd'] else "free"
+        tp = run.get('tp') or 0
+        tn = run.get('tn') or 0
+        mcc = run.get('mcc') or 0
+        bal_acc = run.get('balanced_accuracy') or 0
+        print(f"{run['model_name']:<25} {run['f05'] or 0:>7.3f} {mcc:>7.3f} {bal_acc:>7.3f} {run['precision'] or 0:>7.3f} "
+              f"{run['recall'] or 0:>7.3f} {cost_str:>10} {tp:>4} {tn:>4}")
+
+
+def cmd_costs():
+    """Show total costs."""
+    tracker = ExperimentTracker()
+    costs = tracker.get_total_costs()
+
+    print(f"\n{'='*50}")
+    print("Total Experiment Costs")
+    print(f"{'='*50}")
+    print(f"Runs:          {costs.get('run_count', 0)}")
+    print(f"Total Cost:    ${costs.get('total_cost', 0) or 0:.4f}")
+    print(f"Input Tokens:  {costs.get('total_input', 0) or 0:,}")
+    print(f"Output Tokens: {costs.get('total_output', 0) or 0:,}")
+    print(f"Cached Tokens: {costs.get('total_cached', 0) or 0:,}")
+
+
+# ============================================================================
+# Management Commands
+# ============================================================================
+
+def cmd_delete(run_id: str | None = None):
+    """Delete run(s). Interactive if no run_id provided."""
+    tracker = ExperimentTracker()
+
+    if run_id:
+        if tracker.delete_run(run_id):
+            print(f"Deleted: {run_id}")
+        else:
+            print(f"Not found: {run_id}")
+        return
+
+    # Interactive mode
+    import questionary
+
+    runs = tracker.list_runs(limit=50)
+    if not runs:
+        print("No runs found.")
+        return
+
+    choices = [
+        questionary.Choice(
+            title=f"{r['run_id']} | {r['model_name']:<20} | T{r['tier'] or '?'} | {r['status']}",
+            value=r['run_id']
+        )
+        for r in runs
+    ]
+
+    selected = questionary.checkbox(
+        "Select runs to delete (↑↓ navigate, Space select, Enter confirm):",
+        choices=choices,
+        instruction=" "
+    ).ask()
+
+    if not selected:
+        print("No runs selected.")
+        return
+
+    print(f"\nSelected {len(selected)} run(s):")
+    for rid in selected:
+        print(f"  - {rid}")
+
+    if not questionary.confirm(f"Delete {len(selected)} run(s)?", default=False).ask():
+        print("Cancelled.")
+        return
+
+    for rid in selected:
+        if tracker.delete_run(rid):
+            print(f"Deleted: {rid}")
+
+
+def cmd_clear(force: bool = False):
+    """Delete all runs."""
+    if not force:
+        print("This will delete ALL runs. Use --force to confirm.")
+        return
+
+    tracker = ExperimentTracker()
+    count = tracker.delete_all_runs()
+    print(f"Deleted {count} runs.")
+
+
+# ============================================================================
+# Main
+# ============================================================================
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Experiment 1: Schema Mapping Baseline",
+        formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+
+    # Run experiments
+    run_group = parser.add_argument_group("run experiments")
+    run_group.add_argument("--embedding", choices=list(EMBEDDING_MODELS.keys()),
+                           metavar="ID", help="Run embedding model (E-01 to E-04)")
+    run_group.add_argument("--llm", choices=list(LLM_MODELS.keys()),
+                           metavar="ID", help="Run LLM model (L-01 to L-09)")
+    run_group.add_argument("--tier", type=int, choices=[1, 2, 3],
+                           help="Run all models in tier")
+    run_group.add_argument("--all", action="store_true", help="Run all experiments")
+    run_group.add_argument("--schema", default="pdp", choices=["pdp", "cdtl"],
+                           help="Source schema (default: pdp)")
+    run_group.add_argument("--all-schemas", action="store_true",
+                           help="Run on both PDP and CDTL schemas")
+
+    # View results
+    view_group = parser.add_argument_group("view results")
+    view_group.add_argument("--list", action="store_true", help="List recent runs")
+    view_group.add_argument("--compare", action="store_true", help="Compare runs")
+    view_group.add_argument("--costs", action="store_true", help="Show total costs")
+
+    # Manage runs
+    mgmt_group = parser.add_argument_group("manage runs")
+    mgmt_group.add_argument("--delete", nargs="?", const="INTERACTIVE", metavar="RUN_ID",
+                            help="Delete run(s). No ID = interactive")
+    mgmt_group.add_argument("--clear", action="store_true", help="Delete all (needs --force)")
+    mgmt_group.add_argument("--force", action="store_true", help="Confirm destructive ops")
+
+    args = parser.parse_args()
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+    # View commands
+    if args.list:
+        cmd_list()
+    elif args.compare:
+        cmd_compare(tier=args.tier, source_schema=args.schema if args.schema != "pdp" else None)
+    elif args.costs:
+        cmd_costs()
+    # Management commands
+    elif args.delete:
+        cmd_delete(None if args.delete == "INTERACTIVE" else args.delete)
+    elif args.clear:
+        cmd_clear(force=args.force)
+    # Run commands
+    elif args.all:
+        schemas = ["pdp", "cdtl"] if args.all_schemas else [args.schema]
+        for schema in schemas:
+            for t in [1, 2, 3]:
+                run_tier(t, schema)
+    elif args.tier:
+        schemas = ["pdp", "cdtl"] if args.all_schemas else [args.schema]
+        for schema in schemas:
+            run_tier(args.tier, schema)
+    elif args.embedding:
+        schemas = ["pdp", "cdtl"] if args.all_schemas else [args.schema]
+        for schema in schemas:
+            run_embedding_experiment(args.embedding, schema)
+    elif args.llm:
+        schemas = ["pdp", "cdtl"] if args.all_schemas else [args.schema]
+        for schema in schemas:
+            run_llm_experiment(args.llm, schema)
+    else:
+        parser.print_help()
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
