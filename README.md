@@ -28,10 +28,10 @@ ed-schema/
 
 ## Key Documents
 
+- **[Sprint 1 Design](docs/Sprint1.md)** - High-level experiment design
 - **[Experiment 1 Design](experiments/exp1/DESIGN.md)** - Schema mapping baseline methodology
 - **[Tier 1 Results Report](experiments/exp1/outputs/report.html)** - Visual report with graphs and charts
 - **[Tier 1 Interpretation](experiments/exp1/outputs/TIER1_INTERPRETATION.md)** - Analysis and findings
-- **[Sprint 1 Report](docs/Sprint1.md)** - Current sprint overview
 
 ## Setup
 
