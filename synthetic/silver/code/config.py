@@ -26,9 +26,13 @@ SOURCE_SCHEMAS = {
 # Target schema (LIF: 521 fields)
 LIF_FIELDS_PATH = REFERENCE_DIR / "lif_fields.json"
 
-# Prompt files
-SYSTEM_PROMPT_PATH = PROMPTS_DIR / "system_v1.0.txt"
-USER_PROMPT_PATH = PROMPTS_DIR / "user_v1.0.txt"
+# Prompt files (v2.0 inverted approach - source fields in system, iterate LIF targets)
+SYSTEM_PROMPT_PATH = PROMPTS_DIR / "system_v2.0_inverted.txt"
+USER_PROMPT_PATH = PROMPTS_DIR / "user_v2.0_inverted.txt"
+
+# Legacy v1.0 prompts (source → target approach)
+SYSTEM_PROMPT_V1_PATH = PROMPTS_DIR / "system_v1.0.txt"
+USER_PROMPT_V1_PATH = PROMPTS_DIR / "user_v1.0.txt"
 
 # Model configuration
 MODEL = "claude-opus-4-5-20251101"

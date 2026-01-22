@@ -1,6 +1,8 @@
 Map this {source_name} source field to the LIF schema:
 
 **Field Name:** {field_name}
+**Full Path:** {field_full_path}
+**Schema/Entity:** {field_schema}
 **Description:** {field_description}
 
 Analyze this field and provide your mapping as JSON.

@@ -1,29 +1,21 @@
 {
-  "run_id": "cdtl-silver-2026-01-15-014108",
+  "run_id": "cdtl-silver-2026-01-21-195216",
   "source": "cdtl",
   "model": "claude-opus-4-5-20251101",
   "prompt_version": "v1.0",
-  "started_at": "2026-01-15T01:41:08.617505+00:00",
-  "completed_at": "2026-01-15T01:46:06.255143+00:00",
+  "started_at": "2026-01-21T19:52:16.273061+00:00",
+  "completed_at": "2026-01-21T19:57:22.370434+00:00",
   "total_fields": 139,
-  "successful": 136,
-  "failed": 3,
-  "total_input_tokens": 8375,
-  "total_output_tokens": 13051,
-  "total_cached_tokens": 3583464,
-  "total_cost_usd": 2.118,
+  "successful": 138,
+  "failed": 1,
+  "total_input_tokens": 11737,
+  "total_output_tokens": 13725,
+  "total_cached_tokens": 4093494,
+  "total_cost_usd": 2.3899,
   "errors": [
     {
-      "field": "CTID",
-      "error": "Validation failed: Invalid target field: Credential.ctid"
-    },
-    {
-      "field": "teaches",
-      "error": "Validation failed: Invalid target field: Course.demonstratesRefCompetency"
-    },
-    {
-      "field": "requires",
-      "error": "Validation failed: Invalid target field: Credential.Requirements"
+      "field": "name",
+      "error": "Validation failed: Invalid target field: Program.name"
     }
   ]
 }
