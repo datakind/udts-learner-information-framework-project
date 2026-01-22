@@ -199,3 +199,111 @@ def load_silver_data(schema: str = "pdp") -> list[SilverMapping]:
 def get_silver_mapping_dict(silver_data: list[SilverMapping]) -> dict[str, SilverMapping]:
     """Create lookup dict from source field name to silver mapping."""
     return {m.source: m for m in silver_data}
+
+
+# =============================================================================
+# Target-to-Source (T2S) Data Structures and Functions
+# =============================================================================
+
+@dataclass
+class T2SGoldMapping:
+    """Gold mapping from target to source(s) - inverted direction."""
+    target: str
+    target_description: str
+    sources: list[str]
+    mapping_type: str
+
+
+@dataclass
+class T2SGoldEvalData:
+    """Target-to-source gold evaluation data."""
+    source_schema: str
+    positive_mappings: list[T2SGoldMapping]  # LIF targets with verified sources
+    unmapped_targets: set[str]  # LIF targets with no source (invalid for source prediction)
+    all_valid_sources: set[str]  # All valid source field names
+
+
+def format_source_fields_for_prompt(source_fields: list[SourceField]) -> str:
+    """Format source fields for inclusion in target-to-source LLM prompt.
+
+    Returns a string listing all source field names with descriptions.
+    """
+    lines = []
+    for f in source_fields:
+        desc = f.description[:100] + "..." if len(f.description) > 100 else f.description
+        lines.append(f"- {f.name}: {desc}")
+    return "\n".join(lines)
+
+
+def get_source_field_names(source_fields: list[SourceField]) -> set[str]:
+    """Get set of all valid source field names."""
+    return {f.name for f in source_fields}
+
+
+def build_t2s_gold_eval(
+    gold_eval: GoldEvalData,
+    lif_fields: list[LIFField],
+    source_fields: list[SourceField]
+) -> T2SGoldEvalData:
+    """Build target-to-source gold evaluation data from source-to-target gold.
+
+    Transforms source→target mappings into target→source mappings.
+
+    Args:
+        gold_eval: Original gold evaluation data (source→target)
+        lif_fields: All LIF fields
+        source_fields: All source fields
+
+    Returns:
+        T2SGoldEvalData for evaluating target-to-source predictions
+    """
+    # Build reverse lookup: target → list of (source, mapping_type)
+    target_to_sources: dict[str, list[tuple[str, str]]] = {}
+    for m in gold_eval.positive_mappings:
+        for target in m.targets:
+            if target not in target_to_sources:
+                target_to_sources[target] = []
+            target_to_sources[target].append((m.source, m.mapping_type))
+
+    # Build reverse mappings
+    reverse_mappings = []
+    lif_by_key = {f.key: f for f in lif_fields}
+
+    for target, sources_info in target_to_sources.items():
+        lif_field = lif_by_key.get(target)
+        desc = lif_field.description if lif_field else ""
+
+        # Determine mapping type for the reverse direction:
+        # - If multiple sources map to this target, it's a MERGE (from target's perspective)
+        # - If one source maps to multiple targets (SPLIT), this target is part of a split
+        # - Otherwise, it's a CLEAN_MATCH
+        if len(sources_info) > 1:
+            mapping_type = "MERGE"
+        else:
+            # Keep original type (CLEAN_MATCH or SPLIT)
+            mapping_type = sources_info[0][1]
+
+        reverse_mappings.append(T2SGoldMapping(
+            target=target,
+            target_description=desc,
+            sources=[s[0] for s in sources_info],
+            mapping_type=mapping_type
+        ))
+
+    # Targets that have no source mapping (from invalid_targets in gold)
+    unmapped_targets = gold_eval.invalid_targets
+
+    # All valid source names
+    all_valid_sources = get_source_field_names(source_fields)
+
+    return T2SGoldEvalData(
+        source_schema=gold_eval.source_schema,
+        positive_mappings=reverse_mappings,
+        unmapped_targets=unmapped_targets,
+        all_valid_sources=all_valid_sources
+    )
+
+
+def get_t2s_gold_mapping_dict(t2s_gold: T2SGoldEvalData) -> dict[str, T2SGoldMapping]:
+    """Create lookup dict from target field name to T2S gold mapping."""
+    return {m.target: m for m in t2s_gold.positive_mappings}

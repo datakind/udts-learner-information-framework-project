@@ -10,9 +10,9 @@ from typing import Literal
 
 import numpy as np
 
-from .data_loader import GoldEvalData, GoldMapping, SilverMapping
+from .data_loader import GoldEvalData, GoldMapping, SilverMapping, T2SGoldEvalData, T2SGoldMapping
 from .embeddings import EmbeddingPrediction
-from .llm_mapper import LLMPrediction
+from .llm_mapper import LLMPrediction, T2SLLMPrediction
 from .config import MAPPING_TYPES
 
 
@@ -614,3 +614,152 @@ def format_tier2_report(metrics: Tier2Metrics, run_name: str = "") -> str:
     ])
 
     return "\n".join(lines)
+
+
+# =============================================================================
+# Target-to-Source (T2S) Evaluator
+# =============================================================================
+
+class T2SEvaluator:
+    """Evaluates target-to-source predictions against T2S gold data."""
+
+    def __init__(self, t2s_gold: T2SGoldEvalData, valid_sources: set[str]):
+        """Initialize T2S evaluator.
+
+        Args:
+            t2s_gold: Target-to-source gold evaluation data
+            valid_sources: Set of all valid source field names
+        """
+        self.t2s_gold = t2s_gold
+        self.valid_sources = valid_sources
+        self.gold_mapping_dict = {m.target: m for m in t2s_gold.positive_mappings}
+
+    def _is_hallucination(self, source: str) -> bool:
+        """Check if source is a hallucination (doesn't exist in schema)."""
+        return source not in self.valid_sources
+
+    def _is_correct_source(self, target: str, predicted_source: str) -> bool:
+        """Check if predicted source matches gold for target."""
+        if target not in self.gold_mapping_dict:
+            return False
+        gold = self.gold_mapping_dict[target]
+        return predicted_source in gold.sources
+
+    def evaluate_t2s_predictions(
+        self,
+        predictions: list[T2SLLMPrediction],
+        cost_usd: float | None = None
+    ) -> EvaluationMetrics:
+        """Evaluate target-to-source LLM predictions.
+
+        Args:
+            predictions: List of T2S LLM predictions
+            cost_usd: Total cost of the run
+
+        Returns:
+            EvaluationMetrics with all computed metrics
+        """
+        cm = ConfusionMatrix()
+        no_match_correct = 0
+        no_match_total = 0
+
+        for pred in predictions:
+            target = pred.target_field
+            sources = pred.source_fields
+            mapping_type = pred.mapping_type
+            has_gold = target in self.gold_mapping_dict
+
+            # Handle parse/API errors
+            if mapping_type in ["PARSE_ERROR", "API_ERROR"]:
+                if has_gold:
+                    cm.fn += 1
+                continue
+
+            if mapping_type == "NO_MATCH" or not sources:
+                # Predicted NO_MATCH
+                no_match_total += 1
+                if not has_gold:
+                    cm.tn += 1
+                    no_match_correct += 1
+                else:
+                    cm.fn += 1
+            else:
+                # Predicted source(s)
+                primary_source = sources[0]
+
+                # Check for hallucinations
+                hallucinated = [s for s in sources if self._is_hallucination(s)]
+                if hallucinated:
+                    cm.hallucinations += len(hallucinated)
+
+                if self._is_hallucination(primary_source):
+                    cm.fp += 1
+                elif has_gold and self._is_correct_source(target, primary_source):
+                    cm.tp += 1
+                else:
+                    cm.fp += 1
+
+        metrics = self._compute_metrics(cm, no_match_correct, no_match_total, len(predictions))
+        metrics.cost_usd = cost_usd
+        if cost_usd and cm.tp > 0:
+            metrics.cost_per_correct = cost_usd / cm.tp
+
+        return metrics
+
+    def _compute_metrics(
+        self,
+        cm: ConfusionMatrix,
+        no_match_correct: int,
+        no_match_total: int,
+        total_predictions: int
+    ) -> EvaluationMetrics:
+        """Compute all metrics from confusion matrix."""
+        total_positives = len(self.t2s_gold.positive_mappings)
+
+        # Precision with Wilson CI
+        precision_n = cm.tp + cm.fp
+        precision_ci = wilson_ci(cm.tp, precision_n) if precision_n > 0 else ConfidenceInterval(0, 0, 0)
+
+        # Recall with Wilson CI
+        recall_ci = wilson_ci(cm.tp, total_positives) if total_positives > 0 else ConfidenceInterval(0, 0, 0)
+
+        # F-scores
+        f05_point = compute_f_score(precision_ci.point, recall_ci.point, beta=0.5)
+        f1_point = compute_f_score(precision_ci.point, recall_ci.point, beta=1.0)
+
+        # Approximate F-score CIs
+        f05_lower = compute_f_score(precision_ci.lower, recall_ci.lower, 0.5)
+        f05_upper = compute_f_score(precision_ci.upper, recall_ci.upper, 0.5)
+        f1_lower = compute_f_score(precision_ci.lower, recall_ci.lower, 1.0)
+        f1_upper = compute_f_score(precision_ci.upper, recall_ci.upper, 1.0)
+
+        # Hallucination rate
+        hall_ci = wilson_ci(cm.hallucinations, total_predictions) if total_predictions > 0 else ConfidenceInterval(0, 0, 0)
+
+        # No-match precision
+        no_match_ci = None
+        if no_match_total > 0:
+            no_match_ci = wilson_ci(no_match_correct, no_match_total)
+
+        # Secondary metrics
+        total = cm.tp + cm.tn + cm.fp + cm.fn
+        accuracy = (cm.tp + cm.tn) / total if total > 0 else 0.0
+        specificity = cm.tn / (cm.tn + cm.fp) if (cm.tn + cm.fp) > 0 else 0.0
+        balanced_acc = compute_balanced_accuracy(recall_ci.point, specificity)
+        mcc = compute_mcc(cm.tp, cm.tn, cm.fp, cm.fn)
+
+        return EvaluationMetrics(
+            precision=precision_ci,
+            recall=recall_ci,
+            f05=ConfidenceInterval(f05_lower, f05_point, f05_upper),
+            f1=ConfidenceInterval(f1_lower, f1_point, f1_upper),
+            hallucination_rate=hall_ci,
+            no_match_precision=no_match_ci,
+            accuracy=accuracy,
+            balanced_accuracy=balanced_acc,
+            mcc=mcc,
+            specificity=specificity,
+            confusion=cm,
+            total_predictions=total_predictions,
+            total_gold_positives=total_positives
+        )

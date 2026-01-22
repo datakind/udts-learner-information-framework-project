@@ -3,11 +3,15 @@
 CLI for Experiment 1: Schema Mapping Baseline.
 
 Usage:
-    # Run experiments
+    # Run source-to-target experiments (default)
     uv run python -m experiments.exp1.code.run_experiment --embedding E-01
     uv run python -m experiments.exp1.code.run_experiment --llm L-01
     uv run python -m experiments.exp1.code.run_experiment --tier 1
     uv run python -m experiments.exp1.code.run_experiment --all
+
+    # Run target-to-source experiments (inverted direction)
+    uv run python -m experiments.exp1.code.run_experiment --llm L-03 --target-to-source
+    uv run python -m experiments.exp1.code.run_experiment --llm L-03 --target-to-source --schema pdp
 
     # Evaluate/re-evaluate runs
     uv run python -m experiments.exp1.code.run_experiment --evaluate --reference silver
@@ -29,7 +33,7 @@ import sys
 
 from .config import OUTPUT_DIR, EMBEDDING_MODELS, LLM_MODELS
 from .tracker import ExperimentTracker
-from .runners import run_embedding_experiment, run_llm_experiment, run_tier
+from .runners import run_embedding_experiment, run_llm_experiment, run_tier, run_t2s_llm_experiment
 from .evaluate import evaluate_runs, compare_references
 
 
@@ -176,7 +180,9 @@ def main():
     run_group.add_argument("--embedding", choices=list(EMBEDDING_MODELS.keys()),
                            metavar="ID", help="Run embedding model (E-01 to E-04)")
     run_group.add_argument("--llm", choices=list(LLM_MODELS.keys()),
-                           metavar="ID", help="Run LLM model (L-01 to L-09)")
+                           metavar="ID", help="Run LLM model (L-01 to L-08)")
+    run_group.add_argument("--target-to-source", action="store_true",
+                           help="Run target-to-source direction (LIF→source) instead of source-to-target")
     run_group.add_argument("--tier", type=int, choices=[1, 2, 3],
                            help="Run all models in tier")
     run_group.add_argument("--all", action="store_true", help="Run all experiments")
@@ -254,7 +260,10 @@ def main():
     elif args.llm:
         schemas = ["pdp", "cdtl"] if args.all_schemas else [args.schema]
         for schema in schemas:
-            run_llm_experiment(args.llm, schema)
+            if args.target_to_source:
+                run_t2s_llm_experiment(args.llm, schema)
+            else:
+                run_llm_experiment(args.llm, schema)
     else:
         parser.print_help()
         sys.exit(1)

@@ -135,7 +135,10 @@ def get_baseline_accuracies() -> dict[str, float]:
         "cdtl": get_schema_stats("cdtl")["baseline_accuracy"],
     }
 
-# Prompt template v1.0
+# =============================================================================
+# Source-to-Target Prompts (original direction)
+# =============================================================================
+
 PROMPT_VERSION = "v1.0"
 
 SYSTEM_PROMPT = """You are a data schema mapping expert. Map source fields to target schema fields with precision."""
@@ -171,4 +174,46 @@ Respond ONLY with valid JSON:
 IMPORTANT:
 - target_fields must contain ONLY fields from the TARGET SCHEMA FIELDS list above
 - If no match exists, use mapping_type "NO_MATCH" and target_fields "NO_MATCH"
+"""
+
+# =============================================================================
+# Target-to-Source Prompts (inverted direction)
+# =============================================================================
+
+T2S_PROMPT_VERSION = "v1.0"
+
+T2S_SYSTEM_PROMPT = """You are a data schema mapping expert. Identify which source fields map to a given target field."""
+
+T2S_USER_PROMPT_TEMPLATE = """Find the source field that maps to this target field.
+
+SOURCE SCHEMA: {source_schema_name}
+TARGET SCHEMA: Learner Information Framework (LIF)
+
+SOURCE SCHEMA FIELDS:
+{source_field_list}
+
+TARGET FIELD:
+- Name: {target_field_name}
+- Description: {target_field_description}
+
+TASK:
+1. Identify which source field(s) map to this target, or indicate NO_MATCH if none exists
+2. Classify the mapping type: CLEAN_MATCH, SPLIT, MERGE, or NO_MATCH
+3. Indicate if data transformation is required (beyond simple renaming)
+
+Respond ONLY with valid JSON:
+{{
+  "target_field": "{target_field_name}",
+  "mapping_type": "<CLEAN_MATCH|SPLIT|MERGE|NO_MATCH>",
+  "source_fields": ["<field1>", "<field2>"] or "NO_MATCH",
+  "requires_transform": <true|false>,
+  "transform_description": "<if applicable, otherwise null>",
+  "confidence": <1-5>,
+  "reasoning": "<brief explanation>"
+}}
+
+IMPORTANT:
+- source_fields must contain ONLY fields from the SOURCE SCHEMA FIELDS list above
+- If no source field maps to this target, use mapping_type "NO_MATCH" and source_fields "NO_MATCH"
+- Most LIF fields have no source mapping - NO_MATCH is expected for many fields
 """

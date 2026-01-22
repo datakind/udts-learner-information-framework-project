@@ -9,11 +9,12 @@ from .config import THRESHOLDS, MODEL_THRESHOLDS, EMBEDDING_MODELS, LLM_MODELS
 from .data_loader import (
     load_source_schema, load_lif_fields, load_gold_eval,
     get_lif_field_keys, get_gold_mapping_dict,
-    load_silver_data, get_silver_mapping_dict
+    load_silver_data, get_silver_mapping_dict,
+    get_source_field_names, build_t2s_gold_eval
 )
 from .embeddings import create_embedding_mapper, EmbeddingPrediction
-from .llm_mapper import LLMMapper
-from .evaluator import Evaluator, format_metrics_report, format_tier2_report
+from .llm_mapper import LLMMapper, T2SLLMMapper
+from .evaluator import Evaluator, T2SEvaluator, format_metrics_report, format_tier2_report
 from .tracker import ExperimentTracker
 
 
@@ -397,3 +398,192 @@ def run_tier(tier: int, source_schema: str = "pdp"):
 
     tracker.export_summary_csv()
     print(f"\nSummary exported to: {OUTPUT_DIR / 'runs_summary.csv'}")
+
+
+# =============================================================================
+# Target-to-Source (T2S) Experiment Runner
+# =============================================================================
+
+def run_t2s_llm_experiment(
+    model_id: str,
+    source_schema: str = "pdp",
+    tracker: ExperimentTracker | None = None
+) -> dict:
+    """Run target-to-source LLM experiment.
+
+    Maps LIF target fields to source schema fields (inverted direction).
+    Processes ALL 521 LIF fields and asks: "What source field maps to this target?"
+
+    Args:
+        model_id: LLM model ID (e.g., L-01, L-07)
+        source_schema: "pdp" or "cdtl"
+        tracker: Optional experiment tracker
+
+    Returns:
+        Dict with run results
+    """
+    config = LLM_MODELS[model_id]
+    tracker = tracker or ExperimentTracker()
+
+    print(f"\n{'='*60}")
+    print(f"Running T2S {config.name} ({model_id}) - Tier {config.tier}")
+    print(f"{'='*60}")
+
+    # Load data
+    print("Loading data...")
+    sources = load_source_schema(source_schema)
+    lif_fields = load_lif_fields()
+    gold_eval = load_gold_eval(source_schema)
+    valid_sources = get_source_field_names(sources)
+
+    print(f"  Source fields: {len(sources)}")
+    print(f"  LIF target fields: {len(lif_fields)}")
+
+    # Build T2S gold evaluation data
+    t2s_gold = build_t2s_gold_eval(gold_eval, lif_fields, sources)
+    print(f"  T2S positive mappings: {len(t2s_gold.positive_mappings)}")
+    print(f"  T2S unmapped targets: {len(t2s_gold.unmapped_targets)}")
+
+    schema_name = "Postsecondary Data Partnership (PDP)" if source_schema == "pdp" else "CDTL"
+
+    # Create run
+    timestamp_str = datetime.now().strftime("%Y%m%d-%H%M%S")
+    run_id = f"{model_id}_t2s_{source_schema}_{timestamp_str}"
+
+    tracker.start_run(
+        run_id=run_id,
+        model_id=model_id,
+        model_name=f"{config.name} (T2S)",
+        source_schema=source_schema,
+        tier=config.tier,
+        field_count=len(lif_fields)
+    )
+
+    # Create T2S mapper
+    print(f"Initializing T2S {config.name}...")
+    mapper = T2SLLMMapper(model_id, source_schema_name=schema_name, session_id=run_id)
+    mapper.index_sources(sources)
+
+    # Create T2S evaluator
+    evaluator = T2SEvaluator(t2s_gold, valid_sources)
+
+    # Run predictions on ALL LIF fields
+    def progress(i, total, name):
+        print(f"\r  Mapping {i}/{total}: {name[:50]:<50}", end="", flush=True)
+
+    print(f"Running T2S predictions for {len(lif_fields)} LIF targets...")
+    run_result = mapper.predict_batch(lif_fields, progress_callback=progress)
+    print()
+
+    # Evaluate
+    metrics = evaluator.evaluate_t2s_predictions(
+        run_result.predictions,
+        cost_usd=run_result.total_cost_usd
+    )
+
+    print("\n" + format_metrics_report(metrics, f"{config.name} T2S ({model_id})"))
+
+    # Build results
+    predictions_data = []
+    gold_dict = {m.target: m for m in t2s_gold.positive_mappings}
+
+    for pred in run_result.predictions:
+        primary_source = pred.source_fields[0] if pred.source_fields else None
+        is_correct = None
+        is_hallucination = False
+
+        if primary_source:
+            if primary_source not in valid_sources:
+                is_hallucination = True
+                is_correct = False
+            elif pred.target_field in gold_dict:
+                is_correct = primary_source in gold_dict[pred.target_field].sources
+            else:
+                is_correct = False
+
+        pred_data = {
+            "target_field": pred.target_field,
+            "mapping_type": pred.mapping_type,
+            "source_fields": pred.source_fields,
+            "requires_transform": pred.requires_transform,
+            "transform_description": pred.transform_description,
+            "confidence": pred.confidence,
+            "reasoning": pred.reasoning,
+            "raw_response": pred.raw_response,
+            "parse_error": pred.parse_error,
+            "input_tokens": pred.input_tokens,
+            "output_tokens": pred.output_tokens,
+            "cached_tokens": pred.cached_tokens,
+            "cost_usd": pred.cost_usd,
+            "is_correct": is_correct,
+            "is_hallucination": is_hallucination
+        }
+        predictions_data.append(pred_data)
+
+        # Log prediction to tracker
+        tracker.log_prediction(
+            run_id=run_id,
+            source_field=pred.target_field,  # Using source_field column for target
+            predicted_target=primary_source,  # Using predicted_target for source
+            target_fields=pred.source_fields,
+            mapping_type=pred.mapping_type,
+            confidence=pred.confidence,
+            requires_transform=pred.requires_transform,
+            transform_description=pred.transform_description,
+            reasoning=pred.reasoning,
+            input_tokens=pred.input_tokens,
+            output_tokens=pred.output_tokens,
+            cached_tokens=pred.cached_tokens,
+            cost_usd=pred.cost_usd,
+        )
+
+    results = {
+        "run_id": run_id,
+        "model_id": model_id,
+        "model_name": config.name,
+        "tier": config.tier,
+        "direction": "target_to_source",
+        "source_schema": source_schema,
+        "timestamp": run_result.timestamp,
+        "field_count": len(lif_fields),
+        "metrics": {
+            "precision": metrics.precision.point,
+            "precision_ci": [metrics.precision.lower, metrics.precision.upper],
+            "recall": metrics.recall.point,
+            "recall_ci": [metrics.recall.lower, metrics.recall.upper],
+            "f05": metrics.f05.point,
+            "f1": metrics.f1.point,
+            "accuracy": metrics.accuracy,
+            "balanced_accuracy": metrics.balanced_accuracy,
+            "mcc": metrics.mcc,
+            "specificity": metrics.specificity,
+            "hallucination_rate": metrics.hallucination_rate.point,
+            "confusion": asdict(metrics.confusion)
+        },
+        "cost": {
+            "total_usd": run_result.total_cost_usd,
+            "per_correct": metrics.cost_per_correct,
+            "input_tokens": run_result.total_input_tokens,
+            "output_tokens": run_result.total_output_tokens,
+            "cached_tokens": run_result.total_cached_tokens
+        },
+        "errors": run_result.errors,
+        "predictions": predictions_data
+    }
+
+    tracker.log_metrics(run_id, results["metrics"])
+    tracker.log_costs(
+        run_id,
+        run_result.total_cost_usd,
+        metrics.cost_per_correct,
+        run_result.total_input_tokens,
+        run_result.total_output_tokens,
+        run_result.total_cached_tokens
+    )
+    tracker.complete_run(run_id)
+    tracker.save_run_json(run_id, results)
+
+    print(f"\nRun saved: {run_id}")
+    print(f"Total cost: ${run_result.total_cost_usd:.4f}")
+
+    return results
