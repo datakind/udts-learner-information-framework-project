@@ -107,7 +107,9 @@ result = generate_text(
 flush_traces()
 ```
 
-**Model shortcuts:** `claude-opus`, `claude-sonnet`, `claude-haiku`, `gemini-pro`, `gemini-flash`, `gpt-oss`, `llama-scout`
+**Model shortcuts:** `claude-opus`, `claude-sonnet`, `claude-haiku`, `gemini-pro`, `gemini-flash`, `gpt-oss`, `llama-maverick`, `gpt-5-mini`, `gpt-5.2`
+
+**Reasoning models:** GPT-5 series, GPT-OSS, and Gemini 3 are reasoning models. The `reasoning_effort` parameter (default `"low"`) controls how much internal reasoning they perform. Values: `"low"`, `"medium"`, `"high"`. Note: GPT-5 models don't support temperature (always 1.0 internally).
 
 **Prompt caching:** Use `cache_system=True` to cache the system prompt. First call creates cache, subsequent calls read from cache (10x cheaper). Requires Anthropic models and system prompt >1024 tokens. See [Anthropic caching docs](https://platform.claude.com/docs/en/build-with-claude/prompt-caching).
 
@@ -147,13 +149,54 @@ Core questions:
 |------|----------|----------|
 | Tier 1 | Embedding/NLP | Fuzzy matching, sentence transformers, static embeddings |
 | Tier 2 | Small LLM | Claude Haiku 4.5, Gemini Flash 3, GPT OSS 120b |
-| Tier 3 | Large LLM | Claude Sonnet 4.5, Claude Opus 4.5, Gemini Pro 3 |
+| Tier 3 | Large LLM | Claude Sonnet 4.5, Gemini Pro 3, GPT-5.2 |
 
 ## Key Metrics
 
 - **Primary:** Precision, Recall, F0.5 (precision-weighted), Hallucination Rate
 - **Secondary:** Accuracy, F1, Type Classification Accuracy, Transform Flag Accuracy
 - **Cost:** Cost per correct mapping, Accuracy-Cost Ratio
+
+## Experiment Database
+
+Experiment runs are tracked in a SQLite database at `experiments/exp1/outputs/experiment.db`. The database stores:
+- **runs**: Run metadata (model, schema, timestamp, status)
+- **metrics**: Evaluation metrics with `reference_id` (precision, recall, F0.5, MCC, etc.)
+- **tier2_metrics**: Type classification and transform detection metrics
+- **costs**: LLM costs (tokens, USD)
+- **predictions**: Individual field predictions (raw data, metrics computed at evaluation time)
+
+Predictions are stored separately from metrics, allowing re-evaluation against different reference datasets (gold or silver).
+
+Detailed predictions are also saved as JSON files in `experiments/exp1/outputs/runs/`.
+
+```python
+from experiments.exp1.code.tracker import ExperimentTracker
+
+tracker = ExperimentTracker()
+
+# List recent runs
+tracker.list_runs(20)
+
+# Get run details
+tracker.get_run("L-01_pdp_20260121-123456")
+
+# Delete a run (removes from DB and JSON)
+tracker.delete_run("L-01_pdp_20260121-123456")
+
+# Compare runs (filtered by tier, schema, etc.)
+tracker.compare_runs(tier=2, source_schema="pdp")
+
+# Get predictions for re-evaluation
+tracker.get_predictions_for_evaluation("L-01_pdp_20260121-123456")
+
+# Get metrics by reference dataset
+tracker.get_metrics_by_reference("gold")
+tracker.get_metrics_by_reference("silver")
+
+# Export summary to CSV
+tracker.export_summary_csv()
+```
 
 ## Useful Commands
 
@@ -162,14 +205,26 @@ Core questions:
 uv run python scripts/md2docx.py docs/Sprint1.md
 uv run python scripts/md2docx.py path/to/any.md  # works with any markdown file
 
-# Run Tier 1 experiments on both schemas
+# Run experiments by tier
 uv run python -m experiments.exp1.code.run_experiment --tier 1 --all-schemas
+uv run python -m experiments.exp1.code.run_experiment --tier 2 --schema pdp
+uv run python -m experiments.exp1.code.run_experiment --tier 3 --schema pdp
+
+# Run a specific model
+uv run python -m experiments.exp1.code.run_experiment --llm L-01 --schema pdp
 
 # Compare experiment results
 uv run python -m experiments.exp1.code.run_experiment --compare
 
 # List recent runs
 uv run python -m experiments.exp1.code.run_experiment --list
+
+# Re-evaluate runs against different reference datasets
+uv run python -m experiments.exp1.code.run_experiment --evaluate --reference silver
+uv run python -m experiments.exp1.code.run_experiment --evaluate --reference gold --force
+
+# Compare gold vs silver evaluation metrics
+uv run python -m experiments.exp1.code.run_experiment --compare-refs
 ```
 
 ## Conventions

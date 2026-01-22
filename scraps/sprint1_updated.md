@@ -222,7 +222,7 @@ Based on meeting discussion, we consolidate into three tiers representing fundam
 | Tier | Approach | Representative Methods | Characteristics |
 | :---- | :---- | :---- | :---- |
 | **Tier 1: Embedding/NLP** | Traditional ML | Sentence transformers, cosine similarity, fuzzy matching | Free, offline-capable, deterministic, fast |
-| **Tier 2: Small LLM** | Cloud-based small models | Claude Haiku 4.5, Gemini Flash 3, Llama 4 Scout | Low cost, fast inference, may struggle with nuance |
+| **Tier 2: Small LLM** | Cloud-based small models | Claude Haiku 4.5, Gemini Flash 3, Llama 4 Maverick | Low cost, fast inference, may struggle with nuance |
 | **Tier 3: Large LLM** | Cloud-based large models | Claude Sonnet 4.5, Claude Opus 4.5, Gemini Pro 3 | Higher cost, slower, strongest reasoning |
 
 **Rationale for three tiers:** The original draft included nine models. This creates combinatorial complexity and makes controlled comparison difficult. Three tiers with 2-3 representative models each allows meaningful comparison while maintaining manageable scope.

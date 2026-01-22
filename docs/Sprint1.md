@@ -275,7 +275,7 @@ Based on meeting discussion, we consolidate into three tiers representing fundam
 | Tier | Approach | Representative Methods | Characteristics |
 | :---- | :---- | :---- | :---- |
 | **Tier 1: Embedding/NLP** | Traditional ML | Sentence transformers, cosine similarity, fuzzy matching | Free, offline-capable, deterministic, fast |
-| **Tier 2: Small LLM** | Cloud-based small models | Claude Haiku 4.5, Gemini Flash 3, Llama 4 Scout, GPT-5-mini | Low cost, fast inference, may struggle with nuance |
+| **Tier 2: Small LLM** | Cloud-based small models | Claude Haiku 4.5, Gemini Flash 3, Llama 4 Maverick, GPT-5-mini | Low cost, fast inference, may struggle with nuance |
 | **Tier 3: Large LLM** | Cloud-based large models | Claude Sonnet 4.5, Claude Opus 4.5, Gemini Pro 3, GPT-5.2 | Higher cost, slower, strongest reasoning |
 
 **Rationale for three tiers:** The original draft included nine models. This creates combinatorial complexity and makes controlled comparison difficult. Three tiers with 2-3 representative models each allows meaningful comparison while maintaining manageable scope.
@@ -300,33 +300,36 @@ Based on meeting discussion, we consolidate into three tiers representing fundam
 
 | Model | Provider | Active Params | Cost Factor | Notes |
 | :---- | :---- | :---- | :---- | :---- |
-| **GPT OSS 120b** | OpenAI (Open) | \~5B | 1/35x Opus | Very Fast, Small and cheap |
-| **Llama 4 Scout** | Meta (Open) | 17Bx16E | 1/55x Opus | MoE, 128k context, 594 TPS |
-| **Gemini Flash 3** | Google | \~30B | 1/8x Opus | Optimized for speed |
-| **Claude Haiku 4.5** | Anthropic | \~20B | 1/5x Opus | Fast, good instruction following |
-| **GPT-5-mini** | OpenAI | \~25B | 1/15x Opus | OpenAI's efficient small model, strong reasoning for size |
+| **GPT OSS 120b** ⚡ | OpenAI (Open) | \~5B | 1/35x Sonnet | Very Fast, Small and cheap |
+| **Llama 4 Maverick** | Meta (Open) | 17Bx128E | 1/55x Sonnet | MoE, 128k context, 594 TPS |
+| **Claude Haiku 4.5** | Anthropic | \~20B | 1/5x Sonnet | Fast, good instruction following |
+| **GPT-5-mini** ⚡ | OpenAI | \~25B | 1/15x Sonnet | OpenAI's efficient small model, strong reasoning for size |
+| **Gemini Flash 3** ⚡ | Google | \~30B | 1/8x Sonnet | Optimized for speed |
+
+⚡ = Reasoning model (uses `reasoning_effort="low"`)
 
 **Selection Rationale:**
 
-- *Haiku*: Same family as Opus, allows controlled comparison of scale effects
-- *Gemini Flash*: Different architecture/training, tests generalizability
 - *OSS-120b*: Open weights, GPT architecture, distilled+RL from GPT v4 family
+- *Llama 4 Maverick*: Open weights MoE, extremely fast inference via Groq
+- *Haiku*: Same family as Sonnet, allows controlled comparison of scale effects
 - *GPT-5-mini*: OpenAI's latest efficient model, provides coverage of OpenAI's current generation
+- *Gemini Flash*: Different architecture/training, tests generalizability
 
 ### Tier 3: Large Cloud LLMs
 
 | Model | Provider | Cost Factor | Notes |
 | :---- | :---- | :---- | :---- |
-| **Claude Opus 4.5** | Anthropic | 1x (baseline) | Maximum capability, ceiling benchmark |
-| **Claude Sonnet 4.5** | Anthropic | 1/2x Opus | Strong reasoning, balanced cost |
-| **Gemini Pro 3** | Google | 1/2.5x Opus | Google's SOTA model as of Jan 2025 |
-| **GPT-5.2** | OpenAI | 1/2x Opus | OpenAI's flagship model, strongest GPT reasoning |
+| **Claude Sonnet 4.5** | Anthropic | 1x (baseline) | Strong reasoning, balanced cost |
+| **Gemini Pro 3** ⚡ | Google | 1/1.3x Sonnet | Google's SOTA model as of Jan 2025 |
+| **GPT-5.2** ⚡ | OpenAI | 1x Sonnet | OpenAI's flagship model, strongest GPT reasoning |
+
+⚡ = Reasoning model (uses `reasoning_effort="low"`)
 
 **Selection Rationale:**
 
-- *Gemini:* Latest SOTA from Google, similar to sonnet per general benchmarks but cheaper
-- *Sonnet*: Tests whether Opus-level capability is necessary
-- *Opus*: Establishes ceiling performance; also generates silver dataset
+- *Sonnet*: Anthropic's flagship for balanced reasoning and cost; serves as our Tier 3 baseline
+- *Gemini Pro:* Latest SOTA from Google, similar to Sonnet per general benchmarks
 - *GPT-5.2*: OpenAI's most capable model, provides cross-vendor comparison at the frontier
 
 **Excluded Models with Justification:**
@@ -343,9 +346,12 @@ Based on meeting discussion, we consolidate into three tiers representing fundam
 
 - Schema versions (Tara's cleaned versions)
 - Prompt templates (versioned, documented)
-- Temperature setting (0.0 for all LLM runs)
+- Temperature setting (0.0 for all LLM runs; omitted for GPT-5 models which don't support it)
+- Reasoning effort: "low" (for reasoning models: GPT-5, GPT-OSS, Gemini 3)
 - Max tokens (500)
 - Evaluation dataset
+
+**Note on Reasoning Models:** GPT-5 series, GPT-OSS-120b, and Gemini 3 are reasoning models that perform internal multi-pass reasoning before generating output. We set `reasoning_effort="low"` to minimize token consumption and response variability while ensuring consistent output quality across runs.
 
 **Tracked Per Run:**
 
@@ -445,20 +451,19 @@ For E-01 (RapidFuzz):
 
 | Run ID | Model | Provider | Prompt Version |
 | :---- | :---- | :---- | :---- |
-| L-01 | Claude Haiku 4.5 | Anthropic | v1.0 |
-| L-02 | Gemini Flash 3 | Google | v1.0 |
-| L-03 | GPT OSS 120b | OpenAI (OSS) | v1.0 |
+| L-01 | GPT OSS 120b | OpenAI (OSS) | v1.0 |
+| L-02 | Llama 4 Maverick | Meta (Groq) | v1.0 |
+| L-03 | Claude Haiku 4.5 | Anthropic | v1.0 |
 | L-04 | GPT-5-mini | OpenAI | v1.0 |
-| L-05 | Llama 4 Scout | Meta (Groq) | v1.0 |
+| L-05 | Gemini Flash 3 | Google | v1.0 |
 
 ### Phase 3: Large LLM (PDP and CDTL)
 
 | Run ID | Model | Provider | Prompt Version |
 | :---- | :---- | :---- | :---- |
 | L-06 | Claude Sonnet 4.5 | Anthropic | v1.0 |
-| L-07 | Claude Opus 4.5 | Anthropic | v1.0 |
-| L-08 | Gemini Pro 3 | Google | v1.0 |
-| L-09 | GPT-5.2 | OpenAI | v1.0 |
+| L-07 | Gemini Pro 3 | Google | v1.0 |
+| L-08 | GPT-5.2 | OpenAI | v1.0 |
 
 ### Phase 4: Silver Dataset Generation
 
@@ -469,7 +474,7 @@ For E-01 (RapidFuzz):
 ### Total Runs
 
 - Embedding: 4 methods × 6 thresholds × 2 schemas × ~140 fields = ~6,720 evaluations
-- LLM: 9 models × 2 schemas × ~140 fields = ~2,520 evaluations
+- LLM: 8 models × 2 schemas × ~140 fields = ~2,240 evaluations
 - Silver generation: 280 fields (both schemas)
 
 ---
@@ -670,13 +675,13 @@ Effectively free (local compute only). Runtime estimated at \< 10 minutes for al
 | Gemini Flash 3 | $0.50 | $3.00 | $0.05 | Google |
 | GPT-5-mini | $0.25 | $2.00 | $0.025 | OpenAI |
 | GPT OSS 120b (via Groq) | $0.15 | $0.60 | $0.075 | OpenAI (Open) |
-| Llama 4 Scout (via Groq) | $0.11 | $0.34 | $0.055 | Meta (Open) |
+| Llama 4 Maverick (via Groq) | $0.11 | $0.34 | $0.055 | Meta (Open) |
 
 **Estimated Costs (280 fields across both schemas, ~500 tokens output each):**
 
 | Model | Est. Cost/Mapping | Est. Total (280 fields) |
 | :---- | :---- | :---- |
-| Llama 4 Scout | ~$0.0002 | ~$0.06 |
+| Llama 4 Maverick | ~$0.0002 | ~$0.06 |
 | OSS-120b | ~$0.0003 | ~$0.08 |
 | GPT-5-mini | ~$0.001 | ~$0.28 |
 | Gemini Flash 3 | ~$0.002 | ~$0.56 |
@@ -684,9 +689,8 @@ Effectively free (local compute only). Runtime estimated at \< 10 minutes for al
 | Gemini Pro 3 | ~$0.006 | ~$1.68 |
 | GPT-5.2 | ~$0.007 | ~$1.96 |
 | Sonnet 4.5 | ~$0.008 | ~$2.24 |
-| Opus 4.5 | ~$0.013 | ~$3.64 |
 
-**Total estimated experiment cost:** ~$15-25 (including silver generation and any reruns)
+**Total estimated experiment cost:** ~$12-20 (including silver generation and any reruns)
 
 **Note:** These estimates assume single runs. Budget ceiling should accommodate 3x for iterations and debugging.
 

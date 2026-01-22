@@ -73,29 +73,31 @@ Compare embedding/NLP methods against LLMs for mapping PDP fields to LIF schema.
 3. Compute weighted combination: 70% field name match + 15% description + 10% schema context + 5% full text
 4. Apply threshold (typically 0.90-0.95 for fuzzy vs 0.7-0.8 for embeddings—fuzzy scores reflect character overlap, not semantic similarity)
 
-### Tier 2: Small LLMs
+### Tier 2: Small LLMs (ordered by size)
 
 | ID | Model | Provider | Notes |
 |----|-------|----------|-------|
-| L-01 | Claude Haiku 4.5 | Anthropic | Fast, good instruction following |
-| L-02 | Gemini Flash 3 | Google | Optimized for speed |
-| L-03 | GPT OSS 120b | OpenAI (OSS) | Very fast, small and cheap |
-| L-04 | GPT-5-mini | OpenAI | Efficient small model, strong reasoning for size |
-| L-05 | Llama 4 Scout | Meta (Groq) | 17Bx16E MoE, 128k context, 594 TPS |
+| L-01 | GPT OSS 120b | OpenAI (OSS) | ~5B active params, very fast, cheap |
+| L-02 | Llama 4 Maverick | Meta (Groq) | 17Bx128E MoE, 128k context, 594 TPS |
+| L-03 | Claude Haiku 4.5 | Anthropic | ~20B, fast, good instruction following |
+| L-04 | GPT-5-mini | OpenAI | ~25B, efficient, strong reasoning for size |
+| L-05 | Gemini Flash 3 | Google | ~30B, optimized for speed |
 
 ### Tier 3: Large LLMs
 
 | ID | Model | Provider | Notes |
 |----|-------|----------|-------|
 | L-06 | Claude Sonnet 4.5 | Anthropic | Strong reasoning, balanced cost |
-| L-07 | Claude Opus 4.5 | Anthropic | Maximum capability, ceiling benchmark |
-| L-08 | Gemini Pro 3 | Google | Google's SOTA model |
-| L-09 | GPT-5.2 | OpenAI | OpenAI's flagship, strongest GPT reasoning |
+| L-07 | Gemini Pro 3 | Google | Google's SOTA model |
+| L-08 | GPT-5.2 | OpenAI | OpenAI's flagship, strongest GPT reasoning |
 
 **LLM Protocol:**
-- Temperature: 0.0
+- Temperature: 0.0 (not supported by GPT-5 models, omitted for those)
 - Max tokens: 500
+- Reasoning effort: "low" (for reasoning models: GPT-5, GPT-OSS, Gemini 3)
 - Output: Structured JSON
+
+**Note on Reasoning Models:** GPT-5 series, GPT-OSS-120b, and Gemini 3 are reasoning models that use internal multi-pass reasoning before generating output. We set `reasoning_effort="low"` to minimize token consumption and variability while still producing reliable output. See [OpenAI reasoning docs](https://platform.openai.com/docs/guides/reasoning).
 
 ## Prompt Template (v1.0)
 
@@ -223,21 +225,36 @@ code/
 ├── embeddings.py       # Tier 1: embedding methods
 ├── llm_mapper.py       # Tier 2-3: LLM API calls
 ├── evaluator.py        # Compute metrics against gold
+├── tracker.py          # SQLite experiment tracking
 ├── run_experiment.py   # Main orchestrator
 └── utils.py            # JSON validation, logging
 ```
 
+## Data Storage
+
+**SQLite Database:** `outputs/experiment.db`
+- `runs`: Run metadata (model, schema, timestamp, status)
+- `metrics`: Evaluation metrics (precision, recall, F0.5, MCC, etc.)
+- `costs`: LLM costs (tokens, USD)
+- `predictions`: Individual field predictions
+
+**JSON Files:** `outputs/runs/*.json`
+- Detailed predictions with raw LLM responses
+- Full evaluation results
+
+Use `ExperimentTracker` for all database operations (create, query, delete runs).
+
 ## Run Order
 
 1. **Phase 1:** Run all Tier 1 methods (E-01 to E-04) across all thresholds
-2. **Phase 2:** Run Tier 2 LLMs (L-01 to L-04)
-3. **Phase 3:** Run Tier 3 LLMs (L-05 to L-08)
+2. **Phase 2:** Run Tier 2 LLMs (L-01 to L-05)
+3. **Phase 3:** Run Tier 3 LLMs (L-06 to L-08)
 4. **Phase 4:** Generate silver dataset with Opus (type classifications)
 5. **Analysis:** Compare results, generate visualizations
 
 **Total Evaluations:**
 - Embedding: 4 methods × 5 thresholds × 141 fields = 2,820 evaluations
-- LLM: 9 models × 141 fields = 1,269 evaluations
+- LLM: 8 models × 141 fields = 1,128 evaluations
 - Silver generation: 141 fields
 
 ## Success Criteria
@@ -285,7 +302,6 @@ python synthetic/h3_transforms/generate.py
 
 | Model | Input | Output | Cached | Provider |
 |-------|-------|--------|--------|----------|
-| Claude Opus 4.5 | $5.00 | $25.00 | $0.50 | Anthropic |
 | Claude Sonnet 4.5 | $3.00 | $15.00 | $0.30 | Anthropic |
 | Gemini Pro 3 | $2.00 | $12.00 | $0.20 | Google |
 | GPT-5.2 | $1.75 | $14.00 | $0.175 | OpenAI |
@@ -293,7 +309,7 @@ python synthetic/h3_transforms/generate.py
 | Gemini Flash 3 | $0.50 | $3.00 | $0.05 | Google |
 | GPT-5-mini | $0.25 | $2.00 | $0.025 | OpenAI |
 | GPT OSS 120b (Groq) | $0.15 | $0.60 | $0.075 | OpenAI (Open) |
-| Llama 4 Scout (Groq) | $0.11 | $0.34 | $0.055 | Meta (Open) |
+| Llama 4 Maverick (Groq) | $0.11 | $0.34 | $0.055 | Meta (Open) |
 
 ## Dependencies
 
