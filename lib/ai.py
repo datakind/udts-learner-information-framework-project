@@ -279,14 +279,12 @@ def _call_openai_compat(
     # Add reasoning parameters for reasoning models
     # See: https://platform.openai.com/docs/guides/reasoning
     # See: https://console.groq.com/docs/reasoning
-    # See: https://ai.google.dev/gemini-api/docs/thinking
+    # Note: Gemini 3 thinking mode not supported via OpenAI-compatible API
     if is_reasoning and reasoning_effort:
         if provider == Provider.GOOGLE:
-            # Gemini 3 uses thinking_level instead of reasoning_effort
-            # Values: "minimal" (Flash only), "low", "high"
-            # Map reasoning_effort to thinking_level
-            thinking_map = {"low": "minimal", "medium": "low", "high": "high"}
-            kwargs["thinking_level"] = thinking_map.get(reasoning_effort, "minimal")
+            # Gemini 3 thinking_level not supported in OpenAI-compatible API
+            # Skip reasoning parameters for now
+            pass
         else:
             kwargs["reasoning_effort"] = reasoning_effort
 

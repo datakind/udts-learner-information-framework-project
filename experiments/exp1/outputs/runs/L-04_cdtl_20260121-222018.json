@@ -1,0 +1,2686 @@
+{
+  "run_id": "L-04_cdtl_20260121-222018",
+  "model_id": "L-04",
+  "model_name": "GPT-5-mini",
+  "tier": 2,
+  "source_schema": "cdtl",
+  "timestamp": "2026-01-21T22:20:18.955287",
+  "field_count": 139,
+  "metrics": {
+    "precision": 0.48739495798319327,
+    "precision_ci": [
+      0.3993957993661026,
+      0.5761825063544351
+    ],
+    "recall": 0.8787878787878788,
+    "recall_ci": [
+      0.7786234136612515,
+      0.9372822929663172
+    ],
+    "f05": 0.5350553505535055,
+    "f1": 0.627027027027027,
+    "accuracy": 0.5481481481481482,
+    "balanced_accuracy": 0.5432900432900433,
+    "mcc": 0.3182402777558461,
+    "specificity": 0.2077922077922078,
+    "hallucination_rate": 0.03597122302158273,
+    "confusion": {
+      "tp": 58,
+      "fp": 61,
+      "fn": 0,
+      "tn": 16,
+      "hallucinations": 5
+    }
+  },
+  "cost": {
+    "total_usd": 0.1289356,
+    "per_correct": 0.0022230275862068966,
+    "input_tokens": 1635544,
+    "output_tokens": 27900,
+    "cached_tokens": 1492224
+  },
+  "tier2_metrics": {
+    "type_accuracy": 0.96875,
+    "type_accuracy_ci": [
+      0.9121117385108631,
+      0.989316123222122
+    ],
+    "per_type_precision": {
+      "CLEAN_MATCH": 1.0,
+      "SPLIT": 0.25,
+      "MERGE": 0.0,
+      "NO_MATCH": 1.0
+    },
+    "per_type_recall": {
+      "CLEAN_MATCH": 0.9634146341463414,
+      "SPLIT": 1.0,
+      "MERGE": 0.0,
+      "NO_MATCH": 1.0
+    },
+    "transform_accuracy": 0.8854166666666666,
+    "transform_accuracy_ci": [
+      0.8063720685325512,
+      0.9348019511145699
+    ],
+    "transform_precision": 0.5714285714285714,
+    "transform_recall": 0.3333333333333333,
+    "correct_pairings_evaluated": 96
+  },
+  "errors": [],
+  "predictions": [
+    {
+      "source_field": "AssessmentProfile.CTID",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.ctid"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source field is a CTID that identifies an assessment resource; the target schema has a direct Assessment.ctid field for the globally unique Credential Transparency Identifier.",
+      "raw_response": "{\n  \"source_field\": \"AssessmentProfile.CTID\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Assessment.ctid\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source field is a CTID that identifies an assessment resource; the target schema has a direct Assessment.ctid field for the globally unique Credential Transparency Identifier.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11767,
+      "output_tokens": 169,
+      "cached_tokens": 0,
+      "cost_usd": 0.0032797499999999997,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.LifeCycleStatusType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.status"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 4,
+      "reasoning": "The source describes the life-cycle/publication state of an assessment resource, which corresponds directly to Assessment.status in the target schema (publication/status of the assessment). No complex transformation is required beyond mapping the enumerated value.",
+      "raw_response": "{\n  \"source_field\": \"AssessmentProfile.LifeCycleStatusType\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Assessment.status\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 4,\n  \"reasoning\": \"The source describes the life-cycle/publication state of an assessment resource, which corresponds directly to Assessment.status in the target schema (publication/status of the assessment). No complex transformation is required beyond mapping the enumerated value.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11777,
+      "output_tokens": 182,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00080265,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.alternateName",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.alternateName"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source field stores aliases/acronyms for an assessment, which directly corresponds to Assessment.alternateName in the target schema. No data transformation beyond renaming is needed.",
+      "raw_response": "{\n  \"source_field\": \"AssessmentProfile.alternateName\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Assessment.alternateName\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source field stores aliases/acronyms for an assessment, which directly corresponds to Assessment.alternateName in the target schema. No data transformation beyond renaming is needed.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11783,
+      "output_tokens": 110,
+      "cached_tokens": 0,
+      "cost_usd": 0.00316575,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.approvedBy",
+      "mapping_type": "NO_MATCH",
+      "target_fields": [],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source denotes an organization that 'approves' an assessment. The target schema does not include an Assessment.approvedBy or equivalent field. Closest available target fields (e.g., Assessment.awardedByRefOrganization, Assessment.offeredByRefOrganization, Course.approvedByRefOrganization, Program.approvedBy) either represent different semantics (awarding/offering) or apply to other entity types (Course/Program). Therefore there is no direct match.",
+      "raw_response": "{\n  \"source_field\": \"AssessmentProfile.approvedBy\",\n  \"mapping_type\": \"NO_MATCH\",\n  \"target_fields\": \"NO_MATCH\",\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source denotes an organization that 'approves' an assessment. The target schema does not include an Assessment.approvedBy or equivalent field. Closest available target fields (e.g., Assessment.awardedByRefOrganization, Assessment.offeredByRefOrganization, Course.approvedByRefOrganization, Program.approvedBy) either represent different semantics (awarding/offering) or apply to other entity types (Course/Program). Therefore there is no direct match.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11760,
+      "output_tokens": 287,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0010084,
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.assessmentMethodDescription",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.methodDescription"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source field description ('Description of the methods used to conduct assessment') directly corresponds to the target field Assessment.methodDescription which has the same semantic meaning.",
+      "raw_response": "{\n  \"source_field\": \"AssessmentProfile.assessmentMethodDescription\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Assessment.methodDescription\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source field description ('Description of the methods used to conduct assessment') directly corresponds to the target field Assessment.methodDescription which has the same semantic meaning.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11760,
+      "output_tokens": 169,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0007723999999999999,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.assessmentUseType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.purpose"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 4,
+      "reasoning": "The source denotes the intended use of the assessment (a type from an enumeration). Assessment.purpose in the target schema describes the reason for which an assessment is designed or delivered and is the direct semantic match.",
+      "raw_response": "{\n  \"source_field\": \"AssessmentProfile.assessmentUseType\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Assessment.purpose\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 4,\n  \"reasoning\": \"The source denotes the intended use of the assessment (a type from an enumeration). Assessment.purpose in the target schema describes the reason for which an assessment is designed or delivered and is the direct semantic match.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11768,
+      "output_tokens": 116,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0006684,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.audienceLevelType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.audienceLevelType"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "Source field meaning matches target Assessment.audienceLevelType exactly (type of level indicating point in an educational progression). No data transformation needed beyond renaming.",
+      "raw_response": "{\n  \"source_field\": \"AssessmentProfile.audienceLevelType\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\"Assessment.audienceLevelType\"],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"Source field meaning matches target Assessment.audienceLevelType exactly (type of level indicating point in an educational progression). No data transformation needed beyond renaming.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11774,
+      "output_tokens": 103,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0006439,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.ceterms:assessmentDeliveryType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.assessmentTypeAdministered"
+      ],
+      "requires_transform": true,
+      "transform_description": "Map CTDL delivery-type vocabulary values (e.g., 'Online', 'InPerson', 'RemoteProctored', 'OnsiteProctored') to the corresponding LIF enumeration/value set expected for Assessment.assessmentTypeAdministered; normalize casing and handle unknown/legacy values (map to 'other' or provide Assessment.assessmentTypeOther if available).",
+      "confidence": 4,
+      "reasoning": "The source field describes how the assessment is delivered (delivery type), which aligns directly with LIF's Assessment.assessmentTypeAdministered (the type of assessment administered). Some value normalization or vocabulary mapping is required to align CTDL terms with LIF expected values.",
+      "raw_response": "{\n  \"source_field\": \"AssessmentProfile.ceterms:assessmentDeliveryType\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Assessment.assessmentTypeAdministered\"\n  ],\n  \"requires_transform\": true,\n  \"transform_description\": \"Map CTDL delivery-type vocabulary values (e.g., 'Online', 'InPerson', 'RemoteProctored', 'OnsiteProctored') to the corresponding LIF enumeration/value set expected for Assessment.assessmentTypeAdministered; normalize casing and handle unknown/legacy values (map to 'other' or provide Assessment.assessmentTypeOther if available).\",\n  \"confidence\": 4,\n  \"reasoning\": \"The source field describes how the assessment is delivered (delivery type), which aligns directly with LIF's Assessment.assessmentTypeAdministered (the type of assessment administered). Some value normalization or vocabulary mapping is required to align CTDL terms with LIF expected values.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11766,
+      "output_tokens": 336,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0011079,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.creditUnitTypeDescription",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.creditUnitTypeDescription"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "Source field name and description directly correspond to the Assessment.creditUnitTypeDescription target field (detailed description of credit unit type); no data transformation needed beyond renaming/context mapping.",
+      "raw_response": "{\n  \"source_field\": \"AssessmentProfile.creditUnitTypeDescription\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Assessment.creditUnitTypeDescription\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"Source field name and description directly correspond to the Assessment.creditUnitTypeDescription target field (detailed description of credit unit type); no data transformation needed beyond renaming/context mapping.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11758,
+      "output_tokens": 112,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0006579,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.dateEffective",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.dateEffective"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "Both fields represent the effective date of the assessment resource; names and semantics align directly. Any date-format normalization is routine and not considered a schema-level transformation.",
+      "raw_response": "{\n  \"source_field\": \"AssessmentProfile.dateEffective\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Assessment.dateEffective\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"Both fields represent the effective date of the assessment resource; names and semantics align directly. Any date-format normalization is routine and not considered a schema-level transformation.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11755,
+      "output_tokens": 104,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0006411499999999999,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.description",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.description"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source field is a textual description of an assessment entity which directly corresponds to the target Assessment.description field; no reformatting or splitting required.",
+      "raw_response": "{\n  \"source_field\": \"AssessmentProfile.description\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Assessment.description\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source field is a textual description of an assessment entity which directly corresponds to the target Assessment.description field; no reformatting or splitting required.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11754,
+      "output_tokens": 100,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0006328999999999999,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.expirationDate",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.expirationDate"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "Both fields represent the date beyond which the assessment/resource is no longer offered or available and share the same semantics; no data transformation beyond direct mapping is needed.",
+      "raw_response": "{\n  \"source_field\": \"AssessmentProfile.expirationDate\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Assessment.expirationDate\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"Both fields represent the date beyond which the assessment/resource is no longer offered or available and share the same semantics; no data transformation beyond direct mapping is needed.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11761,
+      "output_tokens": 106,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0006466499999999999,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.inLanguage",
+      "mapping_type": "NO_MATCH",
+      "target_fields": [],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 4,
+      "reasoning": "The source field indicates the language of the assessment profile. The provided target schema does not include any Assessment.language or equivalent language field (only CompetencyFramework.language and CompetencyFramework.Competency.language are present). Therefore there is no appropriate target field to map to.",
+      "raw_response": "{\n  \"source_field\": \"AssessmentProfile.inLanguage\",\n  \"mapping_type\": \"NO_MATCH\",\n  \"target_fields\": \"NO_MATCH\",\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 4,\n  \"reasoning\": \"The source field indicates the language of the assessment profile. The provided target schema does not include any Assessment.language or equivalent language field (only CompetencyFramework.language and CompetencyFramework.Competency.language are present). Therefore there is no appropriate target field to map to.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11748,
+      "output_tokens": 184,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0007994,
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.industryType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.category"
+      ],
+      "requires_transform": true,
+      "transform_description": "Map industry classification codes (e.g., SIC, NAICS, ISIC) or controlled vocabulary values to a human-readable category string expected by Assessment.category. If source contains numeric codes, expand to their text label (e.g., 'NAICS 541511' -> 'Custom Computer Programming Services'). If source contains multiple codes, join with a delimiter or store as a comma-separated string.",
+      "confidence": 3,
+      "reasoning": "The LIF target has no explicit 'industryType' field for assessments; the closest semantic fit is Assessment.category which accepts a categorical string describing the assessment. A transformation is required to convert standard industry codes into a suitable category string representation.",
+      "raw_response": "{\n  \"source_field\": \"AssessmentProfile.industryType\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Assessment.category\"\n  ],\n  \"requires_transform\": true,\n  \"transform_description\": \"Map industry classification codes (e.g., SIC, NAICS, ISIC) or controlled vocabulary values to a human-readable category string expected by Assessment.category. If source contains numeric codes, expand to their text label (e.g., 'NAICS 541511' -> 'Custom Computer Programming Services'). If source contains multiple codes, join with a delimiter or store as a comma-separated string.\",\n  \"confidence\": 3,\n  \"reasoning\": \"The LIF target has no explicit 'industryType' field for assessments; the closest semantic fit is Assessment.category which accepts a categorical string describing the assessment. A transformation is required to convert standard industry codes into a suitable category string representation.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11774,
+      "output_tokens": 389,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0012159,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.keyword",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.category"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 3,
+      "reasoning": "The source field contains keywords/tags describing an assessment. The LIF does not provide an explicit 'keywords' property under Assessment; the closest semantic fit is Assessment.category (a free-text category string). This mapping is reasonable though not exact.",
+      "raw_response": "{\n  \"source_field\": \"AssessmentProfile.keyword\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Assessment.category\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 3,\n  \"reasoning\": \"The source field contains keywords/tags describing an assessment. The LIF does not provide an explicit 'keywords' property under Assessment; the closest semantic fit is Assessment.category (a free-text category string). This mapping is reasonable though not exact.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11756,
+      "output_tokens": 247,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0009274,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.methodType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.assessmentTypeAdministered"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 4,
+      "reasoning": "The source describes a selectable enumeration of methods used to conduct an assessment. Assessment.assessmentTypeAdministered is the target field that directly represents the type of assessment administered (method/format), making it the best direct match. No data transformation beyond renaming is expected.",
+      "raw_response": "{\n  \"source_field\": \"AssessmentProfile.methodType\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Assessment.assessmentTypeAdministered\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 4,\n  \"reasoning\": \"The source describes a selectable enumeration of methods used to conduct an assessment. Assessment.assessmentTypeAdministered is the target field that directly represents the type of assessment administered (method/format), making it the best direct match. No data transformation beyond renaming is expected.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11765,
+      "output_tokens": 323,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00108165,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.name",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.name"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source field 'name' represents the title of an assessment; this directly corresponds to the target 'Assessment.name' which is the assessment's title. No splitting or merging needed and no data transformation beyond renaming.",
+      "raw_response": "{\n  \"source_field\": \"AssessmentProfile.name\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Assessment.name\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source field 'name' represents the title of an assessment; this directly corresponds to the target 'Assessment.name' which is the assessment's title. No splitting or merging needed and no data transformation beyond renaming.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11746,
+      "output_tokens": 114,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0006589,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.occupationType",
+      "mapping_type": "NO_MATCH",
+      "target_fields": [],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source describes an occupation type (an occupational classification). The target LIF schema does not include any field for occupation, job/occupation type, or similar; available assessment/program/person fields do not semantically match occupation. Therefore there is no suitable target field.",
+      "raw_response": "{\n  \"source_field\": \"AssessmentProfile.occupationType\",\n  \"mapping_type\": \"NO_MATCH\",\n  \"target_fields\": \"NO_MATCH\",\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source describes an occupation type (an occupational classification). The target LIF schema does not include any field for occupation, job/occupation type, or similar; available assessment/program/person fields do not semantically match occupation. Therefore there is no suitable target field.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11762,
+      "output_tokens": 184,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0008029000000000001,
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.offeredBy",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.offeredByRefOrganization"
+      ],
+      "requires_transform": true,
+      "transform_description": "Map the CDTL agent object to the LIF offeredByRefOrganization structure. Extract agent display name -> Assessment.offeredByRefOrganization.name; map any agent identifiers to Assessment.offeredByRefOrganization.identifier and map source system/org provenance to informationSourceOrganization/informationSourceSystem/informationSourceId as available. Normalize types and identifiers to LIF expected formats.",
+      "confidence": 5,
+      "reasoning": "The source denotes the agent that offers the assessment; the LIF schema exposes an offeredByRefOrganization object under Assessment for this purpose. A direct structural mapping is appropriate, but field names and nested identifier/provenance fields require transformation to fit LIF conventions.",
+      "raw_response": "{\n  \"source_field\": \"AssessmentProfile.offeredBy\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Assessment.offeredByRefOrganization\"\n  ],\n  \"requires_transform\": true,\n  \"transform_description\": \"Map the CDTL agent object to the LIF offeredByRefOrganization structure. Extract agent display name -> Assessment.offeredByRefOrganization.name; map any agent identifiers to Assessment.offeredByRefOrganization.identifier and map source system/org provenance to informationSourceOrganization/informationSourceSystem/informationSourceId as available. Normalize types and identifiers to LIF expected formats.\",\n  \"confidence\": 5,\n  \"reasoning\": \"The source denotes the agent that offers the assessment; the LIF schema exposes an offeredByRefOrganization object under Assessment for this purpose. A direct structural mapping is appropriate, but field names and nested identifier/provenance fields require transformation to fit LIF conventions.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11755,
+      "output_tokens": 264,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00096115,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.ownedBy",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.ownedBy"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source describes the organization or person with legal title to the assessment resource, which directly corresponds to Assessment.ownedBy in the target schema. No data transformation beyond field renaming is required.",
+      "raw_response": "{\n  \"source_field\": \"AssessmentProfile.ownedBy\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Assessment.ownedBy\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source describes the organization or person with legal title to the assessment resource, which directly corresponds to Assessment.ownedBy in the target schema. No data transformation beyond field renaming is required.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11764,
+      "output_tokens": 177,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0007894,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.scoringMethodDescription",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.scoringMethodDescription"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "Source is a textual description of scoring methods for an assessment which directly corresponds to the target field Assessment.scoringMethodDescription.",
+      "raw_response": "{\n  \"source_field\": \"AssessmentProfile.scoringMethodDescription\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Assessment.scoringMethodDescription\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"Source is a textual description of scoring methods for an assessment which directly corresponds to the target field Assessment.scoringMethodDescription.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11763,
+      "output_tokens": 101,
+      "cached_tokens": 0,
+      "cost_usd": 0.0031427499999999997,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.scoringMethodExample",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.scoringMethodExample"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source field is a webpage or document example of scoring methods for an assessment and directly corresponds to Assessment.scoringMethodExample in the target schema. No data transformation beyond renaming is needed.",
+      "raw_response": "{\n  \"source_field\": \"AssessmentProfile.scoringMethodExample\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Assessment.scoringMethodExample\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source field is a webpage or document example of scoring methods for an assessment and directly corresponds to Assessment.scoringMethodExample in the target schema. No data transformation beyond renaming is needed.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11770,
+      "output_tokens": 115,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0006669,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.subject",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.category"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 4,
+      "reasoning": "The source describes words/brief phrases for topicality (subject terms). The Assessment.category in the target schema is the closest semantic match for representing the topical/category of an assessment.",
+      "raw_response": "{\n  \"source_field\": \"AssessmentProfile.subject\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Assessment.category\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 4,\n  \"reasoning\": \"The source describes words/brief phrases for topicality (subject terms). The Assessment.category in the target schema is the closest semantic match for representing the topical/category of an assessment.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11768,
+      "output_tokens": 234,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0009044,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.subjectWebpage",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.subjectWebpage"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "Source is a webpage that describes the assessment entity, which directly corresponds to the target Assessment.subjectWebpage field; no data transformation is needed beyond renaming.",
+      "raw_response": "{\n  \"source_field\": \"AssessmentProfile.subjectWebpage\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Assessment.subjectWebpage\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"Source is a webpage that describes the assessment entity, which directly corresponds to the target Assessment.subjectWebpage field; no data transformation is needed beyond renaming.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11756,
+      "output_tokens": 106,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0006454,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.altCodedNotation",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.Competency.altCodedNotation"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "Source field name and semantics (an alphanumeric notation or ID code for the competency) directly correspond to the target CompetencyFramework.Competency.altCodedNotation field; no transformation required beyond renaming/placement.",
+      "raw_response": "{\n  \"source_field\": \"Competency.altCodedNotation\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"CompetencyFramework.Competency.altCodedNotation\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"Source field name and semantics (an alphanumeric notation or ID code for the competency) directly correspond to the target CompetencyFramework.Competency.altCodedNotation field; no transformation required beyond renaming/placement.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11768,
+      "output_tokens": 125,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0006864,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.ceasn:alignTo",
+      "mapping_type": "SPLIT",
+      "target_fields": [
+        "CompetencyFramework.Competency.CompetencyAlignments.uri",
+        "CompetencyFramework.Competency.CompetencyAlignments.alignsToUri",
+        "CompetencyFramework.Competency.CompetencyAlignments.alignsToText",
+        "CompetencyFramework.Competency.CompetencyAlignments.alignmentType"
+      ],
+      "requires_transform": true,
+      "transform_description": "CEASN alignTo is typically a structured alignment object (may include target name, target URL/identifier, and relation/type). Extract the target identifier/URL into alignsToUri, the human-readable target name into alignsToText, the CEASN relation (e.g., 'requires', 'isEquivalentTo') into alignmentType, and create a unique URI for the alignment record itself (CompetencyAlignments.uri). Normalize and validate URLs/identifiers and map relation vocabulary to the LIF alignmentType enumeration or controlled terms.",
+      "confidence": 4,
+      "reasoning": "CEASN alignTo asserts an alignment between competency and an external target; the LIF CompetencyAlignments structure is the appropriate destination. The CEASN element contains multiple pieces that map to several LIF fields, so a split mapping with transformation is required to extract and normalize sub-elements.",
+      "raw_response": "{\n  \"source_field\": \"Competency.ceasn:alignTo\",\n  \"mapping_type\": \"SPLIT\",\n  \"target_fields\": [\n    \"CompetencyFramework.Competency.CompetencyAlignments.uri\",\n    \"CompetencyFramework.Competency.CompetencyAlignments.alignsToUri\",\n    \"CompetencyFramework.Competency.CompetencyAlignments.alignsToText\",\n    \"CompetencyFramework.Competency.CompetencyAlignments.alignmentType\"\n  ],\n  \"requires_transform\": true,\n  \"transform_description\": \"CEASN alignTo is typically a structured alignment object (may include target name, target URL/identifier, and relation/type). Extract the target identifier/URL into alignsToUri, the human-readable target name into alignsToText, the CEASN relation (e.g., 'requires', 'isEquivalentTo') into alignmentType, and create a unique URI for the alignment record itself (CompetencyAlignments.uri). Normalize and validate URLs/identifiers and map relation vocabulary to the LIF alignmentType enumeration or controlled terms.\",\n  \"confidence\": 4,\n  \"reasoning\": \"CEASN alignTo asserts an alignment between competency and an external target; the LIF CompetencyAlignments structure is the appropriate destination. The CEASN element contains multiple pieces that map to several LIF fields, so a split mapping with transformation is required to extract and normalize sub-elements.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11774,
+      "output_tokens": 427,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0012919,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.ceasn:listID",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.Competency.altCodedNotation"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 4,
+      "reasoning": "ceasn:listID is an alphanumeric label indicating an item's position/notation in an ordered list (e.g., 'A', '1'), which maps well to altCodedNotation for a competency's alternative/local coded notation. No data transformation beyond direct copy is required.",
+      "raw_response": "{\n  \"source_field\": \"Competency.ceasn:listID\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"CompetencyFramework.Competency.altCodedNotation\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 4,\n  \"reasoning\": \"ceasn:listID is an alphanumeric label indicating an item's position/notation in an ordered list (e.g., 'A', '1'), which maps well to altCodedNotation for a competency's alternative/local coded notation. No data transformation beyond direct copy is required.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11797,
+      "output_tokens": 265,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00097365,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.ceterms:environmentalHazardType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.Competency.environmentalHazard"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source describes a type of condition in the physical work performance environment (hazard type). The target schema includes CompetencyFramework.Competency.environmentalHazard which is a direct semantic match; no data transformation beyond renaming is required.",
+      "raw_response": "{\n  \"source_field\": \"Competency.ceterms:environmentalHazardType\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"CompetencyFramework.Competency.environmentalHazard\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source describes a type of condition in the physical work performance environment (hazard type). The target schema includes CompetencyFramework.Competency.environmentalHazard which is a direct semantic match; no data transformation beyond renaming is required.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11787,
+      "output_tokens": 135,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00071115,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.ceterms:physicalCapabilityType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.Competency.Accessibility.physicalCapabilityType"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "Both source and target represent the same concept (type of physical activity/capability required for a competency). The target schema has a dedicated Accessibility.physicalCapabilityType that directly corresponds, so no transformation beyond renaming is needed.",
+      "raw_response": "{\n  \"source_field\": \"Competency.ceterms:physicalCapabilityType\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"CompetencyFramework.Competency.Accessibility.physicalCapabilityType\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"Both source and target represent the same concept (type of physical activity/capability required for a competency). The target schema has a dedicated Accessibility.physicalCapabilityType that directly corresponds, so no transformation beyond renaming is needed.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11776,
+      "output_tokens": 196,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0008304,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.ceterms:sensoryCapabilityType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.Competency.Accessibility.sensoryCapabilityType"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source field describes required/expected sensory capability and directly corresponds to the target field CompetencyFramework.Competency.Accessibility.sensoryCapabilityType which has the same semantics.",
+      "raw_response": "{\n  \"source_field\": \"Competency.ceterms:sensoryCapabilityType\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"CompetencyFramework.Competency.Accessibility.sensoryCapabilityType\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source field describes required/expected sensory capability and directly corresponds to the target field CompetencyFramework.Competency.Accessibility.sensoryCapabilityType which has the same semantics.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11776,
+      "output_tokens": 124,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0006864,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.codedNotation",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.Competency.code"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source field is an alphanumeric identifier for a competency; the target field CompetencyFramework.Competency.code explicitly represents a human-referenceable code designated by the publisher to identify the competency. No data transformation beyond renaming is required.",
+      "raw_response": "{\n  \"source_field\": \"Competency.codedNotation\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"CompetencyFramework.Competency.code\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source field is an alphanumeric identifier for a competency; the target field CompetencyFramework.Competency.code explicitly represents a human-referenceable code designated by the publisher to identify the competency. No data transformation beyond renaming is required.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11768,
+      "output_tokens": 253,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0009424,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.competencyLabel",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.Competency.name"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "A short identifying phrase or name for a competency directly corresponds to CompetencyFramework.Competency.name (the competency's name). No transformation beyond renaming is needed.",
+      "raw_response": "{\n  \"source_field\": \"Competency.competencyLabel\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"CompetencyFramework.Competency.name\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"A short identifying phrase or name for a competency directly corresponds to CompetencyFramework.Competency.name (the competency's name). No transformation beyond renaming is needed.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11768,
+      "output_tokens": 176,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0007884,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.competencyText",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.Competency.statement"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source field contains the textual description of a competency which directly corresponds to the CompetencyFramework.Competency.statement field in the target schema. No data transformation beyond direct mapping is needed.",
+      "raw_response": "{\n  \"source_field\": \"Competency.competencyText\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"CompetencyFramework.Competency.statement\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source field contains the textual description of a competency which directly corresponds to the CompetencyFramework.Competency.statement field in the target schema. No data transformation beyond direct mapping is needed.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11757,
+      "output_tokens": 116,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00066565,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.complexityLevel",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.Competency.level"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 4,
+      "reasoning": "The source describes an expected performance/proficiency level for a competency, which corresponds directly to the Competency.level field in the target schema. No data transformation is required beyond mapping the value.",
+      "raw_response": "{\n  \"source_field\": \"Competency.complexityLevel\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"CompetencyFramework.Competency.level\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 4,\n  \"reasoning\": \"The source describes an expected performance/proficiency level for a competency, which corresponds directly to the Competency.level field in the target schema. No data transformation is required beyond mapping the value.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11766,
+      "output_tokens": 180,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0007959,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.conceptKeyword",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.Competency.keywords"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source field is a word or phrase used to refine/differentiate competency resources (keywords). The target schema includes CompetencyFramework.Competency.keywords which directly represents such terms.",
+      "raw_response": "{\n  \"source_field\": \"Competency.conceptKeyword\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"CompetencyFramework.Competency.keywords\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source field is a word or phrase used to refine/differentiate competency resources (keywords). The target schema includes CompetencyFramework.Competency.keywords which directly represents such terms.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11768,
+      "output_tokens": 116,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0006684,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.conceptTerm",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.Competency.keywords"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 4,
+      "reasoning": "A controlled-vocabulary term used to refine or differentiate competency resources aligns directly with 'keywords' for a competency in the target schema (subject/descriptor tags). No complex transformation needed beyond copying the term.",
+      "raw_response": "{\n  \"source_field\": \"Competency.conceptTerm\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"CompetencyFramework.Competency.keywords\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 4,\n  \"reasoning\": \"A controlled-vocabulary term used to refine or differentiate competency resources aligns directly with 'keywords' for a competency in the target schema (subject/descriptor tags). No complex transformation needed beyond copying the term.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11771,
+      "output_tokens": 183,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00080315,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.educationLevelType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.Competency.level"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source describes the education/training context or progression level for a competency, which directly corresponds to CompetencyFramework.Competency.level in the target schema. No additional transformation beyond renaming is required.",
+      "raw_response": "{\n  \"source_field\": \"Competency.educationLevelType\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"CompetencyFramework.Competency.level\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source describes the education/training context or progression level for a competency, which directly corresponds to CompetencyFramework.Competency.level in the target schema. No additional transformation beyond renaming is required.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11785,
+      "output_tokens": 247,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00093465,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.hasProgressionLevel",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.Competency.hasProgressionLevel"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source field references a point in a progression model for a competency and the target schema includes an identical field CompetencyFramework.Competency.hasProgressionLevel. No structural or semantic changes are required.",
+      "raw_response": "{\n  \"source_field\": \"Competency.hasProgressionLevel\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"CompetencyFramework.Competency.hasProgressionLevel\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source field references a point in a progression model for a competency and the target schema includes an identical field CompetencyFramework.Competency.hasProgressionLevel. No structural or semantic changes are required.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11761,
+      "output_tokens": 122,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0006786499999999999,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.inLanguage",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.Competency.language"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source field expresses the primary language of a competency resource, which directly corresponds to CompetencyFramework.Competency.language in the target schema. No complex transformation needed.",
+      "raw_response": "{\n  \"source_field\": \"Competency.inLanguage\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"CompetencyFramework.Competency.language\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source field expresses the primary language of a competency resource, which directly corresponds to CompetencyFramework.Competency.language in the target schema. No complex transformation needed.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11757,
+      "output_tokens": 110,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00065365,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.performanceLevelType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.Competency.ProficiencyDefinition.proficiencyScaleType"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 4,
+      "reasoning": "The source describes the type of required/expected human performance level, which maps directly to the proficiencyScaleType in the Competency.ProficiencyDefinition that specifies the scale type used to describe proficiency. No value transformation beyond field mapping is required.",
+      "raw_response": "{\n  \"source_field\": \"Competency.performanceLevelType\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"CompetencyFramework.Competency.ProficiencyDefinition.proficiencyScaleType\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 4,\n  \"reasoning\": \"The source describes the type of required/expected human performance level, which maps directly to the proficiencyScaleType in the Competency.ProficiencyDefinition that specifies the scale type used to describe proficiency. No value transformation beyond field mapping is required.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11758,
+      "output_tokens": 195,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0008239,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CompetencyFramework.author",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.creator"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source describes the person or organization chiefly responsible for intellectual content, which corresponds directly to CompetencyFramework.creator in the target schema. No complex transformation is needed beyond assigning the value to the target field.",
+      "raw_response": "{\n  \"source_field\": \"CompetencyFramework.author\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\"CompetencyFramework.creator\"],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source describes the person or organization chiefly responsible for intellectual content, which corresponds directly to CompetencyFramework.creator in the target schema. No complex transformation is needed beyond assigning the value to the target field.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11766,
+      "output_tokens": 174,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0007839,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CompetencyFramework.ceasn:localSubject and |ceterms:instructionalProgramType",
+      "mapping_type": "PARSE_ERROR",
+      "target_fields": [],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "",
+      "parse_error": "Expecting value: line 1 column 1 (char 0)",
+      "input_tokens": 11810,
+      "output_tokens": 500,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0014469,
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CompetencyFramework.dateValidFrom",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.validStartDate"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source field indicates the beginning date of validity for a competency framework, which directly corresponds to the target's validStartDate field. No additional transformation beyond standard date formatting is required.",
+      "raw_response": "{\n  \"source_field\": \"CompetencyFramework.dateValidFrom\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"CompetencyFramework.validStartDate\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source field indicates the beginning date of validity for a competency framework, which directly corresponds to the target's validStartDate field. No additional transformation beyond standard date formatting is required.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11760,
+      "output_tokens": 114,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0006624000000000001,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CompetencyFramework.dateValidUntil",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.validEndDate"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source field represents the end date of validity for a competency framework, which directly corresponds to the target's CompetencyFramework.validEndDate; no additional transformation beyond renaming is required.",
+      "raw_response": "{\n  \"source_field\": \"CompetencyFramework.dateValidUntil\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"CompetencyFramework.validEndDate\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source field represents the end date of validity for a competency framework, which directly corresponds to the target's CompetencyFramework.validEndDate; no additional transformation beyond renaming is required.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11760,
+      "output_tokens": 115,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0006644,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CompetencyFramework.description",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.description"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source field name and semantics (a short description of the resource) directly correspond to the target schema's CompetencyFramework.description field; no transformation needed.",
+      "raw_response": "{\n  \"source_field\": \"CompetencyFramework.description\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"CompetencyFramework.description\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source field name and semantics (a short description of the resource) directly correspond to the target schema's CompetencyFramework.description field; no transformation needed.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11754,
+      "output_tokens": 105,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0006429,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CompetencyFramework.inLanguage",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.language"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "Source field denotes the primary language of the competency framework, which directly corresponds to the target field CompetencyFramework.language. No data transformation beyond renaming is required in typical cases.",
+      "raw_response": "{\n  \"source_field\": \"CompetencyFramework.inLanguage\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"CompetencyFramework.language\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"Source field denotes the primary language of the competency framework, which directly corresponds to the target field CompetencyFramework.language. No data transformation beyond renaming is required in typical cases.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11759,
+      "output_tokens": 110,
+      "cached_tokens": 0,
+      "cost_usd": 0.0031597500000000002,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CompetencyFramework.license",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.license"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source field name and description (legal permission to use the competency framework) directly correspond to the target field CompetencyFramework.license; no transformation beyond a direct copy is needed.",
+      "raw_response": "{\n  \"source_field\": \"CompetencyFramework.license\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"CompetencyFramework.license\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source field name and description (legal permission to use the competency framework) directly correspond to the target field CompetencyFramework.license; no transformation beyond a direct copy is needed.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11762,
+      "output_tokens": 112,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0006589,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CompetencyFramework.name",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.name"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "Source field is the name/title of a competency framework and directly corresponds to the target schema's CompetencyFramework.name with identical semantics; no transformation needed.",
+      "raw_response": "{\n  \"source_field\": \"CompetencyFramework.name\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"CompetencyFramework.name\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"Source field is the name/title of a competency framework and directly corresponds to the target schema's CompetencyFramework.name with identical semantics; no transformation needed.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11755,
+      "output_tokens": 104,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0006411499999999999,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CompetencyFramework.publicationStatusType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.publicationStatus"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "Source field name and description match the target field 'CompetencyFramework.publicationStatus' which represents the publication status of the competency framework; no data transformation beyond renaming is needed.",
+      "raw_response": "{\n  \"source_field\": \"CompetencyFramework.publicationStatusType\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"CompetencyFramework.publicationStatus\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"Source field name and description match the target field 'CompetencyFramework.publicationStatus' which represents the publication status of the competency framework; no data transformation beyond renaming is needed.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11762,
+      "output_tokens": 115,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0006649,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CompetencyFramework.publisher",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.publisher"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source field name and meaning (agent responsible for making the resource available) directly correspond to the target schema field CompetencyFramework.publisher; no transformation beyond renaming is required.",
+      "raw_response": "{\n  \"source_field\": \"CompetencyFramework.publisher\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"CompetencyFramework.publisher\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source field name and meaning (agent responsible for making the resource available) directly correspond to the target schema field CompetencyFramework.publisher; no transformation beyond renaming is required.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11756,
+      "output_tokens": 109,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0006514,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CompetencyFramework.rights",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.rights"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source field name and description exactly match the target schema field 'CompetencyFramework.rights' which is intended to hold information about rights for the competency framework; no transformation is needed beyond mapping.",
+      "raw_response": "{\n  \"source_field\": \"CompetencyFramework.rights\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"CompetencyFramework.rights\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source field name and description exactly match the target schema field 'CompetencyFramework.rights' which is intended to hold information about rights for the competency framework; no transformation is needed beyond mapping.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11759,
+      "output_tokens": 115,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0006641500000000001,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CompetencyFramework.rightsHolder",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.rights"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source describes an agent owning or managing rights over the competency framework, which directly corresponds to the target field CompetencyFramework.rights that captures rights information. No data transformation beyond field mapping is needed.",
+      "raw_response": "{\n  \"source_field\": \"CompetencyFramework.rightsHolder\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"CompetencyFramework.rights\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source describes an agent owning or managing rights over the competency framework, which directly corresponds to the target field CompetencyFramework.rights that captures rights information. No data transformation beyond field mapping is needed.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11761,
+      "output_tokens": 117,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00066865,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CompetencyFramework.source",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.officialSourceUrl"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 4,
+      "reasoning": "The source describes the original framework from which the resource is derived; the target field CompetencyFramework.officialSourceUrl is the intended place to record the authoritative/original source reference (network-resolvable URL).",
+      "raw_response": "{\n  \"source_field\": \"CompetencyFramework.source\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"CompetencyFramework.officialSourceUrl\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 4,\n  \"reasoning\": \"The source describes the original framework from which the resource is derived; the target field CompetencyFramework.officialSourceUrl is the intended place to record the authoritative/original source reference (network-resolvable URL).\"\n}",
+      "parse_error": null,
+      "input_tokens": 11761,
+      "output_tokens": 183,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00080065,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "ConditionProfile.Requires ->minimumAge",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.Requirements.minimumAge"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source field represents the minimum age eligibility for a credential, which directly corresponds to Credential.Requirements.minimumAge in the target schema. No complex transformation is required beyond directly mapping the numeric age value.",
+      "raw_response": "{\n  \"source_field\": \"ConditionProfile.Requires ->minimumAge\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Credential.Requirements.minimumAge\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source field represents the minimum age eligibility for a credential, which directly corresponds to Credential.Requirements.minimumAge in the target schema. No complex transformation is required beyond directly mapping the numeric age value.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11764,
+      "output_tokens": 116,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0006674,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "ConditionProfile.Requires ->targetCompetency",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.Competency.name"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 4,
+      "reasoning": "The source indicates a competency required by a condition; the best direct target is the competency's name within the competency framework. No complex transformation is needed beyond assigning the referenced competency to CompetencyFramework.Competency.name.",
+      "raw_response": "{\n  \"source_field\": \"ConditionProfile.Requires ->targetCompetency\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"CompetencyFramework.Competency.name\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 4,\n  \"reasoning\": \"The source indicates a competency required by a condition; the best direct target is the competency's name within the competency framework. No complex transformation is needed beyond assigning the referenced competency to CompetencyFramework.Competency.name.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11762,
+      "output_tokens": 315,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0010649000000000001,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.AvailableAt",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.courseInstructionSiteType"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 4,
+      "reasoning": "Source denotes the physical location where a course is offered; Course.courseInstructionSiteType in the target schema captures the type of location at which the course is taught, making it the best direct match.",
+      "raw_response": "{\n  \"source_field\": \"Course.AvailableAt\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Course.courseInstructionSiteType\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 4,\n  \"reasoning\": \"Source denotes the physical location where a course is offered; Course.courseInstructionSiteType in the target schema captures the type of location at which the course is taught, making it the best direct match.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11756,
+      "output_tokens": 178,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0007894,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.accreditedBy",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.accreditedByRefOrganization.name"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "Source field represents the quality assurance organization that accredits a course. The target schema has a direct field Course.accreditedByRefOrganization.name for the accrediting organization's name, so this is a direct one-to-one match with no transformation required.",
+      "raw_response": "{\n  \"source_field\": \"Course.accreditedBy\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Course.accreditedByRefOrganization.name\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"Source field represents the quality assurance organization that accredits a course. The target schema has a direct field Course.accreditedByRefOrganization.name for the accrediting organization's name, so this is a direct one-to-one match with no transformation required.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11771,
+      "output_tokens": 253,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00094315,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.alternateName",
+      "mapping_type": "NO_MATCH",
+      "target_fields": [],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source field represents an alternate/alias for a course. The target schema does not define a Course.alternateName (or equivalent alias/alternateName) field. While Course.name exists, it is the primary name, not an alternate; mapping an alias into Course.name would lose semantics. Therefore there is no direct match in the target schema.",
+      "raw_response": "{\n  \"source_field\": \"Course.alternateName\",\n  \"mapping_type\": \"NO_MATCH\",\n  \"target_fields\": \"NO_MATCH\",\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source field represents an alternate/alias for a course. The target schema does not define a Course.alternateName (or equivalent alias/alternateName) field. While Course.name exists, it is the primary name, not an alternate; mapping an alias into Course.name would lose semantics. Therefore there is no direct match in the target schema.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11781,
+      "output_tokens": 264,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00096765,
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.approvedBy",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.approvedByRefOrganization.name"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source field denotes the organization that approves the course; the best direct target is Course.approvedByRefOrganization.name which is defined as the name of an organization that approved the course. No data transformation beyond renaming is required.",
+      "raw_response": "{\n  \"source_field\": \"Course.approvedBy\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Course.approvedByRefOrganization.name\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source field denotes the organization that approves the course; the best direct target is Course.approvedByRefOrganization.name which is defined as the name of an organization that approved the course. No data transformation beyond renaming is required.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11758,
+      "output_tokens": 123,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0006799,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.assessmentMethodDescription",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.assessmentMethodDescription"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source field name and description exactly match the target schema's Course.assessmentMethodDescription (both capture description of methods used to conduct assessment), so no transformation is needed.",
+      "raw_response": "{\n  \"source_field\": \"Course.assessmentMethodDescription\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Course.assessmentMethodDescription\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source field name and description exactly match the target schema's Course.assessmentMethodDescription (both capture description of methods used to conduct assessment), so no transformation is needed.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11759,
+      "output_tokens": 174,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00078215,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.assessmentMethodType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.assessmentMethodDescription"
+      ],
+      "requires_transform": true,
+      "transform_description": "Map the enumerated code/value to a human-readable description stored in Course.assessmentMethodDescription. If the source already contains a descriptive label, copy as-is; if it contains a code, look up the code in the source enumeration to produce the descriptive text. Optionally retain the original code in a separate identifier field if provenance of the code must be preserved (not available in target schema).",
+      "confidence": 4,
+      "reasoning": "The source describes the method used to conduct assessment (an enumerated type). The target schema does not have a dedicated assessmentMethodType field but does include Course.assessmentMethodDescription for describing methods used to conduct assessment, making it the best semantic match. A simple code-to-label translation may be needed.",
+      "raw_response": "{\n  \"source_field\": \"Course.assessmentMethodType\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Course.assessmentMethodDescription\"\n  ],\n  \"requires_transform\": true,\n  \"transform_description\": \"Map the enumerated code/value to a human-readable description stored in Course.assessmentMethodDescription. If the source already contains a descriptive label, copy as-is; if it contains a code, look up the code in the source enumeration to produce the descriptive text. Optionally retain the original code in a separate identifier field if provenance of the code must be preserved (not available in target schema).\",\n  \"confidence\": 4,\n  \"reasoning\": \"The source describes the method used to conduct assessment (an enumerated type). The target schema does not have a dedicated assessmentMethodType field but does include Course.assessmentMethodDescription for describing methods used to conduct assessment, making it the best semantic match. A simple code-to-label translation may be needed.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11767,
+      "output_tokens": 342,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00112015,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.audienceLevelType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.audienceLevelType"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source describes a type of level indicating a point in an educational progression, which matches the target Assessment.audienceLevelType description. No structural or semantic transformation is needed beyond renaming the domain from Course to Assessment.",
+      "raw_response": "{\n  \"source_field\": \"Course.audienceLevelType\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Assessment.audienceLevelType\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source describes a type of level indicating a point in an educational progression, which matches the target Assessment.audienceLevelType description. No structural or semantic transformation is needed beyond renaming the domain from Course to Assessment.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11765,
+      "output_tokens": 183,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00080165,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.audienceType",
+      "mapping_type": "NO_MATCH",
+      "target_fields": [],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 4,
+      "reasoning": "The source describes the type of credential seeker (audience) for a Course. The target schema does not contain a Course.audience or equivalent audience-specific field. Closest candidates (Assessment.audienceLevelType or Course.courseLevelCharacteristic/courseLevelType) have different semantics (assessment progression level or course work level/difficulty) and would risk semantic mismatch, so no direct mapping is appropriate.",
+      "raw_response": "{\n  \"source_field\": \"Course.audienceType\",\n  \"mapping_type\": \"NO_MATCH\",\n  \"target_fields\": \"NO_MATCH\",\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 4,\n  \"reasoning\": \"The source describes the type of credential seeker (audience) for a Course. The target schema does not contain a Course.audience or equivalent audience-specific field. Closest candidates (Assessment.audienceLevelType or Course.courseLevelCharacteristic/courseLevelType) have different semantics (assessment progression level or course work level/difficulty) and would risk semantic mismatch, so no direct mapping is appropriate.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11759,
+      "output_tokens": 336,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00110615,
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.availabilityListing",
+      "mapping_type": "NO_MATCH",
+      "target_fields": [],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source field describes an availability listing for an educational/training opportunity, but the provided target schema does not include an explicit field for availability listings (e.g., offering schedule, availability details). No clear equivalent exists among the listed Course or Program fields, so a direct mapping is not possible.",
+      "raw_response": "{\n  \"source_field\": \"Course.availabilityListing\",\n  \"mapping_type\": \"NO_MATCH\",\n  \"target_fields\": \"NO_MATCH\",\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source field describes an availability listing for an educational/training opportunity, but the provided target schema does not include an explicit field for availability listings (e.g., offering schedule, availability details). No clear equivalent exists among the listed Course or Program fields, so a direct mapping is not possible.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11755,
+      "output_tokens": 253,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00093915,
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.availableAt",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.courseInstructionSiteType"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 4,
+      "reasoning": "Source describes the physical location where a course/learning opportunity is offered; Course.courseInstructionSiteType in the target schema captures the type of location at which the course is taught (physical site), making this a direct match.",
+      "raw_response": "{\n  \"source_field\": \"Course.availableAt\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Course.courseInstructionSiteType\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 4,\n  \"reasoning\": \"Source describes the physical location where a course/learning opportunity is offered; Course.courseInstructionSiteType in the target schema captures the type of location at which the course is taught (physical site), making this a direct match.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11760,
+      "output_tokens": 246,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0009264,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.availableOnlineAt",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.subjectWebpage"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source field denotes the online location where the course can be pursued, which directly corresponds to Course.subjectWebpage (webpage that describes this entity). No data transformation beyond renaming is required.",
+      "raw_response": "{\n  \"source_field\": \"Course.availableOnlineAt\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Course.subjectWebpage\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source field denotes the online location where the course can be pursued, which directly corresponds to Course.subjectWebpage (webpage that describes this entity). No data transformation beyond renaming is required.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11756,
+      "output_tokens": 177,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0007874,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.codedNotation",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.courseNumber"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 4,
+      "reasoning": "The source describes an alphanumeric identifier used to uniquely identify a course item. The target schema does not include a Course.codedNotation field but Course.courseNumber is the closest equivalent (the official reference number portion of a course). This is a straightforward mapping with no complex transformation required.",
+      "raw_response": "{\n  \"source_field\": \"Course.codedNotation\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Course.courseNumber\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 4,\n  \"reasoning\": \"The source describes an alphanumeric identifier used to uniquely identify a course item. The target schema does not include a Course.codedNotation field but Course.courseNumber is the closest equivalent (the official reference number portion of a course). This is a straightforward mapping with no complex transformation required.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11764,
+      "output_tokens": 193,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0008213999999999999,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.creditUnitTypeDescription",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.creditUnitTypeDescription"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "Source field and target field have identical semantics and naming: both are detailed descriptions of the credit unit type for a course. No transformation needed beyond renaming/context alignment.",
+      "raw_response": "{\n  \"source_field\": \"Course.creditUnitTypeDescription\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Course.creditUnitTypeDescription\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"Source field and target field have identical semantics and naming: both are detailed descriptions of the credit unit type for a course. No transformation needed beyond renaming/context alignment.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11756,
+      "output_tokens": 173,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0007794,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.creditValue",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.courseCreditValue"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "Source 'Course.creditValue' directly corresponds to target 'Course.courseCreditValue' (a numeric credit value for the course). No data transformation beyond renaming is required.",
+      "raw_response": "{\n  \"source_field\": \"Course.creditValue\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Course.courseCreditValue\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"Source 'Course.creditValue' directly corresponds to target 'Course.courseCreditValue' (a numeric credit value for the course). No data transformation beyond renaming is required.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11750,
+      "output_tokens": 107,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0006459,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.dateEffective",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.dateEffective"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "Exact semantic and naming match in the target schema: both represent the effective date for the course resource.",
+      "raw_response": "{\n  \"source_field\": \"Course.dateEffective\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Course.dateEffective\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"Exact semantic and naming match in the target schema: both represent the effective date for the course resource.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11753,
+      "output_tokens": 92,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00061665,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Course.deliveryType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.instructionalDelivery"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 4,
+      "reasoning": "The source describes the means/medium by which a course is delivered and how learners interact \u2014 this aligns directly with Course.instructionalDelivery (the primary setting or medium of delivery). Other related target fields (e.g., courseInteractionMode) capture specific interaction modalities but are narrower; the best single-match is instructionalDelivery.",
+      "raw_response": "{\n  \"source_field\": \"Course.deliveryType\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Course.instructionalDelivery\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 4,\n  \"reasoning\": \"The source describes the means/medium by which a course is delivered and how learners interact \u2014 this aligns directly with Course.instructionalDelivery (the primary setting or medium of delivery). Other related target fields (e.g., courseInteractionMode) capture specific interaction modalities but are narrower; the best single-match is instructionalDelivery.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11772,
+      "output_tokens": 202,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0008414,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.deliveryTypeDescription",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.instructionalDelivery"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 4,
+      "reasoning": "The source describes the delivery type (the medium/setting for an assessment or learning opportunity), which aligns with Course.instructionalDelivery (primary setting or medium of delivery). No complex transformation is needed beyond renaming.",
+      "raw_response": "{\n  \"source_field\": \"Course.deliveryTypeDescription\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Course.instructionalDelivery\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 4,\n  \"reasoning\": \"The source describes the delivery type (the medium/setting for an assessment or learning opportunity), which aligns with Course.instructionalDelivery (primary setting or medium of delivery). No complex transformation is needed beyond renaming.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11760,
+      "output_tokens": 182,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0007984,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.description",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.description"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "Source field and target field have identical semantics: a textual description of the course content/goals. No data transformation beyond renaming is needed.",
+      "raw_response": "{\n  \"source_field\": \"Course.description\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Course.description\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"Source field and target field have identical semantics: a textual description of the course content/goals. No data transformation beyond renaming is needed.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11752,
+      "output_tokens": 98,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0006284,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.estimatedCost",
+      "mapping_type": "NO_MATCH",
+      "target_fields": [],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The target LIF schema does not include any field for cost, price, or estimated cost for a course. No appropriate target field exists in the provided list.",
+      "raw_response": "{\n  \"source_field\": \"Course.estimatedCost\",\n  \"mapping_type\": \"NO_MATCH\",\n  \"target_fields\": \"NO_MATCH\",\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The target LIF schema does not include any field for cost, price, or estimated cost for a course. No appropriate target field exists in the provided list.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11753,
+      "output_tokens": 99,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00063065,
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.estimatedDuration",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.courseSectionTimeRequiredFor"
+      ],
+      "requires_transform": true,
+      "transform_description": "Source is a DurationProfile (amount + unit). Target expects an actual/estimated number of clock minutes required for course completion. Transform requires extracting amount and unit from DurationProfile and converting to minutes (or the target's expected unit); if target accepts an ISO 8601 duration string instead, map directly without unit conversion.",
+      "confidence": 4,
+      "reasoning": "The source describes estimated time to complete a course, which semantically matches Course.courseSectionTimeRequiredFor (actual/estimated clock minutes for completion). The source uses a DurationProfile structure, so conversion to the target's numeric/minutes representation is likely required.",
+      "raw_response": "{\n  \"source_field\": \"Course.estimatedDuration\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Course.courseSectionTimeRequiredFor\"\n  ],\n  \"requires_transform\": true,\n  \"transform_description\": \"Source is a DurationProfile (amount + unit). Target expects an actual/estimated number of clock minutes required for course completion. Transform requires extracting amount and unit from DurationProfile and converting to minutes (or the target's expected unit); if target accepts an ISO 8601 duration string instead, map directly without unit conversion.\",\n  \"confidence\": 4,\n  \"reasoning\": \"The source describes estimated time to complete a course, which semantically matches Course.courseSectionTimeRequiredFor (actual/estimated clock minutes for completion). The source uses a DurationProfile structure, so conversion to the target's numeric/minutes representation is likely required.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11762,
+      "output_tokens": 318,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0010709,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.expirationDate",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.expirationDate"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "Identical semantics and naming in the target schema: both represent the date beyond which the course resource is no longer offered or available. No data transformation beyond mapping is required.",
+      "raw_response": "{\n  \"source_field\": \"Course.expirationDate\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Course.expirationDate\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"Identical semantics and naming in the target schema: both represent the date beyond which the course resource is no longer offered or available. No data transformation beyond mapping is required.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11759,
+      "output_tokens": 108,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00065015,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Course.financialAssistance",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.courseFundingProgram"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 4,
+      "reasoning": "The source describes financial assistance programs relevant to a course; the target schema has Course.courseFundingProgram which represents programs through which the course is funded and is the closest semantic match. No data transformation beyond renaming is needed.",
+      "raw_response": "{\n  \"source_field\": \"Course.financialAssistance\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Course.courseFundingProgram\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 4,\n  \"reasoning\": \"The source describes financial assistance programs relevant to a course; the target schema has Course.courseFundingProgram which represents programs through which the course is funded and is the closest semantic match. No data transformation beyond renaming is needed.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11760,
+      "output_tokens": 183,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0008003999999999999,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.inLanguage",
+      "mapping_type": "NO_MATCH",
+      "target_fields": [],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The target schema does not include a Course.inLanguage or any equivalent language field for Course. Closest fields reference language under CompetencyFramework, not Course, so there is no direct match.",
+      "raw_response": "{\n  \"source_field\": \"Course.inLanguage\",\n  \"mapping_type\": \"NO_MATCH\",\n  \"target_fields\": \"NO_MATCH\",\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The target schema does not include a Course.inLanguage or any equivalent language field for Course. Closest fields reference language under CompetencyFramework, not Course, so there is no direct match.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11798,
+      "output_tokens": 168,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0007799,
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.keyword",
+      "mapping_type": "NO_MATCH",
+      "target_fields": [],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The target LIF schema does not include a Course-level 'keywords' or equivalent field. Closest fields (e.g., Course.description) are semantic text fields and not a direct equivalent for discrete keywords; mapping there would be lossy and not a clean match.",
+      "raw_response": "{\n  \"source_field\": \"Course.keyword\",\n  \"mapping_type\": \"NO_MATCH\",\n  \"target_fields\": \"NO_MATCH\",\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The target LIF schema does not include a Course-level 'keywords' or equivalent field. Closest fields (e.g., Course.description) are semantic text fields and not a direct equivalent for discrete keywords; mapping there would be lossy and not a clean match.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11754,
+      "output_tokens": 246,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0009249,
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.learningMethodType|learningMethodDescription",
+      "mapping_type": "SPLIT",
+      "target_fields": [
+        "Course.courseInstructionMethod",
+        "Course.instructionalDelivery"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 4,
+      "reasoning": "The source 'learningMethodType' is an enumerated method of instruction and maps to Course.courseInstructionMethod; the 'learningMethodDescription' is a textual description of how instruction is delivered and maps to Course.instructionalDelivery. No complex transformation is required beyond assigning each part to the corresponding target field.",
+      "raw_response": "{\n  \"source_field\": \"Course.learningMethodType|learningMethodDescription\",\n  \"mapping_type\": \"SPLIT\",\n  \"target_fields\": [\n    \"Course.courseInstructionMethod\",\n    \"Course.instructionalDelivery\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 4,\n  \"reasoning\": \"The source 'learningMethodType' is an enumerated method of instruction and maps to Course.courseInstructionMethod; the 'learningMethodDescription' is a textual description of how instruction is delivered and maps to Course.instructionalDelivery. No complex transformation is required beyond assigning each part to the corresponding target field.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11785,
+      "output_tokens": 275,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00099065,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.lifeCycleStatusType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.lifeCycleStatusType"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The target schema explicitly contains Course.lifeCycleStatusType with the same meaning (type of state of the resource in its life cycle). No transformation beyond renaming is needed.",
+      "raw_response": "{\n  \"source_field\": \"Course.lifeCycleStatusType\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Course.lifeCycleStatusType\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The target schema explicitly contains Course.lifeCycleStatusType with the same meaning (type of state of the resource in its life cycle). No transformation beyond renaming is needed.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11773,
+      "output_tokens": 174,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0007856499999999999,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.name",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.name"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "Source 'Course.name' directly corresponds to the target schema's 'Course.name' (descriptive name of a course); no transformation beyond field renaming is required.",
+      "raw_response": "{\n  \"source_field\": \"Course.name\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Course.name\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"Source 'Course.name' directly corresponds to the target schema's 'Course.name' (descriptive name of a course); no transformation beyond field renaming is required.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11750,
+      "output_tokens": 103,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0006379,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.offerFrequencyType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Program.offerFrequencyType"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 4,
+      "reasoning": "The semantics (type of frequency at which a resource is offered) align directly with Program.offerFrequencyType in the target schema. Although the source is a Course field, the concept maps cleanly to the existing Program-level offerFrequencyType; no data transformation beyond renaming/contextual alignment is required.",
+      "raw_response": "{\n  \"source_field\": \"Course.offerFrequencyType\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Program.offerFrequencyType\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 4,\n  \"reasoning\": \"The semantics (type of frequency at which a resource is offered) align directly with Program.offerFrequencyType in the target schema. Although the source is a Course field, the concept maps cleanly to the existing Program-level offerFrequencyType; no data transformation beyond renaming/contextual alignment is required.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11766,
+      "output_tokens": 197,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0008299,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.offeredBy",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.offeredByRefOrganization.name"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source field denotes the agent (organization) that offers the course; this directly corresponds to the target field for the offering organization's name. No complex transformation is needed if the source value is a simple organization name.",
+      "raw_response": "{\n  \"source_field\": \"Course.offeredBy\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Course.offeredByRefOrganization.name\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source field denotes the agent (organization) that offers the course; this directly corresponds to the target field for the offering organization's name. No complex transformation is needed if the source value is a simple organization name.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11753,
+      "output_tokens": 183,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00079865,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Course.ownedBy",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.offeredByRefOrganization.name"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 4,
+      "reasoning": "The source field describes the organization or person with legal claim to the course resource. The closest matching target is the organization that offers the course (Course.offeredByRefOrganization.name). This preserves the owner/holding organization concept. No data transformation beyond field renaming is required.",
+      "raw_response": "{\n  \"source_field\": \"Course.ownedBy\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Course.offeredByRefOrganization.name\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 4,\n  \"reasoning\": \"The source field describes the organization or person with legal claim to the course resource. The closest matching target is the organization that offers the course (Course.offeredByRefOrganization.name). This preserves the owner/holding organization concept. No data transformation beyond field renaming is required.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11762,
+      "output_tokens": 324,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0010829,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Course.recognizedBy",
+      "mapping_type": "SPLIT",
+      "target_fields": [
+        "Course.approvedByRefOrganization.name",
+        "Course.accreditedByRefOrganization.name"
+      ],
+      "requires_transform": true,
+      "transform_description": "Map the source agent object/string to the target organization name(s). If the source contains additional organization metadata (e.g., identifier, type), extract and populate the appropriate LIF organization name field; where the source indicates formal accreditation use accreditedBy, otherwise use approvedBy. Normalization may be needed to choose which target to populate if source doesn't distinguish approval vs accreditation.",
+      "confidence": 4,
+      "reasoning": "The source 'agent that acknowledges the validity of the course' corresponds to organizations that approve or accredit a course. LIF provides approvedByRefOrganization and accreditedByRefOrganization name fields, so the source should be split/mapped to one or both depending on the agent role. Some transformation/normalization is required to determine and extract the organization name and to decide which LIF relation to use.",
+      "raw_response": "{\n  \"source_field\": \"Course.recognizedBy\",\n  \"mapping_type\": \"SPLIT\",\n  \"target_fields\": [\n    \"Course.approvedByRefOrganization.name\",\n    \"Course.accreditedByRefOrganization.name\"\n  ],\n  \"requires_transform\": true,\n  \"transform_description\": \"Map the source agent object/string to the target organization name(s). If the source contains additional organization metadata (e.g., identifier, type), extract and populate the appropriate LIF organization name field; where the source indicates formal accreditation use accreditedBy, otherwise use approvedBy. Normalization may be needed to choose which target to populate if source doesn't distinguish approval vs accreditation.\",\n  \"confidence\": 4,\n  \"reasoning\": \"The source 'agent that acknowledges the validity of the course' corresponds to organizations that approve or accredit a course. LIF provides approvedByRefOrganization and accreditedByRefOrganization name fields, so the source should be split/mapped to one or both depending on the agent role. Some transformation/normalization is required to determine and extract the organization name and to decide which LIF relation to use.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11758,
+      "output_tokens": 368,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0011699,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.regulatedBy",
+      "mapping_type": "SPLIT",
+      "target_fields": [
+        "Course.accreditedByRefOrganization.name",
+        "Course.approvedByRefOrganization.name"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 4,
+      "reasoning": "A 'regulatedBy' organization is a quality/regulatory body; this maps to target fields representing organizations that accredit or approve a course. Both 'accreditedBy' (quality assurance) and 'approvedBy' (formal authorization) are appropriate targets.",
+      "raw_response": "{\n  \"source_field\": \"Course.regulatedBy\",\n  \"mapping_type\": \"SPLIT\",\n  \"target_fields\": [\n    \"Course.accreditedByRefOrganization.name\",\n    \"Course.approvedByRefOrganization.name\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 4,\n  \"reasoning\": \"A 'regulatedBy' organization is a quality/regulatory body; this maps to target fields representing organizations that accredit or approve a course. Both 'accreditedBy' (quality assurance) and 'approvedBy' (formal authorization) are appropriate targets.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11760,
+      "output_tokens": 330,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0010944,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.subject",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Program.specialization"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 4,
+      "reasoning": "The source 'Course.subject' (words or brief phrases describing topicality) semantically matches the target 'Program.specialization' which is defined as words or brief phrases describing topicality. Other Course-level fields (e.g., courseSubjectAbbreviation) expect an abbreviation, so Program.specialization is the closest direct match.",
+      "raw_response": "{\n  \"source_field\": \"Course.subject\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Program.specialization\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 4,\n  \"reasoning\": \"The source 'Course.subject' (words or brief phrases describing topicality) semantically matches the target 'Program.specialization' which is defined as words or brief phrases describing topicality. Other Course-level fields (e.g., courseSubjectAbbreviation) expect an abbreviation, so Program.specialization is the closest direct match.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11766,
+      "output_tokens": 327,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0010899,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.subjectWebpage",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.subjectWebpage"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source field name and description exactly match the target schema field Course.subjectWebpage (webpage that describes the entity). No transformation required.",
+      "raw_response": "{\n  \"source_field\": \"Course.subjectWebpage\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Course.subjectWebpage\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source field name and description exactly match the target schema field Course.subjectWebpage (webpage that describes the entity). No transformation required.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11754,
+      "output_tokens": 102,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0006368999999999999,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.targetAssessment",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.description"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 4,
+      "reasoning": "The source field describes an assessment (direct/indirect, formative/summative) \u2014 this best corresponds to the Assessment.description in the target schema which is a textual characterization of the assessment. No structural transformation is required beyond renaming.",
+      "raw_response": "{\n  \"source_field\": \"Course.targetAssessment\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\"Assessment.description\"],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 4,\n  \"reasoning\": \"The source field describes an assessment (direct/indirect, formative/summative) \u2014 this best corresponds to the Assessment.description in the target schema which is a textual characterization of the assessment. No structural transformation is required beyond renaming.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11771,
+      "output_tokens": 178,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00079315,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.targetLearningResource",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.description"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 4,
+      "reasoning": "The source field describes a learning object or resource used in a learning activity; the best-fitting target field is Course.description which is the general place for course content, resources, and goals. No complex transformation is required beyond renaming.",
+      "raw_response": "{\n  \"source_field\": \"Course.targetLearningResource\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\"Course.description\"],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 4,\n  \"reasoning\": \"The source field describes a learning object or resource used in a learning activity; the best-fitting target field is Course.description which is the general place for course content, resources, and goals. No complex transformation is required beyond renaming.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11761,
+      "output_tokens": 178,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00079065,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.teaches",
+      "mapping_type": "PARSE_ERROR",
+      "target_fields": [],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "",
+      "parse_error": "Expecting value: line 1 column 1 (char 0)",
+      "input_tokens": 11755,
+      "output_tokens": 500,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00143315,
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.ValueProfile.ceterms:creditLevelType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.courseCreditLevelType"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 4,
+      "reasoning": "The source 'creditLevelType' describes the type/level of credit associated with a course, which directly corresponds to the target 'Course.courseCreditLevelType'. No complex transformation is required beyond field mapping.",
+      "raw_response": "{\n  \"source_field\": \"Course.ValueProfile.ceterms:creditLevelType\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Course.courseCreditLevelType\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 4,\n  \"reasoning\": \"The source 'creditLevelType' describes the type/level of credit associated with a course, which directly corresponds to the target 'Course.courseCreditLevelType'. No complex transformation is required beyond field mapping.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11763,
+      "output_tokens": 186,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00080715,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.ValueProfile.creditUnitType and value",
+      "mapping_type": "SPLIT",
+      "target_fields": [
+        "Course.courseCreditUnits",
+        "Course.courseCreditValue",
+        "Course.creditUnitTypeDescription"
+      ],
+      "requires_transform": true,
+      "transform_description": "Parse the combined source (which contains both the numeric credit value and the unit/type) into separate fields: extract numeric value to Course.courseCreditValue, extract the canonical unit/type (e.g., 'semester hours', 'quarter hours', 'CEU', 'credits', 'units') to Course.courseCreditUnits, and map any descriptive text about the credit unit to Course.creditUnitTypeDescription. Normalize unit abbreviations and convert value formats as needed (e.g., '3.0', '3', 'three').",
+      "confidence": 5,
+      "reasoning": "Source contains both a credit unit type and the numeric value; the target schema exposes separate fields for the credit units, the credit value, and a descriptive credit unit field. This requires parsing and normalization, so the mapping is a SPLIT with transformation.",
+      "raw_response": "{\n  \"source_field\": \"Course.ValueProfile.creditUnitType and value\",\n  \"mapping_type\": \"SPLIT\",\n  \"target_fields\": [\n    \"Course.courseCreditUnits\",\n    \"Course.courseCreditValue\",\n    \"Course.creditUnitTypeDescription\"\n  ],\n  \"requires_transform\": true,\n  \"transform_description\": \"Parse the combined source (which contains both the numeric credit value and the unit/type) into separate fields: extract numeric value to Course.courseCreditValue, extract the canonical unit/type (e.g., 'semester hours', 'quarter hours', 'CEU', 'credits', 'units') to Course.courseCreditUnits, and map any descriptive text about the credit unit to Course.creditUnitTypeDescription. Normalize unit abbreviations and convert value formats as needed (e.g., '3.0', '3', 'three').\",\n  \"confidence\": 5,\n  \"reasoning\": \"Source contains both a credit unit type and the numeric value; the target schema exposes separate fields for the credit units, the credit value, and a descriptive credit unit field. This requires parsing and normalization, so the mapping is a SPLIT with transformation.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11772,
+      "output_tokens": 311,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0010594,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.@type",
+      "mapping_type": "NO_MATCH",
+      "target_fields": [],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source expresses the credential's type (e.g., diploma, certificate, badge). The target schema does not include a direct field for 'credential type'. Closest fields (Credential.level or Credential.status) do not reliably represent 'type' semantics, so mapping would be inaccurate. Therefore no match.",
+      "raw_response": "{\n  \"source_field\": \"Credential.@type\",\n  \"mapping_type\": \"NO_MATCH\",\n  \"target_fields\": \"NO_MATCH\",\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source expresses the credential's type (e.g., diploma, certificate, badge). The target schema does not include a direct field for 'credential type'. Closest fields (Credential.level or Credential.status) do not reliably represent 'type' semantics, so mapping would be inaccurate. Therefore no match.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11749,
+      "output_tokens": 254,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00093965,
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.Expiration Date",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.expirationDate"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source field directly corresponds to the target field 'Credential.expirationDate' which has the same meaning (date beyond which the credential is no longer valid). No additional transformation beyond renaming is required.",
+      "raw_response": "{\n  \"source_field\": \"Credential.Expiration Date\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Credential.expirationDate\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source field directly corresponds to the target field 'Credential.expirationDate' which has the same meaning (date beyond which the credential is no longer valid). No additional transformation beyond renaming is required.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11759,
+      "output_tokens": 114,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00066215,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.alternateName",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.abbreviation"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "Source is an alias/acronym for a credential (e.g., PhD, MA). The target schema provides Credential.abbreviation which directly represents abbreviated names/aliases for credentials.",
+      "raw_response": "{\n  \"source_field\": \"Credential.alternateName\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Credential.abbreviation\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"Source is an alias/acronym for a credential (e.g., PhD, MA). The target schema provides Credential.abbreviation which directly represents abbreviated names/aliases for credentials.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11780,
+      "output_tokens": 173,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0007854,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.assessmentMethodType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.assessmentTypeAdministered"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source describes the method/type used to conduct an assessment. The target field Assessment.assessmentTypeAdministered explicitly captures the type of assessment administered, making this a direct semantic match without transformation.",
+      "raw_response": "{\n  \"source_field\": \"Credential.assessmentMethodType\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Assessment.assessmentTypeAdministered\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source describes the method/type used to conduct an assessment. The target field Assessment.assessmentTypeAdministered explicitly captures the type of assessment administered, making this a direct semantic match without transformation.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11767,
+      "output_tokens": 181,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0007981500000000001,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.audienceLevelType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.audienceLevelType"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source describes a type of level for which a credential is intended; the target has an Assessment.audienceLevelType field with the same semantic meaning. No data transformation beyond mapping is required.",
+      "raw_response": "{\n  \"source_field\": \"Credential.audienceLevelType\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Assessment.audienceLevelType\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source describes a type of level for which a credential is intended; the target has an Assessment.audienceLevelType field with the same semantic meaning. No data transformation beyond mapping is required.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11781,
+      "output_tokens": 114,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00066765,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.ceterms:credentialId",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.identifier"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source is the provider-assigned unique identifier for a credential, which directly corresponds to Credential.identifier in the target schema. No complex transformation needed beyond mapping the value.",
+      "raw_response": "{\n  \"source_field\": \"Credential.ceterms:credentialId\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Credential.identifier\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source is the provider-assigned unique identifier for a credential, which directly corresponds to Credential.identifier in the target schema. No complex transformation needed beyond mapping the value.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11789,
+      "output_tokens": 172,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00078565,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.credentialStatusType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.status"
+      ],
+      "requires_transform": true,
+      "transform_description": "Map source enumeration values to the target's status vocabulary/format (e.g., ensure source terms align with target allowed status values such as 'Published', 'Draft', 'Retired', etc.). May include normalization of casing or terminology.",
+      "confidence": 5,
+      "reasoning": "Both fields represent the publication/status type of a credential. This is a direct semantic match; only enumeration/value normalization is likely required.",
+      "raw_response": "{\n  \"source_field\": \"Credential.credentialStatusType\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Credential.status\"\n  ],\n  \"requires_transform\": true,\n  \"transform_description\": \"Map source enumeration values to the target's status vocabulary/format (e.g., ensure source terms align with target allowed status values such as 'Published', 'Draft', 'Retired', etc.). May include normalization of casing or terminology.\",\n  \"confidence\": 5,\n  \"reasoning\": \"Both fields represent the publication/status type of a credential. This is a direct semantic match; only enumeration/value normalization is likely required.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11765,
+      "output_tokens": 209,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0008536500000000001,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.dateEffective",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.effectiveDate"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source field is an effective date for a credential; the target schema contains Credential.effectiveDate which is the direct equivalent. No data transformation beyond renaming is required.",
+      "raw_response": "{\n  \"source_field\": \"Credential.dateEffective\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Credential.effectiveDate\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source field is an effective date for a credential; the target schema contains Credential.effectiveDate which is the direct equivalent. No data transformation beyond renaming is required.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11759,
+      "output_tokens": 171,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00077615,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.description",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.description"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source field 'Credential.description' directly corresponds to the target schema field 'Credential.description' with the same semantic meaning; no transformation required.",
+      "raw_response": "{\n  \"source_field\": \"Credential.description\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Credential.description\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source field 'Credential.description' directly corresponds to the target schema field 'Credential.description' with the same semantic meaning; no transformation required.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11752,
+      "output_tokens": 98,
+      "cached_tokens": 0,
+      "cost_usd": 0.003134,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.estimatedDuration",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.Requirements.estimatedDuration"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source describes the estimated time to complete a credential which directly corresponds to the target field Credential.Requirements.estimatedDuration. No structural transformation is necessary; only potential unit normalization may be applied during data ingestion (not required by the schema mapping itself).",
+      "raw_response": "{\n  \"source_field\": \"Credential.estimatedDuration\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Credential.Requirements.estimatedDuration\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source describes the estimated time to complete a credential which directly corresponds to the target field Credential.Requirements.estimatedDuration. No structural transformation is necessary; only potential unit normalization may be applied during data ingestion (not required by the schema mapping itself).\"\n}",
+      "parse_error": null,
+      "input_tokens": 11762,
+      "output_tokens": 126,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0006869,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.image",
+      "mapping_type": "NO_MATCH",
+      "target_fields": [],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The target LIF schema does not contain any field for an image, icon, or logo for a Credential. No appropriate equivalent field exists in the provided target fields list.",
+      "raw_response": "{\n  \"source_field\": \"Credential.image\",\n  \"mapping_type\": \"NO_MATCH\",\n  \"target_fields\": \"NO_MATCH\",\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The target LIF schema does not contain any field for an image, icon, or logo for a Credential. No appropriate equivalent field exists in the provided target fields list.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11759,
+      "output_tokens": 163,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00076015,
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.instructionalProgramType",
+      "mapping_type": "NO_MATCH",
+      "target_fields": [],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 4,
+      "reasoning": "The source describes a classification/enum for instructional program type (e.g., CIP classifications). The provided target schema does not include a clear, directly corresponding field (there is Program.instructionalProgramUse but its meaning differs, and other program fields like codedNotation or postSecondaryProgramLevel do not semantically match the source). Therefore no safe direct mapping can be made.",
+      "raw_response": "{\n  \"source_field\": \"Credential.instructionalProgramType\",\n  \"mapping_type\": \"NO_MATCH\",\n  \"target_fields\": \"NO_MATCH\",\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 4,\n  \"reasoning\": \"The source describes a classification/enum for instructional program type (e.g., CIP classifications). The provided target schema does not include a clear, directly corresponding field (there is Program.instructionalProgramUse but its meaning differs, and other program fields like codedNotation or postSecondaryProgramLevel do not semantically match the source). Therefore no safe direct mapping can be made.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11805,
+      "output_tokens": 399,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00124365,
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.keyword",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.fieldOfStudy"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 3,
+      "reasoning": "Credential.keyword provides topical keywords or phrases describing a credential. The closest existing credential-level target is Credential.fieldOfStudy (subject/area of study). While not a perfect 1:1 (keywords vs. controlled subject), this field best captures the intent at the credential level.",
+      "raw_response": "{\n  \"source_field\": \"Credential.keyword\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Credential.fieldOfStudy\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 3,\n  \"reasoning\": \"Credential.keyword provides topical keywords or phrases describing a credential. The closest existing credential-level target is Credential.fieldOfStudy (subject/area of study). While not a perfect 1:1 (keywords vs. controlled subject), this field best captures the intent at the credential level.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11754,
+      "output_tokens": 191,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0008148999999999999,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.naics",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.industryCode"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source is the NAICS code for an organization/business, which directly corresponds to Credential.industryCode (numeric industry classification) in the target schema. No complex transformation is required beyond optional formatting validation.",
+      "raw_response": "{\n  \"source_field\": \"Credential.naics\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Credential.industryCode\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source is the NAICS code for an organization/business, which directly corresponds to Credential.industryCode (numeric industry classification) in the target schema. No complex transformation is required beyond optional formatting validation.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11762,
+      "output_tokens": 113,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0006609,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.name",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.name"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "Source field is the name/title of a credential and directly corresponds to the target schema's Credential.name field with identical semantics.",
+      "raw_response": "{\n  \"source_field\": \"Credential.name\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Credential.name\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"Source field is the name/title of a credential and directly corresponds to the target schema's Credential.name field with identical semantics.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11750,
+      "output_tokens": 94,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0006198999999999999,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.occupationType",
+      "mapping_type": "NO_MATCH",
+      "target_fields": [],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The LIF target schema does not contain a field that represents an occupation classification for a credential (e.g., O*NET, ISCO). Closest fields (Credential.fieldOfStudy, Credential.industryCode) represent subject/industry rather than occupation; therefore there is no direct or acceptable match.",
+      "raw_response": "{\n  \"source_field\": \"Credential.occupationType\",\n  \"mapping_type\": \"NO_MATCH\",\n  \"target_fields\": \"NO_MATCH\",\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The LIF target schema does not contain a field that represents an occupation classification for a credential (e.g., O*NET, ISCO). Closest fields (Credential.fieldOfStudy, Credential.industryCode) represent subject/industry rather than occupation; therefore there is no direct or acceptable match.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11817,
+      "output_tokens": 191,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00083065,
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.requires",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.Requirements.Criteria.narrative"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 4,
+      "reasoning": "The source describes the requirements for a credential (a narrative description of what is needed). The target schema provides Credential.Requirements.Criteria.narrative for a human-readable description of criteria, which is the closest direct match.",
+      "raw_response": "{\n  \"source_field\": \"Credential.requires\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Credential.Requirements.Criteria.narrative\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 4,\n  \"reasoning\": \"The source describes the requirements for a credential (a narrative description of what is needed). The target schema provides Credential.Requirements.Criteria.narrative for a human-readable description of criteria, which is the closest direct match.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11758,
+      "output_tokens": 310,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0010539,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.subject",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.fieldOfStudy"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "Both fields describe the topicality/subject area of the credential. Credential.fieldOfStudy explicitly captures category/subject and maps directly to Credential.subject semantics.",
+      "raw_response": "{\n  \"source_field\": \"Credential.subject\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\"Credential.fieldOfStudy\"],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"Both fields describe the topicality/subject area of the credential. Credential.fieldOfStudy explicitly captures category/subject and maps directly to Credential.subject semantics.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11766,
+      "output_tokens": 162,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0007599,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.subjectWebpage",
+      "mapping_type": "NO_MATCH",
+      "target_fields": [],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The target schema does not include a Credential.subjectWebpage field. While there are subjectWebpage fields for Course and Program and a Credential.uri field, none explicitly represent a webpage that describes a credential, so there is no direct or clean mapping.",
+      "raw_response": "{\n  \"source_field\": \"Credential.subjectWebpage\",\n  \"mapping_type\": \"NO_MATCH\",\n  \"target_fields\": \"NO_MATCH\",\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The target schema does not include a Credential.subjectWebpage field. While there are subjectWebpage fields for Course and Program and a Credential.uri field, none explicitly represent a webpage that describes a credential, so there is no direct or clean mapping.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11754,
+      "output_tokens": 244,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0009208999999999999,
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.AccreditedBy",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.Accreditation.accreditedBy"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source describes a quality-assurance relationship where an external organization accredits or approves the target organization, which directly corresponds to the Credential.Accreditation.accreditedBy field in the LIF target schema.",
+      "raw_response": "{\n  \"source_field\": \"CredentialOrganization|QACredentialOrganization.AccreditedBy\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Credential.Accreditation.accreditedBy\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source describes a quality-assurance relationship where an external organization accredits or approves the target organization, which directly corresponds to the Credential.Accreditation.accreditedBy field in the LIF target schema.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11781,
+      "output_tokens": 125,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00068965,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.AccreditedBy, ApprovedBy, recognizedBy, regulatedBy",
+      "mapping_type": "PARSE_ERROR",
+      "target_fields": [],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "",
+      "parse_error": "Expecting value: line 1 column 1 (char 0)",
+      "input_tokens": 11799,
+      "output_tokens": 500,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00144415,
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.FEIN, DUNS, IPEDSID, ISICV4, LEI, NCESIS, OPEID",
+      "mapping_type": "PARSE_ERROR",
+      "target_fields": [],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "",
+      "parse_error": "Expecting value: line 1 column 1 (char 0)",
+      "input_tokens": 11817,
+      "output_tokens": 500,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0014486500000000001,
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.LifeCycleStatusType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Program.lifeCycleStatusType"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 3,
+      "reasoning": "The source field describes the life-cycle state of a resource. The target schema exposes a lifeCycleStatusType specifically for Program (and also Course). Program.lifeCycleStatusType is the best direct match among available target fields. No value transformation beyond direct mapping is expected.",
+      "raw_response": "{\n  \"source_field\": \"CredentialOrganization|QACredentialOrganization.LifeCycleStatusType\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Program.lifeCycleStatusType\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 3,\n  \"reasoning\": \"The source field describes the life-cycle state of a resource. The target schema exposes a lifeCycleStatusType specifically for Program (and also Course). Program.lifeCycleStatusType is the best direct match among available target fields. No value transformation beyond direct mapping is expected.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11789,
+      "output_tokens": 329,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00109965,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.accreditedBy",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.Accreditation.accreditedBy"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "Source field directly corresponds to the target field 'Credential.Accreditation.accreditedBy' (quality assurance organization that accredits a credential). No data transformation beyond mapping the field name is required.",
+      "raw_response": "{\n  \"source_field\": \"CredentialOrganization|QACredentialOrganization.accreditedBy\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Credential.Accreditation.accreditedBy\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"Source field directly corresponds to the target field 'Credential.Accreditation.accreditedBy' (quality assurance organization that accredits a credential). No data transformation beyond mapping the field name is required.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11785,
+      "output_tokens": 122,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00068465,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.accreditedIn",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.Accreditation.accreditedIn"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "Source field meaning (region or jurisdiction where credential/assessment is accredited) directly corresponds to Credential.Accreditation.accreditedIn in the target schema; no data transformation beyond renaming is needed.",
+      "raw_response": "{\n  \"source_field\": \"CredentialOrganization|QACredentialOrganization.accreditedIn\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Credential.Accreditation.accreditedIn\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"Source field meaning (region or jurisdiction where credential/assessment is accredited) directly corresponds to Credential.Accreditation.accreditedIn in the target schema; no data transformation beyond renaming is needed.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11785,
+      "output_tokens": 186,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00081265,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.agentType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.Accreditation.ctdlOrganizationType"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 4,
+      "reasoning": "The source value describes the type/category of an organization (e.g., educational institution, credentialing or QA body). The target field Credential.Accreditation.ctdlOrganizationType explicitly captures the type of credentialing organization as defined in CTDL, so it is a direct semantic match with no further transformation required.",
+      "raw_response": "{\n  \"source_field\": \"CredentialOrganization|QACredentialOrganization.agentType\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Credential.Accreditation.ctdlOrganizationType\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 4,\n  \"reasoning\": \"The source value describes the type/category of an organization (e.g., educational institution, credentialing or QA body). The target field Credential.Accreditation.ctdlOrganizationType explicitly captures the type of credentialing organization as defined in CTDL, so it is a direct semantic match with no further transformation required.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11775,
+      "output_tokens": 273,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00098415,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.alternateName",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.alternateName"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 4,
+      "reasoning": "Source field is an alias/alternate name for an entity; Assessment.alternateName is the equivalent target field for aliases and acronyms. No data transformation beyond renaming is required.",
+      "raw_response": "{\n  \"source_field\": \"CredentialOrganization|QACredentialOrganization.alternateName\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Assessment.alternateName\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 4,\n  \"reasoning\": \"Source field is an alias/alternate name for an entity; Assessment.alternateName is the equivalent target field for aliases and acronyms. No data transformation beyond renaming is required.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11794,
+      "output_tokens": 181,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0008049,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.description",
+      "mapping_type": "NO_MATCH",
+      "target_fields": [],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source field is an organizational description. The provided target schema does not include a generic Organization.description field \u2014 only organization name or organization references (e.g., awardedByRefOrganization.name, informationSourceOrganization) or description fields tied to specific entities (Credential.description, Assessment.description, Program.description). Without additional context tying this description to a specific target entity (credential, assessment, program, etc.), there is no precise match.",
+      "raw_response": "{\n  \"source_field\": \"CredentialOrganization|QACredentialOrganization.description\",\n  \"mapping_type\": \"NO_MATCH\",\n  \"target_fields\": \"NO_MATCH\",\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source field is an organizational description. The provided target schema does not include a generic Organization.description field \u2014 only organization name or organization references (e.g., awardedByRefOrganization.name, informationSourceOrganization) or description fields tied to specific entities (Credential.description, Assessment.description, Program.description). Without additional context tying this description to a specific target entity (credential, assessment, program, etc.), there is no precise match.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11763,
+      "output_tokens": 348,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00113115,
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.image",
+      "mapping_type": "NO_MATCH",
+      "target_fields": [],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source field is an image/logo for an organization. The provided target schema does not include any field for organization images, logos, or media. Therefore there is no appropriate target field to map to.",
+      "raw_response": "{\n  \"source_field\": \"CredentialOrganization|QACredentialOrganization.image\",\n  \"mapping_type\": \"NO_MATCH\",\n  \"target_fields\": \"NO_MATCH\",\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source field is an image/logo for an organization. The provided target schema does not include any field for organization images, logos, or media. Therefore there is no appropriate target field to map to.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11773,
+      "output_tokens": 112,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00066165,
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.naics",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.industryCode"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source field contains a NAICS code for an organization; the target schema has Credential.industryCode which explicitly expects a NAICS or similar numeric industry code.",
+      "raw_response": "{\n  \"source_field\": \"CredentialOrganization|QACredentialOrganization.naics\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Credential.industryCode\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source field contains a NAICS code for an organization; the target schema has Credential.industryCode which explicitly expects a NAICS or similar numeric industry code.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11776,
+      "output_tokens": 176,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0007904,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.name",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.issuedByRefOrganization.name"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 4,
+      "reasoning": "The source field is the name/title of a credential-related organization. The best direct match in the target schema is Credential.issuedByRefOrganization.name which captures the name of the organization issuing the credential. No data transformation beyond renaming is required.",
+      "raw_response": "{\n  \"source_field\": \"CredentialOrganization|QACredentialOrganization.name\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Credential.issuedByRefOrganization.name\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 4,\n  \"reasoning\": \"The source field is the name/title of a credential-related organization. The best direct match in the target schema is Credential.issuedByRefOrganization.name which captures the name of the organization issuing the credential. No data transformation beyond renaming is required.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11764,
+      "output_tokens": 323,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0010814,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "DurationProfile.estimatedDuration",
+      "mapping_type": "SPLIT",
+      "target_fields": [
+        "Credential.Requirements.estimatedDuration",
+        "Program.programDuration",
+        "Course.courseSectionTimeRequiredFor"
+      ],
+      "requires_transform": true,
+      "transform_description": "Normalize representation (e.g., parse ISO 8601 duration or free-text into a consistent numeric value plus unit), map units (hours/credit/contact/time) to the appropriate target field semantics, and possibly split complex values (min/max or ranges) into the target fields' expected formats.",
+      "confidence": 4,
+      "reasoning": "Source estimated duration applies to credentials, programs, and courses. The LIF targets for these are Credential.Requirements.estimatedDuration, Program.programDuration, and Course.courseSectionTimeRequiredFor. Because duration formats and units may differ across source and targets, transformation/normalization is required.",
+      "raw_response": "{\n  \"source_field\": \"DurationProfile.estimatedDuration\",\n  \"mapping_type\": \"SPLIT\",\n  \"target_fields\": [\n    \"Credential.Requirements.estimatedDuration\",\n    \"Program.programDuration\",\n    \"Course.courseSectionTimeRequiredFor\"\n  ],\n  \"requires_transform\": true,\n  \"transform_description\": \"Normalize representation (e.g., parse ISO 8601 duration or free-text into a consistent numeric value plus unit), map units (hours/credit/contact/time) to the appropriate target field semantics, and possibly split complex values (min/max or ranges) into the target fields' expected formats.\",\n  \"confidence\": 4,\n  \"reasoning\": \"Source estimated duration applies to credentials, programs, and courses. The LIF targets for these are Credential.Requirements.estimatedDuration, Program.programDuration, and Course.courseSectionTimeRequiredFor. Because duration formats and units may differ across source and targets, transformation/normalization is required.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11764,
+      "output_tokens": 334,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0011034,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "DurationProfile.maximumDuration",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.Requirements.maximumDuration"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source field expresses the maximum time to complete an activity, which directly corresponds to Credential.Requirements.maximumDuration in the target schema. No complex transformation is required beyond mapping; only unit normalization would be needed if units differ (not specified).",
+      "raw_response": "{\n  \"source_field\": \"DurationProfile.maximumDuration\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Credential.Requirements.maximumDuration\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source field expresses the maximum time to complete an activity, which directly corresponds to Credential.Requirements.maximumDuration in the target schema. No complex transformation is required beyond mapping; only unit normalization would be needed if units differ (not specified).\"\n}",
+      "parse_error": null,
+      "input_tokens": 11759,
+      "output_tokens": 187,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00080815,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "DurationProfile.minimumDuration",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.Requirements.minimumDuration"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source field denotes the minimum time to complete an activity, which directly corresponds to Credential.Requirements.minimumDuration in the target schema. No complex transformation is needed beyond field renaming.",
+      "raw_response": "{\n  \"source_field\": \"DurationProfile.minimumDuration\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Credential.Requirements.minimumDuration\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source field denotes the minimum time to complete an activity, which directly corresponds to Credential.Requirements.minimumDuration in the target schema. No complex transformation is needed beyond field renaming.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11759,
+      "output_tokens": 111,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00065615,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "IdentifierValue.identifier",
+      "mapping_type": "SPLIT",
+      "target_fields": [
+        "Credential.identifier",
+        "Course.Identifier.identifier",
+        "Person.Identifier.identifier",
+        "CompetencyFramework.identifier"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 4,
+      "reasoning": "The source is a generic alphanumeric token used to identify a resource. The LIF model uses entity-specific identifier fields (Credential.identifier, Course.Identifier.identifier, Person.Identifier.identifier, CompetencyFramework.identifier). Mapping should route the source identifier to the appropriate entity-specific identifier depending on the resource context, so no data transformation is required beyond placement.",
+      "raw_response": "{\n  \"source_field\": \"IdentifierValue.identifier\",\n  \"mapping_type\": \"SPLIT\",\n  \"target_fields\": [\n    \"Credential.identifier\",\n    \"Course.Identifier.identifier\",\n    \"Person.Identifier.identifier\",\n    \"CompetencyFramework.identifier\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 4,\n  \"reasoning\": \"The source is a generic alphanumeric token used to identify a resource. The LIF model uses entity-specific identifier fields (Credential.identifier, Course.Identifier.identifier, Person.Identifier.identifier, CompetencyFramework.identifier). Mapping should route the source identifier to the appropriate entity-specific identifier depending on the resource context, so no data transformation is required beyond placement.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11763,
+      "output_tokens": 285,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00100515,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Learning Program.ceterms:learningMethodType->WorkBased",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.instructionalDelivery"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 4,
+      "reasoning": "The source value describes a delivery method (work-based learning, i.e., instruction occurring in real-world/work settings). The closest target field is Course.instructionalDelivery, which captures the primary setting or medium of delivery. No data transformation beyond mapping the value is required.",
+      "raw_response": "{\n  \"source_field\": \"Learning Program.ceterms:learningMethodType->WorkBased\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Course.instructionalDelivery\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 4,\n  \"reasoning\": \"The source value describes a delivery method (work-based learning, i.e., instruction occurring in real-world/work settings). The closest target field is Course.instructionalDelivery, which captures the primary setting or medium of delivery. No data transformation beyond mapping the value is required.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11786,
+      "output_tokens": 329,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0010988999999999999,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Learning Program.codedNotation",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Program.codedNotation"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "Source field name and definition (alphanumeric symbols that uniquely identify an item) directly correspond to the target Program.codedNotation field.",
+      "raw_response": "{\n  \"source_field\": \"Learning Program.codedNotation\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Program.codedNotation\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"Source field name and definition (alphanumeric symbols that uniquely identify an item) directly correspond to the target Program.codedNotation field.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11766,
+      "output_tokens": 101,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0006379000000000001,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Learning Program.deliveryType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.instructionalDelivery"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 3,
+      "reasoning": "The source describes the manner/type of delivery for a learning program (how it's delivered and how learners interact). The closest explicit field in the target schema is Course.instructionalDelivery, which captures the primary setting or medium of delivery. Though the source is at 'Learning Program' level, the target schema models delivery explicitly at the Course level; mapping is semantically closest without additional transformation.",
+      "raw_response": "{\n  \"source_field\": \"Learning Program.deliveryType\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Course.instructionalDelivery\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 3,\n  \"reasoning\": \"The source describes the manner/type of delivery for a learning program (how it's delivered and how learners interact). The closest explicit field in the target schema is Course.instructionalDelivery, which captures the primary setting or medium of delivery. Though the source is at 'Learning Program' level, the target schema models delivery explicitly at the Course level; mapping is semantically closest without additional transformation.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11790,
+      "output_tokens": 344,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0011299,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Learning Program.instructionalProgramType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Program.instructionalProgramUse"
+      ],
+      "requires_transform": true,
+      "transform_description": "Map source enumeration values to the target's expected indicator values (e.g., normalize terms to 'enrollmentProgram' vs 'awardProgram' or the specific enumeration used by the target). May require value normalization and possibly creation of a controlled-vocabulary mapping table.",
+      "confidence": 3,
+      "reasoning": "The source field describes the type of instructional program from a controlled enumeration. The LIF target that most closely represents an instructional program 'type' is Program.instructionalProgramUse (an indicator about instructional program use, e.g., enrollment vs award). Exact enumerations differ, so value mapping/normalization is needed.",
+      "raw_response": "{\n  \"source_field\": \"Learning Program.instructionalProgramType\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Program.instructionalProgramUse\"\n  ],\n  \"requires_transform\": true,\n  \"transform_description\": \"Map source enumeration values to the target's expected indicator values (e.g., normalize terms to 'enrollmentProgram' vs 'awardProgram' or the specific enumeration used by the target). May require value normalization and possibly creation of a controlled-vocabulary mapping table.\",\n  \"confidence\": 3,\n  \"reasoning\": \"The source field describes the type of instructional program from a controlled enumeration. The LIF target that most closely represents an instructional program 'type' is Program.instructionalProgramUse (an indicator about instructional program use, e.g., enrollment vs award). Exact enumerations differ, so value mapping/normalization is needed.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11767,
+      "output_tokens": 322,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00108015,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Learning Program.name",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Program.name"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "Source 'Name or title of the resource' directly corresponds to the target 'Program.name' which is the descriptive name of a program. No transformation beyond renaming is needed.",
+      "raw_response": "{\n  \"source_field\": \"Learning Program.name\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Program.name\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"Source 'Name or title of the resource' directly corresponds to the target 'Program.name' which is the descriptive name of a program. No transformation beyond renaming is needed.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11752,
+      "output_tokens": 106,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0006444,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "QACredentialOrganization.accredits",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.Accreditation.accredits"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source describes items (credential, assessment, organization, or learning opportunity) that the QA organization accredits \u2014 which directly matches the target field Credential.Accreditation.accredits. No data transformation beyond renaming is required.",
+      "raw_response": "{\n  \"source_field\": \"QACredentialOrganization.accredits\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Credential.Accreditation.accredits\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source describes items (credential, assessment, organization, or learning opportunity) that the QA organization accredits \u2014 which directly matches the target field Credential.Accreditation.accredits. No data transformation beyond renaming is required.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11778,
+      "output_tokens": 187,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0008129,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "QuantitativeValue.creditValue",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.creditValue"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source is a numeric credit-related value which directly corresponds to Assessment.creditValue in the target schema. No structural or semantic conversion is required.",
+      "raw_response": "{\n  \"source_field\": \"QuantitativeValue.creditValue\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Assessment.creditValue\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source is a numeric credit-related value which directly corresponds to Assessment.creditValue in the target schema. No structural or semantic conversion is required.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11757,
+      "output_tokens": 166,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00076565,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "ValueProfile.ceterms:creditUnitType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.courseCreditUnits"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 4,
+      "reasoning": "The source describes the type of credit associated with awarded/required credit (e.g., unit, semester, quarter), which directly corresponds to Course.courseCreditUnits in the target schema. No data transformation beyond renaming is needed.",
+      "raw_response": "{\n  \"source_field\": \"ValueProfile.ceterms:creditUnitType\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Course.courseCreditUnits\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 4,\n  \"reasoning\": \"The source describes the type of credit associated with awarded/required credit (e.g., unit, semester, quarter), which directly corresponds to Course.courseCreditUnits in the target schema. No data transformation beyond renaming is needed.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11769,
+      "output_tokens": 252,
+      "cached_tokens": 11136,
+      "cost_usd": 0.00094065,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "ValueProfile.ceterms:creditValue",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.creditValue"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 4,
+      "reasoning": "The source describes 'A credit-related value', which directly corresponds to Assessment.creditValue in the target schema. Other credit fields (e.g., Course.courseCreditValue or Credential.creditsAvailable) could be relevant in other contexts, but Assessment.creditValue is the most direct match given the source field name and description.",
+      "raw_response": "{\n  \"source_field\": \"ValueProfile.ceterms:creditValue\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Assessment.creditValue\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 4,\n  \"reasoning\": \"The source describes 'A credit-related value', which directly corresponds to Assessment.creditValue in the target schema. Other credit fields (e.g., Course.courseCreditValue or Credential.creditsAvailable) could be relevant in other contexts, but Assessment.creditValue is the most direct match given the source field name and description.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11760,
+      "output_tokens": 203,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0008404,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "ValueProfile.creditValue",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.creditValue"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 5,
+      "reasoning": "The source is a credit-related quantitative value and the target Assessment.creditValue has the identical semantic description (A credit-related value [=>QuantitativeValue]), so it is a direct clean match with no transformation needed.",
+      "raw_response": "{\n  \"source_field\": \"ValueProfile.creditValue\",\n  \"mapping_type\": \"CLEAN_MATCH\",\n  \"target_fields\": [\n    \"Assessment.creditValue\"\n  ],\n  \"requires_transform\": false,\n  \"transform_description\": null,\n  \"confidence\": 5,\n  \"reasoning\": \"The source is a credit-related quantitative value and the target Assessment.creditValue has the identical semantic description (A credit-related value [=>QuantitativeValue]), so it is a direct clean match with no transformation needed.\"\n}",
+      "parse_error": null,
+      "input_tokens": 11758,
+      "output_tokens": 179,
+      "cached_tokens": 11136,
+      "cost_usd": 0.0007918999999999999,
+      "is_correct": false,
+      "is_hallucination": false
+    }
+  ]
+}

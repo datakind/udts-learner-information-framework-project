@@ -19,7 +19,7 @@
         <!-- Header -->
         <header class="text-center mb-10 pb-6 border-b-2 border-slate-200">
             <h1 class="text-3xl font-bold text-slate-900 mb-2">Experiment 1: Schema Mapping Baseline</h1>
-            <p class="text-slate-500">Generated: 2026-01-21 22:21:55 | Runs: 17 | Schemas: PDP, CDTL</p>
+            <p class="text-slate-500">Generated: 2026-01-21 22:34:27 | Runs: 22 | Schemas: PDP, CDTL</p>
         </header>
 
         <!-- Interpretation Guide -->
@@ -280,6 +280,261 @@
     <script>
     // Embedded data
     const RUNS = [
+  {
+    "run_id": "L-07_cdtl_20260121-222351",
+    "model_id": "L-07",
+    "model_name": "Gemini Pro 3",
+    "tier": 3,
+    "schema": "cdtl",
+    "threshold_results": null,
+    "f05": 0.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "mcc": 0.0,
+    "balanced_accuracy": 0.0,
+    "accuracy": 0.0,
+    "specificity": 0.0,
+    "hallucination_rate": 0.0,
+    "confusion": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 102,
+      "tn": 0
+    },
+    "tier2_metrics": {
+      "type_accuracy": 0.0,
+      "type_accuracy_ci": [
+        0.0,
+        0.0
+      ],
+      "per_type_precision": {
+        "CLEAN_MATCH": 0.0,
+        "SPLIT": 0.0,
+        "MERGE": 0.0,
+        "NO_MATCH": 0.0
+      },
+      "per_type_recall": {
+        "CLEAN_MATCH": 0.0,
+        "SPLIT": 0.0,
+        "MERGE": 0.0,
+        "NO_MATCH": 0.0
+      },
+      "transform_accuracy": 0.0,
+      "transform_accuracy_ci": [
+        0.0,
+        0.0
+      ],
+      "transform_precision": 0.0,
+      "transform_recall": 0.0,
+      "correct_pairings_evaluated": 0
+    },
+    "total_usd": 0.0,
+    "cost_per_correct": null
+  },
+  {
+    "run_id": "L-08_cdtl_20260121-222351",
+    "model_id": "L-08",
+    "model_name": "GPT-5.2",
+    "tier": 3,
+    "schema": "cdtl",
+    "threshold_results": null,
+    "f05": 0.7797270955165692,
+    "precision": 0.7843137254901961,
+    "recall": 0.7619047619047619,
+    "mcc": 0.42008402520840293,
+    "balanced_accuracy": 0.6418219461697723,
+    "accuracy": 0.7536231884057971,
+    "specificity": 0.5217391304347826,
+    "hallucination_rate": 0.014388489208633094,
+    "confusion": {
+      "tp": 80,
+      "fp": 22,
+      "fn": 12,
+      "tn": 24
+    },
+    "tier2_metrics": {
+      "type_accuracy": 1.0,
+      "type_accuracy_ci": [
+        0.9640439678926562,
+        1.0
+      ],
+      "per_type_precision": {
+        "CLEAN_MATCH": 1.0,
+        "SPLIT": 1.0,
+        "MERGE": 0.0,
+        "NO_MATCH": 1.0
+      },
+      "per_type_recall": {
+        "CLEAN_MATCH": 1.0,
+        "SPLIT": 1.0,
+        "MERGE": 0.0,
+        "NO_MATCH": 1.0
+      },
+      "transform_accuracy": 0.7572815533980582,
+      "transform_accuracy_ci": [
+        0.6662106865111468,
+        0.829850772695754
+      ],
+      "transform_precision": 0.2857142857142857,
+      "transform_recall": 1.0,
+      "correct_pairings_evaluated": 103
+    },
+    "total_usd": 0.8070944000000004,
+    "cost_per_correct": 0.015228196226415103
+  },
+  {
+    "run_id": "L-05_cdtl_20260121-222020",
+    "model_id": "L-05",
+    "model_name": "Gemini Flash 3",
+    "tier": 2,
+    "schema": "cdtl",
+    "threshold_results": null,
+    "f05": 0.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "mcc": 0.0,
+    "balanced_accuracy": 0.0,
+    "accuracy": 0.0,
+    "specificity": 0.0,
+    "hallucination_rate": 0.0,
+    "confusion": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 102,
+      "tn": 0
+    },
+    "tier2_metrics": {
+      "type_accuracy": 0.0,
+      "type_accuracy_ci": [
+        0.0,
+        0.0
+      ],
+      "per_type_precision": {
+        "CLEAN_MATCH": 0.0,
+        "SPLIT": 0.0,
+        "MERGE": 0.0,
+        "NO_MATCH": 0.0
+      },
+      "per_type_recall": {
+        "CLEAN_MATCH": 0.0,
+        "SPLIT": 0.0,
+        "MERGE": 0.0,
+        "NO_MATCH": 0.0
+      },
+      "transform_accuracy": 0.0,
+      "transform_accuracy_ci": [
+        0.0,
+        0.0
+      ],
+      "transform_precision": 0.0,
+      "transform_recall": 0.0,
+      "correct_pairings_evaluated": 0
+    },
+    "total_usd": 0.0,
+    "cost_per_correct": null
+  },
+  {
+    "run_id": "L-04_cdtl_20260121-222018",
+    "model_id": "L-04",
+    "model_name": "GPT-5-mini",
+    "tier": 2,
+    "schema": "cdtl",
+    "threshold_results": null,
+    "f05": 0.7142857142857143,
+    "precision": 0.6974789915966386,
+    "recall": 0.7904761904761904,
+    "mcc": 0.3334981401396229,
+    "balanced_accuracy": 0.5352380952380953,
+    "accuracy": 0.708029197080292,
+    "specificity": 0.28,
+    "hallucination_rate": 0.03597122302158273,
+    "confusion": {
+      "tp": 83,
+      "fp": 36,
+      "fn": 4,
+      "tn": 14
+    },
+    "tier2_metrics": {
+      "type_accuracy": 0.96875,
+      "type_accuracy_ci": [
+        0.9121117385108631,
+        0.989316123222122
+      ],
+      "per_type_precision": {
+        "CLEAN_MATCH": 1.0,
+        "SPLIT": 0.25,
+        "MERGE": 0.0,
+        "NO_MATCH": 1.0
+      },
+      "per_type_recall": {
+        "CLEAN_MATCH": 0.9634146341463414,
+        "SPLIT": 1.0,
+        "MERGE": 0.0,
+        "NO_MATCH": 1.0
+      },
+      "transform_accuracy": 0.8854166666666666,
+      "transform_accuracy_ci": [
+        0.8063720685325512,
+        0.9348019511145699
+      ],
+      "transform_precision": 0.5714285714285714,
+      "transform_recall": 0.3333333333333333,
+      "correct_pairings_evaluated": 96
+    },
+    "total_usd": 0.1289356,
+    "cost_per_correct": 0.0022230275862068966
+  },
+  {
+    "run_id": "L-03_cdtl_20260121-222018",
+    "model_id": "L-03",
+    "model_name": "Claude Haiku 4.5",
+    "tier": 2,
+    "schema": "cdtl",
+    "threshold_results": null,
+    "f05": 0.6329113924050632,
+    "precision": 0.625,
+    "recall": 0.6666666666666666,
+    "mcc": 0.2502956831311376,
+    "balanced_accuracy": 0.4833333333333333,
+    "accuracy": 0.6376811594202898,
+    "specificity": 0.3,
+    "hallucination_rate": 0.1079136690647482,
+    "confusion": {
+      "tp": 70,
+      "fp": 42,
+      "fn": 8,
+      "tn": 18
+    },
+    "tier2_metrics": {
+      "type_accuracy": 0.8522727272727273,
+      "type_accuracy_ci": [
+        0.7634870210099294,
+        0.9115883261094588
+      ],
+      "per_type_precision": {
+        "CLEAN_MATCH": 1.0,
+        "SPLIT": 0.1875,
+        "MERGE": 0.0,
+        "NO_MATCH": 1.0
+      },
+      "per_type_recall": {
+        "CLEAN_MATCH": 0.8059701492537313,
+        "SPLIT": 1.0,
+        "MERGE": 0.0,
+        "NO_MATCH": 1.0
+      },
+      "transform_accuracy": 0.7840909090909091,
+      "transform_accuracy_ci": [
+        0.6872227423488249,
+        0.8571928601668108
+      ],
+      "transform_precision": 0.25,
+      "transform_recall": 0.36363636363636365,
+      "correct_pairings_evaluated": 88
+    },
+    "total_usd": 2.214792999999999,
+    "cost_per_correct": 0.04712325531914891
+  },
   {
     "run_id": "L-01_cdtl_20260121-220035",
     "model_id": "L-01",
