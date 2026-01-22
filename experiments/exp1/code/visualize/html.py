@@ -44,19 +44,44 @@ def prepare_runs_for_js(runs: list[dict]) -> list[dict]:
     """Prepare run data for JSON serialization."""
     js_runs = []
     for run in runs:
+        data = run['data']
+        metrics = data.get('metrics', {})
+        tier2 = data.get('tier2_metrics', {})
+        cost = data.get('cost', {})
+
         js_run = {
             'run_id': run['run_id'],
-            'model_id': run['data']['model_id'],
+            'model_id': data['model_id'],
             'model_name': run['model_name'],
-            'tier': run.get('tier'),
-            'schema': run['data']['source_schema'],
-            'threshold_results': run['data'].get('threshold_results'),
-            'f05': run.get('f05'),
-            'precision': run.get('precision'),
-            'recall': run.get('recall'),
-            'mcc': run.get('mcc'),
-            'balanced_accuracy': run.get('balanced_accuracy'),
-            'total_usd': run.get('total_usd'),
+            'tier': run.get('tier') or data.get('tier'),
+            'schema': data['source_schema'],
+            # Tier 1: threshold results
+            'threshold_results': data.get('threshold_results'),
+            # Primary metrics (from JSON metrics or run-level)
+            'f05': metrics.get('f05') or run.get('f05'),
+            'precision': metrics.get('precision') or run.get('precision'),
+            'recall': metrics.get('recall') or run.get('recall'),
+            'mcc': metrics.get('mcc') or run.get('mcc'),
+            'balanced_accuracy': metrics.get('balanced_accuracy') or run.get('balanced_accuracy'),
+            'accuracy': metrics.get('accuracy'),
+            'specificity': metrics.get('specificity'),
+            'hallucination_rate': metrics.get('hallucination_rate'),
+            'confusion': metrics.get('confusion'),
+            # Tier 2/3: type classification and transform detection
+            'tier2_metrics': {
+                'type_accuracy': tier2.get('type_accuracy'),
+                'type_accuracy_ci': tier2.get('type_accuracy_ci'),
+                'per_type_precision': tier2.get('per_type_precision'),
+                'per_type_recall': tier2.get('per_type_recall'),
+                'transform_accuracy': tier2.get('transform_accuracy'),
+                'transform_accuracy_ci': tier2.get('transform_accuracy_ci'),
+                'transform_precision': tier2.get('transform_precision'),
+                'transform_recall': tier2.get('transform_recall'),
+                'correct_pairings_evaluated': tier2.get('correct_pairings_evaluated'),
+            } if tier2 else None,
+            # Cost
+            'total_usd': cost.get('total_usd') or run.get('total_usd'),
+            'cost_per_correct': cost.get('per_correct'),
         }
         js_runs.append(js_run)
     return js_runs
@@ -65,6 +90,11 @@ def prepare_runs_for_js(runs: list[dict]) -> list[dict]:
 def load_documentation() -> dict[str, str]:
     """Load all relevant markdown documentation."""
     docs = {}
+
+    # Sprint1 plan from docs/
+    sprint1_path = EXP_DIR.parent.parent / "docs" / "Sprint1.md"
+    if sprint1_path.exists():
+        docs['sprint1'] = sprint1_path.read_text()
 
     design_path = EXP_DIR / "DESIGN.md"
     if design_path.exists():
@@ -203,6 +233,8 @@ HTML_TEMPLATE = '''<!DOCTYPE html>
                             <th class="px-4 py-3 text-right font-semibold">MCC</th>
                             <th class="px-4 py-3 text-right font-semibold">Precision</th>
                             <th class="px-4 py-3 text-right font-semibold">Recall</th>
+                            <th class="px-4 py-3 text-right font-semibold" title="Type Classification Accuracy">Type Acc</th>
+                            <th class="px-4 py-3 text-right font-semibold" title="Transform Detection Accuracy">Xform Acc</th>
                             <th class="px-4 py-3 text-right font-semibold">Cost</th>
                         </tr>
                     </thead>
@@ -212,16 +244,21 @@ HTML_TEMPLATE = '''<!DOCTYPE html>
             </div>
         </section>
 
+        <!-- All Models Summary -->
+        <section class="mb-10">
+            <h2 class="text-xl font-bold text-blue-600 mb-4 pb-2 border-b border-slate-200">All Models Summary</h2>
+
+            <!-- Key Metrics Comparison (F0.5 and MCC) - All Tiers -->
+            <div class="bg-white rounded-lg shadow p-4 mb-6">
+                <h3 class="font-semibold text-slate-700 mb-2">Key Metrics by Method (All Tiers)</h3>
+                <p class="text-xs text-slate-500 mb-2">F0.5 (comparison metric) and MCC (viability metric) at optimal threshold. Higher is better. Embedding models (E-*) use best threshold; LLM models (L-*) single-shot.</p>
+                <div id="best-metrics-bars" class="chart-container"></div>
+            </div>
+        </section>
+
         <!-- Tier 1 Charts -->
         <section class="mb-10">
             <h2 class="text-xl font-bold text-blue-600 mb-4 pb-2 border-b border-slate-200">Tier 1: Embedding Methods</h2>
-
-            <!-- 1. Key Metrics Comparison (F0.5 and MCC) -->
-            <div class="bg-white rounded-lg shadow p-4 mb-6">
-                <h3 class="font-semibold text-slate-700 mb-2">Key Metrics by Method</h3>
-                <p class="text-xs text-slate-500 mb-2">F0.5 (comparison metric) and MCC (viability metric) at optimal threshold. Higher is better.</p>
-                <div id="best-metrics-bars" class="chart-container"></div>
-            </div>
 
             <!-- 2. MCC vs Threshold (key decision metric) -->
             <div class="grid lg:grid-cols-2 gap-6 mb-6">
@@ -314,6 +351,46 @@ HTML_TEMPLATE = '''<!DOCTYPE html>
                     </div>
                 </div>
             </details>
+        </section>
+
+        <!-- Tier 2/3 Charts -->
+        <section class="mb-10">
+            <h2 class="text-xl font-bold text-blue-600 mb-4 pb-2 border-b border-slate-200">Tier 2/3: LLM Methods</h2>
+
+            <!-- 1. Key Metrics Comparison -->
+            <div class="bg-white rounded-lg shadow p-4 mb-6">
+                <h3 class="font-semibold text-slate-700 mb-2">Key Metrics by LLM Model</h3>
+                <p class="text-xs text-slate-500 mb-2">F0.5 (comparison metric) and MCC (viability metric) for LLM models. Higher is better.</p>
+                <div id="llm-metrics-bars" class="chart-container"></div>
+            </div>
+
+            <!-- 2. Cost vs Performance -->
+            <div class="bg-white rounded-lg shadow p-4 mb-6">
+                <h3 class="font-semibold text-slate-700 mb-2">Cost vs Performance</h3>
+                <p class="text-xs text-slate-500 mb-2">F0.5 score plotted against total cost. Ideal models are top-left (high performance, low cost).</p>
+                <div id="cost-vs-performance" class="chart-container"></div>
+            </div>
+
+            <!-- 3. Type Classification and Transform Detection -->
+            <div class="grid lg:grid-cols-2 gap-6 mb-6">
+                <div class="bg-white rounded-lg shadow p-4">
+                    <h3 class="font-semibold text-slate-700 mb-2">Type Classification Accuracy</h3>
+                    <p class="text-xs text-slate-500 mb-2">Accuracy at classifying mapping types (CLEAN_MATCH, SPLIT, MERGE, NO_MATCH). Evaluated on correct pairings only.</p>
+                    <div id="type-classification" class="chart-container"></div>
+                </div>
+                <div class="bg-white rounded-lg shadow p-4">
+                    <h3 class="font-semibold text-slate-700 mb-2">Transform Detection</h3>
+                    <p class="text-xs text-slate-500 mb-2">Accuracy, precision, and recall for detecting if transforms are required. Evaluated on correct pairings only.</p>
+                    <div id="transform-detection" class="chart-container"></div>
+                </div>
+            </div>
+
+            <!-- 4. LLM Metrics Heatmap -->
+            <div class="bg-white rounded-lg shadow p-4 mb-6">
+                <h3 class="font-semibold text-slate-700 mb-2">LLM Metrics Heatmap (PDP)</h3>
+                <p class="text-xs text-slate-500 mb-2">All key metrics for LLM models on PDP schema.</p>
+                <div id="llm-heatmap" class="chart-container"></div>
+            </div>
         </section>
 
         <!-- Documentation -->
@@ -416,7 +493,12 @@ HTML_TEMPLATE = '''<!DOCTYPE html>
                 mcc = denom > 0 ? num / denom : 0;
             }}
 
-            const cost = run.total_usd ? `${{run.total_usd.toFixed(4)}}` : 'Free';
+            // Tier 2/3 metrics
+            const t2 = run.tier2_metrics;
+            const typeAcc = t2?.type_accuracy != null ? t2.type_accuracy.toFixed(3) : '-';
+            const xformAcc = t2?.transform_accuracy != null ? t2.transform_accuracy.toFixed(3) : '-';
+
+            const cost = run.total_usd ? `$${{run.total_usd.toFixed(2)}}` : 'Free';
             const tierClass = {{
                 1: 'bg-violet-100 text-violet-700',
                 2: 'bg-green-100 text-green-700',
@@ -435,6 +517,8 @@ HTML_TEMPLATE = '''<!DOCTYPE html>
                     <td class="px-4 py-3 text-right font-mono">${{mcc.toFixed(3)}}</td>
                     <td class="px-4 py-3 text-right font-mono">${{prec.toFixed(3)}}</td>
                     <td class="px-4 py-3 text-right font-mono">${{rec.toFixed(3)}}</td>
+                    <td class="px-4 py-3 text-right font-mono">${{typeAcc}}</td>
+                    <td class="px-4 py-3 text-right font-mono">${{xformAcc}}</td>
                     <td class="px-4 py-3 text-right">${{cost}}</td>
                 </tr>
             `;
@@ -637,20 +721,27 @@ HTML_TEMPLATE = '''<!DOCTYPE html>
         }});
 
         // Get F0.5 and MCC for each schema
+        // Works for both embedding (threshold_results) and LLM (direct metrics) runs
         const getMetrics = (schema) => {{
             return modelIds.map(id => {{
                 const run = RUNS.find(r => r.model_id === id && r.schema === schema);
-                const best = run ? getBestMetrics(run) : null;
-                if (!best) return {{ f05: 0, mcc: 0 }};
-                // Calculate MCC if not present
-                let mcc = best.mcc;
-                if (mcc === undefined && best.confusion) {{
-                    const {{ tp, tn, fp, fn }} = best.confusion;
-                    const num = (tp * tn) - (fp * fn);
-                    const denom = Math.sqrt((tp+fp)*(tp+fn)*(tn+fp)*(tn+fn));
-                    mcc = denom > 0 ? num / denom : 0;
+                if (!run) return {{ f05: 0, mcc: 0 }};
+
+                // Try threshold-based metrics first (embedding models)
+                const best = getBestMetrics(run);
+                if (best) {{
+                    let mcc = best.mcc;
+                    if (mcc === undefined && best.confusion) {{
+                        const {{ tp, tn, fp, fn }} = best.confusion;
+                        const num = (tp * tn) - (fp * fn);
+                        const denom = Math.sqrt((tp+fp)*(tp+fn)*(tn+fp)*(tn+fn));
+                        mcc = denom > 0 ? num / denom : 0;
+                    }}
+                    return {{ f05: best.f05 ?? 0, mcc: mcc ?? 0 }};
                 }}
-                return {{ f05: best.f05 ?? 0, mcc: mcc ?? 0 }};
+
+                // Fall back to direct metrics (LLM models)
+                return {{ f05: run.f05 ?? 0, mcc: run.mcc ?? 0 }};
             }});
         }};
 
@@ -884,15 +975,244 @@ HTML_TEMPLATE = '''<!DOCTYPE html>
         Plotly.newPlot(elementId, traces, layout, defaultConfig);
     }}
 
+    // Helper: Get LLM runs (Tier 2/3 - those without threshold_results)
+    function getLLMRuns(schema = null) {{
+        return RUNS.filter(r => !r.threshold_results && r.tier2_metrics && (schema === null || r.schema === schema));
+    }}
+
+    // LLM Key Metrics Bars
+    function renderLLMMetricsBars() {{
+        const runs = getLLMRuns('pdp');
+        if (!runs.length) {{
+            document.getElementById('llm-metrics-bars').innerHTML = '<p class="text-slate-400 text-center py-10">No LLM runs available</p>';
+            return;
+        }}
+
+        // Sort by model_id
+        const sorted = [...runs].sort((a, b) => a.model_id.localeCompare(b.model_id));
+        const labels = sorted.map(r => getModelLabel(r));
+
+        const traces = [
+            {{
+                x: labels,
+                y: sorted.map(r => r.f05 ?? 0),
+                name: 'F0.5',
+                type: 'bar',
+                marker: {{ color: '#2563eb' }},
+                hovertemplate: '%{{x}}<br>F0.5: %{{y:.3f}}<extra></extra>',
+            }},
+            {{
+                x: labels,
+                y: sorted.map(r => r.mcc ?? 0),
+                name: 'MCC',
+                type: 'bar',
+                marker: {{ color: '#22c55e' }},
+                hovertemplate: '%{{x}}<br>MCC: %{{y:.3f}}<extra></extra>',
+            }},
+        ];
+
+        // Add reference lines
+        traces.push({{
+            x: [labels[0], labels[labels.length-1]],
+            y: [0.5, 0.5],
+            mode: 'lines',
+            name: 'Target (0.5)',
+            line: {{ color: '#94a3b8', dash: 'dash', width: 2 }},
+            hoverinfo: 'skip',
+        }});
+
+        Plotly.newPlot('llm-metrics-bars', traces, {{
+            ...defaultLayout,
+            barmode: 'group',
+            xaxis: {{ ...defaultLayout.xaxis, title: {{ text: 'Model', standoff: 10 }}, tickangle: -30 }},
+            yaxis: {{ ...defaultLayout.yaxis, title: {{ text: 'Score', standoff: 10 }}, range: [0, 1] }},
+            legend: {{ x: 1, xanchor: 'right', y: 1 }},
+            margin: {{ t: 30, r: 30, b: 100, l: 60 }},
+        }}, defaultConfig);
+    }}
+
+    // Cost vs Performance Scatter
+    function renderCostVsPerformance() {{
+        const runs = getLLMRuns();
+        if (!runs.length) {{
+            document.getElementById('cost-vs-performance').innerHTML = '<p class="text-slate-400 text-center py-10">No LLM runs available</p>';
+            return;
+        }}
+
+        const traces = runs.map(r => ({{
+            x: [r.total_usd ?? 0],
+            y: [r.f05 ?? 0],
+            mode: 'markers+text',
+            name: getModelLabel(r),
+            text: [r.model_id],
+            textposition: 'top center',
+            marker: {{
+                color: COLORS.methods[r.model_id] || '#666',
+                size: 14,
+                symbol: r.tier === 2 ? 'circle' : 'diamond',
+            }},
+            hovertemplate: `${{getModelLabel(r)}}<br>Cost: $${{(r.total_usd ?? 0).toFixed(2)}}<br>F0.5: ${{(r.f05 ?? 0).toFixed(3)}}<extra></extra>`,
+        }}));
+
+        Plotly.newPlot('cost-vs-performance', traces, {{
+            ...defaultLayout,
+            xaxis: {{ ...defaultLayout.xaxis, title: {{ text: 'Cost (USD)', standoff: 10 }}, rangemode: 'tozero' }},
+            yaxis: {{ ...defaultLayout.yaxis, title: {{ text: 'F0.5 Score', standoff: 10 }}, range: [0, 1] }},
+            legend: {{ x: 1, xanchor: 'right', y: 0 }},
+            showlegend: false,
+        }}, defaultConfig);
+    }}
+
+    // Type Classification Accuracy
+    function renderTypeClassification() {{
+        const runs = getLLMRuns('pdp');
+        if (!runs.length) {{
+            document.getElementById('type-classification').innerHTML = '<p class="text-slate-400 text-center py-10">No LLM runs available</p>';
+            return;
+        }}
+
+        const sorted = [...runs].sort((a, b) => a.model_id.localeCompare(b.model_id));
+        const labels = sorted.map(r => getModelLabel(r));
+
+        const traces = [{{
+            x: labels,
+            y: sorted.map(r => r.tier2_metrics?.type_accuracy ?? 0),
+            type: 'bar',
+            marker: {{ color: sorted.map(r => COLORS.methods[r.model_id] || '#666') }},
+            hovertemplate: '%{{x}}<br>Type Accuracy: %{{y:.3f}}<extra></extra>',
+        }}];
+
+        // Add 100% reference line
+        traces.push({{
+            x: [labels[0], labels[labels.length-1]],
+            y: [1, 1],
+            mode: 'lines',
+            name: 'Perfect (1.0)',
+            line: {{ color: '#22c55e', dash: 'dash', width: 2 }},
+            hoverinfo: 'skip',
+        }});
+
+        Plotly.newPlot('type-classification', traces, {{
+            ...defaultLayout,
+            xaxis: {{ ...defaultLayout.xaxis, title: {{ text: 'Model', standoff: 10 }}, tickangle: -30 }},
+            yaxis: {{ ...defaultLayout.yaxis, title: {{ text: 'Accuracy', standoff: 10 }}, range: [0, 1.05] }},
+            showlegend: false,
+            margin: {{ t: 30, r: 30, b: 100, l: 60 }},
+        }}, defaultConfig);
+    }}
+
+    // Transform Detection
+    function renderTransformDetection() {{
+        const runs = getLLMRuns('pdp');
+        if (!runs.length) {{
+            document.getElementById('transform-detection').innerHTML = '<p class="text-slate-400 text-center py-10">No LLM runs available</p>';
+            return;
+        }}
+
+        const sorted = [...runs].sort((a, b) => a.model_id.localeCompare(b.model_id));
+        const labels = sorted.map(r => getModelLabel(r));
+
+        const traces = [
+            {{
+                x: labels,
+                y: sorted.map(r => r.tier2_metrics?.transform_accuracy ?? 0),
+                name: 'Accuracy',
+                type: 'bar',
+                marker: {{ color: '#2563eb' }},
+                hovertemplate: '%{{x}}<br>Accuracy: %{{y:.3f}}<extra></extra>',
+            }},
+            {{
+                x: labels,
+                y: sorted.map(r => r.tier2_metrics?.transform_precision ?? 0),
+                name: 'Precision',
+                type: 'bar',
+                marker: {{ color: '#22c55e' }},
+                hovertemplate: '%{{x}}<br>Precision: %{{y:.3f}}<extra></extra>',
+            }},
+            {{
+                x: labels,
+                y: sorted.map(r => r.tier2_metrics?.transform_recall ?? 0),
+                name: 'Recall',
+                type: 'bar',
+                marker: {{ color: '#f59e0b' }},
+                hovertemplate: '%{{x}}<br>Recall: %{{y:.3f}}<extra></extra>',
+            }},
+        ];
+
+        Plotly.newPlot('transform-detection', traces, {{
+            ...defaultLayout,
+            barmode: 'group',
+            xaxis: {{ ...defaultLayout.xaxis, title: {{ text: 'Model', standoff: 10 }}, tickangle: -30 }},
+            yaxis: {{ ...defaultLayout.yaxis, title: {{ text: 'Score', standoff: 10 }}, range: [0, 1.05] }},
+            legend: {{ x: 0.5, xanchor: 'center', y: -0.3, orientation: 'h' }},
+            margin: {{ t: 30, r: 30, b: 100, l: 60 }},
+        }}, defaultConfig);
+    }}
+
+    // LLM Metrics Heatmap
+    function renderLLMHeatmap() {{
+        const runs = getLLMRuns('pdp');
+        if (!runs.length) {{
+            document.getElementById('llm-heatmap').innerHTML = '<p class="text-slate-400 text-center py-10">No LLM runs available</p>';
+            return;
+        }}
+
+        const sorted = [...runs].sort((a, b) => a.model_id.localeCompare(b.model_id));
+        const metrics = ['precision', 'recall', 'f05', 'mcc', 'type_accuracy', 'transform_accuracy'];
+        const metricLabels = ['Precision', 'Recall', 'F0.5', 'MCC', 'Type Acc', 'Xform Acc'];
+        const modelLabels = sorted.map(r => getModelLabel(r));
+
+        const z = sorted.map(r => {{
+            const t2 = r.tier2_metrics || {{}};
+            return [
+                r.precision ?? 0,
+                r.recall ?? 0,
+                r.f05 ?? 0,
+                r.mcc ?? 0,
+                t2.type_accuracy ?? 0,
+                t2.transform_accuracy ?? 0,
+            ];
+        }});
+
+        const text = z.map((row, i) => row.map((val, j) => `${{modelLabels[i]}}<br>${{metricLabels[j]}}: ${{val.toFixed(3)}}`));
+
+        Plotly.newPlot('llm-heatmap', [{{
+            z: z,
+            x: metricLabels,
+            y: modelLabels,
+            type: 'heatmap',
+            colorscale: [[0, '#ef4444'], [0.5, '#fef3c7'], [1, '#22c55e']],
+            zmin: 0,
+            zmax: 1,
+            text: text,
+            hovertemplate: '%{{text}}<extra></extra>',
+            showscale: true,
+        }}], {{
+            ...defaultLayout,
+            margin: {{ t: 30, r: 50, b: 50, l: 120 }},
+            xaxis: {{ ...defaultLayout.xaxis, title: {{ text: 'Metric', standoff: 10 }}, side: 'bottom' }},
+            yaxis: {{ ...defaultLayout.yaxis, title: '', autorange: 'reversed' }},
+            annotations: z.flatMap((row, i) => row.map((val, j) => ({{
+                x: metricLabels[j],
+                y: modelLabels[i],
+                text: val.toFixed(2),
+                showarrow: false,
+                font: {{ color: val < 0.3 || val > 0.7 ? 'white' : 'black', size: 11 }}
+            }})))
+        }}, defaultConfig);
+    }}
+
     // Render documentation
     function renderDocs() {{
         const container = document.getElementById('docs-container');
         const docOrder = [
+            ['sprint1', 'Sprint 1 Plan (Sprint1.md)'],
             ['design', 'Experiment Design (DESIGN.md)'],
             ['code_readme', 'Code Documentation (README.md)'],
             ['E-01_fuzzy_matching', 'E-01: Fuzzy Matching'],
             ['E-02_static_embeddings', 'E-02: Static Embeddings'],
             ['E-03_E-04_sentence_transformers', 'E-03/E-04: Sentence Transformers'],
+            ['L-01_to_L-08_LLM_Mapper', 'L-01 to L-08: LLM-Based Schema Mapping'],
         ];
 
         for (const [key, title] of docOrder) {{
@@ -910,6 +1230,7 @@ HTML_TEMPLATE = '''<!DOCTYPE html>
     // Initialize all charts
     document.addEventListener('DOMContentLoaded', () => {{
         renderSummaryTable();
+        // Tier 1: Embedding charts
         renderPRCurves('pdp', 'pr-curves-pdp');
         renderPRCurves('cdtl', 'pr-curves-cdtl');
         renderF05Threshold('pdp', 'f05-threshold-pdp');
@@ -923,6 +1244,13 @@ HTML_TEMPLATE = '''<!DOCTYPE html>
         renderHeatmap('cdtl', 'heatmap-cdtl');
         renderConfusion('pdp', 'confusion-pdp');
         renderConfusion('cdtl', 'confusion-cdtl');
+        // Tier 2/3: LLM charts
+        renderLLMMetricsBars();
+        renderCostVsPerformance();
+        renderTypeClassification();
+        renderTransformDetection();
+        renderLLMHeatmap();
+        // Documentation
         renderDocs();
     }});
     </script>

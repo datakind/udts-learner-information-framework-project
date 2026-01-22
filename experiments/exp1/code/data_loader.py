@@ -10,7 +10,8 @@ from pathlib import Path
 
 from .config import (
     PDP_GOLD_EVAL, CDTL_GOLD_EVAL, LIF_FIELDS,
-    PDP_SCHEMA, CDTL_SCHEMA, LIF_SCHEMA
+    PDP_SCHEMA, CDTL_SCHEMA, LIF_SCHEMA,
+    PDP_SILVER, CDTL_SILVER
 )
 
 
@@ -28,6 +29,21 @@ class GoldMapping:
     source_description: str
     targets: list[str]
     mapping_type: str
+
+
+@dataclass
+class SilverMapping:
+    """Silver (Opus-generated) mapping with type and transform data.
+
+    Used as oracle for evaluating type classification and transform detection.
+    """
+    source: str
+    source_description: str
+    mapping_type: str  # CLEAN_MATCH, SPLIT, MERGE, NO_MATCH
+    targets: list[str]  # Empty list for NO_MATCH
+    requires_transform: bool
+    transform_description: str | None
+    confidence: int  # 1-5
 
 
 @dataclass
@@ -146,3 +162,40 @@ def format_lif_fields_for_prompt(lif_fields: list[LIFField]) -> str:
 def get_lif_field_keys(lif_fields: list[LIFField]) -> set[str]:
     """Get set of all valid LIF field keys."""
     return {f.key for f in lif_fields}
+
+
+def load_silver_data(schema: str = "pdp") -> list[SilverMapping]:
+    """Load silver (Opus-generated) mappings for type/transform evaluation.
+
+    Args:
+        schema: "pdp" or "cdtl"
+
+    Returns:
+        List of SilverMapping objects for all source fields
+    """
+    path = PDP_SILVER if schema == "pdp" else CDTL_SILVER
+    data = load_json(path)
+
+    mappings = []
+    for m in data["mappings"]:
+        # Parse target_fields - handle both string "NO_MATCH" and list
+        targets = m.get("target_fields", [])
+        if isinstance(targets, str):
+            targets = [] if targets == "NO_MATCH" else [targets]
+
+        mappings.append(SilverMapping(
+            source=m["source_field"],
+            source_description=m.get("source_description", ""),
+            mapping_type=m["mapping_type"],
+            targets=targets,
+            requires_transform=m.get("requires_transform", False),
+            transform_description=m.get("transform_description"),
+            confidence=m.get("confidence", 0)
+        ))
+
+    return mappings
+
+
+def get_silver_mapping_dict(silver_data: list[SilverMapping]) -> dict[str, SilverMapping]:
+    """Create lookup dict from source field name to silver mapping."""
+    return {m.source: m for m in silver_data}

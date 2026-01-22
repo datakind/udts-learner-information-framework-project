@@ -10,9 +10,10 @@ from typing import Literal
 
 import numpy as np
 
-from .data_loader import GoldEvalData, GoldMapping
+from .data_loader import GoldEvalData, GoldMapping, SilverMapping
 from .embeddings import EmbeddingPrediction
 from .llm_mapper import LLMPrediction
+from .config import MAPPING_TYPES
 
 
 @dataclass
@@ -61,6 +62,38 @@ class EvaluationMetrics:
     # Cost metrics (for LLM runs)
     cost_usd: float | None = None
     cost_per_correct: float | None = None
+
+
+@dataclass
+class TypeConfusionMatrix:
+    """Confusion matrix for mapping type classification."""
+    # Rows = predicted, Cols = actual (silver)
+    # Matrix[i][j] = count of predicted type i when silver had type j
+    matrix: dict[str, dict[str, int]]
+    per_type_correct: dict[str, int]
+    per_type_total: dict[str, int]
+
+
+@dataclass
+class Tier2Metrics:
+    """Tier 2 metrics: type classification and transform detection.
+
+    Only evaluated on predictions where pairing was correct (per design decision).
+    """
+    # Type classification (on correct pairings only)
+    type_accuracy: ConfidenceInterval
+    type_confusion: TypeConfusionMatrix
+    per_type_precision: dict[str, float]  # For each type
+    per_type_recall: dict[str, float]
+
+    # Transform detection (on correct pairings only)
+    transform_accuracy: ConfidenceInterval
+    transform_precision: ConfidenceInterval  # When predicted True
+    transform_recall: ConfidenceInterval  # Of actual True
+
+    # Sample sizes
+    correct_pairings_evaluated: int
+    total_predictions: int
 
 
 def wilson_ci(successes: int, trials: int, confidence: float = 0.95) -> ConfidenceInterval:
@@ -312,6 +345,136 @@ class Evaluator:
 
         return metrics
 
+    def evaluate_tier2_metrics(
+        self,
+        predictions: list[LLMPrediction],
+        silver_dict: dict[str, SilverMapping]
+    ) -> Tier2Metrics:
+        """Evaluate type classification and transform detection against silver data.
+
+        Only evaluates on predictions where pairing was correct.
+
+        Args:
+            predictions: List of LLM predictions
+            silver_dict: Dict mapping source field name to SilverMapping
+
+        Returns:
+            Tier2Metrics with type and transform accuracy
+        """
+        # Initialize counters
+        type_correct = 0
+        transform_correct = 0
+        correct_pairings = 0
+
+        # Transform detection confusion matrix
+        transform_tp = 0  # Predicted True, Silver True
+        transform_fp = 0  # Predicted True, Silver False
+        transform_fn = 0  # Predicted False, Silver True
+        transform_tn = 0  # Predicted False, Silver False
+
+        # Type confusion matrix
+        type_matrix = {t: {s: 0 for s in MAPPING_TYPES} for t in MAPPING_TYPES}
+        type_predicted_counts = {t: 0 for t in MAPPING_TYPES}
+        type_silver_counts = {t: 0 for t in MAPPING_TYPES}
+
+        for pred in predictions:
+            source = pred.source_field
+            if source not in silver_dict:
+                continue
+
+            silver = silver_dict[source]
+            targets = pred.target_fields
+            mapping_type = pred.mapping_type
+
+            # Skip errors
+            if mapping_type in ["PARSE_ERROR", "API_ERROR"]:
+                continue
+
+            # Determine if pairing is correct
+            is_correct_pairing = False
+
+            if mapping_type == "NO_MATCH" or not targets:
+                # Correct if silver also says NO_MATCH
+                is_correct_pairing = silver.mapping_type == "NO_MATCH"
+            else:
+                # Check if primary target matches silver
+                primary_target = targets[0]
+                if silver.targets and primary_target in silver.targets:
+                    is_correct_pairing = True
+
+            if not is_correct_pairing:
+                continue
+
+            # --- Evaluate on correct pairings only ---
+            correct_pairings += 1
+
+            # Type classification
+            pred_type = mapping_type
+            silver_type = silver.mapping_type
+
+            if pred_type in MAPPING_TYPES and silver_type in MAPPING_TYPES:
+                type_matrix[pred_type][silver_type] += 1
+                type_predicted_counts[pred_type] += 1
+                type_silver_counts[silver_type] += 1
+
+                if pred_type == silver_type:
+                    type_correct += 1
+
+            # Transform detection
+            pred_transform = pred.requires_transform
+            silver_transform = silver.requires_transform
+
+            if pred_transform == silver_transform:
+                transform_correct += 1
+
+            if pred_transform and silver_transform:
+                transform_tp += 1
+            elif pred_transform and not silver_transform:
+                transform_fp += 1
+            elif not pred_transform and silver_transform:
+                transform_fn += 1
+            else:
+                transform_tn += 1
+
+        # Compute metrics
+        type_accuracy_ci = wilson_ci(type_correct, correct_pairings)
+        transform_accuracy_ci = wilson_ci(transform_correct, correct_pairings)
+
+        # Transform precision/recall
+        transform_precision_ci = wilson_ci(transform_tp, transform_tp + transform_fp)
+        transform_recall_ci = wilson_ci(transform_tp, transform_tp + transform_fn)
+
+        # Per-type precision and recall
+        per_type_precision = {}
+        per_type_recall = {}
+        for t in MAPPING_TYPES:
+            # Precision: of all predicted as type t, how many were actually t
+            predicted_as_t = type_predicted_counts[t]
+            correct_as_t = type_matrix[t][t]
+            per_type_precision[t] = correct_as_t / predicted_as_t if predicted_as_t > 0 else 0.0
+
+            # Recall: of all that were actually t (in silver), how many did we predict as t
+            actually_t = type_silver_counts[t]
+            per_type_recall[t] = correct_as_t / actually_t if actually_t > 0 else 0.0
+
+        type_confusion = TypeConfusionMatrix(
+            matrix=type_matrix,
+            per_type_correct={t: type_matrix[t][t] for t in MAPPING_TYPES},
+            per_type_total=type_silver_counts
+        )
+
+        return Tier2Metrics(
+            type_accuracy=type_accuracy_ci,
+            type_confusion=type_confusion,
+            per_type_precision=per_type_precision,
+            per_type_recall=per_type_recall,
+            transform_accuracy=transform_accuracy_ci,
+            transform_precision=transform_precision_ci,
+            transform_recall=transform_recall_ci,
+            correct_pairings_evaluated=correct_pairings,
+            total_predictions=len(predictions)
+        )
+
     def _compute_metrics(
         self,
         cm: ConfusionMatrix,
@@ -419,5 +582,35 @@ def format_metrics_report(metrics: EvaluationMetrics, run_name: str = "") -> str
             f"  Total Cost: ${metrics.cost_usd:.4f}",
             f"  Cost/Correct: ${metrics.cost_per_correct:.4f}" if metrics.cost_per_correct else "  Cost/Correct: N/A"
         ])
+
+    return "\n".join(lines)
+
+
+def format_tier2_report(metrics: Tier2Metrics, run_name: str = "") -> str:
+    """Format Tier 2 metrics as human-readable report."""
+    lines = [
+        f"=== Tier 2 Metrics{f': {run_name}' if run_name else ''} ===",
+        f"(Evaluated on {metrics.correct_pairings_evaluated} correct pairings "
+        f"out of {metrics.total_predictions} total predictions)",
+        "",
+        "Type Classification:",
+        f"  Accuracy:          {metrics.type_accuracy}",
+        "",
+        "  Per-Type Precision / Recall:",
+    ]
+
+    for t in MAPPING_TYPES:
+        prec = metrics.per_type_precision.get(t, 0)
+        rec = metrics.per_type_recall.get(t, 0)
+        count = metrics.type_confusion.per_type_total.get(t, 0)
+        lines.append(f"    {t:<12} P={prec:.3f}  R={rec:.3f}  (n={count})")
+
+    lines.extend([
+        "",
+        "Transform Detection:",
+        f"  Accuracy:          {metrics.transform_accuracy}",
+        f"  Precision:         {metrics.transform_precision}",
+        f"  Recall:            {metrics.transform_recall}",
+    ])
 
     return "\n".join(lines)

@@ -25,6 +25,11 @@ PDP_SCHEMA = PROCESSED_DIR / "pdp_schema.json"
 CDTL_SCHEMA = PROCESSED_DIR / "cdtl_schema.json"
 LIF_SCHEMA = PROCESSED_DIR / "lif_schema.json"
 
+# Silver data files (Opus-generated, used as oracle for type/transform evaluation)
+SILVER_DIR = DATA_DIR / "silver"
+PDP_SILVER = SILVER_DIR / "pdp_silver.json"
+CDTL_SILVER = SILVER_DIR / "cdtl_silver.json"
+
 # Experiment parameters
 TEMPERATURE = 0.0
 MAX_TOKENS = 500
@@ -66,17 +71,16 @@ class LLMConfig:
     tier: int
 
 LLM_MODELS = {
-    # Tier 2: Small LLMs
-    "L-01": LLMConfig("L-01", "Claude Haiku 4.5", "claude-haiku", 2),
-    "L-02": LLMConfig("L-02", "Gemini Flash 3", "gemini-flash", 2),
-    "L-03": LLMConfig("L-03", "GPT OSS 120b", "gpt-oss", 2),
-    "L-04": LLMConfig("L-04", "GPT-5-mini", "gpt-5-mini", 2),
-    "L-05": LLMConfig("L-05", "Llama 4 Scout", "llama-scout", 2),
+    # Tier 2: Small LLMs (ordered by model size)
+    "L-01": LLMConfig("L-01", "GPT OSS 120b", "gpt-oss", 2),       # ~5B active
+    "L-02": LLMConfig("L-02", "Llama 4 Maverick", "llama-maverick", 2),  # 17Bx128E MoE
+    "L-03": LLMConfig("L-03", "Claude Haiku 4.5", "claude-haiku", 2),  # ~20B
+    "L-04": LLMConfig("L-04", "GPT-5-mini", "gpt-5-mini", 2),      # ~25B
+    "L-05": LLMConfig("L-05", "Gemini Flash 3", "gemini-flash", 2),    # ~30B
     # Tier 3: Large LLMs
     "L-06": LLMConfig("L-06", "Claude Sonnet 4.5", "claude-sonnet", 3),
-    "L-07": LLMConfig("L-07", "Claude Opus 4.5", "claude-opus", 3),
-    "L-08": LLMConfig("L-08", "Gemini Pro 3", "gemini-pro", 3),
-    "L-09": LLMConfig("L-09", "GPT-5.2", "gpt-5.2", 3),
+    "L-07": LLMConfig("L-07", "Gemini Pro 3", "gemini-pro", 3),
+    "L-08": LLMConfig("L-08", "GPT-5.2", "gpt-5.2", 3),
 }
 
 # Mapping types

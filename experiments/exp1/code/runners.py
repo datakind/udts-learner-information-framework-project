@@ -8,11 +8,12 @@ from datetime import datetime
 from .config import THRESHOLDS, MODEL_THRESHOLDS, EMBEDDING_MODELS, LLM_MODELS
 from .data_loader import (
     load_source_schema, load_lif_fields, load_gold_eval,
-    get_lif_field_keys, get_gold_mapping_dict
+    get_lif_field_keys, get_gold_mapping_dict,
+    load_silver_data, get_silver_mapping_dict
 )
 from .embeddings import create_embedding_mapper, EmbeddingPrediction
 from .llm_mapper import LLMMapper
-from .evaluator import Evaluator, format_metrics_report
+from .evaluator import Evaluator, format_metrics_report, format_tier2_report
 from .tracker import ExperimentTracker
 
 
@@ -199,6 +200,11 @@ def run_llm_experiment(
     valid_keys = get_lif_field_keys(lif_fields)
     gold_dict = get_gold_mapping_dict(gold_eval)
 
+    # Load silver data for Tier 2 evaluation
+    silver_data = load_silver_data(source_schema)
+    silver_dict = get_silver_mapping_dict(silver_data)
+    print(f"  Loaded {len(silver_data)} silver mappings for Tier 2 evaluation")
+
     schema_name = "Postsecondary Data Partnership (PDP)" if source_schema == "pdp" else "CDTL"
 
     # Create run
@@ -229,13 +235,21 @@ def run_llm_experiment(
     run_result = mapper.predict_batch(sources, progress_callback=progress)
     print()
 
-    # Evaluate
+    # Evaluate Tier 1 metrics (pairing accuracy)
     metrics = evaluator.evaluate_llm_predictions(
         run_result.predictions,
         cost_usd=run_result.total_cost_usd
     )
 
     print("\n" + format_metrics_report(metrics, f"{config.name} ({model_id})"))
+
+    # Evaluate Tier 2 metrics (type classification and transform detection)
+    tier2_metrics = evaluator.evaluate_tier2_metrics(
+        run_result.predictions,
+        silver_dict
+    )
+
+    print("\n" + format_tier2_report(tier2_metrics, f"{config.name} ({model_id})"))
 
     # Build results
     predictions_data = []
@@ -276,14 +290,16 @@ def run_llm_experiment(
             run_id=run_id,
             source_field=pred.source_field,
             predicted_target=primary_target,
+            target_fields=pred.target_fields,
             mapping_type=pred.mapping_type,
             confidence=pred.confidence,
+            requires_transform=pred.requires_transform,
+            transform_description=pred.transform_description,
+            reasoning=pred.reasoning,
             input_tokens=pred.input_tokens,
             output_tokens=pred.output_tokens,
             cached_tokens=pred.cached_tokens,
             cost_usd=pred.cost_usd,
-            is_correct=is_correct,
-            is_hallucination=is_hallucination
         )
 
     results = {
@@ -315,6 +331,17 @@ def run_llm_experiment(
             "output_tokens": run_result.total_output_tokens,
             "cached_tokens": run_result.total_cached_tokens
         },
+        "tier2_metrics": {
+            "type_accuracy": tier2_metrics.type_accuracy.point,
+            "type_accuracy_ci": [tier2_metrics.type_accuracy.lower, tier2_metrics.type_accuracy.upper],
+            "per_type_precision": tier2_metrics.per_type_precision,
+            "per_type_recall": tier2_metrics.per_type_recall,
+            "transform_accuracy": tier2_metrics.transform_accuracy.point,
+            "transform_accuracy_ci": [tier2_metrics.transform_accuracy.lower, tier2_metrics.transform_accuracy.upper],
+            "transform_precision": tier2_metrics.transform_precision.point,
+            "transform_recall": tier2_metrics.transform_recall.point,
+            "correct_pairings_evaluated": tier2_metrics.correct_pairings_evaluated,
+        },
         "errors": run_result.errors,
         "predictions": predictions_data
     }
@@ -327,6 +354,18 @@ def run_llm_experiment(
         run_result.total_input_tokens,
         run_result.total_output_tokens,
         run_result.total_cached_tokens
+    )
+    tracker.log_tier2_metrics(
+        run_id,
+        type_accuracy=tier2_metrics.type_accuracy.point,
+        type_accuracy_ci=(tier2_metrics.type_accuracy.lower, tier2_metrics.type_accuracy.upper),
+        transform_accuracy=tier2_metrics.transform_accuracy.point,
+        transform_accuracy_ci=(tier2_metrics.transform_accuracy.lower, tier2_metrics.transform_accuracy.upper),
+        transform_precision=tier2_metrics.transform_precision.point,
+        transform_recall=tier2_metrics.transform_recall.point,
+        correct_pairings_evaluated=tier2_metrics.correct_pairings_evaluated,
+        per_type_precision=tier2_metrics.per_type_precision,
+        per_type_recall=tier2_metrics.per_type_recall,
     )
     tracker.complete_run(run_id)
     tracker.save_run_json(run_id, results)

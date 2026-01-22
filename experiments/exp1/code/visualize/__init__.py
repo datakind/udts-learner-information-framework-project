@@ -29,18 +29,24 @@ def load_run_data(run_id: str) -> dict | None:
 
 
 def get_completed_runs(tracker: ExperimentTracker, tier: int | None = None) -> list[dict]:
-    """Get completed runs with full data."""
+    """Get completed runs with full data.
+
+    Returns only the latest run for each (model_id, source_schema) combination.
+    """
     runs = tracker.compare_runs(tier=tier)
 
-    seen = set()
-    unique_runs = []
+    # Sort by timestamp descending to ensure we pick the latest
+    runs.sort(key=lambda r: r['timestamp'] or '', reverse=True)
+
+    # Group by (model_id, schema) and keep latest
+    latest_by_key = {}
     for run in runs:
-        if run['run_id'] not in seen:
-            seen.add(run['run_id'])
-            unique_runs.append(run)
+        key = (run['model_id'], run['source_schema'])
+        if key not in latest_by_key:
+            latest_by_key[key] = run
 
     enriched = []
-    for run in unique_runs:
+    for run in latest_by_key.values():
         data = load_run_data(run['run_id'])
         if data:
             # Assign tier to embedding methods

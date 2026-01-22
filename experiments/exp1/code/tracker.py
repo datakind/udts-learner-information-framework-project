@@ -66,6 +66,7 @@ class ExperimentTracker:
                 CREATE TABLE IF NOT EXISTS metrics (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     run_id TEXT NOT NULL,
+                    reference_id TEXT DEFAULT 'gold',
                     threshold REAL,
                     precision REAL,
                     precision_lower REAL,
@@ -104,15 +105,35 @@ class ExperimentTracker:
                     run_id TEXT NOT NULL,
                     source_field TEXT NOT NULL,
                     predicted_target TEXT,
+                    target_fields_json TEXT,
                     mapping_type TEXT,
                     confidence REAL,
                     similarity_score REAL,
+                    requires_transform INTEGER,
+                    transform_description TEXT,
+                    reasoning TEXT,
                     input_tokens INTEGER,
                     output_tokens INTEGER,
                     cached_tokens INTEGER,
                     cost_usd REAL,
-                    is_correct INTEGER,
-                    is_hallucination INTEGER,
+                    FOREIGN KEY (run_id) REFERENCES runs(run_id)
+                );
+
+                CREATE TABLE IF NOT EXISTS tier2_metrics (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    run_id TEXT NOT NULL,
+                    reference_id TEXT DEFAULT 'silver',
+                    type_accuracy REAL,
+                    type_accuracy_lower REAL,
+                    type_accuracy_upper REAL,
+                    transform_accuracy REAL,
+                    transform_accuracy_lower REAL,
+                    transform_accuracy_upper REAL,
+                    transform_precision REAL,
+                    transform_recall REAL,
+                    correct_pairings_evaluated INTEGER,
+                    per_type_precision_json TEXT,
+                    per_type_recall_json TEXT,
                     FOREIGN KEY (run_id) REFERENCES runs(run_id)
                 );
 
@@ -120,6 +141,7 @@ class ExperimentTracker:
                 CREATE INDEX IF NOT EXISTS idx_runs_tier ON runs(tier);
                 CREATE INDEX IF NOT EXISTS idx_metrics_run ON metrics(run_id);
                 CREATE INDEX IF NOT EXISTS idx_predictions_run ON predictions(run_id);
+                CREATE INDEX IF NOT EXISTS idx_tier2_metrics_run ON tier2_metrics(run_id);
             """)
 
     def start_run(
@@ -155,45 +177,62 @@ class ExperimentTracker:
         run_id: str,
         source_field: str,
         predicted_target: str | None,
+        target_fields: list[str] | None = None,
         mapping_type: str | None = None,
         confidence: float | None = None,
         similarity_score: float | None = None,
+        requires_transform: bool = False,
+        transform_description: str | None = None,
+        reasoning: str | None = None,
         input_tokens: int = 0,
         output_tokens: int = 0,
         cached_tokens: int = 0,
         cost_usd: float = 0.0,
-        is_correct: bool | None = None,
-        is_hallucination: bool = False
     ):
-        """Log a single prediction."""
+        """Log a single prediction.
+
+        Note: is_correct and is_hallucination are computed during evaluation,
+        not stored with the raw prediction.
+        """
         with sqlite3.connect(self.db_path) as conn:
             conn.execute("""
-                INSERT INTO predictions (run_id, source_field, predicted_target, mapping_type,
-                                         confidence, similarity_score, input_tokens, output_tokens,
-                                         cached_tokens, cost_usd, is_correct, is_hallucination)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            """, (run_id, source_field, predicted_target, mapping_type,
-                  confidence, similarity_score, input_tokens, output_tokens,
-                  cached_tokens, cost_usd,
-                  1 if is_correct else (0 if is_correct is False else None),
-                  1 if is_hallucination else 0))
+                INSERT INTO predictions (run_id, source_field, predicted_target, target_fields_json,
+                                         mapping_type, confidence, similarity_score,
+                                         requires_transform, transform_description, reasoning,
+                                         input_tokens, output_tokens, cached_tokens, cost_usd)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """, (
+                run_id, source_field, predicted_target,
+                json.dumps(target_fields) if target_fields else None,
+                mapping_type, confidence, similarity_score,
+                1 if requires_transform else 0, transform_description, reasoning,
+                input_tokens, output_tokens, cached_tokens, cost_usd
+            ))
 
     def log_metrics(
         self,
         run_id: str,
         metrics: dict,
-        threshold: float | None = None
+        threshold: float | None = None,
+        reference_id: str = "gold"
     ):
-        """Log evaluation metrics for a run."""
+        """Log evaluation metrics for a run.
+
+        Args:
+            run_id: The run ID
+            metrics: Dict with metric values
+            threshold: Optional threshold (for embedding methods)
+            reference_id: Which reference dataset was used ('gold', 'silver', etc.)
+        """
         with sqlite3.connect(self.db_path) as conn:
             conn.execute("""
-                INSERT INTO metrics (run_id, threshold, precision, precision_lower, precision_upper,
+                INSERT INTO metrics (run_id, reference_id, threshold, precision, precision_lower, precision_upper,
                                      recall, recall_lower, recall_upper, f05, f1,
                                      accuracy, balanced_accuracy, mcc, specificity,
                                      hallucination_rate, tp, fp, fn, tn, hallucinations)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """, (
-                run_id, threshold,
+                run_id, reference_id, threshold,
                 metrics.get("precision"), metrics.get("precision_ci", [None, None])[0],
                 metrics.get("precision_ci", [None, None])[1],
                 metrics.get("recall"), metrics.get("recall_ci", [None, None])[0],
@@ -225,6 +264,49 @@ class ExperimentTracker:
                                    total_input_tokens, total_output_tokens, total_cached_tokens)
                 VALUES (?, ?, ?, ?, ?, ?)
             """, (run_id, total_usd, cost_per_correct, input_tokens, output_tokens, cached_tokens))
+
+    def log_tier2_metrics(
+        self,
+        run_id: str,
+        type_accuracy: float | None = None,
+        type_accuracy_ci: tuple[float, float] | None = None,
+        transform_accuracy: float | None = None,
+        transform_accuracy_ci: tuple[float, float] | None = None,
+        transform_precision: float | None = None,
+        transform_recall: float | None = None,
+        correct_pairings_evaluated: int | None = None,
+        per_type_precision: dict | None = None,
+        per_type_recall: dict | None = None,
+        reference_id: str = "silver"
+    ):
+        """Log Tier 2 metrics (type classification and transform detection).
+
+        Args:
+            reference_id: Which reference dataset was used ('silver', etc.)
+        """
+        with sqlite3.connect(self.db_path) as conn:
+            conn.execute("""
+                INSERT INTO tier2_metrics (
+                    run_id, reference_id, type_accuracy, type_accuracy_lower, type_accuracy_upper,
+                    transform_accuracy, transform_accuracy_lower, transform_accuracy_upper,
+                    transform_precision, transform_recall, correct_pairings_evaluated,
+                    per_type_precision_json, per_type_recall_json
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """, (
+                run_id, reference_id,
+                type_accuracy,
+                type_accuracy_ci[0] if type_accuracy_ci else None,
+                type_accuracy_ci[1] if type_accuracy_ci else None,
+                transform_accuracy,
+                transform_accuracy_ci[0] if transform_accuracy_ci else None,
+                transform_accuracy_ci[1] if transform_accuracy_ci else None,
+                transform_precision,
+                transform_recall,
+                correct_pairings_evaluated,
+                json.dumps(per_type_precision) if per_type_precision else None,
+                json.dumps(per_type_recall) if per_type_recall else None,
+            ))
 
     def complete_run(self, run_id: str, status: str = "completed"):
         """Mark run as completed."""
@@ -271,10 +353,14 @@ class ExperimentTracker:
                    m.accuracy, m.balanced_accuracy, m.mcc, m.specificity,
                    m.hallucination_rate, m.tp, m.fp, m.fn, m.tn,
                    c.total_usd, c.cost_per_correct, c.total_input_tokens,
-                   c.total_output_tokens, c.total_cached_tokens
+                   c.total_output_tokens, c.total_cached_tokens,
+                   t2.type_accuracy, t2.type_accuracy_lower, t2.type_accuracy_upper,
+                   t2.transform_accuracy, t2.transform_accuracy_lower, t2.transform_accuracy_upper,
+                   t2.transform_precision, t2.transform_recall, t2.correct_pairings_evaluated
             FROM runs r
             LEFT JOIN metrics m ON r.run_id = m.run_id
             LEFT JOIN costs c ON r.run_id = c.run_id
+            LEFT JOIN tier2_metrics t2 ON r.run_id = t2.run_id
             WHERE r.status = 'completed'
         """
         params = []
@@ -354,6 +440,7 @@ class ExperimentTracker:
             conn.execute("DELETE FROM predictions WHERE run_id = ?", (run_id,))
             conn.execute("DELETE FROM metrics WHERE run_id = ?", (run_id,))
             conn.execute("DELETE FROM costs WHERE run_id = ?", (run_id,))
+            conn.execute("DELETE FROM tier2_metrics WHERE run_id = ?", (run_id,))
             conn.execute("DELETE FROM runs WHERE run_id = ?", (run_id,))
 
         # Delete JSON file
@@ -374,6 +461,7 @@ class ExperimentTracker:
             conn.execute("DELETE FROM predictions")
             conn.execute("DELETE FROM metrics")
             conn.execute("DELETE FROM costs")
+            conn.execute("DELETE FROM tier2_metrics")
             conn.execute("DELETE FROM runs")
 
         # Delete all JSON files
@@ -400,4 +488,120 @@ class ExperimentTracker:
                 ORDER BY timestamp DESC
                 LIMIT ?
             """, (limit,)).fetchall()
+            return [dict(row) for row in rows]
+
+    def delete_metrics_for_reference(self, run_id: str, reference_id: str) -> int:
+        """Delete metrics for a specific reference to allow recomputation.
+
+        Args:
+            run_id: The run ID
+            reference_id: Which reference ('gold', 'silver', etc.)
+
+        Returns:
+            Number of rows deleted
+        """
+        with sqlite3.connect(self.db_path) as conn:
+            cursor = conn.execute(
+                "DELETE FROM metrics WHERE run_id = ? AND reference_id = ?",
+                (run_id, reference_id)
+            )
+            metrics_deleted = cursor.rowcount
+
+            cursor = conn.execute(
+                "DELETE FROM tier2_metrics WHERE run_id = ? AND reference_id = ?",
+                (run_id, reference_id)
+            )
+            tier2_deleted = cursor.rowcount
+
+            return metrics_deleted + tier2_deleted
+
+    def has_metrics_for_reference(self, run_id: str, reference_id: str) -> bool:
+        """Check if metrics exist for a given reference.
+
+        Args:
+            run_id: The run ID
+            reference_id: Which reference ('gold', 'silver', etc.)
+
+        Returns:
+            True if metrics exist
+        """
+        with sqlite3.connect(self.db_path) as conn:
+            row = conn.execute(
+                "SELECT COUNT(*) FROM metrics WHERE run_id = ? AND reference_id = ?",
+                (run_id, reference_id)
+            ).fetchone()
+            return row[0] > 0
+
+    def get_predictions_for_evaluation(self, run_id: str) -> list[dict]:
+        """Get predictions with all fields needed for re-evaluation.
+
+        Returns predictions with target_fields parsed from JSON.
+        """
+        with sqlite3.connect(self.db_path) as conn:
+            conn.row_factory = sqlite3.Row
+            rows = conn.execute("""
+                SELECT source_field, predicted_target, target_fields_json,
+                       mapping_type, confidence, requires_transform,
+                       transform_description, reasoning
+                FROM predictions
+                WHERE run_id = ?
+                ORDER BY id
+            """, (run_id,)).fetchall()
+
+            predictions = []
+            for row in rows:
+                pred = dict(row)
+                # Parse target_fields from JSON
+                if pred["target_fields_json"]:
+                    pred["target_fields"] = json.loads(pred["target_fields_json"])
+                else:
+                    # Fallback to single predicted_target
+                    pred["target_fields"] = [pred["predicted_target"]] if pred["predicted_target"] else []
+                del pred["target_fields_json"]
+                predictions.append(pred)
+
+            return predictions
+
+    def get_runs_for_schema(self, source_schema: str, status: str = "completed") -> list[dict]:
+        """Get all runs for a given source schema.
+
+        Args:
+            source_schema: 'pdp' or 'cdtl'
+            status: Filter by status (default 'completed')
+
+        Returns:
+            List of run metadata dicts
+        """
+        with sqlite3.connect(self.db_path) as conn:
+            conn.row_factory = sqlite3.Row
+            rows = conn.execute("""
+                SELECT run_id, model_id, model_name, tier, source_schema,
+                       timestamp, status
+                FROM runs
+                WHERE source_schema = ? AND status = ?
+                ORDER BY model_id, timestamp DESC
+            """, (source_schema, status)).fetchall()
+            return [dict(row) for row in rows]
+
+    def get_metrics_by_reference(self, reference_id: str = "gold") -> list[dict]:
+        """Get all metrics for a specific reference.
+
+        Args:
+            reference_id: Which reference ('gold', 'silver', etc.)
+
+        Returns:
+            List of metric dicts with run info
+        """
+        with sqlite3.connect(self.db_path) as conn:
+            conn.row_factory = sqlite3.Row
+            rows = conn.execute("""
+                SELECT r.run_id, r.model_id, r.model_name, r.tier, r.source_schema,
+                       m.reference_id, m.threshold, m.precision, m.recall, m.f05, m.f1,
+                       m.accuracy, m.balanced_accuracy, m.mcc, m.specificity,
+                       m.hallucination_rate, m.tp, m.fp, m.fn, m.tn, m.hallucinations
+                FROM runs r
+                JOIN metrics m ON r.run_id = m.run_id
+                WHERE m.reference_id = ? AND r.status = 'completed'
+                ORDER BY r.tier, r.model_id
+            """, (reference_id,)).fetchall()
             return [dict(row) for row in rows]

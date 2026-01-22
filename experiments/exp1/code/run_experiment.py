@@ -9,6 +9,11 @@ Usage:
     uv run python -m experiments.exp1.code.run_experiment --tier 1
     uv run python -m experiments.exp1.code.run_experiment --all
 
+    # Evaluate/re-evaluate runs
+    uv run python -m experiments.exp1.code.run_experiment --evaluate --reference silver
+    uv run python -m experiments.exp1.code.run_experiment --evaluate --reference gold --run-id L-06_pdp_...
+    uv run python -m experiments.exp1.code.run_experiment --compare-refs
+
     # View results
     uv run python -m experiments.exp1.code.run_experiment --list
     uv run python -m experiments.exp1.code.run_experiment --compare
@@ -25,6 +30,7 @@ import sys
 from .config import OUTPUT_DIR, EMBEDDING_MODELS, LLM_MODELS
 from .tracker import ExperimentTracker
 from .runners import run_embedding_experiment, run_llm_experiment, run_tier
+from .evaluate import evaluate_runs, compare_references
 
 
 # ============================================================================
@@ -185,6 +191,17 @@ def main():
     view_group.add_argument("--compare", action="store_true", help="Compare runs")
     view_group.add_argument("--costs", action="store_true", help="Show total costs")
 
+    # Evaluate runs
+    eval_group = parser.add_argument_group("evaluate runs")
+    eval_group.add_argument("--evaluate", action="store_true",
+                            help="Evaluate/re-evaluate runs against a reference")
+    eval_group.add_argument("--reference", choices=["gold", "silver"],
+                            help="Reference dataset for evaluation")
+    eval_group.add_argument("--run-id", metavar="ID",
+                            help="Specific run ID to evaluate (default: all LLM runs)")
+    eval_group.add_argument("--compare-refs", action="store_true",
+                            help="Compare gold vs silver metrics")
+
     # Manage runs
     mgmt_group = parser.add_argument_group("manage runs")
     mgmt_group.add_argument("--delete", nargs="?", const="INTERACTIVE", metavar="RUN_ID",
@@ -202,6 +219,19 @@ def main():
         cmd_compare(tier=args.tier, source_schema=args.schema if args.schema != "pdp" else None)
     elif args.costs:
         cmd_costs()
+    # Evaluate commands
+    elif args.compare_refs:
+        compare_references(schema=args.schema)
+    elif args.evaluate:
+        if not args.reference:
+            print("Error: --evaluate requires --reference (gold or silver)")
+            sys.exit(1)
+        evaluate_runs(
+            reference_id=args.reference,
+            schema=args.schema,
+            run_id=args.run_id,
+            force=args.force
+        )
     # Management commands
     elif args.delete:
         cmd_delete(None if args.delete == "INTERACTIVE" else args.delete)
