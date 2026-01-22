@@ -105,8 +105,8 @@ MODELS = {
     "gemini-flash": "gemini-3-flash-preview",
     # Groq
     "gpt-oss": "openai/gpt-oss-120b",
-    "llama-scout": "meta-llama/llama-4-scout-17b-16e-instruct",
-    # OpenAI
+    "llama-maverick": "meta-llama/llama-4-maverick-17b-128e-instruct",
+    # OpenAI (GPT-5 series uses internal reasoning, no temperature support)
     "gpt-5-mini": "gpt-5-mini",
     "gpt-5.2": "gpt-5.2",
 }
@@ -122,8 +122,8 @@ PRICING = {
     "gemini-3-flash-preview": {"input": 0.50, "output": 3.00, "cached": 0.05},
     # Groq
     "openai/gpt-oss-120b": {"input": 0.15, "output": 0.60, "cached": 0.075},
-    "meta-llama/llama-4-scout-17b-16e-instruct": {"input": 0.11, "output": 0.34, "cached": 0.055},
-    # OpenAI
+    "meta-llama/llama-4-maverick-17b-128e-instruct": {"input": 0.20, "output": 0.60, "cached": 0.10},
+    # OpenAI (GPT-5 uses internal reasoning, temperature not supported)
     "gpt-5-mini": {"input": 0.25, "output": 2.00, "cached": 0.025},
     "gpt-5.2": {"input": 1.75, "output": 14.00, "cached": 0.175},
 }
@@ -141,7 +141,7 @@ def _infer_provider(model: str) -> Provider:
         return Provider.ANTHROPIC
     elif "gemini" in model_lower:
         return Provider.GOOGLE
-    elif "gpt-oss" in model_lower or "llama" in model_lower or "scout" in model_lower:
+    elif "gpt-oss" in model_lower or "llama" in model_lower or "maverick" in model_lower:
         return Provider.GROQ
     elif "gpt-5" in model_lower:
         return Provider.OPENAI
@@ -228,6 +228,20 @@ def _call_anthropic(
     return text, token_usage
 
 
+def _is_reasoning_model(model: str, provider: Provider) -> bool:
+    """Check if model is a reasoning model that supports reasoning_effort."""
+    # OpenAI GPT-5 series
+    if model.startswith("gpt-5"):
+        return True
+    # Groq GPT-OSS models
+    if provider == Provider.GROQ and "gpt-oss" in model:
+        return True
+    # Google Gemini 3 models
+    if provider == Provider.GOOGLE and "gemini-3" in model:
+        return True
+    return False
+
+
 def _call_openai_compat(
     client: OpenAI,
     model: str,
@@ -236,6 +250,7 @@ def _call_openai_compat(
     temperature: float,
     max_tokens: int,
     provider: Provider,
+    reasoning_effort: str | None,
 ) -> tuple[str, TokenUsage]:
     """Call OpenAI-compatible API."""
     messages = []
@@ -243,12 +258,39 @@ def _call_openai_compat(
         messages.append({"role": "system", "content": system})
     messages.append({"role": "user", "content": prompt})
 
-    response = client.chat.completions.create(
-        model=model,
-        messages=messages,
-        temperature=temperature,
-        max_tokens=max_tokens,
-    )
+    kwargs = {
+        "model": model,
+        "messages": messages,
+    }
+
+    # Check if this is a reasoning model
+    is_reasoning = _is_reasoning_model(model, provider)
+
+    # GPT-5 models use internal multi-pass reasoning - temperature is not supported
+    # See: https://community.openai.com/t/temperature-in-gpt-5-models/1337133
+    if provider == Provider.OPENAI:
+        kwargs["max_completion_tokens"] = max_tokens
+        if not model.startswith("gpt-5"):
+            kwargs["temperature"] = temperature
+    else:
+        kwargs["max_tokens"] = max_tokens
+        kwargs["temperature"] = temperature
+
+    # Add reasoning parameters for reasoning models
+    # See: https://platform.openai.com/docs/guides/reasoning
+    # See: https://console.groq.com/docs/reasoning
+    # See: https://ai.google.dev/gemini-api/docs/thinking
+    if is_reasoning and reasoning_effort:
+        if provider == Provider.GOOGLE:
+            # Gemini 3 uses thinking_level instead of reasoning_effort
+            # Values: "minimal" (Flash only), "low", "high"
+            # Map reasoning_effort to thinking_level
+            thinking_map = {"low": "minimal", "medium": "low", "high": "high"}
+            kwargs["thinking_level"] = thinking_map.get(reasoning_effort, "minimal")
+        else:
+            kwargs["reasoning_effort"] = reasoning_effort
+
+    response = client.chat.completions.create(**kwargs)
 
     # Extract usage
     usage = response.usage
@@ -280,6 +322,7 @@ def generate_text(
     temperature: float = 0.0,
     max_tokens: int = 4096,
     cache_system: bool = False,
+    reasoning_effort: str | None = "low",
     trace: TraceMetadata | None = None,
 ) -> GenerationResult:
     """
@@ -293,6 +336,10 @@ def generate_text(
         temperature: Sampling temperature (default 0.0)
         max_tokens: Maximum tokens in response
         cache_system: If True, cache the system prompt (Anthropic only, requires >1024 tokens)
+        reasoning_effort: Reasoning effort for reasoning models (GPT-5, GPT-OSS, Gemini 3).
+            Values: "low", "medium", "high". Default "low" for minimal reasoning overhead.
+            Note: Gemini 3 via OpenAI compat has a bug where "medium" doesn't work.
+            See: https://platform.openai.com/docs/guides/reasoning
         trace: TraceMetadata for Langfuse observability
 
     Returns:
@@ -310,7 +357,8 @@ def generate_text(
     else:
         client = _get_openai_client(resolved_provider)
         text, usage = _call_openai_compat(
-            client, resolved_model, prompt, system, temperature, max_tokens, resolved_provider
+            client, resolved_model, prompt, system, temperature, max_tokens,
+            resolved_provider, reasoning_effort
         )
 
     cost = _calculate_cost(resolved_model, usage)

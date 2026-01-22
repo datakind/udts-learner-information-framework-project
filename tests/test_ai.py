@@ -10,10 +10,9 @@ from lib.ai import (
     GenerationResult,
     _resolve_model,
     _infer_provider,
-    _thinking_budget,
-    _extract_usage,
     _calculate_cost,
-    _get_client,
+    _get_openai_client,
+    _get_anthropic_client,
     get_pricing,
 )
 
@@ -26,7 +25,7 @@ class TestModels:
         expected = [
             "claude-opus", "claude-sonnet", "claude-haiku",
             "gemini-pro", "gemini-flash",
-            "gpt-oss", "llama-scout",
+            "gpt-oss", "llama-maverick",
             "gpt-5-mini", "gpt-5.2",
         ]
         for shortcut in expected:
@@ -55,8 +54,8 @@ class TestProviderInference:
 
     def test_infer_groq(self):
         assert _infer_provider("openai/gpt-oss-120b") == Provider.GROQ
-        assert _infer_provider("llama-4-scout") == Provider.GROQ
-        assert _infer_provider("meta-llama/llama-4-scout-17b-16e-instruct") == Provider.GROQ
+        assert _infer_provider("llama-4-maverick") == Provider.GROQ
+        assert _infer_provider("meta-llama/llama-4-maverick-17b-128e-instruct") == Provider.GROQ
 
     def test_infer_openai(self):
         assert _infer_provider("gpt-5-mini") == Provider.OPENAI
@@ -70,9 +69,11 @@ class TestProviderInference:
 class TestProviderConfig:
     """Test provider configuration."""
 
-    def test_all_providers_configured(self):
-        """Every provider has config."""
-        for provider in Provider:
+    def test_openai_compat_providers_configured(self):
+        """OpenAI-compatible providers (Google, Groq, OpenAI) have config."""
+        # Note: Anthropic uses native client, not OpenAI-compatible API
+        expected = [Provider.GOOGLE, Provider.GROQ, Provider.OPENAI]
+        for provider in expected:
             assert provider in PROVIDER_CONFIG
 
     def test_config_has_required_keys(self):
@@ -80,19 +81,6 @@ class TestProviderConfig:
         for provider, config in PROVIDER_CONFIG.items():
             assert "base_url" in config, f"{provider} missing base_url"
             assert "api_key_env" in config, f"{provider} missing api_key_env"
-
-
-class TestThinkingBudget:
-    """Test thinking budget mapping."""
-
-    def test_budget_levels(self):
-        assert _thinking_budget("low") == 1024
-        assert _thinking_budget("medium") == 8192
-        assert _thinking_budget("high") == 24576
-
-    def test_budget_default(self):
-        """Unknown level defaults to medium."""
-        assert _thinking_budget("unknown") == 8192
 
 
 class TestTokenUsage:
@@ -104,54 +92,6 @@ class TestTokenUsage:
         assert usage.input_tokens == 100
         assert usage.output_tokens == 50
         assert usage.cached_tokens == 20
-        assert usage.total_tokens == 150
-
-    def test_extract_usage_with_none(self):
-        """Handle None usage gracefully."""
-        class MockResponse:
-            usage = None
-
-        usage = _extract_usage(MockResponse(), Provider.ANTHROPIC)
-        assert usage.input_tokens == 0
-        assert usage.output_tokens == 0
-        assert usage.cached_tokens == 0
-        assert usage.total_tokens == 0
-
-    def test_extract_usage_openai_format(self):
-        """Extract from OpenAI-style response."""
-        class MockUsage:
-            prompt_tokens = 100
-            completion_tokens = 50
-            total_tokens = 150
-            prompt_tokens_details = None
-
-        class MockResponse:
-            usage = MockUsage()
-
-        usage = _extract_usage(MockResponse(), Provider.OPENAI)
-        assert usage.input_tokens == 100
-        assert usage.output_tokens == 50
-        assert usage.cached_tokens == 0
-        assert usage.total_tokens == 150
-
-    def test_extract_usage_with_cached_tokens(self):
-        """Extract cached tokens from prompt_tokens_details."""
-        class MockPromptDetails:
-            cached_tokens = 30
-
-        class MockUsage:
-            prompt_tokens = 100
-            completion_tokens = 50
-            total_tokens = 150
-            prompt_tokens_details = MockPromptDetails()
-
-        class MockResponse:
-            usage = MockUsage()
-
-        usage = _extract_usage(MockResponse(), Provider.OPENAI)
-        assert usage.input_tokens == 100
-        assert usage.output_tokens == 50
-        assert usage.cached_tokens == 30
         assert usage.total_tokens == 150
 
 
@@ -215,8 +155,8 @@ class TestPricing:
         """Groq cached tokens are 50% of input price."""
         # GPT OSS 120b: $0.15 input, $0.60 output, $0.075 cached
         assert PRICING["openai/gpt-oss-120b"]["cached"] == pytest.approx(0.075)
-        # Llama Scout: $0.11 input, $0.34 output, $0.055 cached
-        assert PRICING["meta-llama/llama-4-scout-17b-16e-instruct"]["cached"] == pytest.approx(0.055)
+        # Llama Maverick: $0.20 input, $0.60 output, $0.10 cached
+        assert PRICING["meta-llama/llama-4-maverick-17b-128e-instruct"]["cached"] == pytest.approx(0.10)
 
     def test_get_pricing_all(self):
         """Get all pricing info."""
@@ -264,18 +204,29 @@ class TestGenerationResult:
 
 
 class TestClientCreation:
-    """Test OpenAI client creation."""
+    """Test client creation."""
 
-    def test_missing_api_key_raises(self, monkeypatch):
-        """Missing API key raises ValueError."""
+    def test_anthropic_missing_api_key_raises(self, monkeypatch):
+        """Missing Anthropic API key raises ValueError."""
         monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
         with pytest.raises(ValueError, match="Missing API key"):
-            _get_client(Provider.ANTHROPIC)
+            _get_anthropic_client()
 
-    def test_client_created_with_key(self, mock_env):
-        """Client created when key is set."""
-        client = _get_client(Provider.ANTHROPIC)
+    def test_openai_missing_api_key_raises(self, monkeypatch):
+        """Missing OpenAI API key raises ValueError."""
+        monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+        with pytest.raises(ValueError, match="Missing API key"):
+            _get_openai_client(Provider.OPENAI)
+
+    def test_anthropic_client_created_with_key(self, mock_env):
+        """Anthropic client created when key is set."""
+        client = _get_anthropic_client()
         assert client.base_url.host == "api.anthropic.com"
+
+    def test_openai_client_created_with_key(self, mock_env):
+        """OpenAI client created when key is set."""
+        client = _get_openai_client(Provider.OPENAI)
+        assert "openai" in client.base_url.host
 
 
 # Integration tests (require real API keys)
@@ -296,7 +247,7 @@ class TestIntegration:
     def test_groq_with_usage(self, has_groq_key):
         """Groq call returns usage stats."""
         from lib import generate_text
-        result = generate_text("Say 'test'", model="llama-scout", max_tokens=20)
+        result = generate_text("Say 'test'", model="llama-maverick", max_tokens=20)
         assert isinstance(result, GenerationResult)
         assert result.usage.total_tokens > 0
 
@@ -314,3 +265,109 @@ class TestIntegration:
         # Note: Gemini 3 via OpenAI compat may return empty content
         # We just verify the call succeeds and returns a result
         assert result.usage.input_tokens > 0 or result.usage.total_tokens > 0
+
+    @pytest.mark.integration
+    def test_openai_with_usage(self, has_openai_key):
+        """OpenAI call returns usage stats."""
+        from lib import generate_text
+        result = generate_text("Say 'test'", model="gpt-5-mini", max_tokens=20)
+        assert isinstance(result, GenerationResult)
+        assert result.usage.total_tokens > 0
+
+
+class TestExp1Models:
+    """Integration tests for all LLM models configured in exp1.
+
+    These tests verify that all models in experiments/exp1/code/config.py
+    can be called successfully via lib/ai.py.
+    """
+
+    # Tier 2: Small LLMs
+    @pytest.mark.integration
+    def test_L01_claude_haiku(self, has_anthropic_key):
+        """L-01: Claude Haiku 4.5"""
+        from lib import generate_text
+        result = generate_text("Say 'ok'", model="claude-haiku", max_tokens=10)
+        assert result.text
+        assert result.provider == Provider.ANTHROPIC
+
+    @pytest.mark.integration
+    def test_L02_gemini_flash(self, has_google_key):
+        """L-02: Gemini Flash 3"""
+        from lib import generate_text
+        result = generate_text("Say 'ok'", model="gemini-flash", max_tokens=50)
+        assert result.provider == Provider.GOOGLE
+
+    @pytest.mark.integration
+    def test_L03_gpt_oss(self, has_groq_key):
+        """L-03: GPT OSS 120b (via Groq)
+
+        Note: GPT-OSS is a reasoning model that uses tokens for internal
+        reasoning before generating output. Requires higher max_tokens.
+        See: https://console.groq.com/docs/reasoning
+        """
+        from lib import generate_text
+        # Reasoning model needs higher token limit
+        result = generate_text("Say 'ok'", model="gpt-oss", max_tokens=500)
+        assert result.text
+        assert result.provider == Provider.GROQ
+
+    @pytest.mark.integration
+    def test_L04_gpt_5_mini(self, has_openai_key):
+        """L-04: GPT-5-mini
+
+        Note: GPT-5 models use internal multi-pass reasoning. They need higher
+        max_completion_tokens since reasoning consumes tokens before output.
+        Temperature is not supported (always uses default=1).
+        See: https://platform.openai.com/docs/guides/reasoning
+        """
+        from lib import generate_text
+        # GPT-5 needs higher token limit - reasoning uses tokens before output
+        result = generate_text("Say 'ok'", model="gpt-5-mini", max_tokens=500)
+        assert result.text
+        assert result.provider == Provider.OPENAI
+
+    @pytest.mark.integration
+    def test_L02_llama_maverick(self, has_groq_key):
+        """L-02: Llama 4 Maverick (via Groq)"""
+        from lib import generate_text
+        result = generate_text("Say 'ok'", model="llama-maverick", max_tokens=10)
+        assert result.text
+        assert result.provider == Provider.GROQ
+
+    # Tier 3: Large LLMs
+    @pytest.mark.integration
+    def test_L06_claude_sonnet(self, has_anthropic_key):
+        """L-06: Claude Sonnet 4.5"""
+        from lib import generate_text
+        result = generate_text("Say 'ok'", model="claude-sonnet", max_tokens=10)
+        assert result.text
+        assert result.provider == Provider.ANTHROPIC
+
+    @pytest.mark.integration
+    def test_L07_claude_opus(self, has_anthropic_key):
+        """L-07: Claude Opus 4.5"""
+        from lib import generate_text
+        result = generate_text("Say 'ok'", model="claude-opus", max_tokens=10)
+        assert result.text
+        assert result.provider == Provider.ANTHROPIC
+
+    @pytest.mark.integration
+    def test_L08_gemini_pro(self, has_google_key):
+        """L-08: Gemini Pro 3
+
+        Note: Gemini 3 via OpenAI compatibility may have empty response issues.
+        See: https://discuss.ai.google.dev/t/gemini-3-0-pro-preview-with-empty-response-text/109818
+        """
+        from lib import generate_text
+        result = generate_text("Say 'ok'", model="gemini-pro", max_tokens=500)
+        assert result.text
+        assert result.provider == Provider.GOOGLE
+
+    @pytest.mark.integration
+    def test_L09_gpt_52(self, has_openai_key):
+        """L-09: GPT-5.2"""
+        from lib import generate_text
+        result = generate_text("Say 'ok'", model="gpt-5.2", max_tokens=10)
+        assert result.text
+        assert result.provider == Provider.OPENAI

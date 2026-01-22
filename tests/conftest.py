@@ -32,3 +32,10 @@ def has_groq_key():
     """Skip if no real Groq key."""
     if not os.getenv("GROQ_API_KEY"):
         pytest.skip("GROQ_API_KEY not set")
+
+
+@pytest.fixture
+def has_openai_key():
+    """Skip if no real OpenAI key."""
+    if not os.getenv("OPENAI_API_KEY"):
+        pytest.skip("OPENAI_API_KEY not set")
