@@ -1,0 +1,8 @@
+Which {source_name} source field(s) map to this LIF target field?
+
+**Target Field Key:** {target_key}
+**Target Schema:** {target_schema}
+**Target Field Name:** {target_field}
+**Target Description:** {target_description}
+
+Analyze this LIF target field and identify which source field(s) from the {source_name} schema map to it. Respond with JSON.
