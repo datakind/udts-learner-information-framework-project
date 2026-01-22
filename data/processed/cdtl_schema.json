@@ -331,11 +331,11 @@
       "type": null
     },
     {
-      "field": "ceasn:localSubject and \nceterms:instructionalProgramType",
-      "description": "The text string denoting the subject of the competency framework or competency as designated by the promulgating agency.\nType of instructional program; select from an existing enumeration of such types.",
-      "field_normalized": "ceasn:local Subject and \nceterms:instructional Program Type",
+      "field": "ceasn:localSubject and |ceterms:instructionalProgramType",
+      "description": "The text string denoting the subject of the competency framework or competency as designated by the promulgating agency.|Type of instructional program; select from an existing enumeration of such types.",
+      "field_normalized": "ceasn:local Subject and |ceterms:instructional Program Type",
       "schema": "CompetencyFramework",
-      "full_path": "CompetencyFramework.ceasn:localSubject and \nceterms:instructionalProgramType",
+      "full_path": "CompetencyFramework.ceasn:localSubject and |ceterms:instructionalProgramType",
       "type": null
     },
     {
@@ -635,11 +635,11 @@
       "type": null
     },
     {
-      "field": "learningMethodType\nlearningMethodDescription",
-      "description": "- Types of methods used to conduct the learning opportunity; select from an existing enumeration of such types.\n- Description of the learning methods for a resource.",
-      "field_normalized": "learning Method Type\nlearning Method Description",
+      "field": "learningMethodType|learningMethodDescription",
+      "description": "- Types of methods used to conduct the learning opportunity; select from an existing enumeration of such types.|- Description of the learning methods for a resource.",
+      "field_normalized": "learning Method Type|learning Method Description",
       "schema": "Course",
-      "full_path": "Course.learningMethodType\nlearningMethodDescription",
+      "full_path": "Course.learningMethodType|learningMethodDescription",
       "type": null
     },
     {
@@ -910,96 +910,96 @@
       "field": "AccreditedBy",
       "description": "Quality assurance relationships where an external org accredits/approves, etc the target organization",
       "field_normalized": "Accredited By",
-      "schema": "CredentialOrganization\nQACredentialOrganization",
-      "full_path": "CredentialOrganization\nQACredentialOrganization.AccreditedBy",
+      "schema": "CredentialOrganization|QACredentialOrganization",
+      "full_path": "CredentialOrganization|QACredentialOrganization.AccreditedBy",
       "type": null
     },
     {
       "field": "AccreditedBy, ApprovedBy, recognizedBy, regulatedBy",
       "description": "Quality assurance relationships where an external org accredits/approves, etc the target organization",
       "field_normalized": "Accredited By,  Approved By, recognized By, regulated By",
-      "schema": "CredentialOrganization\nQACredentialOrganization",
-      "full_path": "CredentialOrganization\nQACredentialOrganization.AccreditedBy, ApprovedBy, recognizedBy, regulatedBy",
+      "schema": "CredentialOrganization|QACredentialOrganization",
+      "full_path": "CredentialOrganization|QACredentialOrganization.AccreditedBy, ApprovedBy, recognizedBy, regulatedBy",
       "type": null
     },
     {
       "field": "FEIN, DUNS, IPEDSID, ISICV4, LEI, NCESIS, OPEID",
       "description": "There are concrete properties in CTDL for the references identifiers",
       "field_normalized": "F E I N,  D U N S,  I P E D S I D,  I S I C V4,  L E I,  N C E S I S,  O P E I D",
-      "schema": "CredentialOrganization\nQACredentialOrganization",
-      "full_path": "CredentialOrganization\nQACredentialOrganization.FEIN, DUNS, IPEDSID, ISICV4, LEI, NCESIS, OPEID",
+      "schema": "CredentialOrganization|QACredentialOrganization",
+      "full_path": "CredentialOrganization|QACredentialOrganization.FEIN, DUNS, IPEDSID, ISICV4, LEI, NCESIS, OPEID",
       "type": null
     },
     {
       "field": "LifeCycleStatusType",
       "description": "Type of state of the resource in terms of its stage in a life cycle; select from an enumeration of such types.",
       "field_normalized": "Life Cycle Status Type",
-      "schema": "CredentialOrganization\nQACredentialOrganization",
-      "full_path": "CredentialOrganization\nQACredentialOrganization.LifeCycleStatusType",
+      "schema": "CredentialOrganization|QACredentialOrganization",
+      "full_path": "CredentialOrganization|QACredentialOrganization.LifeCycleStatusType",
       "type": null
     },
     {
       "field": "accreditedBy",
       "description": "Quality assurance organization that provides official authorization to, or approval of, a credential, organization, assessment, or learning opportunity.",
       "field_normalized": "accredited By",
-      "schema": "CredentialOrganization\nQACredentialOrganization",
-      "full_path": "CredentialOrganization\nQACredentialOrganization.accreditedBy",
+      "schema": "CredentialOrganization|QACredentialOrganization",
+      "full_path": "CredentialOrganization|QACredentialOrganization.accreditedBy",
       "type": null
     },
     {
       "field": "accreditedIn",
       "description": "Region or political jurisdiction such as a state, province or locale in which the credential, learning opportunity or assessment is accredited.",
       "field_normalized": "accredited In",
-      "schema": "CredentialOrganization\nQACredentialOrganization",
-      "full_path": "CredentialOrganization\nQACredentialOrganization.accreditedIn",
+      "schema": "CredentialOrganization|QACredentialOrganization",
+      "full_path": "CredentialOrganization|QACredentialOrganization.accreditedIn",
       "type": null
     },
     {
       "field": "agentType",
       "description": "Type of organization such as educational institution, credentialing organization or quality assurance body",
       "field_normalized": "agent Type",
-      "schema": "CredentialOrganization\nQACredentialOrganization",
-      "full_path": "CredentialOrganization\nQACredentialOrganization.agentType",
+      "schema": "CredentialOrganization|QACredentialOrganization",
+      "full_path": "CredentialOrganization|QACredentialOrganization.agentType",
       "type": null
     },
     {
       "field": "alternateName",
       "description": "Alias for the entity including acronyms, alphanumeric notations, and other forms of name abbreviations in common use such as PhD, MA, and BA.",
       "field_normalized": "alternate Name",
-      "schema": "CredentialOrganization\nQACredentialOrganization",
-      "full_path": "CredentialOrganization\nQACredentialOrganization.alternateName",
+      "schema": "CredentialOrganization|QACredentialOrganization",
+      "full_path": "CredentialOrganization|QACredentialOrganization.alternateName",
       "type": null
     },
     {
       "field": "description",
       "description": "A description of the item.",
       "field_normalized": "description",
-      "schema": "CredentialOrganization\nQACredentialOrganization",
-      "full_path": "CredentialOrganization\nQACredentialOrganization.description",
+      "schema": "CredentialOrganization|QACredentialOrganization",
+      "full_path": "CredentialOrganization|QACredentialOrganization.description",
       "type": null
     },
     {
       "field": "image",
       "description": "Image, icon or logo that represents the entity including registered trade or service marks.",
       "field_normalized": "image",
-      "schema": "CredentialOrganization\nQACredentialOrganization",
-      "full_path": "CredentialOrganization\nQACredentialOrganization.image",
+      "schema": "CredentialOrganization|QACredentialOrganization",
+      "full_path": "CredentialOrganization|QACredentialOrganization.image",
       "type": null
     },
     {
       "field": "naics",
       "description": "North American Industry Classification System (NAICS) code of an organization or business person.",
       "field_normalized": "naics",
-      "schema": "CredentialOrganization\nQACredentialOrganization",
-      "full_path": "CredentialOrganization\nQACredentialOrganization.naics",
+      "schema": "CredentialOrganization|QACredentialOrganization",
+      "full_path": "CredentialOrganization|QACredentialOrganization.naics",
       "type": null
     },
     {
       "field": "name",
       "description": "Name or title of the resource.",
       "field_normalized": "name",
-      "schema": "CredentialOrganization\nQACredentialOrganization",
-      "full_path": "CredentialOrganization\nQACredentialOrganization.name",
+      "schema": "CredentialOrganization|QACredentialOrganization",
+      "full_path": "CredentialOrganization|QACredentialOrganization.name",
       "type": null
     },
     {
@@ -1052,7 +1052,7 @@
     },
     {
       "field": "deliveryType",
-      "description": "- Type of means by which a learning program is delivered to credential seekers and by which they interact; select from an existing enumeration of such types.\n- Detailed description of the delivery type of an assessment or learning opportunity.",
+      "description": "- Type of means by which a learning program is delivered to credential seekers and by which they interact; select from an existing enumeration of such types.|- Detailed description of the delivery type of an assessment or learning opportunity.",
       "field_normalized": "delivery Type",
       "schema": "Learning Program",
       "full_path": "Learning Program.deliveryType",

@@ -319,8 +319,8 @@
         "mapping_type": "CLEAN_MATCH"
       },
       {
-        "source": "Course.learningMethodType\nlearningMethodDescription",
-        "source_description": "- Types of methods used to conduct the learning opportunity; select from an existing enumeration of such types.\n- Description of the learning methods for a resource.",
+        "source": "Course.learningMethodType|learningMethodDescription",
+        "source_description": "- Types of methods used to conduct the learning opportunity; select from an existing enumeration of such types.|- Description of the learning methods for a resource.",
         "targets": [
           "Course.courseInstructionMethod"
         ],
@@ -471,7 +471,7 @@
         "mapping_type": "CLEAN_MATCH"
       },
       {
-        "source": "CredentialOrganization\nQACredentialOrganization.name",
+        "source": "CredentialOrganization|QACredentialOrganization.name",
         "source_description": "Name or title of the resource.",
         "targets": [
           "Credential.informationSourceOrganization"
@@ -479,7 +479,7 @@
         "mapping_type": "CLEAN_MATCH"
       },
       {
-        "source": "CredentialOrganization\nQACredentialOrganization.agentType",
+        "source": "CredentialOrganization|QACredentialOrganization.agentType",
         "source_description": "Type of organization such as educational institution, credentialing organization or quality assurance body",
         "targets": [
           "Credential.Accreditation.ctdlOrganizationType"
@@ -487,7 +487,7 @@
         "mapping_type": "CLEAN_MATCH"
       },
       {
-        "source": "CredentialOrganization\nQACredentialOrganization.accreditedBy",
+        "source": "CredentialOrganization|QACredentialOrganization.accreditedBy",
         "source_description": "Quality assurance organization that provides official authorization to, or approval of, a credential, organization, assessment, or learning opportunity.",
         "targets": [
           "Credential.Accreditation.accreditedBy"
@@ -495,7 +495,7 @@
         "mapping_type": "CLEAN_MATCH"
       },
       {
-        "source": "CredentialOrganization\nQACredentialOrganization.accreditedIn",
+        "source": "CredentialOrganization|QACredentialOrganization.accreditedIn",
         "source_description": "Region or political jurisdiction such as a state, province or locale in which the credential, learning opportunity or assessment is accredited.",
         "targets": [
           "Credential.Accreditation.accreditedIn"

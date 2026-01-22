@@ -28,10 +28,41 @@ def load_run_data(run_id: str) -> dict | None:
     return None
 
 
+def get_silver_metrics(tracker: ExperimentTracker, run_id: str) -> dict | None:
+    """Get silver reference metrics for a run from the database."""
+    import sqlite3
+    conn = sqlite3.connect(tracker.db_path)
+    cursor = conn.cursor()
+    cursor.execute('''
+        SELECT precision, recall, f05, f1, accuracy, balanced_accuracy, mcc,
+               specificity, hallucination_rate, tp, fp, fn, tn
+        FROM metrics
+        WHERE run_id = ? AND reference_id = 'silver'
+    ''', (run_id,))
+    row = cursor.fetchone()
+    conn.close()
+
+    if row:
+        return {
+            'precision': row[0],
+            'recall': row[1],
+            'f05': row[2],
+            'f1': row[3],
+            'accuracy': row[4],
+            'balanced_accuracy': row[5],
+            'mcc': row[6],
+            'specificity': row[7],
+            'hallucination_rate': row[8],
+            'confusion': {'tp': row[9], 'fp': row[10], 'fn': row[11], 'tn': row[12]},
+        }
+    return None
+
+
 def get_completed_runs(tracker: ExperimentTracker, tier: int | None = None) -> list[dict]:
     """Get completed runs with full data.
 
     Returns only the latest run for each (model_id, source_schema) combination.
+    For LLM runs (Tier 2/3), uses silver reference metrics from the database.
     """
     runs = tracker.compare_runs(tier=tier)
 
@@ -52,6 +83,11 @@ def get_completed_runs(tracker: ExperimentTracker, tier: int | None = None) -> l
             # Assign tier to embedding methods
             if data['model_id'].startswith('E-'):
                 run['tier'] = 1
+            else:
+                # For LLM runs (Tier 2/3), override with silver metrics from DB
+                silver_metrics = get_silver_metrics(tracker, run['run_id'])
+                if silver_metrics:
+                    data['metrics'] = silver_metrics
             enriched.append({**run, 'data': data})
     return enriched
 

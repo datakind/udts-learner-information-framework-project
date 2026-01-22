@@ -340,11 +340,17 @@ class ExperimentTracker:
         self,
         model_ids: list[str] | None = None,
         tier: int | None = None,
-        source_schema: str | None = None
+        source_schema: str | None = None,
+        reference_id: str = "silver"
     ) -> list[dict]:
         """Compare runs with optional filters.
 
         Returns list of runs with their best metrics.
+
+        Args:
+            reference_id: Which reference to use for metrics ('gold' or 'silver').
+                         Defaults to 'silver'. For embedding runs without silver,
+                         falls back to any available metrics.
         """
         query = """
             SELECT r.run_id, r.model_id, r.model_name, r.tier, r.source_schema,
@@ -364,6 +370,11 @@ class ExperimentTracker:
             WHERE r.status = 'completed'
         """
         params = []
+
+        # Filter by reference_id for metrics
+        # For LLM runs use specified reference; embeddings may only have gold
+        query += " AND (m.reference_id = ? OR m.reference_id IS NULL OR r.tier = 1)"
+        params.append(reference_id)
 
         if model_ids:
             query += f" AND r.model_id IN ({','.join('?' * len(model_ids))})"

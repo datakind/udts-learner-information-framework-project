@@ -186,7 +186,7 @@ def main():
 
     print("Verifying CDTL silver against gold...")
     cdtl_output = output_dir / "cdtl_silver_verified_by_gold.csv"
-    cdtl_stats = verify_silver(cdtl_silver, gold_cdtl, invalid_cdtl, "source_full_path", cdtl_output)
+    cdtl_stats = verify_silver(cdtl_silver, gold_cdtl, invalid_cdtl, "source_field", cdtl_output)
 
     print(f"  Total: {cdtl_stats['total']}")
     print(f"    - Has positive mapping in gold: {cdtl_stats['positive_in_gold']}")

@@ -114,6 +114,19 @@ def load_documentation() -> dict[str, str]:
     if t2s_report_path.exists():
         docs['t2s_report'] = t2s_report_path.read_text()
 
+    multi_run_report_path = OUTPUT_DIR / "MULTI_RUN_PILOT_EXPERIMENT_REPORT.md"
+    if multi_run_report_path.exists():
+        docs['multi_run_report'] = multi_run_report_path.read_text()
+
+    # Interpretation reports from outputs/
+    tier1_interp_path = OUTPUT_DIR / "TIER1_INTERPRETATION.md"
+    if tier1_interp_path.exists():
+        docs['tier1_interpretation'] = tier1_interp_path.read_text()
+
+    tier23_interp_path = OUTPUT_DIR / "TIER_2_3_INTERPRETATION.md"
+    if tier23_interp_path.exists():
+        docs['tier23_interpretation'] = tier23_interp_path.read_text()
+
     return docs
 
 
@@ -402,6 +415,12 @@ HTML_TEMPLATE = '''<!DOCTYPE html>
         <section class="mb-10">
             <h2 class="text-xl font-bold text-blue-600 mb-4 pb-2 border-b border-slate-200">Other Experiments</h2>
             <div id="other-experiments-container" class="space-y-2"></div>
+        </section>
+
+        <!-- Interpretation Reports -->
+        <section class="mb-10">
+            <h2 class="text-xl font-bold text-blue-600 mb-4 pb-2 border-b border-slate-200">Interpretation Reports</h2>
+            <div id="interpretation-reports-container" class="space-y-2"></div>
         </section>
 
         <!-- Documentation -->
@@ -1074,89 +1093,127 @@ HTML_TEMPLATE = '''<!DOCTYPE html>
         }}, defaultConfig);
     }}
 
-    // Type Classification Accuracy
+    // Type Classification Accuracy (both schemas)
     function renderTypeClassification() {{
-        const runs = getLLMRuns('pdp');
-        if (!runs.length) {{
+        const pdpRuns = getLLMRuns('pdp');
+        const cdtlRuns = getLLMRuns('cdtl');
+
+        if (!pdpRuns.length && !cdtlRuns.length) {{
             document.getElementById('type-classification').innerHTML = '<p class="text-slate-400 text-center py-10">No LLM runs available</p>';
             return;
         }}
 
-        const sorted = [...runs].sort((a, b) => a.model_id.localeCompare(b.model_id));
-        const labels = sorted.map(r => getModelLabel(r));
+        // Get unique model IDs from both schemas
+        const allModelIds = [...new Set([...pdpRuns, ...cdtlRuns].map(r => r.model_id))].sort();
+        const labels = allModelIds.map(id => {{
+            const run = pdpRuns.find(r => r.model_id === id) || cdtlRuns.find(r => r.model_id === id);
+            return getModelLabel(run);
+        }});
 
-        const traces = [{{
-            x: labels,
-            y: sorted.map(r => r.tier2_metrics?.type_accuracy ?? 0),
-            type: 'bar',
-            marker: {{ color: sorted.map(r => COLORS.methods[r.model_id] || '#666') }},
-            hovertemplate: '%{{x}}<br>Type Accuracy: %{{y:.3f}}<extra></extra>',
-        }}];
+        // Build data arrays - null for missing runs
+        const pdpData = allModelIds.map(id => {{
+            const run = pdpRuns.find(r => r.model_id === id);
+            return run?.tier2_metrics?.type_accuracy ?? null;
+        }});
+        const cdtlData = allModelIds.map(id => {{
+            const run = cdtlRuns.find(r => r.model_id === id);
+            return run?.tier2_metrics?.type_accuracy ?? null;
+        }});
+
+        const traces = [
+            {{
+                x: labels,
+                y: pdpData,
+                name: 'PDP',
+                type: 'bar',
+                marker: {{ color: COLORS.pdp }},
+                hovertemplate: '%{{x}}<br>PDP Type Acc: %{{y:.3f}}<extra></extra>',
+            }},
+            {{
+                x: labels,
+                y: cdtlData,
+                name: 'CDTL',
+                type: 'bar',
+                marker: {{ color: COLORS.cdtl }},
+                hovertemplate: '%{{x}}<br>CDTL Type Acc: %{{y:.3f}}<extra></extra>',
+            }},
+        ];
 
         // Add 100% reference line
         traces.push({{
             x: [labels[0], labels[labels.length-1]],
             y: [1, 1],
             mode: 'lines',
-            name: 'Perfect (1.0)',
+            name: 'Perfect',
             line: {{ color: '#22c55e', dash: 'dash', width: 2 }},
             hoverinfo: 'skip',
+            showlegend: false,
         }});
 
         Plotly.newPlot('type-classification', traces, {{
             ...defaultLayout,
-            xaxis: {{ ...defaultLayout.xaxis, title: {{ text: 'Model', standoff: 10 }}, tickangle: -30 }},
+            barmode: 'group',
+            xaxis: {{ ...defaultLayout.xaxis, tickangle: -30 }},
             yaxis: {{ ...defaultLayout.yaxis, title: {{ text: 'Accuracy', standoff: 10 }}, range: [0, 1.05] }},
-            showlegend: false,
-            margin: {{ t: 30, r: 30, b: 100, l: 60 }},
+            legend: {{ x: 1, xanchor: 'right', y: 1, bgcolor: 'rgba(255,255,255,0.8)' }},
+            margin: {{ t: 30, r: 30, b: 80, l: 60 }},
         }}, defaultConfig);
     }}
 
-    // Transform Detection
+    // Transform Detection (both schemas - scatter plot)
     function renderTransformDetection() {{
-        const runs = getLLMRuns('pdp');
-        if (!runs.length) {{
+        const pdpRuns = getLLMRuns('pdp');
+        const cdtlRuns = getLLMRuns('cdtl');
+
+        if (!pdpRuns.length && !cdtlRuns.length) {{
             document.getElementById('transform-detection').innerHTML = '<p class="text-slate-400 text-center py-10">No LLM runs available</p>';
             return;
         }}
 
-        const sorted = [...runs].sort((a, b) => a.model_id.localeCompare(b.model_id));
-        const labels = sorted.map(r => getModelLabel(r));
+        // Get unique model IDs
+        const allModelIds = [...new Set([...pdpRuns, ...cdtlRuns].map(r => r.model_id))].sort();
+        const labels = allModelIds.map(id => {{
+            const run = pdpRuns.find(r => r.model_id === id) || cdtlRuns.find(r => r.model_id === id);
+            return getModelLabel(run);
+        }});
+
+        // Build data - PDP accuracy
+        const pdpAcc = allModelIds.map(id => {{
+            const run = pdpRuns.find(r => r.model_id === id);
+            return run?.tier2_metrics?.transform_accuracy ?? null;
+        }});
+        // Build data - CDTL accuracy
+        const cdtlAcc = allModelIds.map(id => {{
+            const run = cdtlRuns.find(r => r.model_id === id);
+            return run?.tier2_metrics?.transform_accuracy ?? null;
+        }});
 
         const traces = [
             {{
                 x: labels,
-                y: sorted.map(r => r.tier2_metrics?.transform_accuracy ?? 0),
-                name: 'Accuracy',
+                y: pdpAcc,
+                name: 'PDP',
                 type: 'bar',
-                marker: {{ color: '#2563eb' }},
-                hovertemplate: '%{{x}}<br>Accuracy: %{{y:.3f}}<extra></extra>',
+                marker: {{ color: COLORS.pdp }},
+                hovertemplate: '%{{x}}<br>PDP Transform Acc: %{{y:.3f}}<extra></extra>',
             }},
             {{
                 x: labels,
-                y: sorted.map(r => r.tier2_metrics?.transform_precision ?? 0),
-                name: 'Precision',
+                y: cdtlAcc,
+                name: 'CDTL',
                 type: 'bar',
-                marker: {{ color: '#22c55e' }},
-                hovertemplate: '%{{x}}<br>Precision: %{{y:.3f}}<extra></extra>',
-            }},
-            {{
-                x: labels,
-                y: sorted.map(r => r.tier2_metrics?.transform_recall ?? 0),
-                name: 'Recall',
-                type: 'bar',
-                marker: {{ color: '#f59e0b' }},
-                hovertemplate: '%{{x}}<br>Recall: %{{y:.3f}}<extra></extra>',
+                marker: {{ color: COLORS.cdtl }},
+                hovertemplate: '%{{x}}<br>CDTL Transform Acc: %{{y:.3f}}<extra></extra>',
             }},
         ];
 
         Plotly.newPlot('transform-detection', traces, {{
             ...defaultLayout,
             barmode: 'group',
-            xaxis: {{ ...defaultLayout.xaxis, title: {{ text: 'Model', standoff: 10 }}, tickangle: -30 }},
-            yaxis: {{ ...defaultLayout.yaxis, title: {{ text: 'Score', standoff: 10 }}, range: [0, 1.05] }},
-            legend: {{ x: 0.5, xanchor: 'center', y: -0.3, orientation: 'h' }},
-            margin: {{ t: 30, r: 30, b: 100, l: 60 }},
+            xaxis: {{ ...defaultLayout.xaxis, tickangle: -30 }},
+            yaxis: {{ ...defaultLayout.yaxis, title: {{ text: 'Transform Accuracy', standoff: 10 }}, range: [0, 1.05] }},
+            legend: {{ x: 1, xanchor: 'right', y: 1, bgcolor: 'rgba(255,255,255,0.8)' }},
+            margin: {{ t: 30, r: 30, b: 80, l: 60 }},
         }}, defaultConfig);
     }}
 
@@ -1218,6 +1275,7 @@ HTML_TEMPLATE = '''<!DOCTYPE html>
         const container = document.getElementById('other-experiments-container');
         const experimentDocs = [
             ['t2s_report', 'Target-to-Source (T2S) Mapping Experiment'],
+            ['multi_run_report', 'Multi-Run Variance Pilot'],
         ];
 
         for (const [key, title] of experimentDocs) {{
@@ -1234,6 +1292,31 @@ HTML_TEMPLATE = '''<!DOCTYPE html>
         // If no experiments, show placeholder
         if (container.children.length === 0) {{
             container.innerHTML = '<p class="text-slate-400 text-center py-4">No additional experiments documented yet.</p>';
+        }}
+    }}
+
+    // Render interpretation reports section
+    function renderInterpretationReports() {{
+        const container = document.getElementById('interpretation-reports-container');
+        const reportDocs = [
+            ['tier1_interpretation', 'Tier 1: Embedding Methods Interpretation'],
+            ['tier23_interpretation', 'Tier 2/3: LLM Methods Interpretation'],
+        ];
+
+        for (const [key, title] of reportDocs) {{
+            if (!DOCS[key]) continue;
+            const details = document.createElement('details');
+            details.className = 'bg-white rounded-lg shadow';
+            details.innerHTML = `
+                <summary class="px-6 py-4 cursor-pointer font-semibold text-slate-700 hover:bg-slate-50">${{title}}</summary>
+                <div class="px-6 pb-6 border-t border-slate-100 markdown-body">${{marked.parse(DOCS[key])}}</div>
+            `;
+            container.appendChild(details);
+        }}
+
+        // If no reports, show placeholder
+        if (container.children.length === 0) {{
+            container.innerHTML = '<p class="text-slate-400 text-center py-4">No interpretation reports available yet.</p>';
         }}
     }}
 
@@ -1287,6 +1370,8 @@ HTML_TEMPLATE = '''<!DOCTYPE html>
         renderLLMHeatmap();
         // Other experiments
         renderOtherExperiments();
+        // Interpretation reports
+        renderInterpretationReports();
         // Documentation
         renderDocs();
     }});

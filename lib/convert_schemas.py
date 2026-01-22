@@ -40,6 +40,18 @@ def convert_pdp_schema():
     return fields
 
 
+def normalize_multiline(value: str) -> str:
+    """Replace newlines with pipe delimiter for multi-schema fields.
+
+    CDTL source data uses newlines to indicate fields that apply to multiple
+    schema types (e.g., CredentialOrganization and QACredentialOrganization).
+    We normalize these to use '|' as a delimiter for cleaner processing.
+    """
+    if value and '\n' in value:
+        return value.replace('\n', '|')
+    return value
+
+
 def convert_cdtl_schema():
     """Convert CDTL schema CSV to JSON."""
     input_file = SCHEMAS_DIR / "cdtl_schema_20260108.csv"
@@ -50,11 +62,11 @@ def convert_cdtl_schema():
         reader = csv.DictReader(f)
         for row in reader:
             fields.append({
-                "field": row["NameCDTL"],
-                "description": row["DescriptionCDTL"],
-                "field_normalized": row["NameWSpacesCDTL"],
-                "schema": row["SchemaCDTL"],
-                "full_path": row["FullPathCDTL"],
+                "field": normalize_multiline(row["NameCDTL"]),
+                "description": normalize_multiline(row["DescriptionCDTL"]),
+                "field_normalized": normalize_multiline(row["NameWSpacesCDTL"]),
+                "schema": normalize_multiline(row["SchemaCDTL"]),
+                "full_path": normalize_multiline(row["FullPathCDTL"]),
                 "type": row["DataTypeCDTL"] if row["DataTypeCDTL"] else None,
             })
 

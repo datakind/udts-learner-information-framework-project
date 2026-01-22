@@ -14,6 +14,19 @@ import csv
 import json
 from pathlib import Path
 
+
+def normalize_multiline(value: str) -> str:
+    """Replace newlines with pipe delimiter for multi-schema fields.
+
+    CDTL source data uses newlines to indicate fields that apply to multiple
+    schema types (e.g., CredentialOrganization and QACredentialOrganization).
+    We normalize these to use '|' as a delimiter for cleaner processing.
+    """
+    if value and '\n' in value:
+        return value.replace('\n', '|')
+    return value
+
+
 PROJECT_ROOT = Path(__file__).parent.parent.parent
 DATA_DIR = PROJECT_ROOT / "data"
 SCHEMAS_DIR = DATA_DIR / "schemas"
@@ -77,7 +90,8 @@ def process_gold_file(config, lif_fields):
                 continue  # Skip invalid rows
 
             lif_key = f"{schema}.{full_path or field}"
-            source_field = row.get(field_col, "").strip()
+            source_field = normalize_multiline(row.get(field_col, "").strip())
+            source_desc = normalize_multiline(row.get(desc_col, "").strip())
             mapping_type = row.get("MappingType", "").strip()
 
             # Track LIF field status for this schema using MappingType column
@@ -92,7 +106,7 @@ def process_gold_file(config, lif_fields):
                 if source_field not in source_mappings:
                     source_mappings[source_field] = {
                         "source": source_field,
-                        "source_description": row.get(desc_col, "").strip(),
+                        "source_description": source_desc,
                         "targets": [],
                     }
                 source_mappings[source_field]["targets"].append(lif_key)

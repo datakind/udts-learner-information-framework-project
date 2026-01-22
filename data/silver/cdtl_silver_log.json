@@ -1,21 +1,21 @@
 {
-  "run_id": "cdtl-silver-2026-01-21-195216",
+  "run_id": "cdtl-silver-2026-01-22-040630",
   "source": "cdtl",
   "model": "claude-opus-4-5-20251101",
   "prompt_version": "v1.0",
-  "started_at": "2026-01-21T19:52:16.273061+00:00",
-  "completed_at": "2026-01-21T19:57:22.370434+00:00",
+  "started_at": "2026-01-22T04:06:30.483280+00:00",
+  "completed_at": "2026-01-22T04:11:17.461474+00:00",
   "total_fields": 139,
   "successful": 138,
   "failed": 1,
-  "total_input_tokens": 11737,
-  "total_output_tokens": 13725,
-  "total_cached_tokens": 4093494,
-  "total_cost_usd": 2.3899,
+  "total_input_tokens": 11730,
+  "total_output_tokens": 13720,
+  "total_cached_tokens": 3636162,
+  "total_cost_usd": 2.1611,
   "errors": [
     {
-      "field": "name",
-      "error": "Validation failed: Invalid target field: Program.name"
+      "field": "teaches",
+      "error": "Validation failed: Invalid target field: Course.demonstratesRefCompetency"
     }
   ]
 }
