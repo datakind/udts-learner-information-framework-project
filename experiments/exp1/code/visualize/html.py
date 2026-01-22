@@ -109,6 +109,11 @@ def load_documentation() -> dict[str, str]:
             key = doc_file.stem
             docs[key] = doc_file.read_text()
 
+    # Other experiment reports from outputs/
+    t2s_report_path = OUTPUT_DIR / "T2S_EXPERIMENT_REPORT.md"
+    if t2s_report_path.exists():
+        docs['t2s_report'] = t2s_report_path.read_text()
+
     return docs
 
 
@@ -391,6 +396,12 @@ HTML_TEMPLATE = '''<!DOCTYPE html>
                 <p class="text-xs text-slate-500 mb-2">All key metrics for LLM models on PDP schema.</p>
                 <div id="llm-heatmap" class="chart-container"></div>
             </div>
+        </section>
+
+        <!-- Other Experiments -->
+        <section class="mb-10">
+            <h2 class="text-xl font-bold text-blue-600 mb-4 pb-2 border-b border-slate-200">Other Experiments</h2>
+            <div id="other-experiments-container" class="space-y-2"></div>
         </section>
 
         <!-- Documentation -->
@@ -1202,6 +1213,30 @@ HTML_TEMPLATE = '''<!DOCTYPE html>
         }}, defaultConfig);
     }}
 
+    // Render other experiments section
+    function renderOtherExperiments() {{
+        const container = document.getElementById('other-experiments-container');
+        const experimentDocs = [
+            ['t2s_report', 'Target-to-Source (T2S) Mapping Experiment'],
+        ];
+
+        for (const [key, title] of experimentDocs) {{
+            if (!DOCS[key]) continue;
+            const details = document.createElement('details');
+            details.className = 'bg-white rounded-lg shadow';
+            details.innerHTML = `
+                <summary class="px-6 py-4 cursor-pointer font-semibold text-slate-700 hover:bg-slate-50">${{title}}</summary>
+                <div class="px-6 pb-6 border-t border-slate-100 markdown-body">${{marked.parse(DOCS[key])}}</div>
+            `;
+            container.appendChild(details);
+        }}
+
+        // If no experiments, show placeholder
+        if (container.children.length === 0) {{
+            container.innerHTML = '<p class="text-slate-400 text-center py-4">No additional experiments documented yet.</p>';
+        }}
+    }}
+
     // Render documentation
     function renderDocs() {{
         const container = document.getElementById('docs-container');
@@ -1250,6 +1285,8 @@ HTML_TEMPLATE = '''<!DOCTYPE html>
         renderTypeClassification();
         renderTransformDetection();
         renderLLMHeatmap();
+        // Other experiments
+        renderOtherExperiments();
         // Documentation
         renderDocs();
     }});
