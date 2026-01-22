@@ -74,7 +74,7 @@
       "context": "128k",
       "notes": "Groq: 50% discount on cached tokens"
     },
-    "meta-llama/llama-4-scout-17b-16e-instruct": {
+    "meta-llama/llama-4-maverick-17b-16e-instruct": {
       "provider": "groq",
       "shortcut": "llama-scout",
       "tier": 2,
