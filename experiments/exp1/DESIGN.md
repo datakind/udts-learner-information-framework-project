@@ -284,7 +284,7 @@ Use `ExperimentTracker` for all database operations (create, query, delete runs)
 
 Transform evaluation uses Gold-B, which includes verified transform flags and descriptions.
 
-**Gold-B = Silver (Opus-generated) + Tara's verification/corrections**
+**Gold-B = Silver (Opus-generated) + human expert verification/corrections**
 
 | Schema | Transform Fields | Categories |
 |--------|-----------------|------------|
@@ -295,7 +295,7 @@ Transform evaluation uses Gold-B, which includes verified transform flags and de
 
 **Generation script:** `data/scripts/build_goldb_reference.py`
 
-Transform data comes from verified CSV files with Tara's corrections:
+Transform data comes from verified CSV files with human expert corrections:
 - `data/silver/pdp_silver_batch_verified_by_gold_tara_additions_*.csv`
 - `data/silver/cdtl_silver_batch_verified_by_gold_tara_additions_*.csv`
 

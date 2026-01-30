@@ -1,14 +1,3 @@
-# Can AI Map Education Data Schemas?
-
-## Findings from Experiment 1: Comparing Traditional and AI Approaches to Automating PDP-to-LIF Field Mapping
-
-**Author:** Olivier Mills (Baobab Tech)
-**Client:** DataKind
-**Date:** January 30, 2026
-**Version:** 1.0
-
----
-
 # Executive Summary
 
 ## The Problem

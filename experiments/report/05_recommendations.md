@@ -35,11 +35,19 @@ Based on our findings, we recommend the following configurations for production 
 - [ ] Capture full AI output for audit trail
 - [ ] Log costs and performance metrics
 
-**After processing:**
+**After initial processing:**
 
-- [ ] Human reviewer verifies each proposed mapping
+- [ ] Identify low-confidence predictions (confidence < 4)
+- [ ] Re-run low-confidence mappings with focused prompting (provide only top candidate targets, request detailed reasoning)
+- [ ] If confidence remains low after retry, flag for mandatory human review
+
+**Human review:**
+
+- [ ] Sort remaining predictions by confidence score (low to high)
+- [ ] Human reviewer verifies all low-confidence mappings
+- [ ] Human reviewer spot-checks sample of high-confidence mappings
 - [ ] Human reviewer spot-checks sample of "no match" predictions
-- [ ] Human reviewer searches for potentially missed mappings
+- [ ] Human reviewer searches for potentially missed mappings among low-confidence "no match" results
 - [ ] Document any corrections for future reference
 
 ## 5.2 For Future Research
@@ -54,13 +62,21 @@ Instead of providing all 521 target fields to the LLM, first use embeddings to r
 
 *Expected outcome:* Precision improvement from ~70% to ~85%+ while maintaining recall.
 
-**2. Confidence Calibration**
+**2. Multi-Pass Refinement Pipeline**
 
-Explore whether AI confidence scores (already captured) can be used to route low-confidence predictions to human review while auto-accepting high-confidence ones.
+Develop a systematic multi-step approach where low-confidence predictions trigger a second LLM call with enhanced context: narrowed candidate list, explicit comparison of top options, and chain-of-thought reasoning.
 
-*Rationale:* Not all predictions are equally uncertain. A mapping where the AI reports 95% confidence is more likely correct than one at 60% confidence. Selective human review could further reduce workload.
+*Rationale:* Low confidence often indicates genuine ambiguity between similar targets. A focused follow-up call that presents only the top 3-5 candidates and asks the model to explicitly compare them may resolve uncertainty more effectively than immediate escalation to human review.
 
-**3. Prompt Optimization**
+*Expected outcome:* Reduction in low-confidence predictions requiring human review; improved accuracy on borderline cases.
+
+**3. Confidence Threshold Calibration**
+
+Systematically evaluate the relationship between AI-reported confidence scores and prediction accuracy to identify optimal thresholds for retry logic and human review routing.
+
+*Rationale:* The current implementation captures confidence scores (1-5 scale) for each prediction. Calibration analysis could determine the optimal threshold below which predictions require a refinement pass versus those that can proceed directly to human review.
+
+**4. Prompt Optimization**
 
 Test alternative prompting strategies:
 - Few-shot examples of correct mappings
@@ -69,7 +85,7 @@ Test alternative prompting strategies:
 
 *Rationale:* We used a single frozen prompt. Systematic prompt engineering might improve results.
 
-**4. Cross-Schema Validation**
+**5. Cross-Schema Validation**
 
 Test on additional education data schemas to verify generalizability:
 - Common Education Data Standards (CEDS)
@@ -78,15 +94,15 @@ Test on additional education data schemas to verify generalizability:
 
 ### Lower-Priority Investigations
 
-**5. Fine-Tuning**
+**6. Fine-Tuning**
 
 Train a model specifically on schema mapping examples. This would require a larger labeled dataset but might improve accuracy.
 
-**6. Ensemble Methods**
+**7. Ensemble Methods**
 
 Require agreement across multiple models before proposing a mapping. This might improve precision at the cost of recall and increased expense.
 
-**7. Active Learning**
+**8. Active Learning**
 
 Develop a system that identifies the most informative examples for human labeling, building ground truth more efficiently.
 

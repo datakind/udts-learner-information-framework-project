@@ -2,7 +2,7 @@
 
 **Summary:** LLMs significantly outperform embeddings on schema mapping, with GPT-5.2 (Tier 3) achieving the best precision-recall balance on PDP and Claude models dominating on CDTL. Batch mode delivers 20-50x cost reduction with equal or better accuracy. However, CDTL schema mapping remains challenging with high hallucination rates from non-Claude models.
 
-**Reference:** Gold-B (Enhanced with Tara Verification). PDP: 38 mappings (12 transforms), CDTL: 99 mappings (44 transforms).
+**Reference:** Gold-B (Enhanced with Human Expert Verification). PDP: 38 mappings (12 transforms), CDTL: 99 mappings (44 transforms).
 
 ---
 

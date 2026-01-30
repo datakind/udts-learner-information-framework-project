@@ -31,7 +31,7 @@ For a typical 141-field schema like PDP:
 | Accuracy | Variable (human error) | 71% precision, 83% recall |
 | Scalability | Linear with fields | Near-constant per schema |
 
-**AI does not eliminate human expertise.** It transforms the task from "search through 521 options per field" to "verify ~30 proposals plus spot-check." This is a significant productivity improvement, but schema mapping remains a human-in-the-loop process.
+**AI does not eliminate human expertise.** It transforms the task from "search through 521 options per field" to "review low-confidence predictions and spot-check high-confidence ones." This is a significant productivity improvement, but schema mapping remains a human-in-the-loop process.
 
 ## Recommendations in Brief
 
@@ -39,11 +39,11 @@ For a typical 141-field schema like PDP:
 - Use batch mode (always)
 - For PDP-like schemas: GPT OSS 120b ($0.005)
 - For CDTL-like schemas: Claude Haiku ($0.05)
-- Maintain human review (always)
+- Prioritize human review for low-confidence predictions
 
 **For future research:**
 - Retrieval-augmented pipeline (embeddings + LLM verification)
-- Confidence-based routing to human review
+- Confidence threshold calibration for optimized review routing
 - Validation on additional education data standards
 
 ## Final Thoughts

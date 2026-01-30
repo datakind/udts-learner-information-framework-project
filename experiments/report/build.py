@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 # Add project root to path for imports
-PROJECT_ROOT = Path(__file__).parent.parent.parent.parent.parent
+PROJECT_ROOT = Path(__file__).parent.parent.parent  # experiments/report -> experiments -> ed-schema
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from scripts.md2docx import convert
@@ -25,9 +25,18 @@ APPENDICES = [
 
 
 def build_report():
-    """Concatenate all numbered MD files and convert to DOCX."""
+    """Concatenate cover + numbered MD files and convert to DOCX with TOC after cover."""
     import os
     final_dir = Path(__file__).parent
+
+    # Check for cover page
+    cover_file = final_dir / "cover.md"
+    if not cover_file.exists():
+        print("WARNING: cover.md not found")
+        cover_content = ""
+    else:
+        cover_content = cover_file.read_text()
+        print("Found cover.md")
 
     # Find all numbered markdown files, sorted
     md_files = sorted(final_dir.glob("[0-9][0-9]_*.md"))
@@ -40,16 +49,19 @@ def build_report():
     for f in md_files:
         print(f"  - {f.name}")
 
-    # Concatenate all sections
+    # Concatenate: cover + sections
     combined_content = []
+
+    # Add cover page
+    if cover_content:
+        combined_content.append(cover_content)
+        combined_content.append("\n\n")
+
+    # Add numbered sections
     for md_file in md_files:
         content = md_file.read_text()
         combined_content.append(content)
-        combined_content.append("\n\n---\n\n")  # Page break hint
-
-    # Remove last separator
-    if combined_content:
-        combined_content = combined_content[:-1]
+        combined_content.append("\n\n")
 
     # Write combined markdown
     combined_md = final_dir / "FINAL_REPORT.md"
@@ -57,11 +69,12 @@ def build_report():
     print(f"\nCombined markdown: {combined_md}")
 
     # Convert to DOCX (change to final_dir so relative image paths work)
+    # TOC will be inserted after cover page by md2docx
     docx_path = final_dir / "FINAL_REPORT.docx"
     original_dir = os.getcwd()
     os.chdir(final_dir)
     try:
-        convert("FINAL_REPORT.md", str(docx_path))
+        convert("FINAL_REPORT.md", str(docx_path), toc=True, toc_depth=2)
     finally:
         os.chdir(original_dir)
 
@@ -74,7 +87,7 @@ def build_appendices():
     """Concatenate all appendix files with dynamic headers and convert to DOCX."""
     import os
     final_dir = Path(__file__).parent
-    exp1_dir = final_dir.parent.parent  # experiments/exp1/
+    exp1_dir = final_dir.parent / "exp1"  # experiments/exp1/
 
     print(f"Building appendices from {len(APPENDICES)} sources:")
 
@@ -117,7 +130,7 @@ def build_appendices():
     original_dir = os.getcwd()
     os.chdir(final_dir)
     try:
-        convert("APPENDICES.md", str(docx_path))
+        convert("APPENDICES.md", str(docx_path), toc=True, toc_depth=2, toc_after_cover=False)
     finally:
         os.chdir(original_dir)
 

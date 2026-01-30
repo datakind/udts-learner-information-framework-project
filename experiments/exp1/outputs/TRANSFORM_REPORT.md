@@ -2,7 +2,7 @@
 
 **Summary:** Gold-B reference data identifies **12 PDP fields** and **44 CDTL fields** requiring transforms. LLM transform detection accuracy ranges from 42-100%, with Gemini Flash achieving perfect detection on PDP and Claude models showing the best balance on CDTL.
 
-**Reference:** Gold-B (Silver + Tara's verification/corrections)
+**Reference:** Gold-B (Silver + human expert verification/corrections)
 
 ---
 

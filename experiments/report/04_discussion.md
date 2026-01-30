@@ -85,7 +85,7 @@ Some models offer strictly better cost-accuracy tradeoffs than others:
 
 ### Ground Truth Quality
 
-Our Gold-B reference dataset contains 38 PDP mappings (12 requiring transforms) and 99 CDTL mappings (44 requiring transforms). While carefully constructed from Tara's manual verification plus AI-assisted expansion, this remains a moderate sample. Statistical confidence is limited:
+Our Gold-B reference dataset contains 38 PDP mappings (12 requiring transforms) and 99 CDTL mappings (44 requiring transforms). While carefully constructed from human expert manual verification plus AI-assisted expansion, this remains a moderate sample. Statistical confidence is limited:
 
 - Observed precision of 71% has a 95% confidence interval of approximately ±12%
 - Differences smaller than ~10% may not be statistically significant

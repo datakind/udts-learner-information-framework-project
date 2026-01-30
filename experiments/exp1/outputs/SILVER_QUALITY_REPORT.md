@@ -1,6 +1,6 @@
 # Silver Data Quality Report
 
-**Summary:** Silver (Opus-generated) mappings achieve **95.7% agreement with gold** on PDP but only **61.2% on CDTL**. Tara's partial verification (~30% of each) confirms silver is reliable for PDP but identifies significant issues with CDTL. This report informs the creation of Gold-B, an enhanced reference dataset.
+**Summary:** Silver (Opus-generated) mappings achieve **95.7% agreement with gold** on PDP but only **61.2% on CDTL**. Human expert partial verification (~30% of each) confirms silver is reliable for PDP but identifies significant issues with CDTL. This report informs the creation of Gold-B, an enhanced reference dataset.
 
 ---
 
@@ -8,9 +8,9 @@
 
 | Dataset | Description | Records |
 |---------|-------------|---------|
-| **Gold** | Tara's original manual mappings | PDP: 29, CDTL: 66 |
+| **Gold** | Human expert original manual mappings | PDP: 29, CDTL: 66 |
 | **Silver** | Opus-generated AI mappings | PDP: 141, CDTL: 134 |
-| **Tara Verification** | Human review of silver vs gold | PDP: 42, CDTL: 42 |
+| **Human Verification** | Human review of silver vs gold | PDP: 42, CDTL: 42 |
 
 ---
 
@@ -40,7 +40,7 @@
 
 ---
 
-## Tara's Verification Results
+## Human Expert Verification Results
 
 ### Verification Coverage
 
@@ -71,7 +71,7 @@
 
 ## Fields Recommended for Gold-B Addition
 
-Tara flagged these fields for potential addition to gold (flag_change_gold = YES or MAYBE):
+The human expert flagged these fields for potential addition to gold (flag_change_gold = YES or MAYBE):
 
 ### PDP (2 fields)
 
@@ -100,7 +100,7 @@ Silver maps fields that share vocabulary but have different semantic scope:
 - `Credential.audienceLevelType` → `Credential.level` (INCORRECT: "type of level" ≠ "level")
 - `Course.audienceLevelType` → `Course.courseLevelType` (INCORRECT: same issue)
 
-**Tara's Note:** "Think this is incorrect because source_field is for _type_ of level whereas target_field is for level."
+**Verification Note:** "Think this is incorrect because source_field is for _type_ of level whereas target_field is for level."
 
 ### Pattern 2: Context Ambiguity (CDTL)
 
@@ -108,7 +108,7 @@ Silver misses context constraints:
 - `IdentifierValue.identifier` → `Person.Identifier.identifier` (INCORRECT: nothing indicates person)
 - `DurationProfile.minimumDuration` → `Credential.Requirements.minimumDuration` (INCORRECT: duration could be for assessment/learning opportunity)
 
-**Tara's Note:** "The source_description is ambiguous as to whether or not the duration refers to a credential."
+**Verification Note:** "The source_description is ambiguous as to whether or not the duration refers to a credential."
 
 ### Pattern 3: Redundant PDP Fields
 
@@ -116,14 +116,14 @@ PDP has apparent redundancy that complicates mapping:
 - `street_line_1` and `current_street_1` both exist
 - `zip_postal_code` and `current_zip_postal_code` both exist
 
-**Tara's Note:** "SPECIAL CASE; I THINK BOTH ARE VALID; PDP HAS APPARENT (POTENTIAL) REDUNDANCY"
+**Verification Note:** "SPECIAL CASE; I THINK BOTH ARE VALID; PDP HAS APPARENT (POTENTIAL) REDUNDANCY"
 
 ### Pattern 4: Transform Precision
 
 One case where silver incorrectly flagged transformation as needed:
 - `CredentialOrganization.agentType` → `Credential.Accreditation.ctdlOrganizationType`
 
-**Tara's Note:** "I believe this mapping needs no transformation because the target_source for LIF specifies CDTL/Credential Engine as supplying the credentialing organization type"
+**Verification Note:** "I believe this mapping needs no transformation because the target_source for LIF specifies CDTL/Credential Engine as supplying the credentialing organization type"
 
 ---
 
@@ -134,7 +134,7 @@ One case where silver incorrectly flagged transformation as needed:
 | Total source fields | 141 | 139 |
 | Original gold mappings | 29 | 66 |
 | Silver-gold agreement | 95.7% | 61.2% |
-| Tara-verified mappings | 42 | 42 |
+| Human-verified mappings | 42 | 42 |
 | Mapping type accuracy (verified) | 97.6% | 73.8% |
 | Transform accuracy (verified) | 100% | 96% |
 | Fields to add to Gold-B | 2 | 5 |
@@ -148,8 +148,8 @@ One case where silver incorrectly flagged transformation as needed:
 
 Gold-B should incorporate:
 - All original gold mappings
-- Tara's corrections (11 CDTL fields marked INCORRECT → revert to gold)
-- Tara's additions (7 total: 2 PDP + 5 CDTL with flag_change_gold = YES/MAYBE)
+- Human expert corrections (11 CDTL fields marked INCORRECT → revert to gold)
+- Human expert additions (7 total: 2 PDP + 5 CDTL with flag_change_gold = YES/MAYBE)
 - Type and transform corrections from verified rows
 
 ### 2. Use Appropriate Reference by Schema

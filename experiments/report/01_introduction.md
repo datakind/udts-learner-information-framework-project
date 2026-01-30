@@ -31,7 +31,7 @@ However, AI assistance comes with questions: How accurate is it? How expensive? 
 
 ### Why This Experiment Was Designed Differently
 
-Previous attempts to evaluate AI for schema mapping suffered from **confounded variables**. Multiple factors changed between runs (prompts, models, preprocessing steps), making it impossible to attribute improvements to specific changes. Was the improvement from the new model, or from the revised prompt, or from fixing a bug in preprocessing?
+Typical attempts to evaluate AI for schema mapping suffer from **confounded variables**. Multiple factors changed between runs (prompts, models, preprocessing steps), making it impossible to attribute improvements to specific changes. Was the improvement from the new model, or from the revised prompt, or from fixing a bug in preprocessing?
 
 This experiment enforced strict **variable isolation**:
 - When comparing models, prompts remained identical
@@ -43,8 +43,8 @@ This experiment enforced strict **variable isolation**:
 
 We designed this experiment around four hypotheses, stated here in plain language:
 
-| ID | Question | What We're Really Asking |
-|----|----------|--------------------------|
+| ID | Question | Plain Language Interpretation |
+|----|----------|-------------------------------|
 | **H1** | Can traditional text-matching methods achieve reliable accuracy? | Do we even need AI, or can simpler methods work? |
 | **H2** | Do larger AI models produce better results than smaller ones? | Is it worth paying 10-50x more for a "better" model? |
 | **H3** | Can AI detect when data transformation is required? | Beyond finding pairs, can AI identify when values need conversion? |
