@@ -1,0 +1,35 @@
+{
+  "description": "Custom JSONata functions available in the LIF pipeline",
+  "functions": [
+    {
+      "name": "$countryToISO",
+      "signature": "$countryToISO(name)",
+      "description": "Convert country name to ISO 3166-1 alpha-2 code",
+      "example": "$countryToISO('United States') → 'US'"
+    },
+    {
+      "name": "$normalizeDate",
+      "signature": "$normalizeDate(dateStr)",
+      "description": "Normalize date string to ISO8601 format (YYYY-MM-DD). Handles MM/DD/YYYY and DD-MM-YYYY.",
+      "example": "$normalizeDate('01/15/2024') → '2024-01-15'"
+    },
+    {
+      "name": "$genderToText",
+      "signature": "$genderToText(code)",
+      "description": "Convert gender code (M/F/X/U) to full text",
+      "example": "$genderToText('M') → 'Male'"
+    },
+    {
+      "name": "$ethnicityToText",
+      "signature": "$ethnicityToText(code)",
+      "description": "Convert ethnicity code (H/N/U) to full text",
+      "example": "$ethnicityToText('H') → 'Hispanic or Latino'"
+    },
+    {
+      "name": "$deliveryMethodToText",
+      "signature": "$deliveryMethodToText(code)",
+      "description": "Convert delivery method code (F/O/H/B) to full text",
+      "example": "$deliveryMethodToText('O') → 'Online'"
+    }
+  ]
+}

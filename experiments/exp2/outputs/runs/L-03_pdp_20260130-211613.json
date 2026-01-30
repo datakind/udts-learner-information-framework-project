@@ -1,0 +1,41 @@
+{
+  "run_id": "L-03_pdp_20260130-211613",
+  "model_id": "L-03",
+  "schema": "pdp",
+  "timestamp": "2026-01-30T21:16:17.130419",
+  "metrics": {
+    "total": 1,
+    "syntax_valid": 1,
+    "functions_valid": 1,
+    "execution_success": 0,
+    "output_correct": 0,
+    "syntax_validity_rate": 1.0,
+    "functions_validity_rate": 1.0,
+    "execution_success_rate": 0.0,
+    "output_correctness_rate": 0.0,
+    "full_pass_rate": 1.0,
+    "total_cost_usd": 0.001719,
+    "cost_per_expression": 0.001719
+  },
+  "predictions": [
+    {
+      "source_field": "country",
+      "target_field": "Person.Contact.Address.countryCode",
+      "jsonata_expression": "country ? $countryToISO(country) : null",
+      "explanation": "This expression checks if the 'country' field has a value. If it does, it converts the country name to its ISO 3166-1 alpha-2 code using the $countryToISO() function. If the country field is null or empty, it returns null.",
+      "assumptions": [
+        "The source 'country' field contains a country name (not already a code)",
+        "The country name is in a format that $countryToISO() can recognize (e.g., 'United States', 'United Kingdom')",
+        "The target field expects a 2-character ISO country code or null"
+      ],
+      "confidence": 5,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.001719,
+      "raw_response": "```json\n{\n  \"jsonata_expression\": \"country ? $countryToISO(country) : null\",\n  \"explanation\": \"This expression checks if the 'country' field has a value. If it does, it converts the country name to its ISO 3166-1 alpha-2 code using the $countryToISO() function. If the country field is null or empty, it returns null.\",\n  \"assumptions\": [\n    \"The source 'country' field contains a country name (not already a code)\",\n    \"The country name is in a format that $countryToISO() can recognize (e.g., 'United States', 'United Kingdom')\",\n    \"The target field expects a 2-character ISO country code or null\"\n  ],\n  \"confidence\": 5\n}\n```"
+    }
+  ]
+}
