@@ -1,0 +1,17 @@
+{
+  "run_id": "cdtl-silver-batch-2026-01-22-081008",
+  "source": "cdtl",
+  "batch": true,
+  "model": "claude-opus-4-5-20251101",
+  "prompt_version": "v1.0-batch",
+  "started_at": "2026-01-22T08:10:08.199091+00:00",
+  "completed_at": "2026-01-22T08:12:00.590616+00:00",
+  "total_fields": 139,
+  "successful": 139,
+  "failed": 0,
+  "total_input_tokens": 4241,
+  "total_output_tokens": 12726,
+  "total_cached_tokens": 0,
+  "total_cost_usd": 0.3394,
+  "errors": []
+}

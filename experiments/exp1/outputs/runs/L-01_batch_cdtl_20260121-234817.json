@@ -1,0 +1,2720 @@
+{
+  "run_id": "L-01_batch_cdtl_20260121-234817",
+  "model_id": "L-01",
+  "model_name": "GPT OSS 120b",
+  "tier": 2,
+  "variant": "batch",
+  "source_schema": "cdtl",
+  "timestamp": "2026-01-21T23:48:17.558414",
+  "field_count": 139,
+  "api_calls": 1,
+  "metrics": {
+    "precision": 0.34532374100719426,
+    "precision_ci": [
+      0.2713977670056232,
+      0.42756948063091965
+    ],
+    "recall": 0.7272727272727273,
+    "recall_ci": [
+      0.6095754555973323,
+      0.8199679683792089
+    ],
+    "f05": 0.38585209003215437,
+    "f1": 0.46829268292682924,
+    "accuracy": 0.34532374100719426,
+    "balanced_accuracy": 0.36363636363636365,
+    "mcc": 0.0,
+    "specificity": 0.0,
+    "hallucination_rate": 0.5323741007194245,
+    "confusion": {
+      "tp": 48,
+      "fp": 91,
+      "fn": 0,
+      "tn": 0,
+      "hallucinations": 74
+    }
+  },
+  "cost": {
+    "total_usd": 0.00465225,
+    "per_correct": 9.6921875e-05,
+    "input_tokens": 14747,
+    "output_tokens": 4067,
+    "cached_tokens": 0
+  },
+  "tier2_metrics": {
+    "type_accuracy": 0.9836065573770492,
+    "type_accuracy_ci": [
+      0.9128093437223194,
+      0.997100343885636
+    ],
+    "per_type_precision": {
+      "CLEAN_MATCH": 1.0,
+      "SPLIT": 0.6666666666666666,
+      "MERGE": 0.0,
+      "NO_MATCH": 0.0
+    },
+    "per_type_recall": {
+      "CLEAN_MATCH": 0.9830508474576272,
+      "SPLIT": 1.0,
+      "MERGE": 0.0,
+      "NO_MATCH": 0.0
+    },
+    "transform_accuracy": 0.9344262295081968,
+    "transform_accuracy_ci": [
+      0.8431697859953278,
+      0.9742067130423271
+    ],
+    "transform_precision": 0.7777777777777778,
+    "transform_recall": 0.7777777777777778,
+    "correct_pairings_evaluated": 61
+  },
+  "errors": [],
+  "missing_fields": [],
+  "predictions": [
+    {
+      "source_field": "AssessmentProfile.CTID",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.ctid"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.LifeCycleStatusType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.status"
+      ],
+      "requires_transform": true,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.alternateName",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.alternateName"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.approvedBy",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.awardedByRefOrganization.name"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.assessmentMethodDescription",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.methodDescription"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.assessmentUseType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.purpose"
+      ],
+      "requires_transform": true,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.audienceLevelType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.audienceLevelType"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.ceterms:assessmentDeliveryType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.assessmentTypeAdministered"
+      ],
+      "requires_transform": true,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.creditUnitTypeDescription",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.creditUnitTypeDescription"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.dateEffective",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.dateEffective"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.description",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.description"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.expirationDate",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.expirationDate"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.inLanguage",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.language"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "AssessmentProfile.industryType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.industryCode"
+      ],
+      "requires_transform": true,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "AssessmentProfile.keyword",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.keywords"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "AssessmentProfile.methodType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.assessmentTypeAdministered"
+      ],
+      "requires_transform": true,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.name",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.name"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.occupationType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.occupationType"
+      ],
+      "requires_transform": true,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "AssessmentProfile.offeredBy",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.offeredByRefOrganization.name"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.ownedBy",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.ownedBy"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.scoringMethodDescription",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.scoringMethodDescription"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.scoringMethodExample",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.scoringMethodExample"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.subject",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.subject"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "AssessmentProfile.subjectWebpage",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Assessment.subjectWebpage"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.altCodedNotation",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.Competency.altCodedNotation"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.ceasn:alignTo",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.Competency.CompetencyAlignments.alignsToUri"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.ceasn:listID",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.Competency.identifier"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.ceterms:environmentalHazardType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.Competency.EnvironmentalHazard"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Competency.ceterms:physicalCapabilityType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.Competency.Accessibility.physicalCapabilityType"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.ceterms:sensoryCapabilityType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.Competency.Accessibility.sensoryCapabilityType"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.codedNotation",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.Competency.code"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.competencyLabel",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.Competency.name"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.competencyText",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.Competency.statement"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.complexityLevel",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.Competency.textComplexityMaximumValue"
+      ],
+      "requires_transform": true,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.conceptKeyword",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.Competency.keywords"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.conceptTerm",
+      "mapping_type": "SPLIT",
+      "target_fields": [
+        "CompetencyFramework.Competency.keywords"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.educationLevelType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.Competency.level"
+      ],
+      "requires_transform": true,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.hasProgressionLevel",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.Competency.hasProgressionLevel"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.inLanguage",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.Competency.language"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.performanceLevelType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.Competency.performanceLevelType"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "CompetencyFramework.author",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.creator"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CompetencyFramework.ceasn:localSubject and |ceterms:instructionalProgramType",
+      "mapping_type": "SPLIT",
+      "target_fields": [
+        "CompetencyFramework.subject"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CompetencyFramework.dateValidFrom",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.validStartDate"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CompetencyFramework.dateValidUntil",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.validEndDate"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CompetencyFramework.description",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.description"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CompetencyFramework.inLanguage",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.language"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CompetencyFramework.license",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.license"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CompetencyFramework.name",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.name"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CompetencyFramework.publicationStatusType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.publicationStatus"
+      ],
+      "requires_transform": true,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CompetencyFramework.publisher",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.publisher"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CompetencyFramework.rights",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.rights"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CompetencyFramework.rightsHolder",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.rightsHolder"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "CompetencyFramework.source",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CompetencyFramework.officialSourceUrl"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "ConditionProfile.Requires ->minimumAge",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.Requirements.minimumAge"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "ConditionProfile.Requires ->targetCompetency",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.Requirements.Criteria.narrative"
+      ],
+      "requires_transform": true,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.AvailableAt",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.Contact.Address.addressStreet"
+      ],
+      "requires_transform": true,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Course.accreditedBy",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.accreditedByRefOrganization.name"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.alternateName",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.alternateName"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Course.approvedBy",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.approvedByRefOrganization.name"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.assessmentMethodDescription",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.assessmentMethodDescription"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.assessmentMethodType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.assessmentMethodDescription"
+      ],
+      "requires_transform": true,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.audienceLevelType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.audienceLevelType"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Course.audienceType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.audienceType"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Course.availabilityListing",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.availabilityListing"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Course.availableAt",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.Contact.Address.addressStreet"
+      ],
+      "requires_transform": true,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Course.availableOnlineAt",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.Contact.WebsiteAddress"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Course.codedNotation",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.codedNotation"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Course.creditUnitTypeDescription",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.creditUnitTypeDescription"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.creditValue",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.creditValue"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Course.dateEffective",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.dateEffective"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Course.deliveryType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.deliveryType"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Course.deliveryTypeDescription",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.deliveryTypeDescription"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Course.description",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.description"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.estimatedCost",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.estimatedCost"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Course.estimatedDuration",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.estimatedDuration"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Course.expirationDate",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.expirationDate"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Course.financialAssistance",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.financialAssistance"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Course.inLanguage",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.inLanguage"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Course.keyword",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.keyword"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Course.learningMethodType|learningMethodDescription",
+      "mapping_type": "SPLIT",
+      "target_fields": [
+        "Course.learningMethodType",
+        "Course.learningMethodDescription"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Course.lifeCycleStatusType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.lifeCycleStatusType"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.name",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.name"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.offerFrequencyType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.offerFrequencyType"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Course.offeredBy",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.offeredByRefOrganization.name"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Course.ownedBy",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.ownedBy"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Course.recognizedBy",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.recognizedBy"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Course.regulatedBy",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.regulatedBy"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Course.subject",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.subject"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Course.subjectWebpage",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.subjectWebpage"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.targetAssessment",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.targetAssessment"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Course.targetLearningResource",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.targetLearningResource"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Course.teaches",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.teaches"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Course.ValueProfile.ceterms:creditLevelType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.ValueProfile.ceterms:creditLevelType"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Course.ValueProfile.creditUnitType and value",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Course.ValueProfile.creditUnitType"
+      ],
+      "requires_transform": true,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Credential.@type",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.type"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Credential.Expiration Date",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.expirationDate"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.alternateName",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.alternateName"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Credential.assessmentMethodType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.Requirements.assessmentMethodType"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.audienceLevelType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.audienceLevelType"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Credential.ceterms:credentialId",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.identifier"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.credentialStatusType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.status"
+      ],
+      "requires_transform": true,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.dateEffective",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.effectiveDate"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.description",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.description"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.estimatedDuration",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.Requirements.estimatedDuration"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.image",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.image"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Credential.instructionalProgramType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.instructionalProgramType"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Credential.keyword",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.keyword"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Credential.naics",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.industryCode"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.name",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.name"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.occupationType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.occupationType"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Credential.requires",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.Requirements.Criteria.narrative"
+      ],
+      "requires_transform": true,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.subject",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.subject"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Credential.subjectWebpage",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.subjectWebpage"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.AccreditedBy",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.Accreditation.accreditedBy"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.AccreditedBy, ApprovedBy, recognizedBy, regulatedBy",
+      "mapping_type": "SPLIT",
+      "target_fields": [
+        "Credential.Accreditation.accreditedBy",
+        "Credential.Accreditation.approvedBy",
+        "Credential.Accreditation.recognizedBy",
+        "Credential.Accreditation.regulatedBy"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.FEIN, DUNS, IPEDSID, ISICV4, LEI, NCESIS, OPEID",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CredentialOrganization.identifier"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.LifeCycleStatusType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CredentialOrganization.lifeCycleStatusType"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.accreditedBy",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CredentialOrganization.accreditedBy"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.accreditedIn",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CredentialOrganization.accreditedIn"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.agentType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CredentialOrganization.agentType"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.alternateName",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CredentialOrganization.alternateName"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.description",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CredentialOrganization.description"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.image",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CredentialOrganization.image"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.naics",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CredentialOrganization.industryCode"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.name",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "CredentialOrganization.name"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "DurationProfile.estimatedDuration",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "DurationProfile.estimatedDuration"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "DurationProfile.maximumDuration",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "DurationProfile.maximumDuration"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "DurationProfile.minimumDuration",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "DurationProfile.minimumDuration"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "IdentifierValue.identifier",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "IdentifierValue.identifier"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Learning Program.ceterms:learningMethodType->WorkBased",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "LearningProgram.learningMethodType"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Learning Program.codedNotation",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "LearningProgram.codedNotation"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Learning Program.deliveryType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "LearningProgram.deliveryType"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Learning Program.instructionalProgramType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "LearningProgram.instructionalProgramType"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "Learning Program.name",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "LearningProgram.name"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "QACredentialOrganization.accredits",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "Credential.Accreditation.accredits"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "QuantitativeValue.creditValue",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "QuantitativeValue.creditValue"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "ValueProfile.ceterms:creditUnitType",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "ValueProfile.ceterms:creditUnitType"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "ValueProfile.ceterms:creditValue",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "ValueProfile.ceterms:creditValue"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    },
+    {
+      "source_field": "ValueProfile.creditValue",
+      "mapping_type": "CLEAN_MATCH",
+      "target_fields": [
+        "ValueProfile.creditValue"
+      ],
+      "requires_transform": false,
+      "transform_description": null,
+      "confidence": 0,
+      "reasoning": "",
+      "raw_response": "{\n  \"mappings\": [\n    {\"source\":\"AssessmentProfile.CTID\",\"target\":\"Assessment.ctid\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.LifeCycleStatusType\",\"target\":\"Assessment.status\",\"type\":\"CLEAN_MATCH\",\"transform\":true},\n    {\"source\":\"AssessmentProfile.alternateName\",\"target\":\"Assessment.alternateName\",\"type\":\"CLEAN_MATCH\",\"transform\":false},\n    {\"source\":\"AssessmentProfile.approvedBy\",\"target\":\"Assessment.awardedByRefOrganization.name\",\"type\":\"CLEAN_MATCH\",\"transfor...",
+      "parse_error": null,
+      "input_tokens": 106,
+      "output_tokens": 29,
+      "cached_tokens": 0,
+      "cost_usd": 3.3469424460431654e-05,
+      "is_correct": false,
+      "is_hallucination": true
+    }
+  ]
+}

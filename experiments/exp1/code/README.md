@@ -5,41 +5,52 @@ Code for comparing embedding/NLP methods against LLMs for PDP→LIF schema mappi
 ## Quick Start
 
 ```bash
-# Run a single embedding model
-uv run python -m experiments.exp1.code.run_experiment --embedding E-03
+# Run a single embedding model (--schema required for all run commands)
+uv run python -m experiments.exp1.code.run_experiment --embedding E-03 --schema pdp
 
-# Run a single LLM
-uv run python -m experiments.exp1.code.run_experiment --llm L-01
+# Run a single LLM (field-by-field, default)
+uv run python -m experiments.exp1.code.run_experiment --llm L-01 --schema pdp
 
-# Run all Tier 1 (embeddings) - PDP only (default)
-uv run python -m experiments.exp1.code.run_experiment --tier 1
+# Run batch experiment (all fields in one API call)
+uv run python -m experiments.exp1.code.run_experiment --llm L-03 --batch --schema pdp
+
+# Run all Tier 1 (embeddings) on PDP
+uv run python -m experiments.exp1.code.run_experiment --tier 1 --schema pdp
 
 # Run all Tier 1 on BOTH schemas (PDP and CDTL)
 uv run python -m experiments.exp1.code.run_experiment --tier 1 --all-schemas
 
-# Run all Tier 2 (small LLMs)
-uv run python -m experiments.exp1.code.run_experiment --tier 2
+# Run all Tier 2 (small LLMs) - --schema is required for run commands
+uv run python -m experiments.exp1.code.run_experiment --tier 2 --schema pdp
 
 # Run all Tier 3 (large LLMs)
-uv run python -m experiments.exp1.code.run_experiment --tier 3
+uv run python -m experiments.exp1.code.run_experiment --tier 3 --schema pdp
 
 # Compare completed runs
 uv run python -m experiments.exp1.code.run_experiment --compare
 
+# Compare only batch runs
+uv run python -m experiments.exp1.code.run_experiment --compare --variant batch
+
 # Show total costs
 uv run python -m experiments.exp1.code.run_experiment --costs
 
-# List recent runs
+# List recent runs (filter by variant: standard, batch, t2s)
 uv run python -m experiments.exp1.code.run_experiment --list
+uv run python -m experiments.exp1.code.run_experiment --list --variant batch
 ```
 
 ### Evaluate/Re-evaluate Runs
 
-Predictions are stored separately from metrics, allowing re-evaluation against different reference datasets:
+Predictions are stored separately from metrics, allowing re-evaluation against different reference datasets.
+By default, `--evaluate` runs for both PDP and CDTL schemas. Use `--schema` to evaluate a single schema.
 
 ```bash
-# Re-evaluate all LLM runs against silver (Opus-generated) reference
+# Re-evaluate all LLM runs against silver (both schemas)
 uv run python -m experiments.exp1.code.run_experiment --evaluate --reference silver
+
+# Re-evaluate only PDP runs
+uv run python -m experiments.exp1.code.run_experiment --evaluate --reference silver --schema pdp
 
 # Re-evaluate a specific run
 uv run python -m experiments.exp1.code.run_experiment --evaluate --reference silver --run-id L-06_pdp_20260121-164138
@@ -47,7 +58,7 @@ uv run python -m experiments.exp1.code.run_experiment --evaluate --reference sil
 # Force re-evaluation (overwrite existing metrics)
 uv run python -m experiments.exp1.code.run_experiment --evaluate --reference gold --force
 
-# Compare gold vs silver evaluation metrics
+# Compare gold vs silver evaluation metrics (both schemas by default)
 uv run python -m experiments.exp1.code.run_experiment --compare-refs
 ```
 
@@ -115,6 +126,40 @@ experiments/exp1/code/
 | L-07 | Gemini Pro 3 | Google | [Details](docs/L-01_to_L-08_LLM_Mapper.md) |
 | L-08 | GPT-5.2 | OpenAI | [Details](docs/L-01_to_L-08_LLM_Mapper.md) |
 
+## Experiment Variants
+
+LLM experiments can be run in different modes (variants):
+
+| Variant | Flag | Description | API Calls |
+|---------|------|-------------|-----------|
+| `standard` | (default) | Field-by-field mapping | N calls (one per field) |
+| `batch` | `--batch` | All fields in one API call | 1 call |
+| `t2s` | `--target-to-source` | Inverted direction (LIF→source) | N calls |
+
+### Standard vs Batch Comparison
+
+**Standard (field-by-field)**:
+- Each source field sent individually
+- Full reasoning and confidence per field
+- Higher cost due to repeated system prompt
+- Better for debugging and per-field analysis
+
+**Batch (all fields at once)**:
+- All source fields in one prompt
+- Simplified output (no reasoning)
+- Much lower cost (~10-20x cheaper)
+- Model sees all fields, may improve consistency
+
+```bash
+# Run same model with both variants
+uv run python -m experiments.exp1.code.run_experiment --llm L-03 --schema pdp          # standard
+uv run python -m experiments.exp1.code.run_experiment --llm L-03 --schema pdp --batch  # batch
+
+# Compare variants
+uv run python -m experiments.exp1.code.run_experiment --compare --variant standard
+uv run python -m experiments.exp1.code.run_experiment --compare --variant batch
+```
+
 ## Output Structure
 
 All outputs are stored in `experiments/exp1/outputs/`:
@@ -135,7 +180,8 @@ outputs/
 **runs** - Run metadata
 ```sql
 run_id, model_id, model_name, tier, source_schema,
-timestamp, git_commit, prompt_version, field_count, status, json_file
+timestamp, git_commit, prompt_version, field_count, status, json_file,
+variant  -- 'standard', 'batch', or 't2s'
 ```
 
 **metrics** - Evaluation results (tagged by reference)
@@ -314,14 +360,19 @@ PROMPT_VERSION = "v1.0"
 
 ## Data Dependencies
 
-Requires reference data in `data/reference/`:
-- `pdp_gold_eval.json` - 29 positive mappings + invalid targets
-- `cdtl_gold_eval.json` - Gold for CDTL schema
+Reference data in `data/reference/`:
+- `pdp_gold_eval.json` - Original gold: 29 positive mappings + invalid targets
+- `cdtl_gold_eval.json` - Original gold for CDTL schema
+- `pdp_goldb_eval.json` - Gold-B: 38 mappings + **12 transform fields** (verified)
+- `cdtl_goldb_eval.json` - Gold-B: 99 mappings + **44 transform fields** (verified)
 - `lif_fields.json` - 521 LIF target fields
 
 Silver data in `data/silver/`:
-- `pdp_silver.json` - 40 Opus-generated mappings with type/transform info
+- `pdp_silver.json` - Opus-generated mappings (unverified)
 - `cdtl_silver.json` - Silver for CDTL schema
+
+**Note:** Use `--reference goldb` for transform evaluation (verified ground truth).
+Use `--reference silver` only for backward compatibility with unverified data.
 
 ## Extending
 

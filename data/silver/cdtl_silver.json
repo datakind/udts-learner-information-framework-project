@@ -4,7 +4,7 @@
   "version": "1.0",
   "generated_at": "2026-01-22T04:06:30.483280+00:00",
   "model": "claude-opus-4-5-20251101",
-  "mapping_count": 138,
+  "mapping_count": 134,
   "mappings": [
     {
       "source_field": "AssessmentProfile.CTID",
@@ -45,27 +45,6 @@
       "cached_tokens": 26349,
       "latency_ms": 2413,
       "cost_usd": 0.015374500000000001,
-      "verified": false,
-      "verification_agrees": null
-    },
-    {
-      "source_field": "Course.assessmentMethodDescription",
-      "mapping_type": "CLEAN_MATCH",
-      "target_fields": [
-        "Assessment.methodDescription"
-      ],
-      "requires_transform": false,
-      "transform_description": null,
-      "confidence": 5,
-      "reasoning": null,
-      "source_description": "Description of the methods used to conduct assessment.",
-      "model": "claude-opus-4-5-20251101",
-      "timestamp": "2026-01-22T04:06:35.806161+00:00",
-      "input_tokens": 77,
-      "output_tokens": 83,
-      "cached_tokens": 26349,
-      "latency_ms": 2506,
-      "cost_usd": 0.015249500000000001,
       "verified": false,
       "verification_agrees": null
     },
@@ -1185,27 +1164,6 @@
       "cached_tokens": 26349,
       "latency_ms": 2720,
       "cost_usd": 0.0153495,
-      "verified": false,
-      "verification_agrees": null
-    },
-    {
-      "source_field": "Credential.assessmentMethodType",
-      "mapping_type": "CLEAN_MATCH",
-      "target_fields": [
-        "Course.assessmentMethodDescription"
-      ],
-      "requires_transform": true,
-      "transform_description": "Convert enumeration type code to descriptive text for assessmentMethodDescription field",
-      "confidence": 3,
-      "reasoning": "LIF has description field, not type enum; closest semantic match",
-      "source_description": "Type of method used to conduct an assessment; select from an existing enumeration of such types.",
-      "model": "claude-opus-4-5-20251101",
-      "timestamp": "2026-01-22T04:07:58.990494+00:00",
-      "input_tokens": 81,
-      "output_tokens": 114,
-      "cached_tokens": 26349,
-      "latency_ms": 3602,
-      "cost_usd": 0.0160245,
       "verified": false,
       "verification_agrees": null
     },
@@ -2459,27 +2417,6 @@
       "verification_agrees": null
     },
     {
-      "source_field": "Learning Program.name",
-      "mapping_type": "CLEAN_MATCH",
-      "target_fields": [
-        "Credential.issuedByRefOrganization.name"
-      ],
-      "requires_transform": false,
-      "transform_description": null,
-      "confidence": 4,
-      "reasoning": "Organization name maps to credential issuing organization name",
-      "source_description": "Name or title of the resource.",
-      "model": "claude-opus-4-5-20251101",
-      "timestamp": "2026-01-22T04:09:39.912402+00:00",
-      "input_tokens": 89,
-      "output_tokens": 99,
-      "cached_tokens": 26349,
-      "latency_ms": 2752,
-      "cost_usd": 0.0156495,
-      "verified": false,
-      "verification_agrees": null
-    },
-    {
       "source_field": "Credential.alternateName",
       "mapping_type": "CLEAN_MATCH",
       "target_fields": [
@@ -2600,25 +2537,6 @@
       "cached_tokens": 26349,
       "latency_ms": 3238,
       "cost_usd": 0.0163245,
-      "verified": false,
-      "verification_agrees": null
-    },
-    {
-      "source_field": "Learning Program.instructionalProgramType",
-      "mapping_type": "NO_MATCH",
-      "target_fields": "NO_MATCH",
-      "requires_transform": false,
-      "transform_description": null,
-      "confidence": 3,
-      "reasoning": "No direct LIF Program field for instructional program type enumeration.",
-      "source_description": "Type of instructional program; select from an existing enumeration of such types.",
-      "model": "claude-opus-4-5-20251101",
-      "timestamp": "2026-01-22T04:09:48.982296+00:00",
-      "input_tokens": 82,
-      "output_tokens": 97,
-      "cached_tokens": 26349,
-      "latency_ms": 2924,
-      "cost_usd": 0.0155995,
       "verified": false,
       "verification_agrees": null
     },

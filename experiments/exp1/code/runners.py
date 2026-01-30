@@ -5,7 +5,7 @@ Experiment runners for Tier 1 (embeddings) and Tier 2-3 (LLMs).
 from dataclasses import asdict
 from datetime import datetime
 
-from .config import THRESHOLDS, MODEL_THRESHOLDS, EMBEDDING_MODELS, LLM_MODELS
+from .config import THRESHOLDS, MODEL_THRESHOLDS, EMBEDDING_MODELS, LLM_MODELS, BATCH_PROMPT_VERSION
 from .data_loader import (
     load_source_schema, load_lif_fields, load_gold_eval,
     get_lif_field_keys, get_gold_mapping_dict,
@@ -13,7 +13,7 @@ from .data_loader import (
     get_source_field_names, build_t2s_gold_eval
 )
 from .embeddings import create_embedding_mapper, EmbeddingPrediction
-from .llm_mapper import LLMMapper, T2SLLMMapper
+from .llm_mapper import LLMMapper, T2SLLMMapper, BatchLLMMapper
 from .evaluator import Evaluator, T2SEvaluator, format_metrics_report, format_tier2_report
 from .tracker import ExperimentTracker
 
@@ -585,5 +585,223 @@ def run_t2s_llm_experiment(
 
     print(f"\nRun saved: {run_id}")
     print(f"Total cost: ${run_result.total_cost_usd:.4f}")
+
+    return results
+
+
+# =============================================================================
+# Batch Mapping Experiment Runner
+# =============================================================================
+
+def run_batch_llm_experiment(
+    model_id: str,
+    source_schema: str = "pdp",
+    tracker: ExperimentTracker | None = None
+) -> dict:
+    """Run batch LLM experiment (all fields in one API call).
+
+    Args:
+        model_id: LLM model ID (e.g., L-03, L-06)
+        source_schema: "pdp" or "cdtl"
+        tracker: Optional experiment tracker
+
+    Returns:
+        Dict with run results
+    """
+    config = LLM_MODELS[model_id]
+    tracker = tracker or ExperimentTracker()
+
+    print(f"\n{'='*60}")
+    print(f"Running BATCH {config.name} ({model_id}) - Tier {config.tier}")
+    print(f"{'='*60}")
+
+    # Load data
+    print("Loading data...")
+    sources = load_source_schema(source_schema)
+    lif_fields = load_lif_fields()
+    gold_eval = load_gold_eval(source_schema)
+    valid_keys = get_lif_field_keys(lif_fields)
+    gold_dict = get_gold_mapping_dict(gold_eval)
+
+    # Load silver data for Tier 2 evaluation
+    silver_data = load_silver_data(source_schema)
+    silver_dict = get_silver_mapping_dict(silver_data)
+    print(f"  Loaded {len(silver_data)} silver mappings for Tier 2 evaluation")
+
+    schema_name = "Postsecondary Data Partnership (PDP)" if source_schema == "pdp" else "CDTL"
+
+    # Create run
+    timestamp_str = datetime.now().strftime("%Y%m%d-%H%M%S")
+    run_id = f"{model_id}_batch_{source_schema}_{timestamp_str}"
+
+    tracker.start_run(
+        run_id=run_id,
+        model_id=model_id,
+        model_name=f"{config.name} (Batch)",
+        source_schema=source_schema,
+        tier=config.tier,
+        field_count=len(sources),
+        variant="batch",
+        prompt_version=BATCH_PROMPT_VERSION
+    )
+
+    # Create batch mapper
+    print(f"Initializing Batch {config.name}...")
+    mapper = BatchLLMMapper(model_id, source_schema_name=schema_name, session_id=run_id)
+    mapper.index_targets(lif_fields)
+
+    evaluator = Evaluator(gold_eval, valid_keys)
+
+    # Run predictions (single API call)
+    print(f"Running BATCH prediction for {len(sources)} source fields (single API call)...")
+    run_result = mapper.predict_all(sources)
+
+    if run_result.errors:
+        print(f"  Warnings: {len(run_result.errors)}")
+        for err in run_result.errors[:5]:  # Show first 5
+            print(f"    - {err}")
+    if run_result.missing_fields:
+        print(f"  Missing fields: {len(run_result.missing_fields)}")
+
+    # Evaluate Tier 1 metrics (pairing accuracy)
+    metrics = evaluator.evaluate_llm_predictions(
+        run_result.predictions,
+        cost_usd=run_result.total_cost_usd
+    )
+
+    print("\n" + format_metrics_report(metrics, f"{config.name} Batch ({model_id})"))
+
+    # Evaluate Tier 2 metrics (type classification and transform detection)
+    tier2_metrics = evaluator.evaluate_tier2_metrics(
+        run_result.predictions,
+        silver_dict
+    )
+
+    print("\n" + format_tier2_report(tier2_metrics, f"{config.name} Batch ({model_id})"))
+
+    # Build results
+    predictions_data = []
+    for pred in run_result.predictions:
+        primary_target = pred.target_fields[0] if pred.target_fields else None
+        is_correct = None
+        is_hallucination = False
+
+        if primary_target:
+            if primary_target not in valid_keys:
+                is_hallucination = True
+                is_correct = False
+            elif pred.source_field in gold_dict:
+                is_correct = primary_target in gold_dict[pred.source_field].targets
+            else:
+                is_correct = False
+
+        pred_data = {
+            "source_field": pred.source_field,
+            "mapping_type": pred.mapping_type,
+            "target_fields": pred.target_fields,
+            "requires_transform": pred.requires_transform,
+            "transform_description": pred.transform_description,
+            "confidence": pred.confidence,
+            "reasoning": pred.reasoning,
+            "raw_response": pred.raw_response[:500] + "..." if len(pred.raw_response) > 500 else pred.raw_response,  # Truncate for JSON
+            "parse_error": pred.parse_error,
+            "input_tokens": pred.input_tokens,
+            "output_tokens": pred.output_tokens,
+            "cached_tokens": pred.cached_tokens,
+            "cost_usd": pred.cost_usd,
+            "is_correct": is_correct,
+            "is_hallucination": is_hallucination
+        }
+        predictions_data.append(pred_data)
+
+        tracker.log_prediction(
+            run_id=run_id,
+            source_field=pred.source_field,
+            predicted_target=primary_target,
+            target_fields=pred.target_fields,
+            mapping_type=pred.mapping_type,
+            confidence=pred.confidence,
+            requires_transform=pred.requires_transform,
+            transform_description=pred.transform_description,
+            reasoning=pred.reasoning,
+            input_tokens=pred.input_tokens,
+            output_tokens=pred.output_tokens,
+            cached_tokens=pred.cached_tokens,
+            cost_usd=pred.cost_usd,
+        )
+
+    results = {
+        "run_id": run_id,
+        "model_id": model_id,
+        "model_name": config.name,
+        "tier": config.tier,
+        "variant": "batch",
+        "source_schema": source_schema,
+        "timestamp": run_result.timestamp,
+        "field_count": len(sources),
+        "api_calls": 1,  # Single batch call
+        "metrics": {
+            "precision": metrics.precision.point,
+            "precision_ci": [metrics.precision.lower, metrics.precision.upper],
+            "recall": metrics.recall.point,
+            "recall_ci": [metrics.recall.lower, metrics.recall.upper],
+            "f05": metrics.f05.point,
+            "f1": metrics.f1.point,
+            "accuracy": metrics.accuracy,
+            "balanced_accuracy": metrics.balanced_accuracy,
+            "mcc": metrics.mcc,
+            "specificity": metrics.specificity,
+            "hallucination_rate": metrics.hallucination_rate.point,
+            "confusion": asdict(metrics.confusion)
+        },
+        "cost": {
+            "total_usd": run_result.total_cost_usd,
+            "per_correct": metrics.cost_per_correct,
+            "input_tokens": run_result.total_input_tokens,
+            "output_tokens": run_result.total_output_tokens,
+            "cached_tokens": run_result.total_cached_tokens
+        },
+        "tier2_metrics": {
+            "type_accuracy": tier2_metrics.type_accuracy.point,
+            "type_accuracy_ci": [tier2_metrics.type_accuracy.lower, tier2_metrics.type_accuracy.upper],
+            "per_type_precision": tier2_metrics.per_type_precision,
+            "per_type_recall": tier2_metrics.per_type_recall,
+            "transform_accuracy": tier2_metrics.transform_accuracy.point,
+            "transform_accuracy_ci": [tier2_metrics.transform_accuracy.lower, tier2_metrics.transform_accuracy.upper],
+            "transform_precision": tier2_metrics.transform_precision.point,
+            "transform_recall": tier2_metrics.transform_recall.point,
+            "correct_pairings_evaluated": tier2_metrics.correct_pairings_evaluated,
+        },
+        "errors": run_result.errors,
+        "missing_fields": run_result.missing_fields,
+        "predictions": predictions_data
+    }
+
+    tracker.log_metrics(run_id, results["metrics"])
+    tracker.log_costs(
+        run_id,
+        run_result.total_cost_usd,
+        metrics.cost_per_correct,
+        run_result.total_input_tokens,
+        run_result.total_output_tokens,
+        run_result.total_cached_tokens
+    )
+    tracker.log_tier2_metrics(
+        run_id,
+        type_accuracy=tier2_metrics.type_accuracy.point,
+        type_accuracy_ci=(tier2_metrics.type_accuracy.lower, tier2_metrics.type_accuracy.upper),
+        transform_accuracy=tier2_metrics.transform_accuracy.point,
+        transform_accuracy_ci=(tier2_metrics.transform_accuracy.lower, tier2_metrics.transform_accuracy.upper),
+        transform_precision=tier2_metrics.transform_precision.point,
+        transform_recall=tier2_metrics.transform_recall.point,
+        correct_pairings_evaluated=tier2_metrics.correct_pairings_evaluated,
+        per_type_precision=tier2_metrics.per_type_precision,
+        per_type_recall=tier2_metrics.per_type_recall,
+    )
+    tracker.complete_run(run_id)
+    tracker.save_run_json(run_id, results)
+
+    print(f"\nRun saved: {run_id}")
+    print(f"Total cost: ${run_result.total_cost_usd:.4f} (1 API call)")
 
     return results

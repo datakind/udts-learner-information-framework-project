@@ -10,6 +10,7 @@ from pathlib import Path
 
 from .config import (
     PDP_GOLD_EVAL, CDTL_GOLD_EVAL, LIF_FIELDS,
+    PDP_GOLDB_EVAL, CDTL_GOLDB_EVAL,
     PDP_SCHEMA, CDTL_SCHEMA, LIF_SCHEMA,
     PDP_SILVER, CDTL_SILVER
 )
@@ -105,16 +106,20 @@ def load_lif_fields() -> list[LIFField]:
     ]
 
 
-def load_gold_eval(schema: str = "pdp") -> GoldEvalData:
+def load_gold_eval(schema: str = "pdp", reference: str = "gold") -> GoldEvalData:
     """Load gold evaluation data for a schema.
 
     Args:
         schema: "pdp" or "cdtl"
+        reference: "gold" (original) or "goldb" (enhanced with Tara verification)
 
     Returns:
         GoldEvalData with positive mappings and invalid targets
     """
-    path = PDP_GOLD_EVAL if schema == "pdp" else CDTL_GOLD_EVAL
+    if reference == "goldb":
+        path = PDP_GOLDB_EVAL if schema == "pdp" else CDTL_GOLDB_EVAL
+    else:
+        path = PDP_GOLD_EVAL if schema == "pdp" else CDTL_GOLD_EVAL
     data = load_json(path)
 
     positive_mappings = [
@@ -159,6 +164,19 @@ def format_lif_fields_for_prompt(lif_fields: list[LIFField]) -> str:
     return "\n".join(lines)
 
 
+def format_all_sources_for_prompt(source_fields: list[SourceField]) -> str:
+    """Format ALL source fields for batch mapping prompt.
+
+    Returns a string listing all source fields with descriptions,
+    suitable for batch mapping where all fields are sent in one call.
+    """
+    lines = []
+    for f in source_fields:
+        desc = f.description[:100] + "..." if len(f.description) > 100 else f.description
+        lines.append(f"- {f.name}: {desc}")
+    return "\n".join(lines)
+
+
 def get_lif_field_keys(lif_fields: list[LIFField]) -> set[str]:
     """Get set of all valid LIF field keys."""
     return {f.key for f in lif_fields}
@@ -199,6 +217,70 @@ def load_silver_data(schema: str = "pdp") -> list[SilverMapping]:
 def get_silver_mapping_dict(silver_data: list[SilverMapping]) -> dict[str, SilverMapping]:
     """Create lookup dict from source field name to silver mapping."""
     return {m.source: m for m in silver_data}
+
+
+def load_goldb_tier2_data(schema: str = "pdp") -> list[SilverMapping]:
+    """Load Gold-B data for type/transform evaluation.
+
+    Gold-B = Silver (complete) + Tara's verification/corrections.
+    This should be used instead of raw silver for tier2 evaluation.
+
+    Args:
+        schema: "pdp" or "cdtl"
+
+    Returns:
+        List of SilverMapping objects (reuses same class as silver)
+    """
+    path = PDP_GOLDB_EVAL if schema == "pdp" else CDTL_GOLDB_EVAL
+    data = load_json(path)
+
+    mappings = []
+
+    # Build lookup of sources that have positive mappings
+    positive_sources = set()
+    for m in data["positive_mappings"]["mappings"]:
+        source = m["source"]
+        positive_sources.add(source)
+
+        targets = m.get("targets", [])
+        if isinstance(targets, str):
+            targets = [targets] if targets != "NO_MATCH" else []
+
+        mappings.append(SilverMapping(
+            source=source,
+            source_description=m.get("source_description", ""),
+            mapping_type=m["mapping_type"],
+            targets=targets,
+            requires_transform=m.get("requires_transform", False),
+            transform_description=m.get("transform_description"),
+            confidence=0  # Gold-B doesn't have confidence scores
+        ))
+
+    # For completeness, we need all source fields including NO_MATCH
+    # Load from the original silver to get all fields, then override with Gold-B
+    silver_path = PDP_SILVER if schema == "pdp" else CDTL_SILVER
+    silver_data = load_json(silver_path)
+
+    for m in silver_data["mappings"]:
+        source = m["source_field"]
+        if source not in positive_sources:
+            # This source is NO_MATCH in Gold-B
+            mappings.append(SilverMapping(
+                source=source,
+                source_description=m.get("source_description", ""),
+                mapping_type="NO_MATCH",
+                targets=[],
+                requires_transform=False,
+                transform_description=None,
+                confidence=0
+            ))
+
+    return mappings
+
+
+def get_goldb_mapping_dict(schema: str = "pdp") -> dict[str, SilverMapping]:
+    """Load Gold-B data and return as lookup dict."""
+    return {m.source: m for m in load_goldb_tier2_data(schema)}
 
 
 # =============================================================================

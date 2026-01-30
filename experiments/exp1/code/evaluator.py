@@ -110,7 +110,8 @@ def wilson_ci(successes: int, trials: int, confidence: float = 0.95) -> Confiden
     if trials == 0:
         return ConfidenceInterval(0.0, 0.0, 0.0)
 
-    p = successes / trials
+    # Clamp p to [0, 1] to handle edge cases
+    p = max(0.0, min(1.0, successes / trials))
 
     # Z-score for confidence level
     z = 1.96 if confidence == 0.95 else 2.576  # 95% or 99%

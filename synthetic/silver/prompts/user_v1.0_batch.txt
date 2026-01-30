@@ -1,0 +1,7 @@
+Map ALL {field_count} {source_name} source fields to the LIF schema.
+
+## Source Fields to Map:
+
+{all_source_fields}
+
+Analyze each field and provide your mappings as a single JSON object with all {field_count} mappings.

@@ -3,14 +3,19 @@ Generic AI wrapper with native client support for provider-specific features.
 
 Providers:
 - Anthropic: Native client for caching support, Langfuse via decorator
-- Google Gemini: OpenAI-compatible API
-- Groq: OpenAI-compatible API
-- OpenAI: Native OpenAI API
+- Google Gemini: Native API for JSON mode, OpenAI-compatible for standard calls
+- Groq: OpenAI-compatible API with JSON mode support
+- OpenAI: Native OpenAI API with JSON mode support
 
 Caching:
 - Anthropic prompt caching requires native client with cache_control parameter
 - Pass cache_system=True to cache the system prompt (must be >1024 tokens for most models)
 - See: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+
+JSON Mode:
+- Pass json_mode=True to guarantee valid JSON output
+- Supported: Groq, OpenAI (via response_format), Gemini (via native API)
+- Not supported: Anthropic (use tool_use instead)
 
 Tracing:
 - Langfuse integration for observability (https://langfuse.com/docs/sdk/python)
@@ -24,6 +29,7 @@ from enum import Enum
 from typing import Literal
 
 import anthropic
+from google import genai
 from openai import OpenAI
 from dotenv import load_dotenv
 
@@ -228,6 +234,66 @@ def _call_anthropic(
     return text, token_usage
 
 
+def _get_gemini_client() -> genai.Client:
+    """Create native Google Gemini client."""
+    api_key = os.getenv("GOOGLE_API_KEY")
+    if not api_key:
+        raise ValueError("Missing API key: set GOOGLE_API_KEY")
+    return genai.Client(api_key=api_key)
+
+
+def _call_gemini_native(
+    client: genai.Client,
+    model: str,
+    prompt: str,
+    system: str | None,
+    temperature: float,
+    max_tokens: int,
+    json_mode: bool = False,
+) -> tuple[str, TokenUsage]:
+    """Call Gemini native API with JSON mode support.
+
+    See: https://ai.google.dev/gemini-api/docs/json-mode
+    """
+    from google.genai import types
+
+    # Build config using proper type (dict doesn't work reliably)
+    # temperature=0 is critical for reliable JSON mode
+    config = types.GenerateContentConfig(
+        max_output_tokens=max_tokens,
+        temperature=temperature,
+        response_mime_type="application/json" if json_mode else None,
+        system_instruction=system,
+    )
+
+    response = client.models.generate_content(
+        model=model,
+        contents=prompt,
+        config=config,
+    )
+
+    # Extract usage from response
+    usage_meta = getattr(response, "usage_metadata", None)
+    if usage_meta:
+        input_tokens = getattr(usage_meta, "prompt_token_count", 0) or 0
+        output_tokens = getattr(usage_meta, "candidates_token_count", 0) or 0
+        cached_tokens = getattr(usage_meta, "cached_content_token_count", 0) or 0
+    else:
+        input_tokens = 0
+        output_tokens = 0
+        cached_tokens = 0
+
+    token_usage = TokenUsage(
+        input_tokens=input_tokens,
+        output_tokens=output_tokens,
+        cached_tokens=cached_tokens,
+        total_tokens=input_tokens + output_tokens,
+    )
+
+    text = response.text or ""
+    return text, token_usage
+
+
 def _is_reasoning_model(model: str, provider: Provider) -> bool:
     """Check if model is a reasoning model that supports reasoning_effort."""
     # OpenAI GPT-5 series
@@ -251,6 +317,7 @@ def _call_openai_compat(
     max_tokens: int,
     provider: Provider,
     reasoning_effort: str | None,
+    json_mode: bool = False,
 ) -> tuple[str, TokenUsage]:
     """Call OpenAI-compatible API."""
     messages = []
@@ -288,6 +355,13 @@ def _call_openai_compat(
         else:
             kwargs["reasoning_effort"] = reasoning_effort
 
+    # JSON mode for structured output (Groq and OpenAI only)
+    # See: https://console.groq.com/docs/text-chat#json-mode-object-object
+    # See: https://platform.openai.com/docs/guides/structured-outputs
+    # Note: Gemini via OpenAI compat doesn't reliably support response_format
+    if json_mode and provider in (Provider.GROQ, Provider.OPENAI):
+        kwargs["response_format"] = {"type": "json_object"}
+
     response = client.chat.completions.create(**kwargs)
 
     # Extract usage
@@ -321,6 +395,7 @@ def generate_text(
     max_tokens: int = 4096,
     cache_system: bool = False,
     reasoning_effort: str | None = "low",
+    json_mode: bool = False,
     trace: TraceMetadata | None = None,
 ) -> GenerationResult:
     """
@@ -338,6 +413,9 @@ def generate_text(
             Values: "low", "medium", "high". Default "low" for minimal reasoning overhead.
             Note: Gemini 3 via OpenAI compat has a bug where "medium" doesn't work.
             See: https://platform.openai.com/docs/guides/reasoning
+        json_mode: If True, request JSON output format. Guarantees valid JSON for
+            Groq, OpenAI, and Gemini (via native API). Not supported for Anthropic
+            (use tool_use instead).
         trace: TraceMetadata for Langfuse observability
 
     Returns:
@@ -352,11 +430,17 @@ def generate_text(
         text, usage = _call_anthropic(
             client, resolved_model, prompt, system, temperature, max_tokens, cache_system
         )
+    elif resolved_provider == Provider.GOOGLE and json_mode:
+        # Use native Gemini API for JSON mode (OpenAI compat doesn't support it reliably)
+        client = _get_gemini_client()
+        text, usage = _call_gemini_native(
+            client, resolved_model, prompt, system, temperature, max_tokens, json_mode
+        )
     else:
         client = _get_openai_client(resolved_provider)
         text, usage = _call_openai_compat(
             client, resolved_model, prompt, system, temperature, max_tokens,
-            resolved_provider, reasoning_effort
+            resolved_provider, reasoning_effort, json_mode
         )
 
     cost = _calculate_cost(resolved_model, usage)

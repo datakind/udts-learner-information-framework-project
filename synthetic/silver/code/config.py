@@ -26,14 +26,19 @@ SOURCE_SCHEMAS = {
 # Target schema (LIF: 521 fields)
 LIF_FIELDS_PATH = REFERENCE_DIR / "lif_fields.json"
 
-# Prompt files
+# Prompt files (field-by-field)
 SYSTEM_PROMPT_PATH = PROMPTS_DIR / "system_v1.0.txt"
 USER_PROMPT_PATH = PROMPTS_DIR / "user_v1.0.txt"
+
+# Prompt files (batch)
+BATCH_SYSTEM_PROMPT_PATH = PROMPTS_DIR / "system_v1.0_batch.txt"
+BATCH_USER_PROMPT_PATH = PROMPTS_DIR / "user_v1.0_batch.txt"
 
 # Model configuration
 MODEL = "claude-opus-4-5-20251101"
 TEMPERATURE = 0.0
 MAX_TOKENS = 500
+BATCH_MAX_TOKENS = 16000  # For batch mode (~113 tokens per field)
 
 # Retry configuration
 MAX_RETRIES = 3
@@ -52,15 +57,20 @@ def get_source_schema_path(source: SourceType) -> Path:
     return SOURCE_SCHEMAS[source]
 
 
-def get_output_paths(source: SourceType) -> tuple[Path, Path, Path]:
+def get_output_paths(source: SourceType, batch: bool = False) -> tuple[Path, Path, Path]:
     """Get output paths for a source.
+
+    Args:
+        source: Source schema (pdp or cdtl)
+        batch: If True, use batch-specific filenames
 
     Returns: (json_path, csv_path, log_path)
     """
+    suffix = "_batch" if batch else ""
     return (
-        SILVER_OUTPUT_DIR / f"{source}_silver.json",
-        SILVER_OUTPUT_DIR / f"{source}_silver.csv",
-        SILVER_OUTPUT_DIR / f"{source}_silver_log.json",
+        SILVER_OUTPUT_DIR / f"{source}_silver{suffix}.json",
+        SILVER_OUTPUT_DIR / f"{source}_silver{suffix}.csv",
+        SILVER_OUTPUT_DIR / f"{source}_silver{suffix}_log.json",
     )
 
 

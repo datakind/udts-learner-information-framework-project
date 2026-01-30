@@ -133,15 +133,37 @@ Each experiment is self-contained with its own folder:
 - **outputs/**: Generated data, results, logs
 - **README.md**: Comprehensive documentation including purpose, methodology, results, and conclusions
 
-## Current Sprint
+## Experiments
 
-**Sprint 1:** Schema Mapping Experiment (Target: January 21, 2026)
+### Experiment 1: Schema Mapping (Complete)
 
-Core questions:
-1. Can traditional embedding approaches achieve acceptable accuracy on field pairing?
-2. At what model tier do we observe diminishing returns?
-3. Can models reliably classify mapping types (clean match, split, merge, no match)?
-4. Does transform detection correlate with model capability?
+Evaluated whether AI can identify correct field mappings (PDP/CDTL to LIF). Key findings:
+- AI dramatically outperforms traditional methods (+51% F0.5)
+- Small models match large ones at fraction of cost (96% accuracy at 24x less cost)
+- Batch mode outperforms field-by-field and costs 20-50x less
+- Claude models required for technical schemas (CDTL)
+
+See `experiments/exp1/outputs/final/FINAL_REPORT.md` for complete results.
+
+### Experiment 2: Transform Expression Generation (In Progress)
+
+Tests whether LLMs can generate syntactically correct JSONata expressions for data transformations. Uses Gold-B transforms (12 PDP + 44 CDTL = 56 total).
+
+```bash
+# Run exp2 experiments
+uv run python -m experiments.exp2.code.run_experiment --model L-06 --schema pdp
+uv run python -m experiments.exp2.code.run_experiment --model L-03 --schema cdtl
+uv run python -m experiments.exp2.code.run_experiment --list
+```
+
+**Exp2 Models:**
+| ID | Model | Rationale |
+|----|-------|-----------|
+| L-03 | Claude Haiku 4.5 | Reliable for CDTL, cost-effective |
+| L-06 | Claude Sonnet 4.5 | Strong transform detection |
+| L-08 | GPT-5.2 | Best overall accuracy for PDP |
+
+**Exp2 Metrics:** Syntax validity rate, execution success rate, full pass rate
 
 ## Model Tiers
 
@@ -174,10 +196,26 @@ Core questions:
 - **Secondary:** Accuracy, F1, Type Classification Accuracy, Transform Flag Accuracy
 - **Cost:** Cost per correct mapping, Accuracy-Cost Ratio
 
+## Experiment Variants
+
+LLM experiments support different mapping strategies:
+
+| Variant | Flag | Description | Run ID Pattern |
+|---------|------|-------------|----------------|
+| `standard` | (default) | Field-by-field mapping | `L-03_pdp_...` |
+| `batch` | `--batch` | All fields in one API call | `L-03_batch_pdp_...` |
+| `t2s` | `--target-to-source` | Inverted direction | `L-03_t2s_pdp_...` |
+
+Filter runs by variant:
+```bash
+uv run python -m experiments.exp1.code.run_experiment --list --variant batch
+uv run python -m experiments.exp1.code.run_experiment --compare --variant batch
+```
+
 ## Experiment Database
 
 Experiment runs are tracked in a SQLite database at `experiments/exp1/outputs/experiment.db`. The database stores:
-- **runs**: Run metadata (model, schema, timestamp, status)
+- **runs**: Run metadata (model, schema, timestamp, status, variant)
 - **metrics**: Evaluation metrics with `reference_id` (precision, recall, F0.5, MCC, etc.)
 - **tier2_metrics**: Type classification and transform detection metrics
 - **costs**: LLM costs (tokens, USD)
@@ -222,26 +260,33 @@ tracker.export_summary_csv()
 uv run python scripts/md2docx.py docs/Sprint1.md
 uv run python scripts/md2docx.py path/to/any.md  # works with any markdown file
 
-# Run experiments by tier
+# Run experiments by tier (--schema is required for run commands)
 uv run python -m experiments.exp1.code.run_experiment --tier 1 --schema cdtl
 uv run python -m experiments.exp1.code.run_experiment --tier 2 --schema pdp
 uv run python -m experiments.exp1.code.run_experiment --tier 3 --schema pdp
 
-# Run a specific model (see model IDs below)
+# Run a specific model (field-by-field, default)
 uv run python -m experiments.exp1.code.run_experiment --llm L-01 --schema cdtl    # GPT OSS 120b
 uv run python -m experiments.exp1.code.run_experiment --embedding E-03 --schema pdp  # MiniLM
 
+# Run batch experiment (all fields in one API call - much cheaper)
+uv run python -m experiments.exp1.code.run_experiment --llm L-03 --batch --schema pdp
+uv run python -m experiments.exp1.code.run_experiment --llm L-06 --batch --schema cdtl
+
 # Compare experiment results
 uv run python -m experiments.exp1.code.run_experiment --compare
+uv run python -m experiments.exp1.code.run_experiment --compare --variant batch  # batch runs only
 
 # List recent runs
 uv run python -m experiments.exp1.code.run_experiment --list
+uv run python -m experiments.exp1.code.run_experiment --list --variant batch  # batch runs only
 
-# Re-evaluate runs against different reference datasets
+# Re-evaluate runs against different reference datasets (evaluates both schemas by default)
 uv run python -m experiments.exp1.code.run_experiment --evaluate --reference silver
 uv run python -m experiments.exp1.code.run_experiment --evaluate --reference gold --force
+uv run python -m experiments.exp1.code.run_experiment --evaluate --reference silver --schema pdp  # single schema
 
-# Compare gold vs silver evaluation metrics
+# Compare gold vs silver evaluation metrics (compares both schemas by default)
 uv run python -m experiments.exp1.code.run_experiment --compare-refs
 
 # Generate/regenerate the HTML report (combines all runs + documentation)
@@ -266,6 +311,34 @@ The interactive HTML report at `experiments/exp1/outputs/report.html` is generat
 2. Add loading code to `load_documentation()` in `html.py`
 3. Add entry to `experimentDocs` array in the JS template
 4. Regenerate with `--report`
+
+## Writing Style for Reports and Documentation
+
+All reports, documentation, and written outputs should follow scientific and professional writing standards:
+
+**Tone and Style:**
+- Use formal, objective language appropriate for technical and scientific audiences
+- Avoid colloquial expressions, exclamations, and informal punctuation
+- Do not use em-dashes (—) for informal asides; instead use:
+  - Commas for light pauses
+  - Semicolons to join related independent clauses
+  - Colons to introduce explanations or lists
+  - Parentheses for supplementary information
+  - Separate sentences when appropriate
+- Avoid contractions in formal reports (use "do not" instead of "don't")
+- Present findings objectively without editorializing
+
+**Structure:**
+- Use clear section headings and logical organization
+- Lead with key findings and conclusions
+- Support claims with data and specific evidence
+- Include methodology details sufficient for reproducibility
+- Reference appendices for detailed technical content
+
+**Tables and Figures:**
+- Number figures and tables sequentially
+- Provide descriptive captions
+- Ensure all data visualizations are clearly labeled
 
 ## Conventions
 

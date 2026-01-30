@@ -152,48 +152,58 @@ def verify_silver(
     return stats
 
 
+def verify_schema(
+    name: str,
+    silver_path: Path,
+    gold_path: Path,
+    output_path: Path,
+) -> dict | None:
+    """Verify a single silver file against gold.
+
+    Returns stats dict or None if silver file doesn't exist.
+    """
+    if not silver_path.exists():
+        print(f"  Skipping {name}: {silver_path.name} not found")
+        return None
+
+    print(f"Loading {name} gold mappings...")
+    gold_mappings, invalid_targets = load_gold_eval(gold_path)
+    print(f"  Found {len(gold_mappings)} positive mappings, {len(invalid_targets)} invalid targets")
+
+    print(f"Verifying {name} silver against gold...")
+    stats = verify_silver(silver_path, gold_mappings, invalid_targets, "source_field", output_path)
+
+    print(f"  Total: {stats['total']}")
+    print(f"    - Has positive mapping in gold: {stats['positive_in_gold']}")
+    print(f"    - Should be NO_MATCH: {stats['negative_in_gold']}")
+    print(f"  Matched: {stats['matched']} ({100*stats['matched']/stats['total']:.1f}%)")
+    print(f"  Mismatched: {stats['mismatched']}")
+    print(f"  Written to: {output_path}")
+
+    return stats
+
+
 def main():
     base = Path(__file__).parent.parent
+    output_dir = base / "data/silver"
 
-    # Paths
-    pdp_silver = base / "data/silver/pdp_silver.csv"
-    cdtl_silver = base / "data/silver/cdtl_silver.csv"
+    # Gold reference files
     pdp_gold = base / "data/reference/pdp_gold_eval.json"
     cdtl_gold = base / "data/reference/cdtl_gold_eval.json"
 
-    output_dir = base / "data/silver"
+    # Define all silver files to verify (original + batch)
+    silver_files = [
+        # (name, silver_path, gold_path, output_path)
+        ("PDP", output_dir / "pdp_silver.csv", pdp_gold, output_dir / "pdp_silver_verified_by_gold.csv"),
+        ("PDP batch", output_dir / "pdp_silver_batch.csv", pdp_gold, output_dir / "pdp_silver_batch_verified_by_gold.csv"),
+        ("CDTL", output_dir / "cdtl_silver.csv", cdtl_gold, output_dir / "cdtl_silver_verified_by_gold.csv"),
+        ("CDTL batch", output_dir / "cdtl_silver_batch.csv", cdtl_gold, output_dir / "cdtl_silver_batch_verified_by_gold.csv"),
+    ]
 
-    # Verify PDP
-    print("Loading PDP gold mappings...")
-    gold_pdp, invalid_pdp = load_gold_eval(pdp_gold)
-    print(f"  Found {len(gold_pdp)} positive mappings, {len(invalid_pdp)} invalid targets")
-
-    print("Verifying PDP silver against gold...")
-    pdp_output = output_dir / "pdp_silver_verified_by_gold.csv"
-    pdp_stats = verify_silver(pdp_silver, gold_pdp, invalid_pdp, "source_field", pdp_output)
-
-    print(f"  Total: {pdp_stats['total']}")
-    print(f"    - Has positive mapping in gold: {pdp_stats['positive_in_gold']}")
-    print(f"    - Should be NO_MATCH: {pdp_stats['negative_in_gold']}")
-    print(f"  Matched: {pdp_stats['matched']} ({100*pdp_stats['matched']/pdp_stats['total']:.1f}%)")
-    print(f"  Mismatched: {pdp_stats['mismatched']}")
-    print(f"  Written to: {pdp_output}")
-
-    # Verify CDTL
-    print("\nLoading CDTL gold mappings...")
-    gold_cdtl, invalid_cdtl = load_gold_eval(cdtl_gold)
-    print(f"  Found {len(gold_cdtl)} positive mappings, {len(invalid_cdtl)} invalid targets")
-
-    print("Verifying CDTL silver against gold...")
-    cdtl_output = output_dir / "cdtl_silver_verified_by_gold.csv"
-    cdtl_stats = verify_silver(cdtl_silver, gold_cdtl, invalid_cdtl, "source_field", cdtl_output)
-
-    print(f"  Total: {cdtl_stats['total']}")
-    print(f"    - Has positive mapping in gold: {cdtl_stats['positive_in_gold']}")
-    print(f"    - Should be NO_MATCH: {cdtl_stats['negative_in_gold']}")
-    print(f"  Matched: {cdtl_stats['matched']} ({100*cdtl_stats['matched']/cdtl_stats['total']:.1f}%)")
-    print(f"  Mismatched: {cdtl_stats['mismatched']}")
-    print(f"  Written to: {cdtl_output}")
+    for name, silver_path, gold_path, output_path in silver_files:
+        print(f"\n{'='*50}")
+        verify_schema(name, silver_path, gold_path, output_path)
+        print()
 
 
 if __name__ == "__main__":

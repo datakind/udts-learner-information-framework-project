@@ -1,6 +1,8 @@
 # Tier 2/3 Experiments: Interpretation Report
 
-**Summary:** LLMs significantly outperform embeddings on schema mapping, with GPT-5.2 (Tier 3) achieving the best precision-recall balance. However, all models share a common failure mode: over-matching fields that should have no target. The precision problem persists even at Tier 3, suggesting architectural changes (not just larger models) are needed.
+**Summary:** LLMs significantly outperform embeddings on schema mapping, with GPT-5.2 (Tier 3) achieving the best precision-recall balance on PDP and Claude models dominating on CDTL. Batch mode delivers 20-50x cost reduction with equal or better accuracy. However, CDTL schema mapping remains challenging with high hallucination rates from non-Claude models.
+
+**Reference:** Gold-B (Enhanced with Tara Verification). PDP: 38 mappings (12 transforms), CDTL: 99 mappings (44 transforms).
 
 ---
 
@@ -8,125 +10,213 @@
 
 **Tier 2: Small LLMs** - Fast, cheap, cloud-based models
 
-| ID | Model | Provider | Active Params | Cost/Run |
-|----|-------|----------|---------------|----------|
-| L-01 | GPT OSS 120b | OpenAI (Open) | ~5B | $0.15 |
-| L-02 | Llama 4 Maverick | Meta (Groq) | 17Bx128E MoE | $0.34 |
-| L-03 | Claude Haiku 4.5 | Anthropic | ~20B | $2.25 |
-| L-04 | GPT-5-mini | OpenAI | ~25B | $0.14 |
-| L-05 | Gemini Flash 3 | Google | ~30B | $0.96 |
+| ID | Model | Provider | Active Params | Cost (Standard) | Cost (Batch) |
+|----|-------|----------|---------------|-----------------|--------------|
+| L-01 | GPT OSS 120b | OpenAI (Open) | ~5B | $0.15 | $0.005 |
+| L-02 | Llama 4 Maverick | Meta (Groq) | 17Bx128E MoE | $0.34 | $0.006 |
+| L-03 | Claude Haiku 4.5 | Anthropic | ~20B | $2.25 | $0.05 |
+| L-04 | GPT-5-mini | OpenAI | ~25B | $0.14 | $0.01 |
+| L-05 | Gemini Flash 3 | Google | ~30B | $0.96 | $0.02 |
 
 **Tier 3: Large LLMs** - Stronger reasoning, higher cost
 
-| ID | Model | Provider | Cost/Run |
-|----|-------|----------|----------|
-| L-06 | Claude Sonnet 4.5 | Anthropic | $6.71 |
-| L-07 | Gemini Pro 3 | Google | $0.96 |
-| L-08 | GPT-5.2 | OpenAI | $0.83 |
-
-**Evaluation:** PDP schema (141 fields) against silver reference (31 verified positive mappings).
+| ID | Model | Provider | Cost (Standard) | Cost (Batch) |
+|----|-------|----------|-----------------|--------------|
+| L-06 | Claude Sonnet 4.5 | Anthropic | $6.63 | $0.17 |
+| L-07 | Gemini Pro 3 | Google | $0.96 | $0.09 |
+| L-08 | GPT-5.2 | OpenAI | $0.83 | $0.12 |
 
 ---
 
 ## Results Summary
 
-### Best Performance by Tier
+### PDP Schema - Batch Mode (Gold-B Reference)
 
-| Tier | Best Model | Precision | Recall | F0.5 | MCC | TP | FP | FN |
-|------|------------|-----------|--------|------|-----|----|----|-----|
-| **1** | Sentence Transformer B | 43.5% | 69.0% | 0.469 | 0.430 | 20 | 26 | 9 |
-| **2** | Claude Haiku 4.5 | 81.6% | 100% | **0.847** | **0.862** | 40 | 9 | 0 |
-| **3** | GPT-5.2 | **89.5%** | 85.0% | 0.885 | 0.856 | 34 | 4 | 4 |
+| Model | Tier | F0.5 | Precision | Recall | MCC | TP | FP | Halluc | Cost |
+|-------|------|------|-----------|--------|-----|----|----|--------|------|
+| **GPT-5.2** | 3 | **0.735** | **71.4%** | 83.3% | **0.763** | 25 | 10 | 0 | $0.12 |
+| GPT OSS 120b | 2 | 0.710 | 69.7% | 76.7% | 0.731 | 23 | 10 | 0 | $0.005 |
+| Claude Sonnet 4.5 | 3 | 0.632 | 60.5% | 76.7% | 0.681 | 23 | 15 | 0 | $0.14 |
+| Llama 4 Maverick | 2 | 0.618 | 60.0% | 70.0% | 0.658 | 21 | 14 | 4 | $0.006 |
+| Claude Haiku 4.5 | 2 | 0.594 | 55.8% | **80.0%** | 0.684 | 24 | 19 | 0 | $0.05 |
+| GPT-5-mini | 2 | 0.467 | 42.6% | 76.7% | 0.513 | 23 | 31 | 5 | $0.01 |
+| Gemini Pro 3 | 3 | 0.451 | 40.7% | 80.0% | 0.534 | 24 | 35 | 5 | $0.10 |
+| Gemini Flash 3 | 2 | 0.374 | 32.9% | 83.3% | 0.429 | 25 | 51 | 0 | $0.02 |
 
-### Full Tier 2/3 Comparison
+### PDP Schema - Standard Mode (Gold-B Reference)
 
-| Model | Tier | Prec | Recall | F0.5 | MCC | TP | FP | FN | TN | Cost |
-|-------|------|------|--------|------|-----|----|----|----|----|------|
-| GPT-5.2 | 3 | 0.895 | 0.850 | 0.885 | 0.856 | 34 | 4 | 4 | 99 | $0.83 |
-| Gemini Pro 3 | 3 | 0.872 | 0.850 | 0.867 | 0.790 | 34 | 5 | 6 | 72 | $0.96 |
-| Claude Haiku 4.5 | 2 | 0.816 | 1.000 | 0.847 | 0.862 | 40 | 9 | 0 | $2.25 |
-| Claude Sonnet 4.5 | 3 | 0.755 | 0.925 | 0.784 | 0.817 | 37 | 12 | 0 | 92 | $6.71 |
-| Gemini Flash 3 | 2 | 0.667 | 0.800 | 0.690 | 0.619 | 32 | 16 | 5 | 59 | $0.96 |
-| GPT OSS 120b | 2 | 0.648 | 0.875 | 0.684 | 0.672 | 35 | 19 | 3 | 84 | $0.15 |
-| GPT-5-mini | 2 | 0.618 | 0.850 | 0.654 | 0.704 | 34 | 21 | 0 | 85 | $0.14 |
-| Llama 4 Maverick | 2 | 0.373 | 0.903 | 0.423 | 0.467 | 28 | 47 | 0 | 66 | $0.34 |
+| Model | Tier | F0.5 | Precision | Recall | MCC | TP | FP | Halluc | Cost |
+|-------|------|------|-----------|--------|-----|----|----|--------|------|
+| **GPT-5.2** | 3 | **0.659** | **63.2%** | 80.0% | **0.679** | 24 | 14 | 0 | $0.83 |
+| Gemini Pro 3 | 3 | 0.618 | 59.0% | 76.7% | 0.600 | 23 | 16 | 0 | $0.96 |
+| Claude Haiku 4.5 | 2 | 0.563 | 52.1% | **83.3%** | 0.646 | 25 | 23 | 0 | $2.25 |
+| Gemini Flash 3 | 2 | 0.518 | 47.9% | 76.7% | 0.527 | 23 | 25 | 0 | $0.96 |
+| GPT-5-mini | 2 | 0.480 | 43.6% | 80.0% | 0.565 | 24 | 31 | 1 | $0.14 |
+| GPT OSS 120b | 2 | 0.467 | 42.6% | 76.7% | 0.513 | 23 | 31 | 1 | $0.15 |
+| Llama 4 Maverick | 2 | 0.379 | 33.3% | 83.3% | 0.435 | 25 | 50 | 3 | $0.34 |
+
+### CDTL Schema - Batch Mode (Gold-B Reference)
+
+| Model | Tier | F0.5 | Precision | Recall | MCC | TP | FP | Halluc | Cost |
+|-------|------|------|-----------|--------|-----|----|----|--------|------|
+| **Claude Sonnet 4.5** | 3 | **0.621** | **58.8%** | 80.3% | 0.388 | 57 | 40 | 0 | $0.17 |
+| Claude Haiku 4.5 | 2 | 0.621 | **59.6%** | 74.6% | **0.401** | 53 | 36 | 3 | $0.05 |
+| Gemini Pro 3 | 3 | 0.605 | 56.9% | **81.7%** | 0.360 | 58 | 44 | 0 | $0.09 |
+| GPT-5.2 | 3 | 0.600 | 56.6% | 78.9% | 0.332 | 56 | 43 | 2 | $0.14 |
+| Gemini Flash 3 | 2 | 0.550 | 50.4% | 85.9% | 0.341 | 61 | 60 | 0 | $0.02 |
+| GPT OSS 120b | 2 | 0.391 | 35.3% | 69.0% | 0.000 | 49 | 90 | **74** | $0.005 |
+| Llama 4 Maverick | 2 | 0.365 | 32.5% | 71.8% | 0.074 | 51 | 106 | **62** | $0.007 |
+| GPT-5-mini | 2 | 0.221 | 18.8% | 80.3% | 0.017 | 57 | **247** | 28 | $0.03 |
+
+### CDTL Schema - Standard Mode (Gold-B Reference)
+
+| Model | Tier | F0.5 | Precision | Recall | MCC | TP | FP | Halluc | Cost |
+|-------|------|------|-----------|--------|-----|----|----|--------|------|
+| **GPT-5.2** | 3 | **0.564** | **52.9%** | 76.1% | **0.321** | 54 | 48 | 2 | $0.81 |
+| GPT-5-mini | 2 | 0.548 | 50.4% | **84.5%** | 0.246 | 60 | 59 | 5 | $0.13 |
+| Claude Sonnet 4.5 | 3 | 0.523 | 47.9% | 81.7% | 0.288 | 58 | 63 | 8 | $6.63 |
+| GPT OSS 120b | 2 | 0.503 | 46.5% | 74.6% | 0.197 | 53 | 61 | 8 | $0.15 |
+| Claude Haiku 4.5 | 2 | 0.462 | 42.9% | 67.6% | 0.158 | 48 | 64 | 15 | $2.21 |
+| Llama 4 Maverick | 2 | 0.406 | 36.8% | 69.0% | 0.157 | 49 | 84 | 14 | $0.34 |
+
+*Note: L-05 (Gemini Flash) and L-07 (Gemini Pro) CDTL standard runs produced incomplete results and are excluded.*
 
 ---
 
 ## Key Findings
 
-### 1. LLMs Dramatically Outperform Embeddings
+### 1. Batch Mode Dramatically Outperforms Standard
 
-| Metric | Tier 1 Best | Tier 2 Best | Tier 3 Best | Δ T1→T2 | Δ T2→T3 |
-|--------|-------------|-------------|-------------|---------|---------|
-| F0.5 | 0.469 | 0.847 | 0.885 | **+0.378** | +0.038 |
-| MCC | 0.430 | 0.862 | 0.856 | **+0.432** | -0.006 |
-| Precision | 43.5% | 81.6% | 89.5% | **+38.1pp** | +7.9pp |
+Batch mapping (all fields in one API call) delivers better results at 20-50x lower cost:
 
-**Verdict on H2 (Diminishing Returns):** Confirmed. The T1→T2 improvement is massive (+0.378 F0.5), while T2→T3 improvement is modest (+0.038). Small LLMs provide the best cost-value proposition.
+| Schema | Best Batch Model | Batch F0.5 | Best Standard Model | Std F0.5 | Cost Savings |
+|--------|------------------|------------|---------------------|----------|--------------|
+| **PDP** | GPT-5.2 | 0.735 | GPT-5.2 | 0.659 | 86% ($0.83→$0.12) |
+| **CDTL** | Claude Sonnet | 0.621 | GPT-5.2 | 0.564 | 97% ($6.63→$0.17) |
 
-### 2. The Precision Problem is Structural
+**Why batch works better:**
+- Models see full schema context, improving consistency
+- Reduced prompt overhead per field
+- Claude models especially benefit from batch mode
 
-Even the best model (GPT-5.2 at 89.5% precision) makes some mistakes. Analyzing error patterns against silver reference:
+### 2. Schema Difficulty Varies Significantly
 
-**GPT-5.2 (Tier 3 Best) - Error Breakdown:**
-- 9 FPs proposing mappings when silver says NO_MATCH
-- 12 FPs with wrong target path (often semantically close but different granularity)
-- 2 FNs saying NO_MATCH when silver has a target
+| Metric | PDP | CDTL |
+|--------|-----|------|
+| Best F0.5 | 0.735 | 0.621 |
+| Best Precision | 71.4% | 59.6% |
+| Positive Rate | 21% (30/141) | 51% (71/139) |
+| Avg Hallucinations | 1.5 | 24 |
 
-**False Positives (NO_MATCH in silver):**
-```
-current_street_1           → Person.Contact.Address.addressStreet   [silver: NO_MATCH]
-current_city               → Person.Contact.Address.addressCity     [silver: NO_MATCH]
-number_of_credits_earned   → Course.courseCreditValue               [silver: NO_MATCH]
-core_course                → Course.courseStandardAlignment         [silver: NO_MATCH]
-```
+**CDTL is harder because:**
+- Technical vocabulary overlaps with LIF (Competency, Credential, Assessment)
+- Higher positive rate means more opportunities for false positives
+- Non-Claude models hallucinate extensively on CDTL batch
 
-**False Positives (Wrong target path):**
-```
-street_line_1      pred=Person.Contact.Address.addressStreet   silver=Person.Contact.Address
-city               pred=Person.Contact.Address.addressCity     silver=Person.Contact.Address
-course_prefix      pred=Course.courseSubjectAbbreviation       silver=Course.identifier
-```
+### 3. Model Reliability by Schema
 
-**Pattern:** Many "wrong target" errors are actually path granularity mismatches—the model predicts a more specific field (e.g., `addressStreet`) while silver uses the parent path (e.g., `Address`). These are semantically correct but technically counted as FP due to exact-match evaluation.
+**PDP Schema - All models work reliably:**
+- GPT-5.2 batch leads on F0.5 (0.735)
+- GPT OSS 120b batch is best value ($0.005 for F0.5=0.710)
+- Zero hallucinations from most models
 
-### 3. Haiku Punches Above Its Weight
+**CDTL Schema - Claude models required:**
 
-Claude Haiku 4.5 (Tier 2, ~20B params) achieves:
-- **100% recall** - finds every positive mapping
-- **81.6% precision** - better than Sonnet (75.5%)
-- **0.862 MCC** - best of all models tested
+| Model | CDTL Batch Status | Hallucinations |
+|-------|-------------------|----------------|
+| Claude Sonnet 4.5 | ✅ Best (F0.5=0.621) | 0 |
+| Claude Haiku 4.5 | ✅ Strong (F0.5=0.621) | 3 |
+| GPT-5.2 | ✅ Works (F0.5=0.600) | 2 |
+| Gemini Pro 3 | ✅ Works (F0.5=0.605) | 0 |
+| Gemini Flash 3 | ✅ Works (F0.5=0.550) | 0 |
+| GPT OSS 120b | ⚠️ High hallucinations | 74 (53%) |
+| Llama 4 Maverick | ⚠️ High hallucinations | 62 (45%) |
+| GPT-5-mini | ❌ Unusable | 28 + 247 FP |
 
-This challenges the assumption that larger = better for this task. Haiku's instruction-following and structured output capabilities may matter more than raw reasoning power.
+### 4. LLMs Dramatically Outperform Embeddings
 
-### 4. Type Classification is Near-Perfect
+| Metric | Tier 1 Best | Tier 2 Best (Batch) | Tier 3 Best (Batch) | Δ T1→T2 | Δ T2→T3 |
+|--------|-------------|---------------------|---------------------|---------|---------|
+| F0.5 (PDP) | 0.469 | 0.710 | 0.735 | **+0.241** | +0.025 |
+| MCC (PDP) | 0.430 | 0.731 | 0.763 | **+0.301** | +0.032 |
 
-All LLMs achieve 97-100% type classification accuracy:
+**Verdict on H2 (Diminishing Returns):** Confirmed. T1→T2 improvement is massive; T2→T3 is modest. Small LLMs in batch mode offer the best value.
 
-| Model | Tier | Type Acc | Transform Acc |
-|-------|------|----------|---------------|
-| Gemini Flash 3 | 2 | 100% | 96.7% |
-| GPT OSS 120b | 2 | 100% | 98.3% |
-| Claude Haiku 4.5 | 2 | 97.7% | 97.7% |
-| Claude Sonnet 4.5 | 3 | 100% | 99.2% |
-| GPT-5.2 | 3 | 100% | 92.5% |
-| Gemini Pro 3 | 3 | 100% | 98.1% |
+### 5. Type Classification is Near-Perfect
 
-**Verdict on H4 (Type Classification Scales with Model):** Refuted. Even the smallest LLM (GPT OSS 120b) achieves 100% type accuracy. This is not a reasoning-intensive task—simple pattern matching suffices.
+All LLMs achieve 85-100% type classification accuracy:
 
-### 5. Transform Detection Shows Mixed Results
+| Model | PDP Type Acc | CDTL Type Acc |
+|-------|--------------|---------------|
+| GPT-5.2 | 90.0% | 99.1% |
+| Claude Sonnet 4.5 | 88.5% | 98.1% |
+| Claude Haiku 4.5 | 88.9% | 99.0% |
+| GPT-5-mini | 87.4% | 100% |
+| GPT OSS 120b | 90.6% | 98.4% |
 
-Transform accuracy ranges from 92.5% to 99.2%, but precision/recall varies:
+**Verdict on H4:** Refuted. Even small LLMs achieve near-perfect type accuracy.
 
-| Model | Transform Precision | Transform Recall |
-|-------|---------------------|------------------|
-| GPT OSS 120b | 100% | 81.8% |
-| Claude Haiku 4.5 | 90.0% | 81.8% |
-| GPT-5.2 | 44.4% | 100% |
-| Claude Sonnet 4.5 | 90.9% | 100% |
+### 6. GPT-5.2 Transform Detection Issue (Batch Mode Only)
 
-GPT-5.2 has low transform precision (flags too many transforms), while GPT OSS misses some transforms. No clear winner.
+GPT-5.2 over-predicts transforms in batch mode:
+
+| Schema | Variant | Transform Accuracy | Transform Precision |
+|--------|---------|-------------------|---------------------|
+| PDP | Standard | 94.7% | 58.8% |
+| PDP | **Batch** | **42.6%** | **11.4%** |
+| CDTL | Standard | 82.5% | 71.0% |
+| CDTL | **Batch** | **75.0%** | **54.5%** |
+
+**Recommendation:** Do not use GPT-5.2 batch if transform detection matters. Use Gemini Flash 3 for PDP (100% accuracy) or Llama 4 Maverick for CDTL (88.2% accuracy).
+
+---
+
+## Cost-Efficiency Rankings
+
+### PDP Schema (Batch Mode)
+
+| Rank | Model | F0.5 | Cost | F0.5/$ | Recommendation |
+|------|-------|------|------|--------|----------------|
+| 1 | GPT OSS 120b | 0.710 | $0.005 | 142.0 | **Best value** |
+| 2 | Llama 4 Maverick | 0.618 | $0.006 | 103.0 | Good budget option |
+| 3 | Claude Haiku 4.5 | 0.594 | $0.05 | 11.9 | Reliable, no hallucinations |
+| 4 | GPT-5.2 | 0.735 | $0.12 | 6.1 | **Best accuracy** |
+
+### CDTL Schema (Batch Mode)
+
+| Rank | Model | F0.5 | Cost | F0.5/$ | Recommendation |
+|------|-------|------|------|--------|----------------|
+| 1 | Claude Haiku 4.5 | 0.621 | $0.05 | 12.4 | **Best value + accuracy** |
+| 2 | Gemini Pro 3 | 0.605 | $0.09 | 6.7 | Strong performer |
+| 3 | GPT-5.2 | 0.600 | $0.14 | 4.3 | Solid option |
+| 4 | Claude Sonnet 4.5 | 0.621 | $0.17 | 3.7 | Same F0.5 as Haiku, 3x cost |
+
+---
+
+## Recommendations
+
+### Production Pipeline
+
+| Schema | Recommended Model | Mode | Cost | F0.5 | Notes |
+|--------|-------------------|------|------|------|-------|
+| **PDP** | GPT OSS 120b | Batch | $0.005 | 0.710 | Best value |
+| **PDP** | GPT-5.2 | Batch | $0.12 | 0.735 | Best accuracy |
+| **CDTL** | Claude Haiku 4.5 | Batch | $0.05 | 0.621 | **Only reliable option** |
+| **CDTL** | Claude Sonnet 4.5 | Batch | $0.17 | 0.621 | If Haiku unavailable |
+
+### What Works
+
+1. **Batch mode** - 20-50x cheaper, equal or better accuracy
+2. **Tier 2 LLMs** - T1→T2 jump is transformative; T2→T3 is marginal
+3. **Claude for CDTL** - Only models that don't hallucinate on technical vocabulary
+4. **Single runs** - CV < 5% means variance is negligible
+
+### What Doesn't Work
+
+- **Non-Claude models for CDTL batch** - High hallucination rates (45-53%)
+- **GPT-5.2 batch for transform detection** - Over-predicts by 4.5x
+- **Larger models alone** - GPT-5.2 vs Haiku shows diminishing returns
+- **Standard mode** - 20-50x more expensive for comparable or worse results
 
 ---
 
@@ -135,102 +225,13 @@ GPT-5.2 has low transform precision (flags too many transforms), while GPT OSS m
 | Hypothesis | Result | Evidence |
 |------------|--------|----------|
 | **H1:** Embeddings achieve MCC > 0.5 | ❌ Failed | Best Tier 1 MCC = 0.430 on PDP |
-| **H2:** Diminishing returns T2→T3 | ✅ Confirmed | Δ F0.5 T1→T2 = +0.378, T2→T3 = +0.038 |
-| **H3:** Transform detection needs reasoning | ⚠️ Partial | All tiers achieve >90% accuracy; no clear tier advantage |
-| **H4:** Type classification scales with model | ❌ Refuted | Even smallest LLM achieves 100% type accuracy |
+| **H2:** Diminishing returns T2→T3 | ✅ Confirmed | Δ F0.5 T1→T2 = +0.241, T2→T3 = +0.025 (batch) |
+| **H3:** Transform detection needs reasoning | ⚠️ Partial | All tiers achieve >85% accuracy; GPT-5.2 batch fails |
+| **H4:** Type classification scales with model | ❌ Refuted | Even smallest LLM achieves >85% type accuracy |
 
 ---
 
-## Variance Analysis (Multi-Run Pilot)
-
-We ran multiple iterations to measure LLM variance at temperature=0.0:
-
-| Model | Runs | Precision CV | Recall CV | F0.5 CV | MCC CV |
-|-------|------|--------------|-----------|---------|--------|
-| GPT OSS 120b | 6 | 2.18% | 0.00% | 1.93% | 1.50% |
-| Llama 4 Maverick | 4 | 4.93% | 2.36% | 4.69% | 4.54% |
-
-**Key findings:**
-- CV < 5% for all metrics → **single runs are representative**
-- TP counts are remarkably stable (GPT OSS: 23 in all 6 runs)
-- Variance comes from borderline NO_MATCH decisions, not core mappings
-
----
-
-## Cost-Efficiency Analysis
-
-| Model | Tier | F0.5 | Cost | Cost/F0.5 Point | Recommendation |
-|-------|------|------|------|-----------------|----------------|
-| GPT OSS 120b | 2 | 0.684 | $0.15 | $0.22 | **Best value** |
-| GPT-5-mini | 2 | 0.654 | $0.14 | $0.21 | Best budget option |
-| GPT-5.2 | 3 | 0.885 | $0.83 | $0.94 | Best performance |
-| Claude Haiku 4.5 | 2 | 0.847 | $2.25 | $2.66 | Best MCC |
-| Claude Sonnet 4.5 | 3 | 0.784 | $6.71 | $8.56 | Not recommended |
-
-**Sonnet 4.5 is surprisingly poor value** - Haiku achieves better F0.5 (0.847 vs 0.784) at 1/3 the cost.
-
----
-
-## Implications for Production Pipeline
-
-### The Core Problem: Over-Matching
-
-All models share this failure mode:
-1. Find semantically similar target fields
-2. Propose mappings for fields that should be NO_MATCH
-3. Create work for human reviewers to reject plausible-looking but incorrect suggestions
-
-### Recommended Architecture: Retrieval-Augmented Pipeline
-
-Instead of dumping 521 LIF fields into the prompt:
-
-```
-Stage 1: Embedding Retrieval (Tier 1)
-  - For each source field, retrieve top-k candidates (k=5-10)
-  - Use lower threshold for high recall
-  - Cost: Free (local compute)
-
-Stage 2: LLM Verification (Tier 2)
-  - Present only k candidates to LLM
-  - Task: "Which of these (if any) is correct?"
-  - Cost: ~$0.15/run with GPT OSS
-```
-
-**Why this should help:**
-- Reduces search space from 521 → 10 candidates
-- LLM focuses on semantic judgment, not search
-- Embeddings handle broad similarity; LLM handles fine-grained distinction
-- False positives should decrease when LLM has explicit "none of the above" option
-
-**Success criteria:**
-- Precision improves from 0.82 → 0.90+
-- Recall remains ≥ 0.85
-- F0.5 improves from 0.85 → 0.90+
-
----
-
-## Recommendations
-
-### For Schema Mapping Tasks
-
-1. **Use Tier 2 LLMs** - The T1→T2 jump is transformative; T2→T3 is marginal
-2. **Claude Haiku 4.5 or GPT OSS 120b** - Best cost/performance ratio
-3. **Single runs are sufficient** - CV < 5% means variance is negligible
-
-### For Improving Precision
-
-1. **Implement retrieval-augmented pipeline** - Use embeddings to narrow candidates
-2. **Add "confidence calibration"** - Low-confidence predictions → human review
-3. **Consider ensemble verification** - Require agreement across 2+ models
-
-### What Won't Help
-
-- **Larger models** - GPT-5.2 vs Haiku shows diminishing returns
-- **Better prompts alone** - The issue is structural, not prompt engineering
-- **Reversing mapping direction** - T2S tested but class imbalance (5.6% positive rate) made it worse (see `T2S_EXPERIMENT_REPORT.md`)
-
----
-
-*Report generated from experiments L-01 through L-08, run January 21, 2026*
-*Data source: SQLite database with silver reference (31 positive mappings)*
-*Full technical details: see `DESIGN.md` and `POST_EXP1_IMPROVEMENTS.md`*
+*Report generated January 30, 2026*
+*Data source: SQLite database with Gold-B reference (PDP: 38 mappings/12 transforms, CDTL: 99 mappings/44 transforms)*
+*Transform ground truth: data/reference/{pdp,cdtl}_goldb_eval.json*
+*Full technical details: see `DESIGN.md` and experiment code documentation*

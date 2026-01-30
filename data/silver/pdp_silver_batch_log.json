@@ -1,0 +1,17 @@
+{
+  "run_id": "pdp-silver-batch-2026-01-22-081334",
+  "source": "pdp",
+  "batch": true,
+  "model": "claude-opus-4-5-20251101",
+  "prompt_version": "v1.0-batch",
+  "started_at": "2026-01-22T08:13:34.423304+00:00",
+  "completed_at": "2026-01-22T08:15:27.834244+00:00",
+  "total_fields": 141,
+  "successful": 141,
+  "failed": 0,
+  "total_input_tokens": 4922,
+  "total_output_tokens": 13126,
+  "total_cached_tokens": 26364,
+  "total_cost_usd": 0.3413,
+  "errors": []
+}

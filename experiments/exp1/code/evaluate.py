@@ -11,6 +11,7 @@ from .tracker import ExperimentTracker
 from .data_loader import (
     load_gold_eval, load_silver_data, load_lif_fields,
     get_silver_mapping_dict, get_lif_field_keys,
+    get_goldb_mapping_dict,
     GoldEvalData, GoldMapping, SilverMapping
 )
 from .evaluator import Evaluator, EvaluationMetrics, Tier2Metrics
@@ -69,7 +70,7 @@ def evaluate_single_run(
     run_id: str,
     reference_id: str,
     gold_eval: GoldEvalData,
-    silver_dict: dict[str, SilverMapping],
+    tier2_dict: dict[str, SilverMapping],
     lif_keys: set[str],
     force: bool = False
 ) -> tuple[EvaluationMetrics | None, Tier2Metrics | None]:
@@ -78,9 +79,10 @@ def evaluate_single_run(
     Args:
         tracker: ExperimentTracker instance
         run_id: The run to evaluate
-        reference_id: 'gold' or 'silver'
-        gold_eval: GoldEvalData for this reference
-        silver_dict: Silver mapping dict (for Tier 2 metrics)
+        reference_id: 'gold', 'goldb', or 'silver'
+        gold_eval: GoldEvalData for this reference (pairing evaluation)
+        tier2_dict: Mapping dict for Tier 2 metrics (type/transform evaluation)
+                   Uses Gold-B when reference_id='goldb', otherwise silver
         lif_keys: Set of valid LIF field keys
         force: If True, delete existing metrics and recompute
 
@@ -106,8 +108,8 @@ def evaluate_single_run(
     evaluator = Evaluator(gold_eval, lif_keys)
     metrics = evaluator.evaluate_llm_predictions(llm_predictions)
 
-    # Compute Tier 2 metrics (always against silver)
-    tier2_metrics = evaluator.evaluate_tier2_metrics(llm_predictions, silver_dict)
+    # Compute Tier 2 metrics (against tier2_dict - Gold-B when ref='goldb', else silver)
+    tier2_metrics = evaluator.evaluate_tier2_metrics(llm_predictions, tier2_dict)
 
     # Store metrics
     metrics_dict = {
@@ -173,13 +175,19 @@ def evaluate_runs(
     lif_fields = load_lif_fields()
     lif_keys = get_lif_field_keys(lif_fields)
 
-    silver_data = load_silver_data(schema)
-    silver_dict = get_silver_mapping_dict(silver_data)
-
     if reference_id == "gold":
-        gold_eval = load_gold_eval(schema)
+        gold_eval = load_gold_eval(schema, reference="gold")
+        # Use raw silver for tier2 (original behavior for backward compat)
+        silver_data = load_silver_data(schema)
+        tier2_dict = get_silver_mapping_dict(silver_data)
+    elif reference_id == "goldb":
+        gold_eval = load_gold_eval(schema, reference="goldb")
+        # Use Gold-B for tier2 (verified transform ground truth)
+        tier2_dict = get_goldb_mapping_dict(schema)
     elif reference_id == "silver":
+        silver_data = load_silver_data(schema)
         gold_eval = silver_to_gold_eval(silver_data, lif_keys)
+        tier2_dict = get_silver_mapping_dict(silver_data)
     else:
         raise ValueError(f"Unknown reference: {reference_id}")
 
@@ -205,7 +213,7 @@ def evaluate_runs(
             continue
 
         metrics, tier2 = evaluate_single_run(
-            tracker, rid, reference_id, gold_eval, silver_dict, lif_keys, force
+            tracker, rid, reference_id, gold_eval, tier2_dict, lif_keys, force
         )
 
         if metrics:

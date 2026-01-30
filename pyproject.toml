@@ -30,6 +30,7 @@ dependencies = [
     "python-dotenv>=1.0", # Environment variables
     "tqdm>=4.66", # Progress bars
     "questionary>=2.1.1",
+    "jsonata-python>=0.6.1",
 ]
 
 [project.optional-dependencies]

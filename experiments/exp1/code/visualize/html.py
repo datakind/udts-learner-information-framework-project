@@ -49,12 +49,20 @@ def prepare_runs_for_js(runs: list[dict]) -> list[dict]:
         tier2 = data.get('tier2_metrics', {})
         cost = data.get('cost', {})
 
+        # Determine variant from data or run_id pattern
+        variant = data.get('variant', 'standard')
+        if variant == 'standard' and '_batch_' in run['run_id']:
+            variant = 'batch'
+        elif variant == 'standard' and '_t2s_' in run['run_id']:
+            variant = 't2s'
+
         js_run = {
             'run_id': run['run_id'],
             'model_id': data['model_id'],
             'model_name': run['model_name'],
             'tier': run.get('tier') or data.get('tier'),
             'schema': data['source_schema'],
+            'variant': variant,
             # Tier 1: threshold results
             'threshold_results': data.get('threshold_results'),
             # Primary metrics (from JSON metrics or run-level)
@@ -118,6 +126,10 @@ def load_documentation() -> dict[str, str]:
     if multi_run_report_path.exists():
         docs['multi_run_report'] = multi_run_report_path.read_text()
 
+    batch_report_path = OUTPUT_DIR / "BATCH_EXPERIMENT_REPORT.md"
+    if batch_report_path.exists():
+        docs['batch_report'] = batch_report_path.read_text()
+
     # Interpretation reports from outputs/
     tier1_interp_path = OUTPUT_DIR / "TIER1_INTERPRETATION.md"
     if tier1_interp_path.exists():
@@ -127,11 +139,27 @@ def load_documentation() -> dict[str, str]:
     if tier23_interp_path.exists():
         docs['tier23_interpretation'] = tier23_interp_path.read_text()
 
+    # Quality and transform reports
+    silver_quality_path = OUTPUT_DIR / "SILVER_QUALITY_REPORT.md"
+    if silver_quality_path.exists():
+        docs['silver_quality_report'] = silver_quality_path.read_text()
+
+    transform_report_path = OUTPUT_DIR / "TRANSFORM_REPORT.md"
+    if transform_report_path.exists():
+        docs['transform_report'] = transform_report_path.read_text()
+
     return docs
 
 
-def generate_html(runs: list[dict], docs: dict[str, str], timestamp: str) -> str:
-    """Generate the complete HTML report."""
+def generate_html(runs: list[dict], docs: dict[str, str], timestamp: str, reference: str = "silver") -> str:
+    """Generate the complete HTML report.
+
+    Args:
+        runs: List of run data dictionaries
+        docs: Dictionary of documentation markdown content
+        timestamp: Report generation timestamp
+        reference: Reference dataset used for metrics ('gold', 'silver', or 'goldb')
+    """
 
     runs_json = json.dumps(prepare_runs_for_js(runs), indent=2)
     colors_json = json.dumps(COLORS)
@@ -146,6 +174,14 @@ def generate_html(runs: list[dict], docs: dict[str, str], timestamp: str) -> str
     # Escape markdown for JS embedding
     docs_json = json.dumps({k: v for k, v in docs.items()})
 
+    # Reference label for display
+    reference_labels = {
+        "gold": "Gold (Original Manual)",
+        "silver": "Silver (AI-Generated)",
+        "goldb": "Gold-B (Enhanced with Tara Verification)"
+    }
+    reference_label = reference_labels.get(reference, reference)
+
     return HTML_TEMPLATE.format(
         timestamp=timestamp,
         run_count=len(runs),
@@ -153,6 +189,8 @@ def generate_html(runs: list[dict], docs: dict[str, str], timestamp: str) -> str
         colors_json=colors_json,
         docs_json=docs_json,
         schema_stats_json=schema_stats_json,
+        reference=reference,
+        reference_label=reference_label,
     )
 
 
@@ -178,6 +216,7 @@ HTML_TEMPLATE = '''<!DOCTYPE html>
         <header class="text-center mb-10 pb-6 border-b-2 border-slate-200">
             <h1 class="text-3xl font-bold text-slate-900 mb-2">Experiment 1: Schema Mapping Baseline</h1>
             <p class="text-slate-500">Generated: {timestamp} | Runs: {run_count} | Schemas: PDP, CDTL</p>
+            <p class="text-sm text-slate-400 mt-1">Reference: <span class="font-medium text-slate-600">{reference_label}</span></p>
         </header>
 
         <!-- Interpretation Guide -->
@@ -246,6 +285,7 @@ HTML_TEMPLATE = '''<!DOCTYPE html>
                         <tr>
                             <th class="px-4 py-3 text-left font-semibold">Model</th>
                             <th class="px-4 py-3 text-left font-semibold">Tier</th>
+                            <th class="px-4 py-3 text-left font-semibold">Var</th>
                             <th class="px-4 py-3 text-left font-semibold">Schema</th>
                             <th class="px-4 py-3 text-right font-semibold">F0.5</th>
                             <th class="px-4 py-3 text-right font-semibold">MCC</th>
@@ -375,10 +415,26 @@ HTML_TEMPLATE = '''<!DOCTYPE html>
         <section class="mb-10">
             <h2 class="text-xl font-bold text-blue-600 mb-4 pb-2 border-b border-slate-200">Tier 2/3: LLM Methods</h2>
 
-            <!-- 1. Key Metrics Comparison -->
+            <!-- 1. Standard vs Batch Comparison -->
             <div class="bg-white rounded-lg shadow p-4 mb-6">
-                <h3 class="font-semibold text-slate-700 mb-2">Key Metrics by LLM Model</h3>
-                <p class="text-xs text-slate-500 mb-2">F0.5 (comparison metric) and MCC (viability metric) for LLM models. Higher is better.</p>
+                <h3 class="font-semibold text-slate-700 mb-2">Standard vs Batch Comparison</h3>
+                <p class="text-xs text-slate-500 mb-2">Comparing field-by-field (standard) vs all-fields-at-once (batch) mapping for both PDP and CDTL schemas. Batch is typically 10-20x cheaper.</p>
+                <div class="space-y-6">
+                    <div>
+                        <h4 class="text-xs font-medium text-slate-600 mb-1 text-center">MCC by Model</h4>
+                        <div id="batch-comparison-mcc" class="chart-container"></div>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-medium text-slate-600 mb-1 text-center">MCC Change (Batch − Standard)</h4>
+                        <div id="batch-delta-mcc" class="chart-container"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. F0.5 Standard vs Batch Comparison -->
+            <div class="bg-white rounded-lg shadow p-4 mb-6">
+                <h3 class="font-semibold text-slate-700 mb-2">F0.5: Standard vs Batch</h3>
+                <p class="text-xs text-slate-500 mb-2">Comparing field-by-field (standard) vs all-fields-at-once (batch) mapping for both PDP and CDTL schemas. Batch is typically much cheaper.</p>
                 <div id="llm-metrics-bars" class="chart-container"></div>
             </div>
 
@@ -403,11 +459,36 @@ HTML_TEMPLATE = '''<!DOCTYPE html>
                 </div>
             </div>
 
-            <!-- 4. LLM Metrics Heatmap -->
+            <!-- 4. LLM Metrics Heatmaps -->
             <div class="bg-white rounded-lg shadow p-4 mb-6">
-                <h3 class="font-semibold text-slate-700 mb-2">LLM Metrics Heatmap (PDP)</h3>
-                <p class="text-xs text-slate-500 mb-2">All key metrics for LLM models on PDP schema.</p>
-                <div id="llm-heatmap" class="chart-container"></div>
+                <h3 class="font-semibold text-slate-700 mb-2">LLM Metrics Heatmaps</h3>
+                <p class="text-xs text-slate-500 mb-4">All key metrics comparing Standard vs Batch for each schema.</p>
+
+                <!-- PDP Row -->
+                <h4 class="text-sm font-medium text-slate-600 mb-2">PDP Schema</h4>
+                <div class="grid lg:grid-cols-2 gap-4 mb-6">
+                    <div>
+                        <p class="text-xs text-slate-500 mb-1 text-center">Standard</p>
+                        <div id="llm-heatmap-pdp-std" class="chart-container"></div>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 mb-1 text-center">Batch</p>
+                        <div id="llm-heatmap-pdp-batch" class="chart-container"></div>
+                    </div>
+                </div>
+
+                <!-- CDTL Row -->
+                <h4 class="text-sm font-medium text-slate-600 mb-2">CDTL Schema</h4>
+                <div class="grid lg:grid-cols-2 gap-4">
+                    <div>
+                        <p class="text-xs text-slate-500 mb-1 text-center">Standard</p>
+                        <div id="llm-heatmap-cdtl-std" class="chart-container"></div>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 mb-1 text-center">Batch</p>
+                        <div id="llm-heatmap-cdtl-batch" class="chart-container"></div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -459,7 +540,7 @@ HTML_TEMPLATE = '''<!DOCTYPE html>
         modeBarButtonsToRemove: ['lasso2d', 'select2d'],
     }};
 
-    // Helper: Get short label for model (e.g., "E-01 Fuzzy")
+    // Helper: Get short label for model (e.g., "E-01 Fuzzy" or "L-03 Haiku (batch)")
     function getModelLabel(run) {{
         const shortNames = {{
             'Fuzzy Matching': 'Fuzzy',
@@ -467,17 +548,27 @@ HTML_TEMPLATE = '''<!DOCTYPE html>
             'Sentence Transformer A': 'MiniLM',
             'Sentence Transformer B': 'BGE',
             'Claude Haiku 4.5': 'Haiku',
+            'Claude Haiku 4.5 (Batch)': 'Haiku',
             'Claude Sonnet 4.5': 'Sonnet',
+            'Claude Sonnet 4.5 (Batch)': 'Sonnet',
             'Claude Opus 4.5': 'Opus',
             'Gemini Flash 3': 'Flash',
+            'Gemini Flash 3 (Batch)': 'Flash',
             'Gemini Pro 3': 'Gemini Pro',
+            'Gemini Pro 3 (Batch)': 'Gemini Pro',
             'GPT OSS 120b': 'GPT-OSS',
+            'GPT OSS 120b (Batch)': 'GPT-OSS',
             'GPT-5-mini': 'GPT-mini',
+            'GPT-5-mini (Batch)': 'GPT-mini',
             'GPT-5.2': 'GPT-5.2',
+            'GPT-5.2 (Batch)': 'GPT-5.2',
             'Llama 4 Scout': 'Llama',
+            'Llama 4 Maverick': 'Maverick',
+            'Llama 4 Maverick (Batch)': 'Maverick',
         }};
         const short = shortNames[run.model_name] || run.model_name;
-        return `${{run.model_id}} ${{short}}`;
+        const suffix = run.variant === 'batch' ? ' (batch)' : (run.variant === 't2s' ? ' (t2s)' : '');
+        return `${{run.model_id}} ${{short}}${{suffix}}`;
     }}
 
     // Helper: Get runs by schema with threshold results
@@ -537,11 +628,18 @@ HTML_TEMPLATE = '''<!DOCTYPE html>
             const schemaClass = run.schema === 'pdp'
                 ? 'bg-blue-100 text-blue-700'
                 : 'bg-orange-100 text-orange-700';
+            const variantClass = {{
+                'standard': 'bg-slate-100 text-slate-600',
+                'batch': 'bg-emerald-100 text-emerald-700',
+                't2s': 'bg-amber-100 text-amber-700'
+            }}[run.variant] || 'bg-slate-100 text-slate-600';
+            const variantLabel = run.variant === 'standard' ? 'std' : run.variant;
 
             tbody.innerHTML += `
                 <tr class="border-t border-slate-100 hover:bg-slate-50">
                     <td class="px-4 py-3 font-medium">${{label}}</td>
                     <td class="px-4 py-3"><span class="px-2 py-1 rounded text-xs font-medium ${{tierClass}}">Tier ${{run.tier || '?'}}</span></td>
+                    <td class="px-4 py-3"><span class="px-2 py-1 rounded text-xs font-medium ${{variantClass}}">${{variantLabel}}</span></td>
                     <td class="px-4 py-3"><span class="px-2 py-1 rounded text-xs font-medium ${{schemaClass}}">${{run.schema.toUpperCase()}}</span></td>
                     <td class="px-4 py-3 text-right font-mono">${{f05.toFixed(3)}}</td>
                     <td class="px-4 py-3 text-right font-mono">${{mcc.toFixed(3)}}</td>
@@ -1010,38 +1108,228 @@ HTML_TEMPLATE = '''<!DOCTYPE html>
         return RUNS.filter(r => !r.threshold_results && r.tier2_metrics && (schema === null || r.schema === schema));
     }}
 
-    // LLM Key Metrics Bars
+    // Standard vs Batch Comparison Chart (MCC) - Side by side for each schema
+    function renderBatchComparisonChart() {{
+        const runs = getLLMRuns();  // All schemas
+        if (!runs.length) {{
+            document.getElementById('batch-comparison-mcc').innerHTML = '<p class="text-slate-400 text-center py-10">No LLM runs available</p>';
+            document.getElementById('batch-delta-mcc').innerHTML = '<p class="text-slate-400 text-center py-10">No LLM runs available</p>';
+            return;
+        }}
+
+        // Group runs by model_id, variant, and schema
+        const modelGroups = {{}};
+        runs.forEach(r => {{
+            if (!modelGroups[r.model_id]) modelGroups[r.model_id] = {{}};
+            if (!modelGroups[r.model_id][r.variant]) modelGroups[r.model_id][r.variant] = {{}};
+            modelGroups[r.model_id][r.variant][r.schema] = r;
+        }});
+
+        const modelIds = Object.keys(modelGroups).sort();
+
+        const shortNames = {{
+            'L-01': 'GPT-OSS',
+            'L-02': 'Maverick',
+            'L-03': 'Haiku',
+            'L-04': 'GPT-mini',
+            'L-05': 'Flash',
+            'L-06': 'Sonnet',
+            'L-07': 'Gemini Pro',
+            'L-08': 'GPT-5.2',
+        }};
+        const labels = modelIds.map(id => `${{id}} ${{shortNames[id] || id}}`);
+
+        // Get MCC values for each variant/schema combination
+        const stdPdp = modelIds.map(id => modelGroups[id].standard?.pdp?.mcc ?? null);
+        const stdCdtl = modelIds.map(id => modelGroups[id].standard?.cdtl?.mcc ?? null);
+        const batchPdp = modelIds.map(id => modelGroups[id].batch?.pdp?.mcc ?? null);
+        const batchCdtl = modelIds.map(id => modelGroups[id].batch?.cdtl?.mcc ?? null);
+
+        // Calculate deltas per schema
+        const deltasPdp = modelIds.map((id, i) => {{
+            if (stdPdp[i] === null || batchPdp[i] === null) return null;
+            return batchPdp[i] - stdPdp[i];
+        }});
+        const deltasCdtl = modelIds.map((id, i) => {{
+            if (stdCdtl[i] === null || batchCdtl[i] === null) return null;
+            return batchCdtl[i] - stdCdtl[i];
+        }});
+
+        // 4 bars per model: Std PDP, Std CDTL, Batch PDP, Batch CDTL
+        const comparisonTraces = [
+            {{
+                x: labels,
+                y: stdPdp,
+                name: 'Std PDP',
+                type: 'bar',
+                marker: {{ color: '#2563eb' }},
+                hovertemplate: '%{{x}}<br>Standard PDP: %{{y:.3f}}<extra></extra>',
+            }},
+            {{
+                x: labels,
+                y: stdCdtl,
+                name: 'Std CDTL',
+                type: 'bar',
+                marker: {{ color: '#60a5fa' }},
+                hovertemplate: '%{{x}}<br>Standard CDTL: %{{y:.3f}}<extra></extra>',
+            }},
+            {{
+                x: labels,
+                y: batchPdp,
+                name: 'Batch PDP',
+                type: 'bar',
+                marker: {{ color: '#16a34a' }},
+                hovertemplate: '%{{x}}<br>Batch PDP: %{{y:.3f}}<extra></extra>',
+            }},
+            {{
+                x: labels,
+                y: batchCdtl,
+                name: 'Batch CDTL',
+                type: 'bar',
+                marker: {{ color: '#86efac' }},
+                hovertemplate: '%{{x}}<br>Batch CDTL: %{{y:.3f}}<extra></extra>',
+            }},
+        ];
+
+        // Add reference lines for MCC thresholds
+        comparisonTraces.push({{
+            x: [labels[0], labels[labels.length-1]],
+            y: [0.5, 0.5],
+            mode: 'lines',
+            name: 'Useful (0.5)',
+            line: {{ color: '#22c55e', dash: 'dash', width: 2 }},
+            hoverinfo: 'skip',
+        }});
+        comparisonTraces.push({{
+            x: [labels[0], labels[labels.length-1]],
+            y: [0.3, 0.3],
+            mode: 'lines',
+            name: 'Learning (0.3)',
+            line: {{ color: '#f59e0b', dash: 'dash', width: 2 }},
+            hoverinfo: 'skip',
+        }});
+
+        Plotly.newPlot('batch-comparison-mcc', comparisonTraces, {{
+            ...defaultLayout,
+            barmode: 'group',
+            xaxis: {{ ...defaultLayout.xaxis, tickangle: -30 }},
+            yaxis: {{ ...defaultLayout.yaxis, title: {{ text: 'MCC', standoff: 10 }}, range: [0, 1] }},
+            legend: {{ orientation: 'h', x: 0.5, xanchor: 'center', y: 1.15, font: {{ size: 10 }} }},
+            margin: {{ t: 40, r: 20, b: 80, l: 50 }},
+        }}, defaultConfig);
+
+        // Delta chart - 2 bars per model (PDP delta, CDTL delta)
+        const deltaTraces = [
+            {{
+                x: labels,
+                y: deltasPdp,
+                name: 'PDP',
+                type: 'bar',
+                marker: {{ color: deltasPdp.map(d => d === null ? '#94a3b8' : (d >= 0 ? '#16a34a' : '#dc2626')) }},
+                hovertemplate: '%{{x}}<br>PDP Delta: %{{y:+.3f}}<extra></extra>',
+            }},
+            {{
+                x: labels,
+                y: deltasCdtl,
+                name: 'CDTL',
+                type: 'bar',
+                marker: {{ color: deltasCdtl.map(d => d === null ? '#94a3b8' : (d >= 0 ? '#86efac' : '#fca5a5')) }},
+                hovertemplate: '%{{x}}<br>CDTL Delta: %{{y:+.3f}}<extra></extra>',
+            }},
+        ];
+
+        // Add zero line
+        deltaTraces.push({{
+            x: [labels[0], labels[labels.length-1]],
+            y: [0, 0],
+            mode: 'lines',
+            name: 'No Change',
+            line: {{ color: '#94a3b8', width: 2 }},
+            hoverinfo: 'skip',
+            showlegend: false,
+        }});
+
+        Plotly.newPlot('batch-delta-mcc', deltaTraces, {{
+            ...defaultLayout,
+            barmode: 'group',
+            xaxis: {{ ...defaultLayout.xaxis, tickangle: -30 }},
+            yaxis: {{ ...defaultLayout.yaxis, title: {{ text: 'MCC Change (Batch - Std)', standoff: 10 }}, zeroline: true }},
+            legend: {{ orientation: 'h', x: 0.5, xanchor: 'center', y: 1.15, font: {{ size: 10 }} }},
+            margin: {{ t: 40, r: 20, b: 80, l: 50 }},
+        }}, defaultConfig);
+    }}
+
+    // LLM Key Metrics Bars - F0.5 for both schemas
     function renderLLMMetricsBars() {{
-        const runs = getLLMRuns('pdp');
+        const runs = getLLMRuns();  // All schemas
         if (!runs.length) {{
             document.getElementById('llm-metrics-bars').innerHTML = '<p class="text-slate-400 text-center py-10">No LLM runs available</p>';
             return;
         }}
 
-        // Sort by model_id
-        const sorted = [...runs].sort((a, b) => a.model_id.localeCompare(b.model_id));
-        const labels = sorted.map(r => getModelLabel(r));
+        // Group runs by model_id, variant, and schema
+        const modelGroups = {{}};
+        runs.forEach(r => {{
+            if (!modelGroups[r.model_id]) modelGroups[r.model_id] = {{}};
+            if (!modelGroups[r.model_id][r.variant]) modelGroups[r.model_id][r.variant] = {{}};
+            modelGroups[r.model_id][r.variant][r.schema] = r;
+        }});
+
+        const modelIds = Object.keys(modelGroups).sort();
+        const shortNames = {{
+            'L-01': 'GPT-OSS',
+            'L-02': 'Maverick',
+            'L-03': 'Haiku',
+            'L-04': 'GPT-mini',
+            'L-05': 'Flash',
+            'L-06': 'Sonnet',
+            'L-07': 'Gemini Pro',
+            'L-08': 'GPT-5.2',
+        }};
+        const labels = modelIds.map(id => `${{id}} ${{shortNames[id] || id}}`);
+
+        // Get F0.5 values for each variant/schema combination
+        const stdPdp = modelIds.map(id => modelGroups[id].standard?.pdp?.f05 ?? null);
+        const stdCdtl = modelIds.map(id => modelGroups[id].standard?.cdtl?.f05 ?? null);
+        const batchPdp = modelIds.map(id => modelGroups[id].batch?.pdp?.f05 ?? null);
+        const batchCdtl = modelIds.map(id => modelGroups[id].batch?.cdtl?.f05 ?? null);
 
         const traces = [
             {{
                 x: labels,
-                y: sorted.map(r => r.f05 ?? 0),
-                name: 'F0.5',
+                y: stdPdp,
+                name: 'Std PDP',
                 type: 'bar',
                 marker: {{ color: '#2563eb' }},
-                hovertemplate: '%{{x}}<br>F0.5: %{{y:.3f}}<extra></extra>',
+                hovertemplate: '%{{x}}<br>Standard PDP F0.5: %{{y:.3f}}<extra></extra>',
             }},
             {{
                 x: labels,
-                y: sorted.map(r => r.mcc ?? 0),
-                name: 'MCC',
+                y: stdCdtl,
+                name: 'Std CDTL',
                 type: 'bar',
-                marker: {{ color: '#22c55e' }},
-                hovertemplate: '%{{x}}<br>MCC: %{{y:.3f}}<extra></extra>',
+                marker: {{ color: '#60a5fa' }},
+                hovertemplate: '%{{x}}<br>Standard CDTL F0.5: %{{y:.3f}}<extra></extra>',
+            }},
+            {{
+                x: labels,
+                y: batchPdp,
+                name: 'Batch PDP',
+                type: 'bar',
+                marker: {{ color: '#16a34a' }},
+                hovertemplate: '%{{x}}<br>Batch PDP F0.5: %{{y:.3f}}<extra></extra>',
+            }},
+            {{
+                x: labels,
+                y: batchCdtl,
+                name: 'Batch CDTL',
+                type: 'bar',
+                marker: {{ color: '#86efac' }},
+                hovertemplate: '%{{x}}<br>Batch CDTL F0.5: %{{y:.3f}}<extra></extra>',
             }},
         ];
 
-        // Add reference lines
+        // Add reference line
         traces.push({{
             x: [labels[0], labels[labels.length-1]],
             y: [0.5, 0.5],
@@ -1055,41 +1343,65 @@ HTML_TEMPLATE = '''<!DOCTYPE html>
             ...defaultLayout,
             barmode: 'group',
             xaxis: {{ ...defaultLayout.xaxis, title: {{ text: 'Model', standoff: 10 }}, tickangle: -30 }},
-            yaxis: {{ ...defaultLayout.yaxis, title: {{ text: 'Score', standoff: 10 }}, range: [0, 1] }},
-            legend: {{ x: 1, xanchor: 'right', y: 1 }},
-            margin: {{ t: 30, r: 30, b: 100, l: 60 }},
+            yaxis: {{ ...defaultLayout.yaxis, title: {{ text: 'F0.5 Score', standoff: 10 }}, range: [0, 1] }},
+            legend: {{ orientation: 'h', x: 0.5, xanchor: 'center', y: 1.15, font: {{ size: 10 }} }},
+            margin: {{ t: 40, r: 20, b: 100, l: 60 }},
         }}, defaultConfig);
     }}
 
     // Cost vs Performance Scatter
     function renderCostVsPerformance() {{
-        const runs = getLLMRuns();
+        const runs = getLLMRuns('pdp');  // PDP only for cleaner chart
         if (!runs.length) {{
             document.getElementById('cost-vs-performance').innerHTML = '<p class="text-slate-400 text-center py-10">No LLM runs available</p>';
             return;
         }}
 
-        const traces = runs.map(r => ({{
-            x: [r.total_usd ?? 0],
-            y: [r.f05 ?? 0],
-            mode: 'markers+text',
-            name: getModelLabel(r),
-            text: [r.model_id],
-            textposition: 'top center',
-            marker: {{
-                color: COLORS.methods[r.model_id] || '#666',
-                size: 14,
-                symbol: r.tier === 2 ? 'circle' : 'diamond',
-            }},
-            hovertemplate: `${{getModelLabel(r)}}<br>Cost: $${{(r.total_usd ?? 0).toFixed(2)}}<br>F0.5: ${{(r.f05 ?? 0).toFixed(3)}}<extra></extra>`,
-        }}));
+        // Separate standard and batch runs
+        const standardRuns = runs.filter(r => r.variant !== 'batch');
+        const batchRuns = runs.filter(r => r.variant === 'batch');
+
+        const shortNames = {{
+            'L-01': 'GPT-OSS', 'L-02': 'Maverick', 'L-03': 'Haiku', 'L-04': 'GPT-mini',
+            'L-05': 'Flash', 'L-06': 'Sonnet', 'L-07': 'Gemini Pro', 'L-08': 'GPT-5.2',
+        }};
+
+        const traces = [];
+
+        // Standard runs (circles)
+        if (standardRuns.length) {{
+            traces.push({{
+                x: standardRuns.map(r => r.total_usd ?? 0),
+                y: standardRuns.map(r => r.f05 ?? 0),
+                mode: 'markers+text',
+                name: 'Standard',
+                text: standardRuns.map(r => shortNames[r.model_id] || r.model_id),
+                textposition: 'top center',
+                marker: {{ color: '#2563eb', size: 12, symbol: 'circle' }},
+                hovertemplate: standardRuns.map(r => `${{shortNames[r.model_id]}} (std)<br>Cost: $${{(r.total_usd ?? 0).toFixed(2)}}<br>F0.5: ${{(r.f05 ?? 0).toFixed(3)}}<extra></extra>`),
+            }});
+        }}
+
+        // Batch runs (diamonds)
+        if (batchRuns.length) {{
+            traces.push({{
+                x: batchRuns.map(r => r.total_usd ?? 0),
+                y: batchRuns.map(r => r.f05 ?? 0),
+                mode: 'markers+text',
+                name: 'Batch',
+                text: batchRuns.map(r => shortNames[r.model_id] || r.model_id),
+                textposition: 'bottom center',
+                marker: {{ color: '#10b981', size: 12, symbol: 'diamond' }},
+                hovertemplate: batchRuns.map(r => `${{shortNames[r.model_id]}} (batch)<br>Cost: $${{(r.total_usd ?? 0).toFixed(2)}}<br>F0.5: ${{(r.f05 ?? 0).toFixed(3)}}<extra></extra>`),
+            }});
+        }}
 
         Plotly.newPlot('cost-vs-performance', traces, {{
             ...defaultLayout,
             xaxis: {{ ...defaultLayout.xaxis, title: {{ text: 'Cost (USD)', standoff: 10 }}, rangemode: 'tozero' }},
             yaxis: {{ ...defaultLayout.yaxis, title: {{ text: 'F0.5 Score', standoff: 10 }}, range: [0, 1] }},
-            legend: {{ x: 1, xanchor: 'right', y: 0 }},
-            showlegend: false,
+            legend: {{ x: 0.02, y: 0.98, bgcolor: 'rgba(255,255,255,0.8)' }},
+            showlegend: true,
         }}, defaultConfig);
     }}
 
@@ -1217,65 +1529,102 @@ HTML_TEMPLATE = '''<!DOCTYPE html>
         }}, defaultConfig);
     }}
 
-    // LLM Metrics Heatmap
+    // LLM Metrics Heatmaps - 2x2 grid (PDP/CDTL x Standard/Batch)
     function renderLLMHeatmap() {{
-        const runs = getLLMRuns('pdp');
-        if (!runs.length) {{
-            document.getElementById('llm-heatmap').innerHTML = '<p class="text-slate-400 text-center py-10">No LLM runs available</p>';
+        const allRuns = getLLMRuns();  // All schemas
+        if (!allRuns.length) {{
+            ['pdp-std', 'pdp-batch', 'cdtl-std', 'cdtl-batch'].forEach(id => {{
+                document.getElementById(`llm-heatmap-${{id}}`).innerHTML = '<p class="text-slate-400 text-center py-10">No data</p>';
+            }});
             return;
         }}
 
-        const sorted = [...runs].sort((a, b) => a.model_id.localeCompare(b.model_id));
+        const shortNames = {{
+            'L-01': 'GPT-OSS',
+            'L-02': 'Maverick',
+            'L-03': 'Haiku',
+            'L-04': 'GPT-mini',
+            'L-05': 'Flash',
+            'L-06': 'Sonnet',
+            'L-07': 'Gemini Pro',
+            'L-08': 'GPT-5.2',
+        }};
+
         const metrics = ['precision', 'recall', 'f05', 'mcc', 'type_accuracy', 'transform_accuracy'];
         const metricLabels = ['Precision', 'Recall', 'F0.5', 'MCC', 'Type Acc', 'Xform Acc'];
-        const modelLabels = sorted.map(r => getModelLabel(r));
 
-        const z = sorted.map(r => {{
-            const t2 = r.tier2_metrics || {{}};
-            return [
-                r.precision ?? 0,
-                r.recall ?? 0,
-                r.f05 ?? 0,
-                r.mcc ?? 0,
-                t2.type_accuracy ?? 0,
-                t2.transform_accuracy ?? 0,
-            ];
-        }});
+        // Helper to render a single heatmap
+        function renderSingleHeatmap(elementId, runs, showScale) {{
+            if (!runs.length) {{
+                document.getElementById(elementId).innerHTML = '<p class="text-slate-400 text-center py-4">No data</p>';
+                return;
+            }}
 
-        const text = z.map((row, i) => row.map((val, j) => `${{modelLabels[i]}}<br>${{metricLabels[j]}}: ${{val.toFixed(3)}}`));
+            const sorted = [...runs].sort((a, b) => a.model_id.localeCompare(b.model_id));
+            const modelLabels = sorted.map(r => `${{r.model_id}} ${{shortNames[r.model_id] || r.model_id}}`);
 
-        Plotly.newPlot('llm-heatmap', [{{
-            z: z,
-            x: metricLabels,
-            y: modelLabels,
-            type: 'heatmap',
-            colorscale: [[0, '#ef4444'], [0.5, '#fef3c7'], [1, '#22c55e']],
-            zmin: 0,
-            zmax: 1,
-            text: text,
-            hovertemplate: '%{{text}}<extra></extra>',
-            showscale: true,
-        }}], {{
-            ...defaultLayout,
-            margin: {{ t: 30, r: 50, b: 50, l: 120 }},
-            xaxis: {{ ...defaultLayout.xaxis, title: {{ text: 'Metric', standoff: 10 }}, side: 'bottom' }},
-            yaxis: {{ ...defaultLayout.yaxis, title: '', autorange: 'reversed' }},
-            annotations: z.flatMap((row, i) => row.map((val, j) => ({{
-                x: metricLabels[j],
-                y: modelLabels[i],
-                text: val.toFixed(2),
-                showarrow: false,
-                font: {{ color: val < 0.3 || val > 0.7 ? 'white' : 'black', size: 11 }}
-            }})))
-        }}, defaultConfig);
+            const z = sorted.map(r => {{
+                const t2 = r.tier2_metrics || {{}};
+                return [
+                    r.precision ?? 0,
+                    r.recall ?? 0,
+                    r.f05 ?? 0,
+                    r.mcc ?? 0,
+                    t2.type_accuracy ?? 0,
+                    t2.transform_accuracy ?? 0,
+                ];
+            }});
+
+            const text = z.map((row, i) => row.map((val, j) => `${{modelLabels[i]}}<br>${{metricLabels[j]}}: ${{val.toFixed(3)}}`));
+
+            Plotly.newPlot(elementId, [{{
+                z: z,
+                x: metricLabels,
+                y: modelLabels,
+                type: 'heatmap',
+                colorscale: [[0, '#ef4444'], [0.5, '#fef3c7'], [1, '#22c55e']],
+                zmin: 0,
+                zmax: 1,
+                text: text,
+                hovertemplate: '%{{text}}<extra></extra>',
+                showscale: showScale,
+            }}], {{
+                ...defaultLayout,
+                margin: {{ t: 10, r: showScale ? 50 : 20, b: 50, l: 100 }},
+                xaxis: {{ ...defaultLayout.xaxis, title: '', side: 'bottom' }},
+                yaxis: {{ ...defaultLayout.yaxis, title: '', autorange: 'reversed' }},
+                annotations: z.flatMap((row, i) => row.map((val, j) => ({{
+                    x: metricLabels[j],
+                    y: modelLabels[i],
+                    text: val.toFixed(2),
+                    showarrow: false,
+                    font: {{ color: val < 0.3 || val > 0.7 ? 'white' : 'black', size: 10 }}
+                }})))
+            }}, defaultConfig);
+        }}
+
+        // Filter runs by schema and variant
+        const pdpStd = allRuns.filter(r => r.schema === 'pdp' && r.variant === 'standard');
+        const pdpBatch = allRuns.filter(r => r.schema === 'pdp' && r.variant === 'batch');
+        const cdtlStd = allRuns.filter(r => r.schema === 'cdtl' && r.variant === 'standard');
+        const cdtlBatch = allRuns.filter(r => r.schema === 'cdtl' && r.variant === 'batch');
+
+        // Render all 4 heatmaps (only rightmost ones show the color scale)
+        renderSingleHeatmap('llm-heatmap-pdp-std', pdpStd, false);
+        renderSingleHeatmap('llm-heatmap-pdp-batch', pdpBatch, true);
+        renderSingleHeatmap('llm-heatmap-cdtl-std', cdtlStd, false);
+        renderSingleHeatmap('llm-heatmap-cdtl-batch', cdtlBatch, true);
     }}
 
     // Render other experiments section
     function renderOtherExperiments() {{
         const container = document.getElementById('other-experiments-container');
         const experimentDocs = [
+            ['batch_report', 'Batch Mapping Experiment (All Fields in One Call)'],
             ['t2s_report', 'Target-to-Source (T2S) Mapping Experiment'],
             ['multi_run_report', 'Multi-Run Variance Pilot'],
+            ['silver_quality_report', 'Silver Data Quality Report'],
+            ['transform_report', 'Transform Analysis Report'],
         ];
 
         for (const [key, title] of experimentDocs) {{
@@ -1331,6 +1680,7 @@ HTML_TEMPLATE = '''<!DOCTYPE html>
             ['E-02_static_embeddings', 'E-02: Static Embeddings'],
             ['E-03_E-04_sentence_transformers', 'E-03/E-04: Sentence Transformers'],
             ['L-01_to_L-08_LLM_Mapper', 'L-01 to L-08: LLM-Based Schema Mapping'],
+            ['L-01_to_L-08_batch', 'L-01 to L-08: Batch Mapping (All Fields at Once)'],
         ];
 
         for (const [key, title] of docOrder) {{
@@ -1363,6 +1713,7 @@ HTML_TEMPLATE = '''<!DOCTYPE html>
         renderConfusion('pdp', 'confusion-pdp');
         renderConfusion('cdtl', 'confusion-cdtl');
         // Tier 2/3: LLM charts
+        renderBatchComparisonChart();
         renderLLMMetricsBars();
         renderCostVsPerformance();
         renderTypeClassification();

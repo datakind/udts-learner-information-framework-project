@@ -280,23 +280,24 @@ Use `ExperimentTracker` for all database operations (create, query, delete runs)
 - Bootstrap resampling (n=1000) for composite metrics (F0.5, ACR)
 - Explicit acknowledgment when differences are not statistically significant
 
-## H3 Synthetic Transform Labels
+## Transform Ground Truth (Gold-B)
 
-The gold dataset lacks transform ground truth. To enable H3 testing, we generate synthetic labels using Opus:
+Transform evaluation uses Gold-B, which includes verified transform flags and descriptions.
 
-```bash
-# Generate transform labels (cost: ~$0.15 for 31 mappings)
-python synthetic/h3_transforms/generate.py
-```
+**Gold-B = Silver (Opus-generated) + Tara's verification/corrections**
 
-**Output:** `synthetic/h3_transforms/transform_labels.json`
+| Schema | Transform Fields | Categories |
+|--------|-----------------|------------|
+| PDP | 12 | Date conversion, country codes, enum mappings, race parsing |
+| CDTL | 44 | Enum mappings, object parsing, narrative extraction |
 
-**Validation Protocol:**
-1. Generate labels with Opus (oracle model)
-2. Human-verify 30% (~10 labels), prioritizing low-confidence cases
-3. Report metrics against both full synthetic and verified subset
+**Reference files:** `data/reference/{pdp,cdtl}_goldb_eval.json`
 
-**Caveat:** Testing models against Opus-generated labels may favor Opus-like behavior. The 30% human verification provides a true gold subset for comparison.
+**Generation script:** `data/scripts/build_goldb_reference.py`
+
+Transform data comes from verified CSV files with Tara's corrections:
+- `data/silver/pdp_silver_batch_verified_by_gold_tara_additions_*.csv`
+- `data/silver/cdtl_silver_batch_verified_by_gold_tara_additions_*.csv`
 
 ## LLM Pricing (per million tokens, as of January 2026)
 

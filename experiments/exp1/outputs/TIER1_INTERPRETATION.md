@@ -34,7 +34,7 @@ Four progressively sophisticated approaches for automatically matching fields be
 
 **What these numbers mean:**
 - **Precision (43.5%)**: When E-04 proposed a mapping, it was correct less than half the time
-- **Recall (69%)**: E-04 found 20 of 29 correct mappings—best of any method
+- **Recall (69%)**: E-04 found 20 of 29 correct mappings, the best of any method
 - **MCC (0.43)**: Moderate reliability; better than random (0) but short of practical usefulness (0.5+)
 - **FP=26**: Model incorrectly proposed 26 mappings for fields that should have no match
 
@@ -114,15 +114,15 @@ The models confidently proposed these wrong mappings:
 
 ## Key Takeaways
 
-1. **No single method dominates** — Fuzzy matching wins on simple cases, semantic models win on conceptual matches
+1. **No single method dominates.** Fuzzy matching wins on simple cases; semantic models win on conceptual matches.
 
-2. **Over-matching is the main failure mode** — Models propose plausible-looking mappings for fields that shouldn't be mapped at all (26 false positives for E-04)
+2. **Over-matching is the main failure mode.** Models propose plausible-looking mappings for fields that should not be mapped at all (26 false positives for E-04).
 
-3. **Schema quality matters enormously** — CDTL results (MCC 0.63) far exceed PDP (MCC 0.43) using identical methods
+3. **Schema quality matters enormously.** CDTL results (MCC 0.63) far exceed PDP (MCC 0.43) using identical methods.
 
-4. **The 0.7 threshold worked best** — But this means the model needs to be 70% confident before making a prediction, and it's still wrong 57% of the time
+4. **The 0.7 threshold worked best.** However, this means the model needs to be 70% confident before making a prediction, and it is still wrong 57% of the time.
 
-5. **These methods can narrow the search, not solve it** — Best used to suggest top 5-10 candidates for human review, not to make final decisions
+5. **These methods can narrow the search, not solve it.** They are best used to suggest top 5-10 candidates for human review, not to make final decisions.
 
 ---
 
@@ -130,7 +130,7 @@ The models confidently proposed these wrong mappings:
 
 Analyzing the top-5 candidate lists revealed a potential improvement to our evaluation approach. Currently we use absolute thresholds: if `top_score > 0.7`, propose a match. But this misses important signal.
 
-**The issue:** Embedding models always rank *something* highest. A score of 0.78 is meaningless in isolation—what matters is whether there's a clear winner.
+**The issue:** Embedding models always rank *something* highest. A score of 0.78 is meaningless in isolation; what matters is whether there is a clear winner.
 
 **Evidence from the data:**
 
@@ -141,7 +141,7 @@ Analyzing the top-5 candidate lists revealed a potential improvement to our eval
 | `course_type` | 0.780 | 0.004 | 5 "courseXXXType" fields clustered | ❌ Wrong |
 | `time_to_credential` | 0.782 | 0.015 | 3 duration fields clustered | ❌ Wrong |
 
-The `student_id` case is striking: Sentence Transformer B gave the *exact same score* (0.686) to five different "identifier" fields. It couldn't distinguish between them—the model was essentially guessing. A margin-based threshold would have flagged this as "uncertain" rather than allowing a wrong prediction.
+The `student_id` case is striking: Sentence Transformer B gave the *exact same score* (0.686) to five different "identifier" fields. It could not distinguish between them; the model was essentially guessing. A margin-based threshold would have flagged this as "uncertain" rather than allowing a wrong prediction.
 
 **Future consideration:** Rather than just `top_score > T`, a margin-aware approach (`top_score > T AND margin > M`) could reduce false positives by catching cases where the model finds a semantic neighborhood but no clear winner. This is documented in detail in `MARGIN_THRESHOLD.md` for potential future implementation.
 
@@ -149,9 +149,9 @@ The `student_id` case is striking: Sentence Transformer B gave the *exact same s
 
 ## Implications for Tier 2/3 Experiments
 
-- **LLMs may help with the "NO_MATCH" problem** — They can reason about whether a conceptual match truly exists
-- **Need to test if LLMs can handle `student_id` → `Person.Identifier.identifier`** — This requires understanding that students are people, not just matching on "identifier"
-- **Watch for the same over-matching pattern** — LLMs may also propose plausible-but-wrong mappings
+- **LLMs may help with the "NO_MATCH" problem.** They can reason about whether a conceptual match truly exists.
+- **Need to test if LLMs can handle `student_id` → `Person.Identifier.identifier`.** This requires understanding that students are people, not just matching on "identifier."
+- **Watch for the same over-matching pattern.** LLMs may also propose plausible-but-wrong mappings.
 
 ---
 

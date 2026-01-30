@@ -20,6 +20,10 @@ PDP_GOLD_EVAL = REFERENCE_DIR / "pdp_gold_eval.json"
 CDTL_GOLD_EVAL = REFERENCE_DIR / "cdtl_gold_eval.json"
 LIF_FIELDS = REFERENCE_DIR / "lif_fields.json"
 
+# Gold-B reference data (enhanced with Tara's verification)
+PDP_GOLDB_EVAL = REFERENCE_DIR / "pdp_goldb_eval.json"
+CDTL_GOLDB_EVAL = REFERENCE_DIR / "cdtl_goldb_eval.json"
+
 # Processed schema files
 PDP_SCHEMA = PROCESSED_DIR / "pdp_schema.json"
 CDTL_SCHEMA = PROCESSED_DIR / "cdtl_schema.json"
@@ -32,7 +36,7 @@ CDTL_SILVER = SILVER_DIR / "cdtl_silver.json"
 
 # Experiment parameters
 TEMPERATURE = 0.0
-MAX_TOKENS = 500
+MAX_TOKENS = 2000  # Ample space for field-by-field JSON response
 
 # Similarity thresholds for evaluation
 # Standard thresholds for most embedding models
@@ -69,11 +73,12 @@ class LLMConfig:
     name: str
     model_shortcut: str
     tier: int
+    batch_max_tokens: int = 16000  # Default, override for models with lower limits
 
 LLM_MODELS = {
     # Tier 2: Small LLMs (ordered by model size)
-    "L-01": LLMConfig("L-01", "GPT OSS 120b", "gpt-oss", 2),       # ~5B active
-    "L-02": LLMConfig("L-02", "Llama 4 Maverick", "llama-maverick", 2),  # 17Bx128E MoE
+    "L-01": LLMConfig("L-01", "GPT OSS 120b", "gpt-oss", 2, batch_max_tokens=8000),  # Groq limit
+    "L-02": LLMConfig("L-02", "Llama 4 Maverick", "llama-maverick", 2, batch_max_tokens=8000),  # Groq limit
     "L-03": LLMConfig("L-03", "Claude Haiku 4.5", "claude-haiku", 2),  # ~20B
     "L-04": LLMConfig("L-04", "GPT-5-mini", "gpt-5-mini", 2),      # ~25B
     "L-05": LLMConfig("L-05", "Gemini Flash 3", "gemini-flash", 2),    # ~30B
@@ -174,6 +179,45 @@ Respond ONLY with valid JSON:
 IMPORTANT:
 - target_fields must contain ONLY fields from the TARGET SCHEMA FIELDS list above
 - If no match exists, use mapping_type "NO_MATCH" and target_fields "NO_MATCH"
+"""
+
+# =============================================================================
+# Batch Mapping Prompts (all fields in one call)
+# =============================================================================
+
+BATCH_PROMPT_VERSION = "v1.0-batch"
+BATCH_MAX_TOKENS = 16000  # ~113 tokens per field for 141 fields
+
+BATCH_SYSTEM_PROMPT = """You are a data schema mapping expert. Map source fields to target schema fields with precision."""
+
+BATCH_USER_PROMPT_TEMPLATE = """Map ALL source fields to the target schema in a single response.
+
+SOURCE SCHEMA: {source_schema_name}
+TARGET SCHEMA: Learner Information Framework (LIF)
+
+TARGET SCHEMA FIELDS:
+{target_field_list}
+
+SOURCE FIELDS TO MAP ({field_count} fields):
+{all_source_fields}
+
+For EACH source field, identify the best matching target field(s).
+
+Respond with JSON containing all {field_count} mappings:
+{{
+  "mappings": [
+    {{"source": "<field_name>", "target": "<LIF.Path.field>", "type": "<CLEAN_MATCH|SPLIT|NO_MATCH>", "transform": <true|false>}},
+    ...
+  ]
+}}
+
+Rules:
+- target: Use exact field name from TARGET SCHEMA FIELDS, or "NO_MATCH"
+- For SPLIT mappings (one source to multiple targets): target should be an array ["field1", "field2"]
+- type: CLEAN_MATCH (1:1 mapping), SPLIT (1:many), NO_MATCH (no valid target)
+- transform: true if data transformation needed (format conversion, enum mapping, etc.)
+- Include ALL {field_count} source fields in output - do not skip any
+- Output ONLY valid JSON, no additional text
 """
 
 # =============================================================================

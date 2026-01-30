@@ -10,6 +10,17 @@ from pathlib import Path
 from docx import Document
 from docx.oxml.ns import qn, nsmap
 from docx.oxml import OxmlElement
+from docx.shared import Pt
+
+# Font configuration
+FONT_BODY = "Calibri"
+FONT_HEADING = "Calibri"
+SIZE_BODY = Pt(11)  # Standard Calibri body text
+SIZE_H1 = Pt(16)
+SIZE_H2 = Pt(14)
+SIZE_H3 = Pt(12)
+SIZE_H4 = Pt(11)
+SIZE_TABLE = Pt(10)  # Slightly smaller font for tables
 
 
 def fix_markdown_lists(content: str) -> str:
@@ -24,8 +35,6 @@ def fix_markdown_lists(content: str) -> str:
 
 def fix_paragraph_spacing(doc):
     """Set line spacing to 1.15 and remove space after paragraphs."""
-    from docx.shared import Pt, Twips
-
     for paragraph in doc.paragraphs:
         paragraph.paragraph_format.line_spacing = 1.15
         paragraph.paragraph_format.space_after = Pt(0)
@@ -37,6 +46,45 @@ def fix_paragraph_spacing(doc):
                 for paragraph in cell.paragraphs:
                     paragraph.paragraph_format.line_spacing = 1.15
                     paragraph.paragraph_format.space_after = Pt(0)
+
+
+def apply_fonts(doc):
+    """Apply font family and sizes to document."""
+    # Heading style name mapping
+    heading_sizes = {
+        'Heading 1': SIZE_H1,
+        'Heading 2': SIZE_H2,
+        'Heading 3': SIZE_H3,
+        'Heading 4': SIZE_H4,
+    }
+
+    for paragraph in doc.paragraphs:
+        style_name = paragraph.style.name if paragraph.style else None
+
+        # Determine font size based on style
+        if style_name in heading_sizes:
+            font_size = heading_sizes[style_name]
+            font_name = FONT_HEADING
+        else:
+            font_size = SIZE_BODY
+            font_name = FONT_BODY
+
+        # Apply to all runs in paragraph
+        for run in paragraph.runs:
+            run.font.name = font_name
+            run.font.size = font_size
+            # Set font for East Asian and complex scripts too
+            run._element.rPr.rFonts.set(qn('w:eastAsia'), font_name)
+
+    # Apply smaller font to table cells
+    for table in doc.tables:
+        for row in table.rows:
+            for cell in row.cells:
+                for paragraph in cell.paragraphs:
+                    for run in paragraph.runs:
+                        run.font.name = FONT_BODY
+                        run.font.size = SIZE_TABLE
+                        run._element.rPr.rFonts.set(qn('w:eastAsia'), FONT_BODY)
 
 
 def remove_bookmarks(doc):
@@ -110,6 +158,9 @@ def convert(md_path: str, docx_path: str | None = None):
     # Style tables (borders + header background)
     for table in doc.tables:
         style_table(table)
+
+    # Apply fonts (Calibri, smaller body text)
+    apply_fonts(doc)
 
     # Fix paragraph spacing (1.15 line height, no space after)
     fix_paragraph_spacing(doc)

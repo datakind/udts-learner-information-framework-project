@@ -60,7 +60,8 @@ class ExperimentTracker:
                     prompt_version TEXT,
                     field_count INTEGER,
                     status TEXT DEFAULT 'running',
-                    json_file TEXT
+                    json_file TEXT,
+                    variant TEXT DEFAULT 'standard'
                 );
 
                 CREATE TABLE IF NOT EXISTS metrics (
@@ -139,6 +140,7 @@ class ExperimentTracker:
 
                 CREATE INDEX IF NOT EXISTS idx_runs_model ON runs(model_id);
                 CREATE INDEX IF NOT EXISTS idx_runs_tier ON runs(tier);
+                CREATE INDEX IF NOT EXISTS idx_runs_variant ON runs(variant);
                 CREATE INDEX IF NOT EXISTS idx_metrics_run ON metrics(run_id);
                 CREATE INDEX IF NOT EXISTS idx_predictions_run ON predictions(run_id);
                 CREATE INDEX IF NOT EXISTS idx_tier2_metrics_run ON tier2_metrics(run_id);
@@ -151,9 +153,21 @@ class ExperimentTracker:
         model_name: str,
         source_schema: str,
         tier: int | None = None,
-        field_count: int = 0
+        field_count: int = 0,
+        variant: str = "standard",
+        prompt_version: str | None = None
     ) -> str:
         """Start a new experiment run.
+
+        Args:
+            run_id: Unique run identifier
+            model_id: Model ID (e.g., L-03)
+            model_name: Human-readable model name
+            source_schema: 'pdp' or 'cdtl'
+            tier: Model tier (1, 2, or 3)
+            field_count: Number of fields being mapped
+            variant: Experiment variant ('standard', 'batch', 't2s')
+            prompt_version: Prompt version (defaults to PROMPT_VERSION from config)
 
         Returns:
             run_id
@@ -161,14 +175,15 @@ class ExperimentTracker:
         timestamp = datetime.now().isoformat()
         git_commit = get_git_commit()
         json_file = f"{run_id}.json"
+        pv = prompt_version or PROMPT_VERSION
 
         with sqlite3.connect(self.db_path) as conn:
             conn.execute("""
                 INSERT INTO runs (run_id, model_id, model_name, tier, source_schema,
-                                  timestamp, git_commit, prompt_version, field_count, json_file)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                                  timestamp, git_commit, prompt_version, field_count, json_file, variant)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """, (run_id, model_id, model_name, tier, source_schema,
-                  timestamp, git_commit, PROMPT_VERSION, field_count, json_file))
+                  timestamp, git_commit, pv, field_count, json_file, variant))
 
         return run_id
 
@@ -341,6 +356,7 @@ class ExperimentTracker:
         model_ids: list[str] | None = None,
         tier: int | None = None,
         source_schema: str | None = None,
+        variant: str | None = None,
         reference_id: str = "silver"
     ) -> list[dict]:
         """Compare runs with optional filters.
@@ -348,13 +364,17 @@ class ExperimentTracker:
         Returns list of runs with their best metrics.
 
         Args:
+            model_ids: Filter to specific model IDs
+            tier: Filter to specific tier (1, 2, or 3)
+            source_schema: Filter to specific schema ('pdp' or 'cdtl')
+            variant: Filter to specific variant ('standard', 'batch', 't2s')
             reference_id: Which reference to use for metrics ('gold' or 'silver').
                          Defaults to 'silver'. For embedding runs without silver,
                          falls back to any available metrics.
         """
         query = """
             SELECT r.run_id, r.model_id, r.model_name, r.tier, r.source_schema,
-                   r.timestamp, r.status,
+                   r.timestamp, r.status, r.variant,
                    m.threshold, m.precision, m.recall, m.f05, m.f1,
                    m.accuracy, m.balanced_accuracy, m.mcc, m.specificity,
                    m.hallucination_rate, m.tp, m.fp, m.fn, m.tn,
@@ -385,6 +405,9 @@ class ExperimentTracker:
         if source_schema:
             query += " AND r.source_schema = ?"
             params.append(source_schema)
+        if variant:
+            query += " AND r.variant = ?"
+            params.append(variant)
 
         query += " ORDER BY m.f05 DESC"
 
@@ -481,24 +504,30 @@ class ExperimentTracker:
 
         return count
 
-    def list_runs(self, limit: int = 20) -> list[dict]:
+    def list_runs(self, limit: int = 20, variant: str | None = None) -> list[dict]:
         """List recent runs.
 
         Args:
             limit: Maximum number of runs to return
+            variant: Filter to specific variant ('standard', 'batch', 't2s')
 
         Returns:
             List of run metadata dicts
         """
         with sqlite3.connect(self.db_path) as conn:
             conn.row_factory = sqlite3.Row
-            rows = conn.execute("""
+            query = """
                 SELECT run_id, model_id, model_name, tier, source_schema,
-                       timestamp, status
+                       timestamp, status, variant
                 FROM runs
-                ORDER BY timestamp DESC
-                LIMIT ?
-            """, (limit,)).fetchall()
+            """
+            params = []
+            if variant:
+                query += " WHERE variant = ?"
+                params.append(variant)
+            query += " ORDER BY timestamp DESC LIMIT ?"
+            params.append(limit)
+            rows = conn.execute(query, params).fetchall()
             return [dict(row) for row in rows]
 
     def delete_metrics_for_reference(self, run_id: str, reference_id: str) -> int:
