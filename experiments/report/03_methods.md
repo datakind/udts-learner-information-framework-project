@@ -213,3 +213,50 @@ Every run was logged to a SQLite database with:
 Detailed predictions were also saved as JSON files for manual inspection.
 
 *Full technical protocol: see Appendix A*
+
+## 2.5 Experiment 2: Transform Expression Generation
+
+### Objective
+
+Experiment 1 identified which fields require data transformation. Experiment 2 tested whether AI can generate the actual transformation code (JSONata expressions) for those mappings.
+
+### Test Data
+
+We used the 56 mappings from Gold-B that were flagged as requiring transforms:
+- **PDP:** 12 transforms (e.g., date format conversion, country code lookup)
+- **CDTL:** 44 transforms (e.g., credential level mapping, delivery method translation)
+
+### Models Tested
+
+| ID | Model | Tier | Rationale |
+|----|-------|------|-----------|
+| L-03 | Claude Haiku 4.5 | 2 | Best Exp1 performer for CDTL |
+| L-05 | Gemini Flash 3 | 2 | Lowest cost option |
+| L-06 | Claude Sonnet 4.5 | 3 | Strong transform detection in Exp1 |
+| L-08 | GPT-5.2 | 3 | Best overall Exp1 accuracy |
+
+### Custom Function Library
+
+To prevent models from generating huge lookup tables or inventing non-existent functions, we defined 5 helper functions representing common transformation patterns:
+
+| Function | Purpose | Example |
+|----------|---------|---------|
+| `$countryToISO(name)` | Country name → ISO code | `'United States'` → `'US'` |
+| `$normalizeDate(str)` | Date string → ISO8601 | `'01/15/2024'` → `'2024-01-15'` |
+| `$genderToText(code)` | Gender code → text | `'M'` → `'Male'` |
+| `$ethnicityToText(code)` | Ethnicity code → text | `'H'` → `'Hispanic or Latino'` |
+| `$deliveryMethodToText(code)` | Delivery code → text | `'O'` → `'Online'` |
+
+The prompt explicitly instructed models to use only built-in JSONata functions or these custom functions.
+
+### Validation Pipeline
+
+Each generated expression was validated in two stages:
+
+1. **Syntax Validation:** Parse the expression using the JSONata library. Expressions that fail parsing are marked as syntax errors.
+
+2. **Function Validation:** Extract all function calls and verify each is either a built-in JSONata function or one of the 5 approved custom functions. Expressions calling unknown functions are marked as hallucinations.
+
+**Full pass** requires both syntax validity and function validity.
+
+*Full technical protocol: see Appendix I*

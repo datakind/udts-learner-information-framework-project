@@ -1,14 +1,24 @@
-<div style="text-align: center">
+&nbsp;
 
-**Can AI Map Education Data Schemas?**
+&nbsp;
 
-*Findings from Experiment 1: Comparing Traditional and AI Approaches to Automating Schema Mapping*
+&nbsp;
 
-</div>
+**Can AI Map and Transform Education Data?**
+
+*Findings from Experiments 1 & 2: Evaluating Agentic Components for AI-Assisted Schema Mapping and Transform Expression Generation*
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
 
 | | |
 |:--|:--|
 | **Author:** | Olivier Mills (Baobab Tech) |
 | **Client:** | DataKind |
-| **Date:** | January 30, 2026 |
-| **Version:** | 1.0 |
+| **Date:** | January 31, 2026 |
+| **Version:** | 1.1 |

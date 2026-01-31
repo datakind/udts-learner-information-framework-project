@@ -115,6 +115,7 @@ def _run_single_schema(model_id: str, schema: str, limit: int | None = None) -> 
     print(f"Functions valid: {metrics.functions_valid} ({metrics.functions_validity_rate:.1%})")
     print(f"Full pass (syntax + functions): {metrics.full_pass_rate:.1%}")
     print(f"Total cost: ${metrics.total_cost_usd:.4f}")
+    print(f"Total time: {metrics.total_time_seconds:.1f}s (avg {metrics.avg_time_seconds:.2f}s/transform)")
 
     return run_id
 
@@ -128,20 +129,22 @@ def list_runs():
         print("No runs found.")
         return
 
-    print(f"\n{'Run ID':<40} {'Status':<12} {'Syntax%':<10} {'Pass%':<10} {'Cost':<10}")
-    print("-" * 92)
+    print(f"\n{'Run ID':<40} {'Status':<12} {'Syntax%':<10} {'Pass%':<10} {'Cost':<10} {'Avg Time':<10}")
+    print("-" * 102)
 
     for run in runs:
         syntax_rate = run.get('syntax_validity_rate')
         pass_rate = run.get('full_pass_rate')
         cost = run.get('total_cost_usd')
+        avg_time = run.get('avg_time_seconds')
 
         print(
             f"{run['run_id']:<40} "
             f"{run['status']:<12} "
             f"{f'{syntax_rate:.1%}' if syntax_rate is not None else 'N/A':<10} "
             f"{f'{pass_rate:.1%}' if pass_rate is not None else 'N/A':<10} "
-            f"{f'${cost:.4f}' if cost is not None else 'N/A':<10}"
+            f"{f'${cost:.4f}' if cost is not None else 'N/A':<10} "
+            f"{f'{avg_time:.2f}s' if avg_time is not None else 'N/A':<10}"
         )
 
 
@@ -196,6 +199,9 @@ def show_run(run_id: str):
     print(f"  Execution success: {run.get('execution_success')} ({run.get('execution_success_rate', 0):.1%})")
     print(f"  Full pass rate: {run.get('full_pass_rate', 0):.1%}")
     print(f"  Total cost: ${run.get('total_cost_usd', 0):.4f}")
+    total_time = run.get('total_time_seconds', 0)
+    avg_time = run.get('avg_time_seconds', 0)
+    print(f"  Total time: {total_time:.1f}s (avg {avg_time:.2f}s/transform)")
 
 
 def delete_run(run_id: str):

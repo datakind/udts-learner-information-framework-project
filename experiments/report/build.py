@@ -11,7 +11,7 @@ sys.path.insert(0, str(PROJECT_ROOT))
 
 from scripts.md2docx import convert
 
-# Appendix sources: (letter, source_path relative to exp1, short_title)
+# Appendix sources: (letter, source_path relative to exp1 OR absolute from experiments/, short_title)
 APPENDICES = [
     ("A", "DESIGN.md", "Experimental Protocol"),
     ("B", "outputs/TIER1_INTERPRETATION.md", "Tier 1 Analysis"),
@@ -21,6 +21,7 @@ APPENDICES = [
     ("F", "outputs/TRANSFORM_REPORT.md", "Transform Detection"),
     ("G", "outputs/MULTI_RUN_PILOT_EXPERIMENT_REPORT.md", "Variance Analysis"),
     ("H", "outputs/T2S_EXPERIMENT_REPORT.md", "T2S Experiment"),
+    ("I", "../exp2/outputs/EXPERIMENT_REPORT.md", "Transform Expression Generation"),
 ]
 
 
@@ -69,7 +70,7 @@ def build_report():
     print(f"\nCombined markdown: {combined_md}")
 
     # Convert to DOCX (change to final_dir so relative image paths work)
-    # TOC will be inserted after cover page by md2docx
+    # TOC inserted after first table (cover page metadata)
     docx_path = final_dir / "FINAL_REPORT.docx"
     original_dir = os.getcwd()
     os.chdir(final_dir)

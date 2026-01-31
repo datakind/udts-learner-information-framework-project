@@ -29,6 +29,10 @@ class EvaluationMetrics:
     total_cost_usd: float
     cost_per_expression: float
 
+    # Timing
+    total_time_seconds: float
+    avg_time_seconds: float
+
 
 def evaluate_expressions(expressions: list[GeneratedExpression]) -> EvaluationMetrics:
     """
@@ -55,6 +59,8 @@ def evaluate_expressions(expressions: list[GeneratedExpression]) -> EvaluationMe
             full_pass_rate=0.0,
             total_cost_usd=0.0,
             cost_per_expression=0.0,
+            total_time_seconds=0.0,
+            avg_time_seconds=0.0,
         )
 
     syntax_valid = sum(1 for e in expressions if e.syntax_valid)
@@ -70,6 +76,7 @@ def evaluate_expressions(expressions: list[GeneratedExpression]) -> EvaluationMe
     )
 
     total_cost = sum(e.cost_usd for e in expressions)
+    total_time = sum(e.time_seconds for e in expressions)
 
     # Calculate rates with proper denominators:
     # - syntax_validity_rate: out of total
@@ -90,6 +97,8 @@ def evaluate_expressions(expressions: list[GeneratedExpression]) -> EvaluationMe
         full_pass_rate=full_pass / total,
         total_cost_usd=total_cost,
         cost_per_expression=total_cost / total,
+        total_time_seconds=total_time,
+        avg_time_seconds=total_time / total,
     )
 
 

@@ -41,7 +41,9 @@ This experiment enforced strict **variable isolation**:
 
 ## 1.2 Research Questions
 
-We designed this experiment around four hypotheses, stated here in plain language:
+We designed these experiments around six hypotheses, stated here in plain language:
+
+**Experiment 1: Schema Mapping**
 
 | ID | Question | Plain Language Interpretation |
 |----|----------|-------------------------------|
@@ -50,29 +52,47 @@ We designed this experiment around four hypotheses, stated here in plain languag
 | **H3** | Can AI detect when data transformation is required? | Beyond finding pairs, can AI identify when values need conversion? |
 | **H4** | Does mapping-type classification improve with model size? | Can AI distinguish direct matches from splits and merges? |
 
+**Experiment 2: Transform Expression Generation**
+
+| ID | Question | Plain Language Interpretation |
+|----|----------|-------------------------------|
+| **H5** | Can LLMs produce syntactically valid JSONata expressions? | Can AI write executable transformation code? |
+| **H6** | Can LLMs be constrained to use only approved functions? | Can we prevent AI from inventing non-existent functions? |
+
 **Success thresholds** were defined before running experiments:
 - H1: Traditional methods achieve MCC > 0.5 (a statistical measure indicating reliable classification)
 - H2: Improvement from Tier 2→3 is smaller than Tier 1→2 (diminishing returns)
 - H3: Transform detection accuracy differs significantly across tiers
 - H4: Type classification accuracy increases with model tier
+- H5: Syntax validity rate > 60% (minimum viability), > 90% (strong result)
+- H6: Function hallucination rate < 10% (acceptable), < 1% (strong result)
 
 ## 1.3 Scope and Limitations
 
 ### What We Tested
 
+**Experiment 1 (Schema Mapping):**
 - **Source schemas:** PDP (141 fields) and CDTL (139 fields)
 - **Target schema:** LIF (521 fields)
 - **Methods:** 4 traditional text-matching methods, 8 AI language models
 - **Variants:** Standard (field-by-field) and batch (all fields at once) processing
 - **Total experiment runs:** 33 completed runs with full evaluation
 
+**Experiment 2 (Transform Expression Generation):**
+- **Transform mappings:** 56 total (12 PDP, 44 CDTL)
+- **Models:** 4 AI language models (Claude Haiku, Gemini Flash, Claude Sonnet, GPT-5.2)
+- **Custom function library:** 5 helper functions for common transformations
+- **Total experiment runs:** 8 (4 models × 2 schemas)
+
 ### What We Did Not Test
 
 - Mapping in the reverse direction (LIF to PDP/CDTL)
 - Other education data schemas beyond PDP and CDTL
 - Production deployment with real-time human-in-the-loop workflows
-- Prompt optimization beyond our frozen v1.0 prompt
+- Prompt optimization beyond our frozen prompts (v1.0 for mapping, v1.1 for transforms)
 - Fine-tuning models specifically for schema mapping
+- Execution testing of generated transform expressions against sample data
+- Semantic validation of transform outputs (correct values, not just valid syntax)
 
 ### Known Limitations
 

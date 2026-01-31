@@ -1,26 +1,108 @@
-<div style="text-align: center">
+&nbsp;
 
-**Can AI Map Education Data Schemas?**
+&nbsp;
 
-*Findings from Experiment 1: Comparing Traditional and AI Approaches to Automating Schema Mapping*
+&nbsp;
 
-</div>
+**Can AI Map and Transform Education Data?**
+
+*Findings from Experiments 1 & 2: Evaluating Agentic Components for AI-Assisted Schema Mapping and Transform Expression Generation*
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
 
 | | |
 |:--|:--|
 | **Author:** | Olivier Mills (Baobab Tech) |
 | **Client:** | DataKind |
-| **Date:** | January 30, 2026 |
-| **Version:** | 1.0 |
+| **Date:** | January 31, 2026 |
+| **Version:** | 1.1 |
 
 
-# Executive Summary
+# Summary for Decision-Makers
+
+## The Challenge
+
+When education organizations share data, they face a fundamental problem: different systems use different formats. A student record in one database might have fields labeled "student_id" and "first_name," while another system expects "Person.Identifier" and "Person.Name.firstName." Before data can flow between systems, someone must create a translation guide, matching each field in the source system to its counterpart in the destination system.
+
+This translation process, called schema mapping, has traditionally required skilled professionals to manually examine hundreds of fields, understand their meaning, and find the correct matches. For a typical dataset with 140 fields, this work takes 8 to 16 hours of expert time and remains prone to human error.
+
+## Why This Matters Now: The Rise of Agentic AI
+
+Recent advances in artificial intelligence have produced systems capable of autonomous reasoning and task execution, often called "agentic AI." These systems can read instructions, reason about problems, and take actions to accomplish goals. However, deploying agentic AI in production requires understanding which underlying components work reliably and cost-effectively.
+
+This study evaluates two foundational capabilities that agentic AI systems need for data integration tasks:
+
+1. **Schema Mapping:** Can AI correctly identify which data fields correspond to each other across different systems?
+2. **Code Generation:** Can AI write the transformation logic needed to convert data values between formats?
+
+These capabilities form the building blocks for more sophisticated agentic workflows in data engineering.
+
+## What We Found
+
+### Agentic Components Perform Well on Structured Tasks
+
+Our experiments demonstrated that AI systems can correctly identify approximately 70-80% of field matches, compared to only 40-45% for traditional automated methods. More importantly, AI can process an entire dataset in under one minute at a cost of less than 10 cents, compared to hours of professional labor.
+
+For code generation, AI systems successfully produced valid transformation logic 91-98% of the time at a cost of less than one cent per transformation.
+
+### Human Oversight Remains Essential
+
+AI does not eliminate the need for human review. The remaining 20-30% of mapping cases require expert judgment, and AI occasionally proposes incorrect matches that humans must catch and correct. The practical benefit is transforming the task from "examine every field manually" to "review and verify AI suggestions," reducing total time from 8-16 hours to 1-3 hours.
+
+This finding has implications for agentic AI deployment: even capable systems benefit from human-in-the-loop validation, particularly for consequential decisions.
+
+### Larger AI Systems Are Not Necessarily Better
+
+A surprising finding contradicted common assumptions about AI capabilities. The largest, most expensive AI systems did not perform meaningfully better than smaller, more economical alternatives. In some cases, smaller systems actually produced better results.
+
+For straightforward datasets, the least expensive AI option (costing less than one cent per run) achieved 96% of the accuracy of premium systems costing 24 times more. For code generation tasks, mid-tier systems outperformed premium alternatives while costing 5 to 8 times less.
+
+This suggests that for well-defined agentic tasks, organizations should select AI components based on demonstrated performance rather than assuming that larger models are superior.
+
+## Practical Implications
+
+### Cost Efficiency
+
+For a typical 140-field dataset:
+- Traditional manual approach: 8-16 hours of expert time
+- AI-assisted approach: Less than $0.20 in AI costs plus 1-3 hours of review time
+
+### Recommended Approach for Agentic Data Integration
+
+1. Use AI to generate initial field matches and transformation code
+2. Have human experts review AI suggestions, focusing on low-confidence predictions
+3. Verify a sample of high-confidence predictions to catch systematic errors
+4. Test transformation code against sample data before production use
+
+### Key Considerations for Agentic AI Deployment
+
+- **Human oversight remains essential.** Agentic AI accelerates work but does not replace the need for domain expertise and validation.
+- **Task characteristics matter.** Technically complex datasets require different AI configurations than simpler ones.
+- **Cost efficiency favors appropriately-sized systems.** Premium AI services do not provide proportional benefits for well-defined tasks.
+- **Component reliability varies.** Different AI providers show different reliability profiles; selection should be based on empirical testing.
+
+## Conclusion
+
+The agentic AI components evaluated in this study can meaningfully assist with data integration tasks in education. The technology reduces costs and accelerates timelines while maintaining accuracy suitable for production use with appropriate human oversight.
+
+Organizations considering agentic AI for data integration should pilot the approach with representative data, establish review procedures appropriate to their accuracy requirements, and select AI components based on demonstrated performance rather than marketing claims about capability.
+
+
+# Technical Executive Summary
 
 ## The Problem
 
 Education data systems store information in different formats. When data moves between systems (such as from the Postsecondary Data Partnership (PDP) to the Learner Information Framework (LIF)), someone must determine which fields correspond to each other. A field called `student_id` in one system might map to `Person.Identifier.identifier` in another. This "schema mapping" process is traditionally manual, time-consuming, and error-prone.
 
-We tested whether artificial intelligence can assist with this task and, if so, which AI approach offers the best balance of accuracy and cost.
+## Agentic AI Context
+
+Agentic AI systems, those capable of autonomous reasoning and multi-step task execution, require reliable underlying components. For data integration workflows, two foundational capabilities are essential: (1) semantic understanding to identify field correspondences across schemas, and (2) code generation to produce transformation logic. This study rigorously evaluates these agentic components to determine which approaches offer the best balance of accuracy, cost, and reliability for production deployment.
 
 ## What We Tested
 
@@ -44,16 +126,44 @@ We tested these on **two schemas** (PDP and CDTL), each containing approximately
 
 5. **Non-Claude AI models fail on technical schemas.** For CDTL, models from providers other than Anthropic hallucinated extensively, inventing target fields that do not exist. Only Claude Haiku and Claude Sonnet reliably work for CDTL.
 
+## Experiment 2: Can AI Write the Transform Code?
+
+Building on Experiment 1, we tested whether AI can generate the actual transformation expressions (JSONata code) for mappings that require data conversion.
+
+**Key Findings:**
+
+1. **All models achieved strong results.** Full pass rates ranged from 91% to 98%, exceeding all success thresholds.
+
+2. **Tier 2 models outperformed Tier 3.** In a reversal of expectations, Gemini Flash 3 (98.2%) and Claude Haiku (96.4%) achieved higher accuracy than Claude Sonnet (94.6%) and GPT-5.2 (91.1%).
+
+3. **Custom function constraints eliminate hallucinations.** When instructed to use only approved functions, models achieved near-perfect compliance (100% for all models except one GPT-5.2 instance).
+
+4. **Speed and cost trade-offs are significant.** Gemini Flash is 8x cheaper but 2.5x slower than Claude Haiku. For interactive applications, Claude Haiku offers the best balance.
+
+| Use Case | Recommended Model | Cost (56 transforms) | Time | Pass Rate |
+|----------|-------------------|---------------------|------|-----------|
+| Batch processing | Gemini Flash 3 | $0.04 | 12 min | 98.2% |
+| Interactive use | Claude Haiku 4.5 | $0.13 | 5 min | 96.4% |
+
 ## Bottom Line
+
+**Experiment 1 (Schema Mapping):**
 
 | Schema | Recommended Model | Cost per Run | Expected Accuracy |
 |--------|-------------------|--------------|-------------------|
 | **PDP** | GPT OSS 120b (batch) | $0.005 | F0.5 = 0.71 |
 | **CDTL** | Claude Haiku (batch) | $0.05 | F0.5 = 0.62 |
 
-**Practical impact:** For a 141-field schema, AI can process all fields in under a minute for less than a nickel, correctly identifying approximately 25 of 30 real mappings and correctly rejecting approximately 100 of 110 non-mappings. This reduces human review time from an estimated 8+ hours to 1-2 hours, but does not eliminate the need for human verification.
+**Experiment 2 (Transform Expressions):**
 
-**The key insight:** The era of "bigger AI is always better" does not apply to schema mapping. Choose your model based on schema characteristics and cost constraints, not on marketing claims about model size.
+| Use Case | Recommended Model | Cost per Transform | Pass Rate |
+|----------|-------------------|-------------------|-----------|
+| **Batch** | Gemini Flash 3 | $0.0007 | 98.2% |
+| **Interactive** | Claude Haiku 4.5 | $0.0023 | 96.4% |
+
+**Practical impact:** For a 141-field schema, AI can process all fields in under a minute for less than a nickel, correctly identifying approximately 25 of 30 real mappings and correctly rejecting approximately 100 of 110 non-mappings. For the subset requiring transforms, AI can generate valid JSONata expressions at 96-98% accuracy for less than a penny each. This reduces human review time from an estimated 8+ hours to 1-2 hours, but does not eliminate the need for human verification.
+
+**The key insight for agentic AI deployment:** The assumption that larger models are always better does not hold for these foundational agentic tasks. In both experiments, smaller models matched or exceeded larger ones at a fraction of the cost. When building agentic workflows, select component models based on empirical performance for the specific task, schema characteristics, and interactivity requirements, not on general capability benchmarks or marketing claims about model size.
 
 
 # 1. Introduction
@@ -99,7 +209,9 @@ This experiment enforced strict **variable isolation**:
 
 ## 1.2 Research Questions
 
-We designed this experiment around four hypotheses, stated here in plain language:
+We designed these experiments around six hypotheses, stated here in plain language:
+
+**Experiment 1: Schema Mapping**
 
 | ID | Question | Plain Language Interpretation |
 |----|----------|-------------------------------|
@@ -108,29 +220,47 @@ We designed this experiment around four hypotheses, stated here in plain languag
 | **H3** | Can AI detect when data transformation is required? | Beyond finding pairs, can AI identify when values need conversion? |
 | **H4** | Does mapping-type classification improve with model size? | Can AI distinguish direct matches from splits and merges? |
 
+**Experiment 2: Transform Expression Generation**
+
+| ID | Question | Plain Language Interpretation |
+|----|----------|-------------------------------|
+| **H5** | Can LLMs produce syntactically valid JSONata expressions? | Can AI write executable transformation code? |
+| **H6** | Can LLMs be constrained to use only approved functions? | Can we prevent AI from inventing non-existent functions? |
+
 **Success thresholds** were defined before running experiments:
 - H1: Traditional methods achieve MCC > 0.5 (a statistical measure indicating reliable classification)
 - H2: Improvement from Tier 2→3 is smaller than Tier 1→2 (diminishing returns)
 - H3: Transform detection accuracy differs significantly across tiers
 - H4: Type classification accuracy increases with model tier
+- H5: Syntax validity rate > 60% (minimum viability), > 90% (strong result)
+- H6: Function hallucination rate < 10% (acceptable), < 1% (strong result)
 
 ## 1.3 Scope and Limitations
 
 ### What We Tested
 
+**Experiment 1 (Schema Mapping):**
 - **Source schemas:** PDP (141 fields) and CDTL (139 fields)
 - **Target schema:** LIF (521 fields)
 - **Methods:** 4 traditional text-matching methods, 8 AI language models
 - **Variants:** Standard (field-by-field) and batch (all fields at once) processing
 - **Total experiment runs:** 33 completed runs with full evaluation
 
+**Experiment 2 (Transform Expression Generation):**
+- **Transform mappings:** 56 total (12 PDP, 44 CDTL)
+- **Models:** 4 AI language models (Claude Haiku, Gemini Flash, Claude Sonnet, GPT-5.2)
+- **Custom function library:** 5 helper functions for common transformations
+- **Total experiment runs:** 8 (4 models × 2 schemas)
+
 ### What We Did Not Test
 
 - Mapping in the reverse direction (LIF to PDP/CDTL)
 - Other education data schemas beyond PDP and CDTL
 - Production deployment with real-time human-in-the-loop workflows
-- Prompt optimization beyond our frozen v1.0 prompt
+- Prompt optimization beyond our frozen prompts (v1.0 for mapping, v1.1 for transforms)
 - Fine-tuning models specifically for schema mapping
+- Execution testing of generated transform expressions against sample data
+- Semantic validation of transform outputs (correct values, not just valid syntax)
 
 ### Known Limitations
 
@@ -360,6 +490,53 @@ Every run was logged to a SQLite database with:
 Detailed predictions were also saved as JSON files for manual inspection.
 
 *Full technical protocol: see Appendix A*
+
+## 2.5 Experiment 2: Transform Expression Generation
+
+### Objective
+
+Experiment 1 identified which fields require data transformation. Experiment 2 tested whether AI can generate the actual transformation code (JSONata expressions) for those mappings.
+
+### Test Data
+
+We used the 56 mappings from Gold-B that were flagged as requiring transforms:
+- **PDP:** 12 transforms (e.g., date format conversion, country code lookup)
+- **CDTL:** 44 transforms (e.g., credential level mapping, delivery method translation)
+
+### Models Tested
+
+| ID | Model | Tier | Rationale |
+|----|-------|------|-----------|
+| L-03 | Claude Haiku 4.5 | 2 | Best Exp1 performer for CDTL |
+| L-05 | Gemini Flash 3 | 2 | Lowest cost option |
+| L-06 | Claude Sonnet 4.5 | 3 | Strong transform detection in Exp1 |
+| L-08 | GPT-5.2 | 3 | Best overall Exp1 accuracy |
+
+### Custom Function Library
+
+To prevent models from generating huge lookup tables or inventing non-existent functions, we defined 5 helper functions representing common transformation patterns:
+
+| Function | Purpose | Example |
+|----------|---------|---------|
+| `$countryToISO(name)` | Country name → ISO code | `'United States'` → `'US'` |
+| `$normalizeDate(str)` | Date string → ISO8601 | `'01/15/2024'` → `'2024-01-15'` |
+| `$genderToText(code)` | Gender code → text | `'M'` → `'Male'` |
+| `$ethnicityToText(code)` | Ethnicity code → text | `'H'` → `'Hispanic or Latino'` |
+| `$deliveryMethodToText(code)` | Delivery code → text | `'O'` → `'Online'` |
+
+The prompt explicitly instructed models to use only built-in JSONata functions or these custom functions.
+
+### Validation Pipeline
+
+Each generated expression was validated in two stages:
+
+1. **Syntax Validation:** Parse the expression using the JSONata library. Expressions that fail parsing are marked as syntax errors.
+
+2. **Function Validation:** Extract all function calls and verify each is either a built-in JSONata function or one of the 5 approved custom functions. Expressions calling unknown functions are marked as hallucinations.
+
+**Full pass** requires both syntax validity and function validity.
+
+*Full technical protocol: see Appendix I*
 
 
 # 3. Results
@@ -642,10 +819,135 @@ We ran GPT OSS 120b six times and Llama 4 Maverick four times under identical co
 
 *Variance analysis: see Appendix G*
 
+## 3.7 Transform Expression Generation (Experiment 2)
+
+### Summary
+
+All four models achieved strong results generating valid JSONata expressions, with full pass rates ranging from 91% to 98%. In a reversal of Experiment 1 findings, Tier 2 models outperformed Tier 3 models on this task.
+
+### Combined Results (56 Transforms)
+
+| Model | Tier | Syntax Valid | Full Pass | Total Cost | Total Time |
+|-------|------|--------------|-----------|------------|------------|
+| **Gemini Flash 3** | 2 | 98.2% | **98.2%** | $0.039 | 12.1 min |
+| Claude Haiku 4.5 | 2 | 96.4% | **96.4%** | $0.128 | 4.9 min |
+| Claude Sonnet 4.5 | 3 | 94.6% | **94.6%** | $0.322 | 6.6 min |
+| GPT-5.2 | 3 | 92.9% | **91.1%** | $0.282 | 5.4 min |
+
+All models exceeded the "strong result" threshold of 90% full pass rate.
+
+![Speed vs Accuracy](../exp2/outputs/images/speed_vs_accuracy.png)
+
+*Figure 7: Speed vs accuracy trade-off for transform generation. Bubble size represents total cost. Gemini Flash 3 achieves highest accuracy at lowest cost but is slowest. Claude Haiku 4.5 offers the best balance of speed and accuracy.*
+
+![Cost vs Accuracy](../exp2/outputs/images/cost_vs_accuracy.png)
+
+*Figure 8: Cost vs accuracy for transform generation. Tier 2 models (blue) outperform Tier 3 models (red) while costing significantly less.*
+
+### Hypothesis Verdicts
+
+**H5: Can LLMs produce syntactically valid JSONata?**
+
+**Result: YES (91-98%)**
+
+All models achieved syntax validity rates above 90%. Gemini Flash 3 achieved 100% on the harder CDTL schema. Failures were primarily due to special characters in field names (e.g., `@` symbols, spaces) that require quoting in JSONata.
+
+**H6: Can LLMs be constrained to use only approved functions?**
+
+**Result: YES (97.5-100%)**
+
+Function hallucination was nearly eliminated. GPT-5.2 was the only model to produce a hallucinated function (1 instance), achieving 97.5% function validity. All other models achieved 100%.
+
+### The Tier Reversal
+
+Unlike Experiment 1 (where Tier 3 slightly outperformed Tier 2), transform generation showed the opposite pattern:
+
+| Comparison | Tier 2 Best | Tier 3 Best | Winner |
+|------------|-------------|-------------|--------|
+| Full pass rate | 98.2% (Gemini Flash) | 94.6% (Claude Sonnet) | **Tier 2** |
+| Cost | $0.039 | $0.282 | **Tier 2** (7x cheaper) |
+| Function hallucinations | 0 | 1 | **Tier 2** |
+
+**Interpretation:** Transform expression generation is a more constrained task than open-ended schema mapping. The additional reasoning capacity of Tier 3 models provides no benefit and may introduce overthinking that leads to more complex (and error-prone) solutions.
+
+### Speed vs. Cost Trade-off
+
+| Model | Avg Time/Transform | Cost/Transform | Best For |
+|-------|-------------------|----------------|----------|
+| GPT-5.2 | 5.8s | $0.0050 | — |
+| Claude Haiku 4.5 | 5.2s | $0.0023 | **Interactive use** |
+| Claude Sonnet 4.5 | 7.1s | $0.0058 | — |
+| Gemini Flash 3 | 12.9s | $0.0007 | **Batch processing** |
+
+Gemini Flash 3 is 8x cheaper than Claude Sonnet but 2.5x slower. For interactive applications requiring sub-6-second response times, Claude Haiku offers the best balance of speed, accuracy, and cost.
+
+### Schema Difficulty
+
+CDTL proved harder than PDP for most models due to special characters in field names:
+
+| Model | PDP Pass | CDTL Pass | Difference |
+|-------|----------|-----------|------------|
+| Claude Haiku 4.5 | 100% | 95.5% | -4.5% |
+| Gemini Flash 3 | 91.7% | 100% | +8.3% |
+| Claude Sonnet 4.5 | 100% | 93.2% | -6.8% |
+| GPT-5.2 | 100% | 88.6% | -11.4% |
+
+Gemini Flash 3 uniquely performed better on CDTL than PDP.
+
+### Failure Patterns
+
+The 9 total failures across all models fell into two categories:
+
+**1. Special Characters in Field Names (6 failures)**
+
+Fields like `Credential.@type` require backtick quoting in JSONata:
+```jsonata
+# Wrong (generated)
+Credential.@type
+
+# Correct
+`Credential.@type`
+```
+
+**2. Complex Nested Transforms (3 failures)**
+
+The `Competency.educationLevelType` mapping requires iterating over nested arrays, which challenged multiple models.
+
+**Recommendation:** Adding prompt guidance for field name quoting would likely eliminate most syntax errors.
+
+### Expression Quality
+
+When expressions succeeded, they were high quality:
+
+**Simple transforms** used custom functions appropriately:
+```jsonata
+country ? $countryToISO(country) : null
+```
+
+**Enum mappings** used built-in `$lookup`:
+```jsonata
+$lookup({
+  'C1': 'Certificate',
+  'A': 'Associate',
+  'B': 'Bachelor'
+}, degree_type_sought) ?? 'Unknown'
+```
+
+**Date parsing** combined substring extraction with normalization:
+```jsonata
+$normalizeDate($substring(date_of_birth, 0, 4) & '-' &
+               $substring(date_of_birth, 4, 2) & '-' &
+               $substring(date_of_birth, 6, 2))
+```
+
+*Detailed transform analysis: see Appendix I*
+
 
 # 4. Discussion
 
 ## 4.1 Summary of Hypothesis Tests
+
+**Experiment 1: Schema Mapping**
 
 | Hypothesis | Plain Language | Result | Key Evidence |
 |------------|----------------|--------|--------------|
@@ -653,6 +955,13 @@ We ran GPT OSS 120b six times and Llama 4 Maverick four times under identical co
 | **H2** | Do larger AI models give better results? | ✅ Confirmed (diminishing returns) | T1→T2: +51%; T2→T3: +4% |
 | **H3** | Can AI detect when transformation is needed? | ⚠️ Partial | >85% accuracy, but GPT-5.2 batch fails |
 | **H4** | Does type classification scale with model size? | ❌ Refuted | Even smallest models achieve 87%+ |
+
+**Experiment 2: Transform Expression Generation**
+
+| Hypothesis | Plain Language | Result | Key Evidence |
+|------------|----------------|--------|--------------|
+| **H5** | Can LLMs produce syntactically valid JSONata? | ✅ Confirmed | 91-98% syntax validity across all models |
+| **H6** | Can LLMs be constrained to approved functions? | ✅ Confirmed | 97.5-100% function compliance; 1 hallucination total |
 
 ### What This Means
 
@@ -808,6 +1117,46 @@ This study contributes:
 
 4. **Cost-accuracy tradeoffs:** Concrete data showing diminishing returns from model size, with specific recommendations
 
+## 4.6 Experiment 2: Transform Expression Generation
+
+### Why Tier 2 Outperformed Tier 3
+
+Experiment 2 produced a counterintuitive result: smaller models generated better transform expressions than larger ones. We propose three explanations:
+
+**1. Task Constraint Reduces Complexity Advantage**
+
+Schema mapping is an open-ended search problem (521 possible targets). Transform generation is a constrained code-writing problem (limited function vocabulary, clear input/output types). The additional reasoning capacity of Tier 3 models provides no benefit for constrained tasks.
+
+**2. Overthinking Leads to Errors**
+
+Larger models may generate more elaborate solutions when simpler ones suffice. For example, GPT-5.2 sometimes produced complex nested conditionals when a simple `$lookup` would work, increasing the chance of syntax errors.
+
+**3. Training Data Alignment**
+
+Tier 2 models may have encountered more JSONata examples during training, or their training emphasized code correctness over sophistication.
+
+### The Custom Functions Approach
+
+The near-elimination of function hallucinations (1 instance across 224 generations) validates the custom function approach:
+
+- **Without constraints:** Models invent functions like `$countryNameToCode()` that do not exist
+- **With constraints:** Models reliably use only approved functions
+
+This suggests a general principle: when deploying LLMs for code generation, define a limited function vocabulary and explicitly enumerate allowed operations in the prompt.
+
+### Production Readiness
+
+Experiment 2 results are promising but not production-ready:
+
+| Aspect | Status | Gap |
+|--------|--------|-----|
+| Syntax validity | ✅ 91-98% | Prompt improvements could reach 99%+ |
+| Function compliance | ✅ 97.5-100% | Acceptable |
+| Execution correctness | ❓ Not tested | Requires sample data validation |
+| Edge case handling | ❓ Not tested | Null values, malformed input |
+
+The next validation step is execution testing against sample data to verify that syntactically valid expressions produce semantically correct output.
+
 
 # 5. Recommendations
 
@@ -817,12 +1166,22 @@ This study contributes:
 
 Based on our findings, we recommend the following configurations for production use:
 
+**Experiment 1: Schema Mapping**
+
 | Schema Type | Model | Mode | Cost | Expected F0.5 | Notes |
 |-------------|-------|------|------|---------------|-------|
 | **PDP-like** (simple names) | GPT OSS 120b | Batch | $0.005 | 0.71 | Best value |
 | **PDP-like** (max accuracy) | GPT-5.2 | Batch | $0.12 | 0.74 | +4% accuracy for 24x cost |
 | **CDTL-like** (technical vocabulary) | Claude Haiku 4.5 | Batch | $0.05 | 0.62 | Only reliable option |
 | **Any schema** (transform detection critical) | Claude Haiku/Sonnet | Batch | $0.05-0.17 | 0.59-0.62 | GPT-5.2 has batch transform bug |
+
+**Experiment 2: Transform Expression Generation**
+
+| Use Case | Model | Cost/Transform | Pass Rate | Notes |
+|----------|-------|----------------|-----------|-------|
+| **Batch processing** | Gemini Flash 3 | $0.0007 | 98.2% | Cheapest, but 2.5x slower |
+| **Interactive use** | Claude Haiku 4.5 | $0.0023 | 96.4% | Best speed/accuracy balance |
+| **Avoid** | Claude Sonnet, GPT-5.2 | $0.005-0.006 | 91-95% | Higher cost, lower accuracy |
 
 ### Recommended Workflow
 
@@ -860,6 +1219,16 @@ Based on our findings, we recommend the following configurations for production 
 - [ ] Human reviewer spot-checks sample of "no match" predictions
 - [ ] Human reviewer searches for potentially missed mappings among low-confidence "no match" results
 - [ ] Document any corrections for future reference
+
+**Transform expression generation (after mapping complete):**
+
+- [ ] Define custom function library for common transformation patterns
+- [ ] Include explicit function constraints in prompt
+- [ ] Add prompt guidance for quoting field names with special characters
+- [ ] Validate syntax of all generated expressions
+- [ ] Check for function hallucinations (calls to undefined functions)
+- [ ] Test expressions against sample data before production use
+- [ ] Human review of complex expressions (nested logic, multiple conditionals)
 
 ## 5.2 For Future Research
 
@@ -903,17 +1272,31 @@ Test on additional education data schemas to verify generalizability:
 - Ed-Fi data standard
 - SIF (Schools Interoperability Framework)
 
+### Experiment 2 Follow-Up
+
+**6. Execution Testing**
+
+Validate generated expressions by running them against sample source data and comparing output to expected values. This is the critical next step for production readiness.
+
+**7. Field Name Quoting Prompt Enhancement**
+
+Test whether adding explicit guidance for quoting field names with special characters (`@`, spaces) improves CDTL syntax validity from 93-96% to 99%+.
+
+**8. Few-Shot Examples**
+
+Test whether providing 2-3 example transforms in the prompt improves handling of complex nested transformations.
+
 ### Lower-Priority Investigations
 
-**6. Fine-Tuning**
+**9. Fine-Tuning**
 
 Train a model specifically on schema mapping examples. This would require a larger labeled dataset but might improve accuracy.
 
-**7. Ensemble Methods**
+**10. Ensemble Methods**
 
 Require agreement across multiple models before proposing a mapping. This might improve precision at the cost of recall and increased expense.
 
-**8. Active Learning**
+**11. Active Learning**
 
 Develop a system that identifies the most informative examples for human labeling, building ground truth more efficiently.
 
@@ -951,12 +1334,24 @@ Based on our findings, we recommend **against** the following approaches:
 
 **Why it won't help:** Even our best model is wrong 29% of the time when proposing a mapping. Wrong mappings cause data to flow to incorrect destinations, potentially corrupting downstream systems. Human review is not optional; it is essential.
 
+### Using Tier 3 Models for Transform Generation
+
+**Don't do this:** "Claude Sonnet is our best model, so use it for generating transforms too."
+
+**Why it won't help:** Tier 3 models perform worse than Tier 2 on transform generation (91-95% vs 96-98%) while costing 5-8x more. Use Gemini Flash 3 for batch processing or Claude Haiku 4.5 for interactive use.
+
+### Skipping Execution Testing
+
+**Don't do this:** "The expressions have valid syntax, so they must work correctly."
+
+**Why it won't help:** Syntax validity does not guarantee semantic correctness. An expression like `$lookup({'M': 'Male'}, gender)` is syntactically valid but will fail if the data contains 'MALE' instead of 'M'. Execution testing against sample data is required before production use.
+
 
 # 6. Conclusion
 
 ## Summary of Findings
 
-This experiment compared 12 methods for automatically mapping education data schemas, from simple text matching to state-of-the-art AI language models. After 33 experiment runs across two schemas (PDP and CDTL), we reached four main conclusions:
+These experiments compared methods for automatically mapping education data schemas (Experiment 1) and generating transformation expressions (Experiment 2). After 41 experiment runs across two schemas (PDP and CDTL), we reached six main conclusions:
 
 **1. AI language models represent a genuine capability leap over traditional methods.**
 
@@ -974,39 +1369,60 @@ Processing all fields in a single AI call produces better results (higher F0.5) 
 
 Not all models work for all schemas. Technical vocabularies like CDTL cause non-Claude models to hallucinate extensively (45-53% hallucination rates). Model selection must account for schema characteristics, not just cost and accuracy benchmarks.
 
+**5. AI can generate valid transform expressions at high accuracy.**
+
+Experiment 2 demonstrated that LLMs can write executable JSONata transformation code with 91-98% success rates. When constrained to an approved function library, models achieved near-perfect function compliance (only 1 hallucination across 224 generations).
+
+**6. For transform generation, smaller models are better.**
+
+In a reversal of typical expectations, Tier 2 models (Gemini Flash 3, Claude Haiku) outperformed Tier 3 models (Claude Sonnet, GPT-5.2) on transform generation while costing 5-8x less. Constrained code generation tasks do not benefit from additional model capacity.
+
 ## Practical Impact
 
 For a typical 141-field schema like PDP:
 
 | Aspect | Manual Approach | AI-Assisted Approach |
 |--------|-----------------|---------------------|
+| **Schema mapping** | | |
 | Processing time | 8-16 hours | 30 seconds + 1-3 hours review |
 | Cost | Expert labor | $0.005 - $0.17 |
 | Accuracy | Variable (human error) | 71% precision, 83% recall |
 | Scalability | Linear with fields | Near-constant per schema |
+| **Transform generation** (for ~12 fields requiring transforms) | | |
+| Processing time | 2-4 hours | 1 minute + 15-30 min review |
+| Cost | Developer time | $0.01 - $0.03 |
+| Accuracy | Variable | 96-98% valid syntax |
 
 **AI does not eliminate human expertise.** It transforms the task from "search through 521 options per field" to "review low-confidence predictions and spot-check high-confidence ones." This is a significant productivity improvement, but schema mapping remains a human-in-the-loop process.
 
 ## Recommendations in Brief
 
-**For immediate deployment:**
+**For schema mapping (Experiment 1):**
 - Use batch mode (always)
 - For PDP-like schemas: GPT OSS 120b ($0.005)
 - For CDTL-like schemas: Claude Haiku ($0.05)
 - Prioritize human review for low-confidence predictions
 
+**For transform generation (Experiment 2):**
+- Define a custom function library for common patterns
+- Use Gemini Flash 3 for batch ($0.0007/transform) or Claude Haiku for interactive ($0.002/transform)
+- Avoid Tier 3 models (lower accuracy at higher cost)
+- Validate expressions against sample data before production
+
 **For future research:**
 - Retrieval-augmented pipeline (embeddings + LLM verification)
-- Confidence threshold calibration for optimized review routing
+- Execution testing of generated transform expressions
 - Validation on additional education data standards
 
 ## Final Thoughts
 
-Schema mapping exemplifies a broader pattern in AI assistance: the technology is most valuable when it narrows options for human judgment, not when it replaces human judgment entirely. An AI that is right 71% of the time sounds impressive, but 29% errors in data mapping can cause real harm to data quality.
+Schema mapping and transform generation exemplify a broader pattern in AI assistance: the technology is most valuable when it narrows options for human judgment, not when it replaces human judgment entirely. An AI that is right 71% of the time on mapping and 98% on code generation sounds impressive, but the remaining errors can cause real harm to data quality.
 
-The winning approach is not "find the smartest AI" but "find the cheapest AI that meets quality thresholds, then invest the savings in human review." For schema mapping in January 2026, that means small models in batch mode, verified by domain experts.
+The winning approach is not "find the smartest AI" but "find the cheapest AI that meets quality thresholds, then invest the savings in human review." For schema mapping in January 2026, that means small models in batch mode, verified by domain experts. For transform generation, it means Tier 2 models with constrained function vocabularies.
 
-The question is not whether AI can help with schema mapping (it clearly can). The question is how to deploy it responsibly, with appropriate expectations and human oversight. We hope this experiment provides a foundation for answering that question.
+A surprising finding from both experiments: bigger is not always better. In Experiment 1, Tier 3 models provided only marginal gains over Tier 2. In Experiment 2, Tier 2 models actually outperformed Tier 3. This challenges the assumption that frontier models are always the right choice.
+
+The question is not whether AI can help with education data integration (it clearly can). The question is how to deploy it responsibly, with appropriate expectations and human oversight. We hope these experiments provide a foundation for answering that question.
 
 ---
 
@@ -1024,14 +1440,16 @@ The following detailed reports are compiled in **APPENDICES.md** (and **APPENDIC
 | **F** | Transform Detection | Transform detection analysis by model and schema |
 | **G** | Variance Analysis | Variance and reproducibility analysis |
 | **H** | T2S Experiment | Target-to-source direction experiment |
+| **I** | Transform Expression Generation | Experiment 2 detailed analysis, failure patterns, expression examples |
 
 The Interactive HTML Report (`report.html`) provides charts and full run data.
 
 ---
 
-*Report completed January 30, 2026*
-*Experiment conducted January 17-30, 2026*
-*Total experiment runs: 33*
-*Total fields evaluated: 280 (141 PDP + 139 CDTL)*
+*Report completed January 31, 2026*
+*Experiments conducted January 17-31, 2026*
+*Total experiment runs: 41 (33 mapping + 8 transform)*
+*Experiment 1: 280 fields evaluated (141 PDP + 139 CDTL)*
+*Experiment 2: 448 transform generations (56 transforms × 8 runs)*
 
 

@@ -117,6 +117,8 @@ Prompts are stored as markdown files in `prompts/` with placeholders for dynamic
 | Full pass rate | Syntax valid AND functions valid |
 | Execution success rate | % that run without runtime error (future) |
 | Output correctness rate | % that produce expected output (future) |
+| Avg time (seconds) | Average generation time per transform |
+| Total time (seconds) | Total generation time for all transforms |
 
 ## Success Criteria
 
@@ -125,6 +127,24 @@ Prompts are stored as markdown files in `prompts/` with placeholders for dynamic
 | Minimum viability | >60% syntax validity |
 | Promising signal | >80% full pass rate (syntax + functions) |
 | Strong result | >90% full pass rate |
+
+## Final Results (Experiment Complete)
+
+All four models exceeded all success thresholds. Full pass rates ranged from 91.1% to 98.2%.
+
+| Model | Full Pass Rate | Cost | Avg Time | Recommendation |
+|-------|----------------|------|----------|----------------|
+| Gemini Flash 3 | **98.2%** | $0.039 | 12.9s | Best for batch processing |
+| Claude Haiku 4.5 | 96.4% | $0.128 | 5.2s | Best for interactive use |
+| Claude Sonnet 4.5 | 94.6% | $0.322 | 7.1s | Not recommended (higher cost, lower accuracy) |
+| GPT-5.2 | 91.1% | $0.282 | 5.8s | Not recommended (only model with hallucinations) |
+
+**Key findings:**
+- Tier 2 models outperformed Tier 3 models on this task
+- Custom function constraints eliminated nearly all hallucinations (only GPT-5.2 had 1 instance)
+- Most failures were due to special characters in field names (fixable with prompt updates)
+
+See `outputs/EXPERIMENT_REPORT.md` for complete analysis.
 
 ## File Structure
 
@@ -142,9 +162,9 @@ experiments/exp2/
 │   ├── __init__.py
 │   ├── config.py               # Paths, models, prompt loading, allowed functions
 │   ├── data_loader.py          # Load Gold-B transforms
-│   ├── generator.py            # LLM JSONata generation
+│   ├── generator.py            # LLM JSONata generation (with timing)
 │   ├── validator.py            # Syntax + function hallucination check
-│   ├── evaluator.py            # Compute metrics
+│   ├── evaluator.py            # Compute metrics (including timing)
 │   ├── tracker.py              # SQLite experiment tracking
 │   └── run_experiment.py       # CLI entry point
 └── outputs/

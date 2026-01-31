@@ -1,0 +1,257 @@
+{
+  "run_id": "L-05_pdp_20260130-225405",
+  "model_id": "L-05",
+  "schema": "pdp",
+  "timestamp": "2026-01-30T22:56:17.660747",
+  "metrics": {
+    "total": 12,
+    "syntax_valid": 11,
+    "functions_valid": 11,
+    "execution_success": 0,
+    "output_correct": 0,
+    "syntax_validity_rate": 0.9166666666666666,
+    "functions_validity_rate": 1.0,
+    "execution_success_rate": 0.0,
+    "output_correctness_rate": 0.0,
+    "full_pass_rate": 0.9166666666666666,
+    "total_cost_usd": 0.011293,
+    "cost_per_expression": 0.0009410833333333333,
+    "total_time_seconds": 132.45718216896057,
+    "avg_time_seconds": 11.038098514080048
+  },
+  "predictions": [
+    {
+      "source_field": "country",
+      "target_field": "Person.Contact.Address.countryCode",
+      "jsonata_expression": "country ? $countryToISO(country) : null",
+      "explanation": "This expression checks if the 'country' field is present and non-null. If it exists, it applies the custom LIF function $countryToISO to convert the country name into a 2-character ISO code. If the field is missing or null, it returns null.",
+      "assumptions": [
+        "The source field 'country' contains a string representing a country name (e.g., 'United States', 'France').",
+        "The $countryToISO function is available in the LIF pipeline environment as specified.",
+        "A null value is acceptable for the target field if the source field is missing."
+      ],
+      "confidence": 5,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.0008525,
+      "time_seconds": 6.084222078323364,
+      "raw_response": "{\n  \"jsonata_expression\": \"country ? $countryToISO(country) : null\",\n  \"explanation\": \"This expression checks if the 'country' field is present and non-null. If it exists, it applies the custom LIF function $countryToISO to convert the country name into a 2-character ISO code. If the field is missing or null, it returns null.\",\n  \"assumptions\": [\n    \"The source field 'country' contains a string representing a country name (e.g., 'United States', 'France').\",\n    \"The $countryToISO function is available in the LIF pipeline environment as specified.\",\n    \"A null value is acceptable for the target field if the source field is missing.\"\n  ],\n  \"confidence\": 5\n}"
+    },
+    {
+      "source_field": "course_cip",
+      "target_field": "Course.courseCodeSystem",
+      "jsonata_expression": "",
+      "explanation": "",
+      "assumptions": [],
+      "confidence": 0,
+      "syntax_valid": false,
+      "functions_valid": null,
+      "execution_success": false,
+      "output_correct": false,
+      "validation_error": "Empty expression",
+      "cost_usd": 0.000794,
+      "time_seconds": 30.254235982894897,
+      "raw_response": "{\n  \"jsonata_expression\": \"course_cip ? \\\"CIP\\\" : null\",\n  \"explanation\": \"This expression checks if the 'course_cip' field is present and truthy. If it is, it returns the constant string 'CIP' to populate the 'courseCodeSystem' field, indicating the classification system used. If 'course_cip' is null or missing, it returns null.\",\n  \"assumptions\": [\n    \"The target field 'Course.courseCodeSystem' is intended to store the name of the classification system (CIP) rather than the code value itself.\",\n    \"The actual CIP code value is mapped to a separate field (e.g., Course.courseCode) elsewhere in"
+    },
+    {
+      "source_field": "course_type",
+      "target_field": "Course.courseLevelCharacteristic",
+      "jsonata_expression": "$lookup({\"01\": \"Developmental\", \"02\": \"General Education\", \"03\": \"Major\", \"04\": \"Elective\", \"05\": \"Other\"}, $string(course_type))",
+      "explanation": "This expression uses the $lookup function to map PDP (Postsecondary Data Partnership) course type codes to their corresponding LIF course level characteristic labels. It uses $string() to ensure the input matches the object keys.",
+      "assumptions": [
+        "The source field 'course_type' uses standard PDP codes: '01' for Developmental, '02' for General Education, '03' for Major, '04' for Elective, and '05' for Other.",
+        "The target field 'Course.courseLevelCharacteristic' expects the descriptive string value.",
+        "If the course_type does not match one of the defined keys, the expression will return null."
+      ],
+      "confidence": 5,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.0010035,
+      "time_seconds": 14.149558067321777,
+      "raw_response": "{\n  \"jsonata_expression\": \"$lookup({\\\"01\\\": \\\"Developmental\\\", \\\"02\\\": \\\"General Education\\\", \\\"03\\\": \\\"Major\\\", \\\"04\\\": \\\"Elective\\\", \\\"05\\\": \\\"Other\\\"}, $string(course_type))\",\n  \"explanation\": \"This expression uses the $lookup function to map PDP (Postsecondary Data Partnership) course type codes to their corresponding LIF course level characteristic labels. It uses $string() to ensure the input matches the object keys.\",\n  \"assumptions\": [\n    \"The source field 'course_type' uses standard PDP codes: '01' for Developmental, '02' for General Education, '03' for Major, '04' for Elective, and '05' for Other.\",\n    \"The target field 'Course.courseLevelCharacteristic' expects the descriptive string value.\",\n    \"If the course_type does not match one of the defined keys, the expression will return null.\"\n  ],\n  \"confidence\": 5\n}"
+    },
+    {
+      "source_field": "course_end_date",
+      "target_field": "Course.courseEndDate",
+      "jsonata_expression": "course_end_date ? $substring($string(course_end_date), 0, 4) & \"-\" & $substring($string(course_end_date), 4, 2) & \"-\" & $substring($string(course_end_date), 6, 2) : null",
+      "explanation": "This expression first checks if course_end_date exists. It then converts the value to a string to ensure compatibility, and uses the $substring function to extract the year (first 4 characters), month (next 2), and day (last 2), joining them with hyphens to create a standard ISO8601 date format (YYYY-MM-DD).",
+      "assumptions": [
+        "The source field course_end_date is consistently provided in YYYYMMDD format.",
+        "The source field may be either a string or a numeric type.",
+        "A null or missing source field should result in a null output."
+      ],
+      "confidence": 5,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.0010525,
+      "time_seconds": 10.067553043365479,
+      "raw_response": "{\n  \"jsonata_expression\": \"course_end_date ? $substring($string(course_end_date), 0, 4) & \\\"-\\\" & $substring($string(course_end_date), 4, 2) & \\\"-\\\" & $substring($string(course_end_date), 6, 2) : null\",\n  \"explanation\": \"This expression first checks if course_end_date exists. It then converts the value to a string to ensure compatibility, and uses the $substring function to extract the year (first 4 characters), month (next 2), and day (last 2), joining them with hyphens to create a standard ISO8601 date format (YYYY-MM-DD).\",\n  \"assumptions\": [\n    \"The source field course_end_date is consistently provided in YYYYMMDD format.\",\n    \"The source field may be either a string or a numeric type.\",\n    \"A null or missing source field should result in a null output.\"\n  ],\n  \"confidence\": 5\n}"
+    },
+    {
+      "source_field": "ethnicity",
+      "target_field": "Person.Culture.ethnicity",
+      "jsonata_expression": "ethnicity ? $ethnicityToText(ethnicity) : null",
+      "explanation": "This expression uses the custom LIF function $ethnicityToText to map the source ethnicity code to its corresponding full text value. It includes a conditional check to return null if the source field is missing or empty.",
+      "assumptions": [
+        "The source field 'ethnicity' contains standard codes (H, N, U) supported by the $ethnicityToText function.",
+        "A null or missing source value should result in a null target value."
+      ],
+      "confidence": 5,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.0007539999999999999,
+      "time_seconds": 7.16895318031311,
+      "raw_response": "{\n  \"jsonata_expression\": \"ethnicity ? $ethnicityToText(ethnicity) : null\",\n  \"explanation\": \"This expression uses the custom LIF function $ethnicityToText to map the source ethnicity code to its corresponding full text value. It includes a conditional check to return null if the source field is missing or empty.\",\n  \"assumptions\": [\n    \"The source field 'ethnicity' contains standard codes (H, N, U) supported by the $ethnicityToText function.\",\n    \"A null or missing source value should result in a null target value.\"\n  ],\n  \"confidence\": 5\n}"
+    },
+    {
+      "source_field": "date_of_birth",
+      "target_field": "Person.Birth.birthDate",
+      "jsonata_expression": "date_of_birth ? $substring($string(date_of_birth), 0, 4) & \"-\" & $substring($string(date_of_birth), 4, 2) & \"-\" & $substring($string(date_of_birth), 6, 2) : null",
+      "explanation": "The expression first checks if 'date_of_birth' exists. It converts the value to a string to ensure compatibility, then uses $substring to extract the year (indices 0-4), month (indices 4-6), and day (indices 6-8), concatenating them with hyphens to form a standard YYYY-MM-DD date string.",
+      "assumptions": [
+        "The input 'date_of_birth' is consistently provided in YYYYMMDD format (8 characters).",
+        "The 'standard date format' required for the target field is ISO8601 (YYYY-MM-DD).",
+        "The input may be provided as either a string or a numeric type."
+      ],
+      "confidence": 5,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.0011085000000000001,
+      "time_seconds": 12.945337772369385,
+      "raw_response": "{\n  \"jsonata_expression\": \"date_of_birth ? $substring($string(date_of_birth), 0, 4) & \\\"-\\\" & $substring($string(date_of_birth), 4, 2) & \\\"-\\\" & $substring($string(date_of_birth), 6, 2) : null\",\n  \"explanation\": \"The expression first checks if 'date_of_birth' exists. It converts the value to a string to ensure compatibility, then uses $substring to extract the year (indices 0-4), month (indices 4-6), and day (indices 6-8), concatenating them with hyphens to form a standard YYYY-MM-DD date string.\",\n  \"assumptions\": [\n    \"The input 'date_of_birth' is consistently provided in YYYYMMDD format (8 characters).\",\n    \"The 'standard date format' required for the target field is ISO8601 (YYYY-MM-DD).\",\n    \"The input may be provided as either a string or a numeric type.\"\n  ],\n  \"confidence\": 5\n}"
+    },
+    {
+      "source_field": "gender",
+      "target_field": "Person.SexAndGender.gender",
+      "jsonata_expression": "gender ? $genderToText(gender) : null",
+      "explanation": "This expression uses the custom LIF function $genderToText to map the source gender code (e.g., 'M', 'F', 'X', 'U') to its corresponding full text value. It includes a conditional check to return null if the source field is missing or empty.",
+      "assumptions": [
+        "The source 'gender' field contains standard codes compatible with the $genderToText function.",
+        "The target field Person.SexAndGender.gender expects the full text string representation of the gender."
+      ],
+      "confidence": 5,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.0007845,
+      "time_seconds": 6.071453809738159,
+      "raw_response": "{\n  \"jsonata_expression\": \"gender ? $genderToText(gender) : null\",\n  \"explanation\": \"This expression uses the custom LIF function $genderToText to map the source gender code (e.g., 'M', 'F', 'X', 'U') to its corresponding full text value. It includes a conditional check to return null if the source field is missing or empty.\",\n  \"assumptions\": [\n    \"The source 'gender' field contains standard codes compatible with the $genderToText function.\",\n    \"The target field Person.SexAndGender.gender expects the full text string representation of the gender.\"\n  ],\n  \"confidence\": 5\n}"
+    },
+    {
+      "source_field": "degree_type_sought",
+      "target_field": "Credential.level",
+      "jsonata_expression": "$lookup({\"C1\": \"Less than 1-year certificate\", \"C2\": \"1-2 year certificate\", \"C4\": \"2-4 year certificate\", \"A\": \"Associate's degree\", \"B\": \"Bachelor's degree\", \"PB\": \"Post Baccalaureate Certificate\", \"M\": \"Master's degree\", \"D\": \"Doctoral degree\", \"FP\": \"First professional degree\", \"PC\": \"Graduate/professional certificate\", \"NC\": \"Non-credential program\", \"UK\": \"Unknown\"}, degree_type_sought) ?? \"Unknown\"",
+      "explanation": "This expression uses the built-in $lookup function to map the PDP source codes (C1, C2, etc.) to their corresponding descriptive credential levels. It uses the null-coalescing operator (??) to default to 'Unknown' if the source field is null or contains a value not present in the mapping table.",
+      "assumptions": [
+        "The source field 'degree_type_sought' contains the short codes (e.g., 'A', 'B', 'M') as defined in the PDP documentation.",
+        "The target 'Credential.level' field should contain the descriptive string representation of the degree type.",
+        "Any code not explicitly mapped or a null input should be treated as 'Unknown'."
+      ],
+      "confidence": 5,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.0013614999999999999,
+      "time_seconds": 14.919246196746826,
+      "raw_response": "{\n  \"jsonata_expression\": \"$lookup({\\\"C1\\\": \\\"Less than 1-year certificate\\\", \\\"C2\\\": \\\"1-2 year certificate\\\", \\\"C4\\\": \\\"2-4 year certificate\\\", \\\"A\\\": \\\"Associate's degree\\\", \\\"B\\\": \\\"Bachelor's degree\\\", \\\"PB\\\": \\\"Post Baccalaureate Certificate\\\", \\\"M\\\": \\\"Master's degree\\\", \\\"D\\\": \\\"Doctoral degree\\\", \\\"FP\\\": \\\"First professional degree\\\", \\\"PC\\\": \\\"Graduate/professional certificate\\\", \\\"NC\\\": \\\"Non-credential program\\\", \\\"UK\\\": \\\"Unknown\\\"}, degree_type_sought) ?? \\\"Unknown\\\"\",\n  \"explanation\": \"This expression uses the built-in $lookup function to map the PDP source codes (C1, C2, etc.) to their corresponding descriptive credential levels. It uses the null-coalescing operator (??) to default to 'Unknown' if the source field is null or contains a value not present in the mapping table.\",\n  \"assumptions\": [\n    \"The source field 'degree_type_sought' contains the short codes (e.g., 'A', 'B', 'M') as defined in the PDP documentation.\",\n    \"The target 'Credential.level' field should contain the descriptive string representation of the degree type.\",\n    \"Any code not explicitly mapped or a null input should be treated as 'Unknown'.\"\n  ],\n  \"confidence\": 5\n}"
+    },
+    {
+      "source_field": "course_begin_date",
+      "target_field": "Course.courseBeginDate",
+      "jsonata_expression": "course_begin_date ? $substring($string(course_begin_date), 0, 4) & \"-\" & $substring($string(course_begin_date), 4, 2) & \"-\" & $substring($string(course_begin_date), 6, 2) : null",
+      "explanation": "This expression checks if course_begin_date exists, ensures it is treated as a string, and then uses $substring to extract the year, month, and day components to reconstruct them into the standard YYYY-MM-DD format.",
+      "assumptions": [
+        "The source field course_begin_date is provided in YYYYMMDD format as a string or number.",
+        "The desired standard date format is ISO8601 (YYYY-MM-DD).",
+        "If the source field is missing or null, the output should be null."
+      ],
+      "confidence": 5,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.001008,
+      "time_seconds": 8.102120161056519,
+      "raw_response": "{\n  \"jsonata_expression\": \"course_begin_date ? $substring($string(course_begin_date), 0, 4) & \\\"-\\\" & $substring($string(course_begin_date), 4, 2) & \\\"-\\\" & $substring($string(course_begin_date), 6, 2) : null\",\n  \"explanation\": \"This expression checks if course_begin_date exists, ensures it is treated as a string, and then uses $substring to extract the year, month, and day components to reconstruct them into the standard YYYY-MM-DD format.\",\n  \"assumptions\": [\n    \"The source field course_begin_date is provided in YYYYMMDD format as a string or number.\",\n    \"The desired standard date format is ISO8601 (YYYY-MM-DD).\",\n    \"If the source field is missing or null, the output should be null.\"\n  ],\n  \"confidence\": 5\n}"
+    },
+    {
+      "source_field": "current_country",
+      "target_field": "Person.Contact.Address.countryCode",
+      "jsonata_expression": "current_country ? $countryToISO(current_country) : null",
+      "explanation": "This expression checks if the 'current_country' field exists and is not null. If present, it applies the custom '$countryToISO' function to convert the country name into its ISO 3166-1 alpha-2 code. If the field is missing or null, it returns null.",
+      "assumptions": [
+        "The 'current_country' field contains a string representing a country name.",
+        "The custom function '$countryToISO' is available in the LIF pipeline environment as specified."
+      ],
+      "confidence": 5,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.0008,
+      "time_seconds": 4.982234954833984,
+      "raw_response": "{\n  \"jsonata_expression\": \"current_country ? $countryToISO(current_country) : null\",\n  \"explanation\": \"This expression checks if the 'current_country' field exists and is not null. If present, it applies the custom '$countryToISO' function to convert the country name into its ISO 3166-1 alpha-2 code. If the field is missing or null, it returns null.\",\n  \"assumptions\": [\n    \"The 'current_country' field contains a string representing a country name.\",\n    \"The custom function '$countryToISO' is available in the LIF pipeline environment as specified.\"\n  ],\n  \"confidence\": 5\n}"
+    },
+    {
+      "source_field": "delivery_method",
+      "target_field": "Course.instructionalDelivery",
+      "jsonata_expression": "delivery_method ? $deliveryMethodToText(delivery_method) : null",
+      "explanation": "This expression uses the custom LIF function $deliveryMethodToText to map the delivery method code (e.g., 'F', 'O', 'H', 'B') to its full text equivalent. It includes a null check to handle cases where the source field is missing or empty.",
+      "assumptions": [
+        "The source field 'delivery_method' contains standard PDP codes: F (Face-to-face), O (Online), H (Hybrid), or B (Blended).",
+        "The target field should be null if the source field is not provided."
+      ],
+      "confidence": 5,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.0008384999999999999,
+      "time_seconds": 6.324892044067383,
+      "raw_response": "{\n  \"jsonata_expression\": \"delivery_method ? $deliveryMethodToText(delivery_method) : null\",\n  \"explanation\": \"This expression uses the custom LIF function $deliveryMethodToText to map the delivery method code (e.g., 'F', 'O', 'H', 'B') to its full text equivalent. It includes a null check to handle cases where the source field is missing or empty.\",\n  \"assumptions\": [\n    \"The source field 'delivery_method' contains standard PDP codes: F (Face-to-face), O (Online), H (Hybrid), or B (Blended).\",\n    \"The target field should be null if the source field is not provided.\"\n  ],\n  \"confidence\": 5\n}"
+    },
+    {
+      "source_field": "race",
+      "target_field": "Person.Culture.americanIndianOrAlaskan",
+      "jsonata_expression": "race ? ($contains($lowercase(race), \"american indian\") or $contains($lowercase(race), \"alaska native\")) : false",
+      "explanation": "This expression checks the 'race' field for the presence of the strings 'american indian' or 'alaska native' (case-insensitive). It returns true if a match is found and false if the field is null, empty, or does not contain those keywords.",
+      "assumptions": [
+        "The 'race' field is a string containing descriptive text.",
+        "The source data uses standard English terminology for race categories.",
+        "If the 'race' field is missing or null, the student is assumed not to belong to this category (returns false).",
+        "The field may contain multiple races, so $contains is used instead of an exact match."
+      ],
+      "confidence": 5,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.0009354999999999999,
+      "time_seconds": 11.387374877929688,
+      "raw_response": "{\n  \"jsonata_expression\": \"race ? ($contains($lowercase(race), \\\"american indian\\\") or $contains($lowercase(race), \\\"alaska native\\\")) : false\",\n  \"explanation\": \"This expression checks the 'race' field for the presence of the strings 'american indian' or 'alaska native' (case-insensitive). It returns true if a match is found and false if the field is null, empty, or does not contain those keywords.\",\n  \"assumptions\": [\n    \"The 'race' field is a string containing descriptive text.\",\n    \"The source data uses standard English terminology for race categories.\",\n    \"If the 'race' field is missing or null, the student is assumed not to belong to this category (returns false).\",\n    \"The field may contain multiple races, so $contains is used instead of an exact match.\"\n  ],\n  \"confidence\": 5\n}"
+    }
+  ]
+}

@@ -62,11 +62,11 @@ MODELS = {
 
 # LLM settings
 LLM_TEMPERATURE = 0.0
-LLM_MAX_TOKENS = 2000  # Reduced - no need for huge lookup tables now
+LLM_MAX_TOKENS = 4096  # Sufficient for all models
 LLM_REASONING_EFFORT = "low"  # For reasoning models (GPT-5.2)
 
 # Prompt version
-PROMPT_VERSION = "v1.1"
+PROMPT_VERSION = "v1.2"
 
 
 def load_custom_functions_list() -> str:
@@ -102,12 +102,12 @@ def load_prompt(filename: str, **kwargs) -> str:
 CUSTOM_FUNCTIONS_LIST = load_custom_functions_list()
 
 SYSTEM_PROMPT = load_prompt(
-    "system_v1.1.md",
+    "system_v1.2.md",
     custom_functions=CUSTOM_FUNCTIONS_LIST,
 )
 
 # User prompt template (loaded without formatting - formatted at runtime)
-USER_PROMPT_TEMPLATE = (PROMPTS_DIR / "user_v1.1.md").read_text()
+USER_PROMPT_TEMPLATE = (PROMPTS_DIR / "user_v1.2.md").read_text()
 
 
 # List of allowed function names for validation
@@ -119,18 +119,30 @@ ALLOWED_CUSTOM_FUNCTIONS = [
     "$deliveryMethodToText",
 ]
 
-ALLOWED_BUILTIN_FUNCTIONS = [
-    "$string", "$number", "$boolean",
-    "$substring", "$trim", "$uppercase", "$lowercase",
-    "$now", "$toMillis", "$fromMillis",
-    "$sum", "$average", "$count",
-    "$map", "$filter", "$reduce",
-    "$lookup", "$join", "$split",
-    "$length", "$replace", "$match",
-    "$abs", "$floor", "$ceil", "$round",
-    "$keys", "$values", "$merge", "$append",
-    "$sort", "$reverse", "$shuffle",
-    "$exists", "$type", "$assert", "$error",
-]
+# Complete list of JSONata built-in functions
+# Source: https://docs.jsonata.org/overview
+JSONATA_BUILTINS = {
+    # String
+    "$string", "$length", "$substring", "$substringBefore", "$substringAfter",
+    "$uppercase", "$lowercase", "$trim", "$pad", "$contains", "$split", "$join",
+    "$match", "$replace", "$eval", "$base64encode", "$base64decode",
+    "$encodeUrlComponent", "$encodeUrl", "$decodeUrlComponent", "$decodeUrl",
+    # Numeric
+    "$number", "$abs", "$floor", "$ceil", "$round", "$power", "$sqrt",
+    "$random", "$formatNumber", "$formatBase", "$formatInteger", "$parseInteger",
+    # Aggregation
+    "$sum", "$max", "$min", "$average",
+    # Boolean
+    "$boolean", "$not", "$exists",
+    # Array
+    "$count", "$append", "$sort", "$reverse", "$shuffle", "$distinct", "$zip",
+    # Object
+    "$keys", "$values", "$spread", "$merge", "$each", "$error", "$assert",
+    "$type", "$lookup", "$sift",
+    # Date/Time
+    "$now", "$millis", "$toMillis", "$fromMillis",
+    # Higher-order
+    "$map", "$filter", "$single", "$reduce", "$clone",
+}
 
-ALLOWED_FUNCTIONS = ALLOWED_BUILTIN_FUNCTIONS + ALLOWED_CUSTOM_FUNCTIONS
+ALLOWED_FUNCTIONS = JSONATA_BUILTINS | set(ALLOWED_CUSTOM_FUNCTIONS)

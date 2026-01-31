@@ -2,12 +2,21 @@
 
 ## 4.1 Summary of Hypothesis Tests
 
+**Experiment 1: Schema Mapping**
+
 | Hypothesis | Plain Language | Result | Key Evidence |
 |------------|----------------|--------|--------------|
 | **H1** | Can traditional methods achieve reliable accuracy? | ❌ Failed | Best MCC = 0.43 (threshold: 0.50) |
 | **H2** | Do larger AI models give better results? | ✅ Confirmed (diminishing returns) | T1→T2: +51%; T2→T3: +4% |
 | **H3** | Can AI detect when transformation is needed? | ⚠️ Partial | >85% accuracy, but GPT-5.2 batch fails |
 | **H4** | Does type classification scale with model size? | ❌ Refuted | Even smallest models achieve 87%+ |
+
+**Experiment 2: Transform Expression Generation**
+
+| Hypothesis | Plain Language | Result | Key Evidence |
+|------------|----------------|--------|--------------|
+| **H5** | Can LLMs produce syntactically valid JSONata? | ✅ Confirmed | 91-98% syntax validity across all models |
+| **H6** | Can LLMs be constrained to approved functions? | ✅ Confirmed | 97.5-100% function compliance; 1 hallucination total |
 
 ### What This Means
 
@@ -162,3 +171,43 @@ This study contributes:
 3. **Schema-specific reliability:** The finding that certain models fail specifically on technical vocabularies (CDTL) has practical implications
 
 4. **Cost-accuracy tradeoffs:** Concrete data showing diminishing returns from model size, with specific recommendations
+
+## 4.6 Experiment 2: Transform Expression Generation
+
+### Why Tier 2 Outperformed Tier 3
+
+Experiment 2 produced a counterintuitive result: smaller models generated better transform expressions than larger ones. We propose three explanations:
+
+**1. Task Constraint Reduces Complexity Advantage**
+
+Schema mapping is an open-ended search problem (521 possible targets). Transform generation is a constrained code-writing problem (limited function vocabulary, clear input/output types). The additional reasoning capacity of Tier 3 models provides no benefit for constrained tasks.
+
+**2. Overthinking Leads to Errors**
+
+Larger models may generate more elaborate solutions when simpler ones suffice. For example, GPT-5.2 sometimes produced complex nested conditionals when a simple `$lookup` would work, increasing the chance of syntax errors.
+
+**3. Training Data Alignment**
+
+Tier 2 models may have encountered more JSONata examples during training, or their training emphasized code correctness over sophistication.
+
+### The Custom Functions Approach
+
+The near-elimination of function hallucinations (1 instance across 224 generations) validates the custom function approach:
+
+- **Without constraints:** Models invent functions like `$countryNameToCode()` that do not exist
+- **With constraints:** Models reliably use only approved functions
+
+This suggests a general principle: when deploying LLMs for code generation, define a limited function vocabulary and explicitly enumerate allowed operations in the prompt.
+
+### Production Readiness
+
+Experiment 2 results are promising but not production-ready:
+
+| Aspect | Status | Gap |
+|--------|--------|-----|
+| Syntax validity | ✅ 91-98% | Prompt improvements could reach 99%+ |
+| Function compliance | ✅ 97.5-100% | Acceptable |
+| Execution correctness | ❓ Not tested | Requires sample data validation |
+| Edge case handling | ❓ Not tested | Null values, malformed input |
+
+The next validation step is execution testing against sample data to verify that syntactically valid expressions produce semantically correct output.

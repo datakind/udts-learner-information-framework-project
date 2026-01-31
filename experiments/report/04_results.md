@@ -277,3 +277,126 @@ We ran GPT OSS 120b six times and Llama 4 Maverick four times under identical co
 **Practical implication:** You don't need to run experiments multiple times and average results. A single run is representative of model performance.
 
 *Variance analysis: see Appendix G*
+
+## 3.7 Transform Expression Generation (Experiment 2)
+
+### Summary
+
+All four models achieved strong results generating valid JSONata expressions, with full pass rates ranging from 91% to 98%. In a reversal of Experiment 1 findings, Tier 2 models outperformed Tier 3 models on this task.
+
+### Combined Results (56 Transforms)
+
+| Model | Tier | Syntax Valid | Full Pass | Total Cost | Total Time |
+|-------|------|--------------|-----------|------------|------------|
+| **Gemini Flash 3** | 2 | 98.2% | **98.2%** | $0.039 | 12.1 min |
+| Claude Haiku 4.5 | 2 | 96.4% | **96.4%** | $0.128 | 4.9 min |
+| Claude Sonnet 4.5 | 3 | 94.6% | **94.6%** | $0.322 | 6.6 min |
+| GPT-5.2 | 3 | 92.9% | **91.1%** | $0.282 | 5.4 min |
+
+All models exceeded the "strong result" threshold of 90% full pass rate.
+
+![Speed vs Accuracy](../exp2/outputs/images/speed_vs_accuracy.png)
+
+*Figure 7: Speed vs accuracy trade-off for transform generation. Bubble size represents total cost. Gemini Flash 3 achieves highest accuracy at lowest cost but is slowest. Claude Haiku 4.5 offers the best balance of speed and accuracy.*
+
+![Cost vs Accuracy](../exp2/outputs/images/cost_vs_accuracy.png)
+
+*Figure 8: Cost vs accuracy for transform generation. Tier 2 models (blue) outperform Tier 3 models (red) while costing significantly less.*
+
+### Hypothesis Verdicts
+
+**H5: Can LLMs produce syntactically valid JSONata?**
+
+**Result: YES (91-98%)**
+
+All models achieved syntax validity rates above 90%. Gemini Flash 3 achieved 100% on the harder CDTL schema. Failures were primarily due to special characters in field names (e.g., `@` symbols, spaces) that require quoting in JSONata.
+
+**H6: Can LLMs be constrained to use only approved functions?**
+
+**Result: YES (97.5-100%)**
+
+Function hallucination was nearly eliminated. GPT-5.2 was the only model to produce a hallucinated function (1 instance), achieving 97.5% function validity. All other models achieved 100%.
+
+### The Tier Reversal
+
+Unlike Experiment 1 (where Tier 3 slightly outperformed Tier 2), transform generation showed the opposite pattern:
+
+| Comparison | Tier 2 Best | Tier 3 Best | Winner |
+|------------|-------------|-------------|--------|
+| Full pass rate | 98.2% (Gemini Flash) | 94.6% (Claude Sonnet) | **Tier 2** |
+| Cost | $0.039 | $0.282 | **Tier 2** (7x cheaper) |
+| Function hallucinations | 0 | 1 | **Tier 2** |
+
+**Interpretation:** Transform expression generation is a more constrained task than open-ended schema mapping. The additional reasoning capacity of Tier 3 models provides no benefit and may introduce overthinking that leads to more complex (and error-prone) solutions.
+
+### Speed vs. Cost Trade-off
+
+| Model | Avg Time/Transform | Cost/Transform | Best For |
+|-------|-------------------|----------------|----------|
+| GPT-5.2 | 5.8s | $0.0050 | — |
+| Claude Haiku 4.5 | 5.2s | $0.0023 | **Interactive use** |
+| Claude Sonnet 4.5 | 7.1s | $0.0058 | — |
+| Gemini Flash 3 | 12.9s | $0.0007 | **Batch processing** |
+
+Gemini Flash 3 is 8x cheaper than Claude Sonnet but 2.5x slower. For interactive applications requiring sub-6-second response times, Claude Haiku offers the best balance of speed, accuracy, and cost.
+
+### Schema Difficulty
+
+CDTL proved harder than PDP for most models due to special characters in field names:
+
+| Model | PDP Pass | CDTL Pass | Difference |
+|-------|----------|-----------|------------|
+| Claude Haiku 4.5 | 100% | 95.5% | -4.5% |
+| Gemini Flash 3 | 91.7% | 100% | +8.3% |
+| Claude Sonnet 4.5 | 100% | 93.2% | -6.8% |
+| GPT-5.2 | 100% | 88.6% | -11.4% |
+
+Gemini Flash 3 uniquely performed better on CDTL than PDP.
+
+### Failure Patterns
+
+The 9 total failures across all models fell into two categories:
+
+**1. Special Characters in Field Names (6 failures)**
+
+Fields like `Credential.@type` require backtick quoting in JSONata:
+```jsonata
+# Wrong (generated)
+Credential.@type
+
+# Correct
+`Credential.@type`
+```
+
+**2. Complex Nested Transforms (3 failures)**
+
+The `Competency.educationLevelType` mapping requires iterating over nested arrays, which challenged multiple models.
+
+**Recommendation:** Adding prompt guidance for field name quoting would likely eliminate most syntax errors.
+
+### Expression Quality
+
+When expressions succeeded, they were high quality:
+
+**Simple transforms** used custom functions appropriately:
+```jsonata
+country ? $countryToISO(country) : null
+```
+
+**Enum mappings** used built-in `$lookup`:
+```jsonata
+$lookup({
+  'C1': 'Certificate',
+  'A': 'Associate',
+  'B': 'Bachelor'
+}, degree_type_sought) ?? 'Unknown'
+```
+
+**Date parsing** combined substring extraction with normalization:
+```jsonata
+$normalizeDate($substring(date_of_birth, 0, 4) & '-' &
+               $substring(date_of_birth, 4, 2) & '-' &
+               $substring(date_of_birth, 6, 2))
+```
+
+*Detailed transform analysis: see Appendix I*

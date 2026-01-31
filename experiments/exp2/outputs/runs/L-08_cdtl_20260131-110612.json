@@ -1,0 +1,823 @@
+{
+  "run_id": "L-08_cdtl_20260131-110612",
+  "model_id": "L-08",
+  "schema": "cdtl",
+  "timestamp": "2026-01-31T11:10:44.870845",
+  "metrics": {
+    "total": 44,
+    "syntax_valid": 40,
+    "functions_valid": 39,
+    "execution_success": 0,
+    "output_correct": 0,
+    "syntax_validity_rate": 0.9090909090909091,
+    "functions_validity_rate": 0.975,
+    "execution_success_rate": 0.0,
+    "output_correctness_rate": 0.0,
+    "full_pass_rate": 0.8863636363636364,
+    "total_cost_usd": 0.2370725,
+    "cost_per_expression": 0.005388011363636363,
+    "total_time_seconds": 271.80941581726074,
+    "avg_time_seconds": 6.1774867231195625
+  },
+  "predictions": [
+    {
+      "source_field": "Credential.assessmentMethodType",
+      "target_field": "Credential.Requirements.assessmentMethodType",
+      "jsonata_expression": "Credential.assessmentMethodType ? Credential.assessmentMethodType : null",
+      "explanation": "Pass through assessment method type enumeration; null if missing.",
+      "assumptions": [
+        "Source and target use the same enumeration values."
+      ],
+      "confidence": 3,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.0037135,
+      "time_seconds": 6.088637828826904,
+      "raw_response": "{\n  \"jsonata_expression\": \"Credential.assessmentMethodType ? Credential.assessmentMethodType : null\",\n  \"explanation\": \"Pass through assessment method type enumeration; null if missing.\",\n  \"assumptions\": [\"Source and target use the same enumeration values.\"],\n  \"confidence\": 3\n}"
+    },
+    {
+      "source_field": "Course.ValueProfile.creditUnitType and value",
+      "target_field": "Course.courseCreditUnits",
+      "jsonata_expression": "Course.ValueProfile ? $map(Course.ValueProfile, function($vp){ {\"creditUnitType\": $vp.creditUnitType ?? null, \"creditUnitValue\": $vp.value ?? null} }) : null",
+      "explanation": "Maps each ValueProfile to courseCreditUnits with separate creditUnitType and creditUnitValue fields.",
+      "assumptions": [
+        "Course.ValueProfile is an array of objects",
+        "ValueProfile.value contains the credit numeric value"
+      ],
+      "confidence": 4,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.00574875,
+      "time_seconds": 6.200479030609131,
+      "raw_response": "{\n  \"jsonata_expression\": \"Course.ValueProfile ? $map(Course.ValueProfile, function($vp){ {\\\"creditUnitType\\\": $vp.creditUnitType ?? null, \\\"creditUnitValue\\\": $vp.value ?? null} }) : null\",\n  \"explanation\": \"Maps each ValueProfile to courseCreditUnits with separate creditUnitType and creditUnitValue fields.\",\n  \"assumptions\": [\"Course.ValueProfile is an array of objects\", \"ValueProfile.value contains the credit numeric value\"],\n  \"confidence\": 4\n}"
+    },
+    {
+      "source_field": "Credential.@type",
+      "target_field": "Credential.level",
+      "jsonata_expression": "$lookup({\"Certificate\":\"certificate\",\"Diploma\":\"diploma\",\"AssociateDegree\":\"associate\",\"BachelorDegree\":\"bachelor\",\"MasterDegree\":\"master\",\"Doctorate\":\"doctoral\"}, Credential.`@type`) ?? null",
+      "explanation": "Maps credential @type to a standardized level via dictionary lookup; returns null if unmapped.",
+      "assumptions": [
+        "Credential.`@type` uses the listed credential type strings."
+      ],
+      "confidence": 3,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.0050085,
+      "time_seconds": 6.301207065582275,
+      "raw_response": "{\n  \"jsonata_expression\": \"$lookup({\\\"Certificate\\\":\\\"certificate\\\",\\\"Diploma\\\":\\\"diploma\\\",\\\"AssociateDegree\\\":\\\"associate\\\",\\\"BachelorDegree\\\":\\\"bachelor\\\",\\\"MasterDegree\\\":\\\"master\\\",\\\"Doctorate\\\":\\\"doctoral\\\"}, Credential.`@type`) ?? null\",\n  \"explanation\": \"Maps credential @type to a standardized level via dictionary lookup; returns null if unmapped.\",\n  \"assumptions\": [\"Credential.`@type` uses the listed credential type strings.\"],\n  \"confidence\": 3\n}"
+    },
+    {
+      "source_field": "Learning Program.deliveryType",
+      "target_field": "Program.distanceEducationProgram",
+      "jsonata_expression": "deliveryType ? ($lowercase($deliveryMethodToText(deliveryType)) = 'online' or $lowercase($deliveryMethodToText(deliveryType)) = 'hybrid' or $lowercase($deliveryMethodToText(deliveryType)) = 'blended') : null",
+      "explanation": "Sets distanceEducationProgram true for Online/Hybrid/Blended delivery types; otherwise false or null.",
+      "assumptions": [
+        "deliveryType uses codes supported by $deliveryMethodToText()."
+      ],
+      "confidence": 4,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.005181750000000001,
+      "time_seconds": 5.871035099029541,
+      "raw_response": "{\n  \"jsonata_expression\": \"deliveryType ? ($lowercase($deliveryMethodToText(deliveryType)) = 'online' or $lowercase($deliveryMethodToText(deliveryType)) = 'hybrid' or $lowercase($deliveryMethodToText(deliveryType)) = 'blended') : null\",\n  \"explanation\": \"Sets distanceEducationProgram true for Online/Hybrid/Blended delivery types; otherwise false or null.\",\n  \"assumptions\": [\"deliveryType uses codes supported by $deliveryMethodToText().\"],\n  \"confidence\": 4\n}"
+    },
+    {
+      "source_field": "Competency.ceterms:sensoryCapabilityType",
+      "target_field": "CompetencyFramework.Competency.Accessibility.sensoryCapabilityType",
+      "jsonata_expression": "($v := Competency.\"ceterms:sensoryCapabilityType\"; $v ? ($k := $lowercase($trim($string($v))); $m := {\"auditory\":\"Auditory\",\"hearing\":\"Auditory\",\"visual\":\"Visual\",\"vision\":\"Visual\",\"tactile\":\"Tactile\",\"touch\":\"Tactile\",\"olfactory\":\"Olfactory\",\"smell\":\"Olfactory\",\"gustatory\":\"Gustatory\",\"taste\":\"Gustatory\"}; $lookup($m,$k) ? $lookup($m,$k) : $trim($string($v))) : null)",
+      "explanation": "Normalizes common sensory capability enum values to canonical labels; otherwise passes through trimmed string.",
+      "assumptions": [
+        "Source may contain synonyms like hearing/vision/touch."
+      ],
+      "confidence": 3,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.007553000000000001,
+      "time_seconds": 9.50902795791626,
+      "raw_response": "{\n  \"jsonata_expression\": \"($v := Competency.\\\"ceterms:sensoryCapabilityType\\\"; $v ? ($k := $lowercase($trim($string($v))); $m := {\\\"auditory\\\":\\\"Auditory\\\",\\\"hearing\\\":\\\"Auditory\\\",\\\"visual\\\":\\\"Visual\\\",\\\"vision\\\":\\\"Visual\\\",\\\"tactile\\\":\\\"Tactile\\\",\\\"touch\\\":\\\"Tactile\\\",\\\"olfactory\\\":\\\"Olfactory\\\",\\\"smell\\\":\\\"Olfactory\\\",\\\"gustatory\\\":\\\"Gustatory\\\",\\\"taste\\\":\\\"Gustatory\\\"}; $lookup($m,$k) ? $lookup($m,$k) : $trim($string($v))) : null)\",\n  \"explanation\": \"Normalizes common sensory capability enum values to canonical labels; otherwise passes through trimmed string.\",\n  \"assumptions\": [\"Source may contain synonyms like hearing/vision/touch.\"],\n  \"confidence\": 3\n}"
+    },
+    {
+      "source_field": "AssessmentProfile.audienceLevelType",
+      "target_field": "Assessment.audienceLevelType",
+      "jsonata_expression": "(\n  $map := {\n    \"https://purl.org/ctdl/terms/BeginnerLevel\": \"Beginner\",\n    \"https://purl.org/ctdl/terms/IntermediateLevel\": \"Intermediate\",\n    \"https://purl.org/ctdl/terms/AdvancedLevel\": \"Advanced\",\n    \"https://purl.org/ctdl/terms/AllLevels\": \"All Levels\",\n    \"ceterms:BeginnerLevel\": \"Beginner\",\n    \"ceterms:IntermediateLevel\": \"Intermediate\",\n    \"ceterms:AdvancedLevel\": \"Advanced\",\n    \"ceterms:AllLevels\": \"All Levels\"\n  };\n  $lookup($map, AssessmentProfile.audienceLevelType) ?? AssessmentProfile.audienceLevelType\n)",
+      "explanation": "Maps CTDL audience level URIs/codes to LIF enumeration; defaults to original when unmapped.",
+      "assumptions": [
+        "Source is a single string value, not an array.",
+        "LIF values are plain text labels shown in mapping."
+      ],
+      "confidence": 3,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.00962325,
+      "time_seconds": 13.291474103927612,
+      "raw_response": "{\n  \"jsonata_expression\": \"(\\n  $map := {\\n    \\\"https://purl.org/ctdl/terms/BeginnerLevel\\\": \\\"Beginner\\\",\\n    \\\"https://purl.org/ctdl/terms/IntermediateLevel\\\": \\\"Intermediate\\\",\\n    \\\"https://purl.org/ctdl/terms/AdvancedLevel\\\": \\\"Advanced\\\",\\n    \\\"https://purl.org/ctdl/terms/AllLevels\\\": \\\"All Levels\\\",\\n    \\\"ceterms:BeginnerLevel\\\": \\\"Beginner\\\",\\n    \\\"ceterms:IntermediateLevel\\\": \\\"Intermediate\\\",\\n    \\\"ceterms:AdvancedLevel\\\": \\\"Advanced\\\",\\n    \\\"ceterms:AllLevels\\\": \\\"All Levels\\\"\\n  };\\n  $lookup($map, AssessmentProfile.audienceLevelType) ?? AssessmentProfile.audienceLevelType\\n)\",\n  \"explanation\": \"Maps CTDL audience level URIs/codes to LIF enumeration; defaults to original when unmapped.\",\n  \"assumptions\": [\"Source is a single string value, not an array.\", \"LIF values are plain text labels shown in mapping.\"],\n  \"confidence\": 3\n}"
+    },
+    {
+      "source_field": "Competency.complexityLevel",
+      "target_field": "CompetencyFramework.Competency.level",
+      "jsonata_expression": "Competency.complexityLevel ? $string(Competency.complexityLevel) : null",
+      "explanation": "Copies complexityLevel to competency level as a string; null if missing.",
+      "assumptions": [
+        "No additional value mapping table is provided."
+      ],
+      "confidence": 4,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.00224175,
+      "time_seconds": 1.6525940895080566,
+      "raw_response": "{\n  \"jsonata_expression\": \"Competency.complexityLevel ? $string(Competency.complexityLevel) : null\",\n  \"explanation\": \"Copies complexityLevel to competency level as a string; null if missing.\",\n  \"assumptions\": [\"No additional value mapping table is provided.\"],\n  \"confidence\": 4\n}"
+    },
+    {
+      "source_field": "Course.creditValue",
+      "target_field": "Course.courseCreditValue",
+      "jsonata_expression": "$number(Course.creditValue.value ?? Course.creditValue.amount ?? Course.creditValue.credit ?? Course.creditValue)",
+      "explanation": "Coerces credit value or common subfields to a numeric course credit value.",
+      "assumptions": [
+        "Credit value stored in value, amount, or credit subfield"
+      ],
+      "confidence": 4,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.0038972499999999997,
+      "time_seconds": 4.606042861938477,
+      "raw_response": "{\n  \"jsonata_expression\": \"$number(Course.creditValue.value ?? Course.creditValue.amount ?? Course.creditValue.credit ?? Course.creditValue)\",\n  \"explanation\": \"Coerces credit value or common subfields to a numeric course credit value.\",\n  \"assumptions\": [\"Credit value stored in value, amount, or credit subfield\"],\n  \"confidence\": 4\n}"
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.agentType",
+      "target_field": "Credential.Accreditation.ctdlOrganizationType",
+      "jsonata_expression": "(\n  $t := $lowercase($trim(CredentialOrganization|QACredentialOrganization.agentType));\n  $map := {\n    \"educational institution\": \"ceterms:EducationalOrganization\",\n    \"credentialing organization\": \"ceterms:CredentialingOrganization\",\n    \"quality assurance body\": \"ceterms:QualityAssuranceOrganization\",\n    \"accrediting organization\": \"ceterms:AccreditingOrganization\"\n  };\n  $t ? $lookup($map, $t) : null\n)",
+      "explanation": "Normalize agentType and map to CTDL organization type via lookup; null when missing or unmapped.",
+      "assumptions": [
+        "agentType values match listed labels after trim/lowercase.",
+        "CTDL organization types use ceterms CURIE strings."
+      ],
+      "confidence": 3,
+      "syntax_valid": false,
+      "functions_valid": null,
+      "execution_success": false,
+      "output_correct": false,
+      "validation_error": "Expected ), got |",
+      "cost_usd": 0.00522375,
+      "time_seconds": 4.786062955856323,
+      "raw_response": "{\n  \"jsonata_expression\": \"(\\n  $t := $lowercase($trim(CredentialOrganization|QACredentialOrganization.agentType));\\n  $map := {\\n    \\\"educational institution\\\": \\\"ceterms:EducationalOrganization\\\",\\n    \\\"credentialing organization\\\": \\\"ceterms:CredentialingOrganization\\\",\\n    \\\"quality assurance body\\\": \\\"ceterms:QualityAssuranceOrganization\\\",\\n    \\\"accrediting organization\\\": \\\"ceterms:AccreditingOrganization\\\"\\n  };\\n  $t ? $lookup($map, $t) : null\\n)\",\n  \"explanation\": \"Normalize agentType and map to CTDL organization type via lookup; null when missing or unmapped.\",\n  \"assumptions\": [\n    \"agentType values match listed labels after trim/lowercase.\",\n    \"CTDL organization types use ceterms CURIE strings.\"\n  ],\n  \"confidence\": 3\n}"
+    },
+    {
+      "source_field": "Competency.ceterms:physicalCapabilityType",
+      "target_field": "CompetencyFramework.Competency.Accessibility.physicalCapabilityType",
+      "jsonata_expression": "ceterms:physicalCapabilityType ? $trim($string(ceterms:physicalCapabilityType)) : null",
+      "explanation": "Copies physical capability type enumeration, trimming whitespace; null if missing.",
+      "assumptions": [
+        "Source value already matches target enumeration values."
+      ],
+      "confidence": 3,
+      "syntax_valid": false,
+      "functions_valid": null,
+      "execution_success": false,
+      "output_correct": false,
+      "validation_error": "Syntax error: :",
+      "cost_usd": 0.004151,
+      "time_seconds": 5.013458967208862,
+      "raw_response": "{\n  \"jsonata_expression\": \"ceterms:physicalCapabilityType ? $trim($string(ceterms:physicalCapabilityType)) : null\",\n  \"explanation\": \"Copies physical capability type enumeration, trimming whitespace; null if missing.\",\n  \"assumptions\": [\"Source value already matches target enumeration values.\"],\n  \"confidence\": 3\n}"
+    },
+    {
+      "source_field": "Competency.ceasn:alignTo",
+      "target_field": "CompetencyFramework.Competency.CompetencyAlignments.alignsToUri",
+      "jsonata_expression": "ceasn:alignTo ? (ceasn:alignTo.uri ?? ceasn:alignTo.@id ?? ceasn:alignTo) : null",
+      "explanation": "Returns alignment URI from alignTo object fields or direct string value.",
+      "assumptions": [
+        "alignTo may be object with uri/@id or a URI string"
+      ],
+      "confidence": 4,
+      "syntax_valid": false,
+      "functions_valid": null,
+      "execution_success": false,
+      "output_correct": false,
+      "validation_error": "Syntax error: :",
+      "cost_usd": 0.00247975,
+      "time_seconds": 1.9673950672149658,
+      "raw_response": "{\n  \"jsonata_expression\": \"ceasn:alignTo ? (ceasn:alignTo.uri ?? ceasn:alignTo.@id ?? ceasn:alignTo) : null\",\n  \"explanation\": \"Returns alignment URI from alignTo object fields or direct string value.\",\n  \"assumptions\": [\"alignTo may be object with uri/@id or a URI string\"],\n  \"confidence\": 4\n}"
+    },
+    {
+      "source_field": "QuantitativeValue.creditValue",
+      "target_field": "Assessment.creditValue",
+      "jsonata_expression": "$number(QuantitativeValue.creditValue) ? $number(QuantitativeValue.creditValue) : null",
+      "explanation": "Converts QuantitativeValue.creditValue to a numeric Assessment.creditValue; returns null if missing/invalid.",
+      "assumptions": [
+        "Source may be string or number."
+      ],
+      "confidence": 4,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.0023204999999999996,
+      "time_seconds": 2.0417258739471436,
+      "raw_response": "{\n  \"jsonata_expression\": \"$number(QuantitativeValue.creditValue) ? $number(QuantitativeValue.creditValue) : null\",\n  \"explanation\": \"Converts QuantitativeValue.creditValue to a numeric Assessment.creditValue; returns null if missing/invalid.\",\n  \"assumptions\": [\"Source may be string or number.\"],\n  \"confidence\": 4\n}"
+    },
+    {
+      "source_field": "CompetencyFramework.ceasn:localSubject and |ceterms:instructionalProgramType",
+      "target_field": "CompetencyFramework.subject",
+      "jsonata_expression": "$join($filter([`CompetencyFramework.ceasn:localSubject` ? $trim($string(`CompetencyFramework.ceasn:localSubject`)) : null, `ceterms:instructionalProgramType` ? $trim($string(`ceterms:instructionalProgramType`)) : null], function($v){$v != null and $v != \"\"}), \" | \")",
+      "explanation": "Concatenates localSubject and instructionalProgramType with separator, omitting null/blank values.",
+      "assumptions": [
+        "Source fields exist as top-level keys with these exact names."
+      ],
+      "confidence": 3,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.0100415,
+      "time_seconds": 11.503252983093262,
+      "raw_response": "{\n  \"jsonata_expression\": \"$join($filter([`CompetencyFramework.ceasn:localSubject` ? $trim($string(`CompetencyFramework.ceasn:localSubject`)) : null, `ceterms:instructionalProgramType` ? $trim($string(`ceterms:instructionalProgramType`)) : null], function($v){$v != null and $v != \\\"\\\"}), \\\" | \\\")\",\n  \"explanation\": \"Concatenates localSubject and instructionalProgramType with separator, omitting null/blank values.\",\n  \"assumptions\": [\n    \"Source fields exist as top-level keys with these exact names.\"\n  ],\n  \"confidence\": 3\n}"
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.FEIN, DUNS, IPEDSID, ISICV4, LEI, NCESIS, OPEID",
+      "target_field": "Person.Identifier.identifier",
+      "jsonata_expression": "$filter([\n  FEIN ? {\"identifier\": $string(FEIN), \"type\": \"FEIN\"} : null,\n  DUNS ? {\"identifier\": $string(DUNS), \"type\": \"DUNS\"} : null,\n  IPEDSID ? {\"identifier\": $string(IPEDSID), \"type\": \"IPEDSID\"} : null,\n  ISICV4 ? {\"identifier\": $string(ISICV4), \"type\": \"ISICV4\"} : null,\n  LEI ? {\"identifier\": $string(LEI), \"type\": \"LEI\"} : null,\n  NCESIS ? {\"identifier\": $string(NCESIS), \"type\": \"NCESIS\"} : null,\n  OPEID ? {\"identifier\": $string(OPEID), \"type\": \"OPEID\"} : null\n], function($v){$v})",
+      "explanation": "Creates identifier objects for each available organization identifier, including its type.",
+      "assumptions": [
+        "FEIN, DUNS, IPEDSID, ISICV4, LEI, NCESIS, OPEID are top-level fields.",
+        "Target field accepts an array of identifier objects.",
+        "Identifier type values are the property names."
+      ],
+      "confidence": 4,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.008302,
+      "time_seconds": 7.538522005081177,
+      "raw_response": "{\n  \"jsonata_expression\": \"$filter([\\n  FEIN ? {\\\"identifier\\\": $string(FEIN), \\\"type\\\": \\\"FEIN\\\"} : null,\\n  DUNS ? {\\\"identifier\\\": $string(DUNS), \\\"type\\\": \\\"DUNS\\\"} : null,\\n  IPEDSID ? {\\\"identifier\\\": $string(IPEDSID), \\\"type\\\": \\\"IPEDSID\\\"} : null,\\n  ISICV4 ? {\\\"identifier\\\": $string(ISICV4), \\\"type\\\": \\\"ISICV4\\\"} : null,\\n  LEI ? {\\\"identifier\\\": $string(LEI), \\\"type\\\": \\\"LEI\\\"} : null,\\n  NCESIS ? {\\\"identifier\\\": $string(NCESIS), \\\"type\\\": \\\"NCESIS\\\"} : null,\\n  OPEID ? {\\\"identifier\\\": $string(OPEID), \\\"type\\\": \\\"OPEID\\\"} : null\\n], function($v){$v})\",\n  \"explanation\": \"Creates identifier objects for each available organization identifier, including its type.\",\n  \"assumptions\": [\n    \"FEIN, DUNS, IPEDSID, ISICV4, LEI, NCESIS, OPEID are top-level fields.\",\n    \"Target field accepts an array of identifier objects.\",\n    \"Identifier type values are the property names.\"\n  ],\n  \"confidence\": 4\n}"
+    },
+    {
+      "source_field": "ValueProfile.creditValue",
+      "target_field": "Assessment.creditValue",
+      "jsonata_expression": "ValueProfile.creditValue ?? null",
+      "explanation": "Maps creditValue from ValueProfile into Assessment, preserving null when missing.",
+      "assumptions": [],
+      "confidence": 5,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.0019162500000000002,
+      "time_seconds": 1.1953680515289307,
+      "raw_response": "{\n  \"jsonata_expression\": \"ValueProfile.creditValue ?? null\",\n  \"explanation\": \"Maps creditValue from ValueProfile into Assessment, preserving null when missing.\",\n  \"assumptions\": [],\n  \"confidence\": 5\n}"
+    },
+    {
+      "source_field": "ValueProfile.ceterms:creditValue",
+      "target_field": "Course.courseCreditValue",
+      "jsonata_expression": "$number(ValueProfile.`cetterms:creditValue`)",
+      "explanation": "Converts credit value to a numeric type; returns null if missing or non-numeric.",
+      "assumptions": [
+        "Source may be string or number."
+      ],
+      "confidence": 4,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.0021349999999999997,
+      "time_seconds": 2.4978697299957275,
+      "raw_response": "{\n  \"jsonata_expression\": \"$number(ValueProfile.`cetterms:creditValue`)\",\n  \"explanation\": \"Converts credit value to a numeric type; returns null if missing or non-numeric.\",\n  \"assumptions\": [\"Source may be string or number.\"],\n  \"confidence\": 4\n}"
+    },
+    {
+      "source_field": "Course.ValueProfile.ceterms:creditLevelType",
+      "target_field": "Course.courseCreditLevelType",
+      "jsonata_expression": "(\n  $map := {\n    \"undergraduate\": \"Undergraduate\",\n    \"graduate\": \"Graduate\",\n    \"postgraduate\": \"Postgraduate\",\n    \"professional\": \"Professional\",\n    \"continuingeducation\": \"Continuing Education\"\n  };\n  $val := Course.ValueProfile.`ceterms:creditLevelType`;\n  $val ? ($lookup($map, $lowercase($string($val))) ?? $string($val)) : null\n)",
+      "explanation": "Maps known credit level types via lookup; otherwise passes through original value.",
+      "assumptions": [
+        "Source values are simple strings like 'Undergraduate' or 'Graduate'."
+      ],
+      "confidence": 3,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.00704025,
+      "time_seconds": 7.977926015853882,
+      "raw_response": "{\n  \"jsonata_expression\": \"(\\n  $map := {\\n    \\\"undergraduate\\\": \\\"Undergraduate\\\",\\n    \\\"graduate\\\": \\\"Graduate\\\",\\n    \\\"postgraduate\\\": \\\"Postgraduate\\\",\\n    \\\"professional\\\": \\\"Professional\\\",\\n    \\\"continuingeducation\\\": \\\"Continuing Education\\\"\\n  };\\n  $val := Course.ValueProfile.`ceterms:creditLevelType`;\\n  $val ? ($lookup($map, $lowercase($string($val))) ?? $string($val)) : null\\n)\",\n  \"explanation\": \"Maps known credit level types via lookup; otherwise passes through original value.\",\n  \"assumptions\": [\"Source values are simple strings like 'Undergraduate' or 'Graduate'.\"],\n  \"confidence\": 3\n}"
+    },
+    {
+      "source_field": "Course.deliveryType",
+      "target_field": "Course.instructionalDelivery",
+      "jsonata_expression": "deliveryType ? $deliveryMethodToText(deliveryType) : null",
+      "explanation": "Converts deliveryType code to instructionalDelivery text using LIF delivery method mapping.",
+      "assumptions": [
+        "deliveryType uses F/O/H/B codes supported by $deliveryMethodToText"
+      ],
+      "confidence": 4,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.00231175,
+      "time_seconds": 1.9520418643951416,
+      "raw_response": "{\n  \"jsonata_expression\": \"deliveryType ? $deliveryMethodToText(deliveryType) : null\",\n  \"explanation\": \"Converts deliveryType code to instructionalDelivery text using LIF delivery method mapping.\",\n  \"assumptions\": [\"deliveryType uses F/O/H/B codes supported by $deliveryMethodToText\"],\n  \"confidence\": 4\n}"
+    },
+    {
+      "source_field": "Course.estimatedDuration",
+      "target_field": "Course.courseSectionTimeRequiredFor",
+      "jsonata_expression": "$let({\"d\":Course.estimatedDuration,\"n\":$number(Course.estimatedDuration)}, $d ? ($n != null ? $n : $let({\"D\":$uppercase($trim($string($d))),\"body\":$substring($uppercase($trim($string($d))),2),\"h\":$split($substring($uppercase($trim($string($d))),2),\"H\"),\"hours\":($count($split($substring($uppercase($trim($string($d))),2),\"H\"))>1)?$number($split($substring($uppercase($trim($string($d))),2),\"H\")[0]):0,\"afterH\":($count($split($substring($uppercase($trim($string($d))),2),\"H\"))>1)?$split($substring($uppercase($trim($string($d))),2),\"H\")[1]:$split($substring($uppercase($trim($string($d))),2),\"H\")[0],\"m\":$split((($count($split($substring($uppercase($trim($string($d))),2),\"H\"))>1)?$split($substring($uppercase($trim($string($d))),2),\"H\")[1]:$split($substring($uppercase($trim($string($d))),2),\"H\")[0]),\"M\"),\"minutes\":($count($split((($count($split($substring($uppercase($trim($string($d))),2),\"H\"))>1)?$split($substring($uppercase($trim($string($d))),2),\"H\")[1]:$split($substring($uppercase($trim($string($d))),2),\"H\")[0]),\"M\"))>1)?$number($split((($count($split($substring($uppercase($trim($string($d))),2),\"H\"))>1)?$split($substring($uppercase($trim($string($d))),2),\"H\")[1]:$split($substring($uppercase($trim($string($d))),2),\"H\")[0]),\"M\")[0]):0}, $hours*60 + $minutes)) : null)",
+      "explanation": "If numeric, pass through; else parse ISO8601 PT#H#M into total minutes.",
+      "assumptions": [
+        "Duration is numeric minutes or ISO8601 PT#H#M format."
+      ],
+      "confidence": 4,
+      "syntax_valid": true,
+      "functions_valid": false,
+      "execution_success": false,
+      "output_correct": false,
+      "validation_error": "Hallucinated functions: $let, $let",
+      "cost_usd": 0.020784749999999998,
+      "time_seconds": 22.175099849700928,
+      "raw_response": "{\n  \"jsonata_expression\": \"$let({\\\"d\\\":Course.estimatedDuration,\\\"n\\\":$number(Course.estimatedDuration)}, $d ? ($n != null ? $n : $let({\\\"D\\\":$uppercase($trim($string($d))),\\\"body\\\":$substring($uppercase($trim($string($d))),2),\\\"h\\\":$split($substring($uppercase($trim($string($d))),2),\\\"H\\\"),\\\"hours\\\":($count($split($substring($uppercase($trim($string($d))),2),\\\"H\\\"))>1)?$number($split($substring($uppercase($trim($string($d))),2),\\\"H\\\")[0]):0,\\\"afterH\\\":($count($split($substring($uppercase($trim($string($d))),2),\\\"H\\\"))>1)?$split($substring($uppercase($trim($string($d))),2),\\\"H\\\")[1]:$split($substring($uppercase($trim($string($d))),2),\\\"H\\\")[0],\\\"m\\\":$split((($count($split($substring($uppercase($trim($string($d))),2),\\\"H\\\"))>1)?$split($substring($uppercase($trim($string($d))),2),\\\"H\\\")[1]:$split($substring($uppercase($trim($string($d))),2),\\\"H\\\")[0]),\\\"M\\\"),\\\"minutes\\\":($count($split((($count($split($substring($uppercase($trim($string($d))),2),\\\"H\\\"))>1)?$split($substring($uppercase($trim($string($d))),2),\\\"H\\\")[1]:$split($substring($uppercase($trim($string($d))),2),\\\"H\\\")[0]),\\\"M\\\"))>1)?$number($split((($count($split($substring($uppercase($trim($string($d))),2),\\\"H\\\"))>1)?$split($substring($uppercase($trim($string($d))),2),\\\"H\\\")[1]:$split($substring($uppercase($trim($string($d))),2),\\\"H\\\")[0]),\\\"M\\\")[0]):0}, $hours*60 + $minutes)) : null)\",\n  \"explanation\": \"If numeric, pass through; else parse ISO8601 PT#H#M into total minutes.\",\n  \"assumptions\": [\"Duration is numeric minutes or ISO8601 PT#H#M format.\"],\n  \"confidence\": 4\n}"
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.AccreditedBy",
+      "target_field": "Credential.Accreditation.accreditedBy",
+      "jsonata_expression": "`CredentialOrganization|QACredentialOrganization.AccreditedBy` ?? null",
+      "explanation": "Maps the source accrediting organization reference directly to the target field.",
+      "assumptions": [],
+      "confidence": 3,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.0035017499999999997,
+      "time_seconds": 3.2640621662139893,
+      "raw_response": "{\n  \"jsonata_expression\": \"`CredentialOrganization|QACredentialOrganization.AccreditedBy` ?? null\",\n  \"explanation\": \"Maps the source accrediting organization reference directly to the target field.\",\n  \"assumptions\": [],\n  \"confidence\": 3\n}"
+    },
+    {
+      "source_field": "Course.learningMethodType|learningMethodDescription",
+      "target_field": "Course.courseInstructionMethod",
+      "jsonata_expression": "($lookup({\"F\":\"Face-to-Face\",\"O\":\"Online\",\"H\":\"Hybrid\",\"B\":\"Blended\"}, Course.learningMethodType) ?? Course.learningMethodType) ?? Course.learningMethodDescription",
+      "explanation": "Maps learningMethodType code to instruction method; falls back to type or description.",
+      "assumptions": [
+        "learningMethodType uses F/O/H/B codes when present"
+      ],
+      "confidence": 3,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.006146,
+      "time_seconds": 8.615785121917725,
+      "raw_response": "{\n  \"jsonata_expression\": \"($lookup({\\\"F\\\":\\\"Face-to-Face\\\",\\\"O\\\":\\\"Online\\\",\\\"H\\\":\\\"Hybrid\\\",\\\"B\\\":\\\"Blended\\\"}, Course.learningMethodType) ?? Course.learningMethodType) ?? Course.learningMethodDescription\",\n  \"explanation\": \"Maps learningMethodType code to instruction method; falls back to type or description.\",\n  \"assumptions\": [\"learningMethodType uses F/O/H/B codes when present\"],\n  \"confidence\": 3\n}"
+    },
+    {
+      "source_field": "Competency.educationLevelType",
+      "target_field": "CompetencyFramework.Competency.level",
+      "jsonata_expression": "(\n  $k := $lowercase($trim(Competency.educationLevelType));\n  $map := {\n    \"early childhood\": \"1\",\n    \"preschool\": \"1\",\n    \"primary\": \"1\",\n    \"elementary\": \"1\",\n    \"middle\": \"2\",\n    \"junior high\": \"2\",\n    \"secondary\": \"3\",\n    \"high school\": \"3\",\n    \"vocational\": \"3\",\n    \"training\": \"3\",\n    \"undergraduate\": \"4\",\n    \"college\": \"4\",\n    \"bachelor\": \"4\",\n    \"graduate\": \"5\",\n    \"postgraduate\": \"5\",\n    \"master\": \"5\",\n    \"doctoral\": \"6\",\n    \"phd\": \"6\"\n  };\n  $k ? ($lookup($map, $k) ?? Competency.educationLevelType) : null\n)",
+      "explanation": "Normalizes educationLevelType and maps common values to competency level codes; falls back to original.",
+      "assumptions": [
+        "Target level is a string code.",
+        "Unmapped values should pass through unchanged."
+      ],
+      "confidence": 3,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.0067427500000000005,
+      "time_seconds": 6.629910945892334,
+      "raw_response": "{\n  \"jsonata_expression\": \"(\\n  $k := $lowercase($trim(Competency.educationLevelType));\\n  $map := {\\n    \\\"early childhood\\\": \\\"1\\\",\\n    \\\"preschool\\\": \\\"1\\\",\\n    \\\"primary\\\": \\\"1\\\",\\n    \\\"elementary\\\": \\\"1\\\",\\n    \\\"middle\\\": \\\"2\\\",\\n    \\\"junior high\\\": \\\"2\\\",\\n    \\\"secondary\\\": \\\"3\\\",\\n    \\\"high school\\\": \\\"3\\\",\\n    \\\"vocational\\\": \\\"3\\\",\\n    \\\"training\\\": \\\"3\\\",\\n    \\\"undergraduate\\\": \\\"4\\\",\\n    \\\"college\\\": \\\"4\\\",\\n    \\\"bachelor\\\": \\\"4\\\",\\n    \\\"graduate\\\": \\\"5\\\",\\n    \\\"postgraduate\\\": \\\"5\\\",\\n    \\\"master\\\": \\\"5\\\",\\n    \\\"doctoral\\\": \\\"6\\\",\\n    \\\"phd\\\": \\\"6\\\"\\n  };\\n  $k ? ($lookup($map, $k) ?? Competency.educationLevelType) : null\\n)\",\n  \"explanation\": \"Normalizes educationLevelType and maps common values to competency level codes; falls back to original.\",\n  \"assumptions\": [\"Target level is a string code.\", \"Unmapped values should pass through unchanged.\"],\n  \"confidence\": 3\n}"
+    },
+    {
+      "source_field": "Credential.requires",
+      "target_field": "Credential.Requirements.Criteria.narrative",
+      "jsonata_expression": "(\n  $n := Credential.requires.(description ?? narrative ?? $string($));\n  $n ? ($count($n) > 1 ? $join($n, \"\\n\") : $string($n)) : null\n)",
+      "explanation": "Extracts requirement narrative/description from requires condition profile(s); joins multiples with newlines.",
+      "assumptions": [
+        "Condition profiles use description or narrative fields"
+      ],
+      "confidence": 4,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.012272749999999999,
+      "time_seconds": 18.049571990966797,
+      "raw_response": "{\n  \"jsonata_expression\": \"(\\n  $n := Credential.requires.(description ?? narrative ?? $string($));\\n  $n ? ($count($n) > 1 ? $join($n, \\\"\\\\n\\\") : $string($n)) : null\\n)\",\n  \"explanation\": \"Extracts requirement narrative/description from requires condition profile(s); joins multiples with newlines.\",\n  \"assumptions\": [\"Condition profiles use description or narrative fields\"],\n  \"confidence\": 4\n}"
+    },
+    {
+      "source_field": "ConditionProfile.Requires ->targetCompetency",
+      "target_field": "CompetencyFramework.Competency.requiresRefCredential.identifier",
+      "jsonata_expression": "ConditionProfile.Requires.targetCompetency.identifier ?? ConditionProfile.Requires.targetCompetency",
+      "explanation": "Returns competency identifier if present; otherwise uses the competency value directly.",
+      "assumptions": [
+        "targetCompetency may be an object with identifier or a direct identifier string"
+      ],
+      "confidence": 4,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.0022347499999999998,
+      "time_seconds": 1.8647329807281494,
+      "raw_response": "{\n  \"jsonata_expression\": \"ConditionProfile.Requires.targetCompetency.identifier ?? ConditionProfile.Requires.targetCompetency\",\n  \"explanation\": \"Returns competency identifier if present; otherwise uses the competency value directly.\",\n  \"assumptions\": [\"targetCompetency may be an object with identifier or a direct identifier string\"],\n  \"confidence\": 4\n}"
+    },
+    {
+      "source_field": "Course.financialAssistance",
+      "target_field": "Course.courseFundingProgram",
+      "jsonata_expression": "(\n  $fa := Course.financialAssistance;\n  $fa ? ($fa.(programName ?? name))[0] : null\n)",
+      "explanation": "Selects the first available funding program name from the financial assistance entity.",
+      "assumptions": [
+        "financialAssistance is an object or array of objects",
+        "Program name is in programName or name"
+      ],
+      "confidence": 3,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.0046672499999999995,
+      "time_seconds": 6.033695220947266,
+      "raw_response": "{\n  \"jsonata_expression\": \"(\\n  $fa := Course.financialAssistance;\\n  $fa ? ($fa.(programName ?? name))[0] : null\\n)\",\n  \"explanation\": \"Selects the first available funding program name from the financial assistance entity.\",\n  \"assumptions\": [\"financialAssistance is an object or array of objects\", \"Program name is in programName or name\"],\n  \"confidence\": 3\n}"
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.accreditedBy",
+      "target_field": "Credential.Accreditation.accreditedBy",
+      "jsonata_expression": "CredentialOrganization|QACredentialOrganization.accreditedBy ?? null",
+      "explanation": "Pass through accrediting organization reference; return null if missing.",
+      "assumptions": [],
+      "confidence": 4,
+      "syntax_valid": false,
+      "functions_valid": null,
+      "execution_success": false,
+      "output_correct": false,
+      "validation_error": "Syntax error: |",
+      "cost_usd": 0.0020264999999999997,
+      "time_seconds": 1.6661438941955566,
+      "raw_response": "{\n  \"jsonata_expression\": \"CredentialOrganization|QACredentialOrganization.accreditedBy ?? null\",\n  \"explanation\": \"Pass through accrediting organization reference; return null if missing.\",\n  \"assumptions\": [],\n  \"confidence\": 4\n}"
+    },
+    {
+      "source_field": "Course.assessmentMethodType",
+      "target_field": "Course.assessmentReportingMethod",
+      "jsonata_expression": "(\n  $map := {\n    \"Exam\": \"Grade\",\n    \"Quiz\": \"Grade\",\n    \"Assignment\": \"Grade\",\n    \"Project\": \"Grade\",\n    \"Portfolio\": \"Narrative\",\n    \"Observation\": \"Narrative\",\n    \"Interview\": \"Narrative\",\n    \"Practical\": \"Pass/Fail\"\n  };\n  Course.assessmentMethodType ? ($lookup($map, Course.assessmentMethodType) ?? Course.assessmentMethodType) : null\n)",
+      "explanation": "Maps assessment method type to reporting method via lookup; defaults to original value.",
+      "assumptions": [
+        "Course.assessmentMethodType contains one of the mapped strings.",
+        "Unmapped values should pass through unchanged."
+      ],
+      "confidence": 3,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.0081515,
+      "time_seconds": 10.447319984436035,
+      "raw_response": "{\n  \"jsonata_expression\": \"(\\n  $map := {\\n    \\\"Exam\\\": \\\"Grade\\\",\\n    \\\"Quiz\\\": \\\"Grade\\\",\\n    \\\"Assignment\\\": \\\"Grade\\\",\\n    \\\"Project\\\": \\\"Grade\\\",\\n    \\\"Portfolio\\\": \\\"Narrative\\\",\\n    \\\"Observation\\\": \\\"Narrative\\\",\\n    \\\"Interview\\\": \\\"Narrative\\\",\\n    \\\"Practical\\\": \\\"Pass/Fail\\\"\\n  };\\n  Course.assessmentMethodType ? ($lookup($map, Course.assessmentMethodType) ?? Course.assessmentMethodType) : null\\n)\",\n  \"explanation\": \"Maps assessment method type to reporting method via lookup; defaults to original value.\",\n  \"assumptions\": [\n    \"Course.assessmentMethodType contains one of the mapped strings.\",\n    \"Unmapped values should pass through unchanged.\"\n  ],\n  \"confidence\": 3\n}"
+    },
+    {
+      "source_field": "Course.lifeCycleStatusType",
+      "target_field": "Course.lifeCycleStatusType",
+      "jsonata_expression": "(\n  $s := $lowercase($trim(Course.lifeCycleStatusType));\n  $map := {\n    \"draft\": \"Draft\",\n    \"inprogress\": \"InProgress\",\n    \"active\": \"Active\",\n    \"inactive\": \"Inactive\",\n    \"published\": \"Published\",\n    \"archived\": \"Archived\",\n    \"deprecated\": \"Deprecated\",\n    \"retired\": \"Retired\"\n  };\n  $s ? ($lookup($map, $s) ?? Course.lifeCycleStatusType) : null\n)",
+      "explanation": "Normalizes lifecycle status values via lookup; falls back to source when unmapped.",
+      "assumptions": [
+        "Source status may vary by case/whitespace.",
+        "Target expects standardized title-case enumeration."
+      ],
+      "confidence": 3,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.00630875,
+      "time_seconds": 8.02141284942627,
+      "raw_response": "{\n  \"jsonata_expression\": \"(\\n  $s := $lowercase($trim(Course.lifeCycleStatusType));\\n  $map := {\\n    \\\"draft\\\": \\\"Draft\\\",\\n    \\\"inprogress\\\": \\\"InProgress\\\",\\n    \\\"active\\\": \\\"Active\\\",\\n    \\\"inactive\\\": \\\"Inactive\\\",\\n    \\\"published\\\": \\\"Published\\\",\\n    \\\"archived\\\": \\\"Archived\\\",\\n    \\\"deprecated\\\": \\\"Deprecated\\\",\\n    \\\"retired\\\": \\\"Retired\\\"\\n  };\\n  $s ? ($lookup($map, $s) ?? Course.lifeCycleStatusType) : null\\n)\",\n  \"explanation\": \"Normalizes lifecycle status values via lookup; falls back to source when unmapped.\",\n  \"assumptions\": [\n    \"Source status may vary by case/whitespace.\",\n    \"Target expects standardized title-case enumeration.\"\n  ],\n  \"confidence\": 3\n}"
+    },
+    {
+      "source_field": "CompetencyFramework.publicationStatusType",
+      "target_field": "CompetencyFramework.publicationStatus",
+      "jsonata_expression": "(\n  $s := $lowercase($string(CompetencyFramework.publicationStatusType));\n  $s = \"published\" ? \"Published\" :\n  $s = \"draft\" ? \"Draft\" :\n  ($s = \"archived\" or $s = \"deprecated\" or $s = \"retired\") ? \"Inactive\" :\n  (CompetencyFramework.publicationStatusType ?? null)\n)",
+      "explanation": "Maps publicationStatusType values to LIF publicationStatus with fallback to original or null.",
+      "assumptions": [
+        "Source values are strings like draft/published/archived/deprecated/retired."
+      ],
+      "confidence": 2,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.0055965,
+      "time_seconds": 6.790045261383057,
+      "raw_response": "{\n  \"jsonata_expression\": \"(\\n  $s := $lowercase($string(CompetencyFramework.publicationStatusType));\\n  $s = \\\"published\\\" ? \\\"Published\\\" :\\n  $s = \\\"draft\\\" ? \\\"Draft\\\" :\\n  ($s = \\\"archived\\\" or $s = \\\"deprecated\\\" or $s = \\\"retired\\\") ? \\\"Inactive\\\" :\\n  (CompetencyFramework.publicationStatusType ?? null)\\n)\",\n  \"explanation\": \"Maps publicationStatusType values to LIF publicationStatus with fallback to original or null.\",\n  \"assumptions\": [\"Source values are strings like draft/published/archived/deprecated/retired.\"],\n  \"confidence\": 2\n}"
+    },
+    {
+      "source_field": "Credential.estimatedDuration",
+      "target_field": "Credential.Requirements.estimatedDuration",
+      "jsonata_expression": "Credential.estimatedDuration ? ($string(Credential.estimatedDuration) != \"\" ? $string(Credential.estimatedDuration) : null) : null",
+      "explanation": "Converts estimatedDuration to a string; returns null when missing or empty.",
+      "assumptions": [
+        "estimatedDuration may be string, number, object, or array."
+      ],
+      "confidence": 3,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.0036505,
+      "time_seconds": 3.7195792198181152,
+      "raw_response": "{\n  \"jsonata_expression\": \"Credential.estimatedDuration ? ($string(Credential.estimatedDuration) != \\\"\\\" ? $string(Credential.estimatedDuration) : null) : null\",\n  \"explanation\": \"Converts estimatedDuration to a string; returns null when missing or empty.\",\n  \"assumptions\": [\n    \"estimatedDuration may be string, number, object, or array.\"\n  ],\n  \"confidence\": 3\n}"
+    },
+    {
+      "source_field": "Credential.instructionalProgramType",
+      "target_field": "Credential.fieldOfStudy",
+      "jsonata_expression": "Credential.instructionalProgramType ? $string(Credential.instructionalProgramType) : null",
+      "explanation": "Pass through instructionalProgramType as fieldOfStudy string; null if missing.",
+      "assumptions": [
+        "Source may be code or text; both preserved as string."
+      ],
+      "confidence": 4,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.0023922500000000003,
+      "time_seconds": 1.7855138778686523,
+      "raw_response": "{\n  \"jsonata_expression\": \"Credential.instructionalProgramType ? $string(Credential.instructionalProgramType) : null\",\n  \"explanation\": \"Pass through instructionalProgramType as fieldOfStudy string; null if missing.\",\n  \"assumptions\": [\"Source may be code or text; both preserved as string.\"],\n  \"confidence\": 4\n}"
+    },
+    {
+      "source_field": "AssessmentProfile.offeredBy",
+      "target_field": "Assessment.offeredByRefOrganization.name",
+      "jsonata_expression": "(\n  $ob := AssessmentProfile.offeredBy;\n  $val := $ob.name ?? $ob.display ?? $ob.reference ?? $ob;\n  $val ? (\n    $parts := $split($string($val), \"|\");\n    $trim($count($parts) > 1 ? $parts[1] : $parts[0])\n  ) : null\n)",
+      "explanation": "Uses offeredBy name/display/reference; if delimited, extracts name after '|'.",
+      "assumptions": [
+        "offeredBy may be object or string reference",
+        "Optional delimiter '|' separates id and name"
+      ],
+      "confidence": 3,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.006174,
+      "time_seconds": 8.92115306854248,
+      "raw_response": "{\n  \"jsonata_expression\": \"(\\n  $ob := AssessmentProfile.offeredBy;\\n  $val := $ob.name ?? $ob.display ?? $ob.reference ?? $ob;\\n  $val ? (\\n    $parts := $split($string($val), \\\"|\\\");\\n    $trim($count($parts) > 1 ? $parts[1] : $parts[0])\\n  ) : null\\n)\",\n  \"explanation\": \"Uses offeredBy name/display/reference; if delimited, extracts name after '|'.\",\n  \"assumptions\": [\"offeredBy may be object or string reference\", \"Optional delimiter '|' separates id and name\"],\n  \"confidence\": 3\n}"
+    },
+    {
+      "source_field": "ValueProfile.ceterms:creditUnitType",
+      "target_field": "Course.courseCreditUnits",
+      "jsonata_expression": "ValueProfile.`ceterms:creditUnitType` ? ($lookup({\"ceterms:CreditHour\":\"Credit Hour\",\"ceterms:SemesterCreditHour\":\"Semester Credit Hour\",\"ceterms:QuarterCreditHour\":\"Quarter Credit Hour\",\"ceterms:CEU\":\"CEU\",\"ceterms:ECTS\":\"ECTS\"}, ValueProfile.`ceterms:creditUnitType`) ?? ValueProfile.`ceterms:creditUnitType`) : null",
+      "explanation": "Maps known credit unit type enumerations to readable Course.courseCreditUnits; otherwise passes through original.",
+      "assumptions": [
+        "Source uses CT terms strings like \"ceterms:CreditHour\"."
+      ],
+      "confidence": 3,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.00451675,
+      "time_seconds": 5.667680978775024,
+      "raw_response": "{\n  \"jsonata_expression\": \"ValueProfile.`ceterms:creditUnitType` ? ($lookup({\\\"ceterms:CreditHour\\\":\\\"Credit Hour\\\",\\\"ceterms:SemesterCreditHour\\\":\\\"Semester Credit Hour\\\",\\\"ceterms:QuarterCreditHour\\\":\\\"Quarter Credit Hour\\\",\\\"ceterms:CEU\\\":\\\"CEU\\\",\\\"ceterms:ECTS\\\":\\\"ECTS\\\"}, ValueProfile.`ceterms:creditUnitType`) ?? ValueProfile.`ceterms:creditUnitType`) : null\",\n  \"explanation\": \"Maps known credit unit type enumerations to readable Course.courseCreditUnits; otherwise passes through original.\",\n  \"assumptions\": [\"Source uses CT terms strings like \\\"ceterms:CreditHour\\\".\"],\n  \"confidence\": 3\n}"
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.AccreditedBy, ApprovedBy, recognizedBy, regulatedBy",
+      "target_field": "Credential.Accreditation.accreditedBy",
+      "jsonata_expression": "(\n  $qa := CredentialOrganization.QACredentialOrganization;\n  (\n    $qa.AccreditedBy[0] ?? $qa.AccreditedBy ??\n    $qa.ApprovedBy[0] ?? $qa.ApprovedBy ??\n    $qa.recognizedBy[0] ?? $qa.recognizedBy ??\n    $qa.regulatedBy[0] ?? $qa.regulatedBy\n  )\n)",
+      "explanation": "Selects first available QA organization, prioritizing AccreditedBy then ApprovedBy, recognizedBy, regulatedBy.",
+      "assumptions": [
+        "QA fields are under CredentialOrganization.QACredentialOrganization",
+        "Each QA field is an array or single value"
+      ],
+      "confidence": 4,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.0080885,
+      "time_seconds": 7.045624256134033,
+      "raw_response": "{\n  \"jsonata_expression\": \"(\\n  $qa := CredentialOrganization.QACredentialOrganization;\\n  (\\n    $qa.AccreditedBy[0] ?? $qa.AccreditedBy ??\\n    $qa.ApprovedBy[0] ?? $qa.ApprovedBy ??\\n    $qa.recognizedBy[0] ?? $qa.recognizedBy ??\\n    $qa.regulatedBy[0] ?? $qa.regulatedBy\\n  )\\n)\",\n  \"explanation\": \"Selects first available QA organization, prioritizing AccreditedBy then ApprovedBy, recognizedBy, regulatedBy.\",\n  \"assumptions\": [\n    \"QA fields are under CredentialOrganization.QACredentialOrganization\",\n    \"Each QA field is an array or single value\"\n  ],\n  \"confidence\": 4\n}"
+    },
+    {
+      "source_field": "AssessmentProfile.approvedBy",
+      "target_field": "Assessment.awardedByRefOrganization.name",
+      "jsonata_expression": "approvedBy.name ? approvedBy.name : (approvedBy ? $string(approvedBy) : null)",
+      "explanation": "Uses approvedBy.name when present; otherwise converts approvedBy reference to string.",
+      "assumptions": [
+        "approvedBy is either an object with name or a string reference"
+      ],
+      "confidence": 4,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.00395675,
+      "time_seconds": 4.798208951950073,
+      "raw_response": "{\n  \"jsonata_expression\": \"approvedBy.name ? approvedBy.name : (approvedBy ? $string(approvedBy) : null)\",\n  \"explanation\": \"Uses approvedBy.name when present; otherwise converts approvedBy reference to string.\",\n  \"assumptions\": [\"approvedBy is either an object with name or a string reference\"],\n  \"confidence\": 4\n}"
+    },
+    {
+      "source_field": "Course.accreditedBy",
+      "target_field": "Course.accreditedByRefOrganization.name",
+      "jsonata_expression": "(\n  $ab := Course.accreditedBy;\n  $ab.name ? $ab.name : (\n    $ab ? (\n      $parts := $split($string($ab), \"/\");\n      $parts[$count($parts)-1]\n    ) : null\n  )\n)",
+      "explanation": "Use accreditedBy.name when present; otherwise derive name from last segment of accreditedBy reference string.",
+      "assumptions": [
+        "accreditedBy is an object with name or a reference string."
+      ],
+      "confidence": 3,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.00537775,
+      "time_seconds": 6.534162998199463,
+      "raw_response": "{\n  \"jsonata_expression\": \"(\\n  $ab := Course.accreditedBy;\\n  $ab.name ? $ab.name : (\\n    $ab ? (\\n      $parts := $split($string($ab), \\\"/\\\");\\n      $parts[$count($parts)-1]\\n    ) : null\\n  )\\n)\",\n  \"explanation\": \"Use accreditedBy.name when present; otherwise derive name from last segment of accreditedBy reference string.\",\n  \"assumptions\": [\"accreditedBy is an object with name or a reference string.\"],\n  \"confidence\": 3\n}"
+    },
+    {
+      "source_field": "Competency.ceterms:environmentalHazardType",
+      "target_field": "CompetencyFramework.Competency.environmentalHazard",
+      "jsonata_expression": "(\n  $v := Competency.`ceterms:environmentalHazardType`;\n  $v ? (\n    $map := {\n      \"chemical\": \"Chemical\",\n      \"biological\": \"Biological\",\n      \"radiological\": \"Radiological\",\n      \"electrical\": \"Electrical\",\n      \"fire\": \"Fire\",\n      \"explosion\": \"Explosion\",\n      \"noise\": \"Noise\",\n      \"vibration\": \"Vibration\",\n      \"temperatureExtreme\": \"Temperature Extremes\",\n      \"heat\": \"Heat\",\n      \"cold\": \"Cold\",\n      \"confinedSpace\": \"Confined Space\",\n      \"workingAtHeights\": \"Working at Heights\",\n      \"slipTripFall\": \"Slip/Trip/Fall\",\n      \"ergonomic\": \"Ergonomic\",\n      \"mechanical\": \"Mechanical\",\n      \"hazardousMaterials\": \"Hazardous Materials\"\n    };\n    $lookup($map, $v) ?? $v\n  ) : null\n)",
+      "explanation": "Maps known hazard enumeration values to standardized labels; otherwise passes source through.",
+      "assumptions": [
+        "Source contains a single enumeration string value.",
+        "Unmapped values should be preserved as-is."
+      ],
+      "confidence": 3,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.0073412500000000006,
+      "time_seconds": 9.14031195640564,
+      "raw_response": "{\n  \"jsonata_expression\": \"(\\n  $v := Competency.`ceterms:environmentalHazardType`;\\n  $v ? (\\n    $map := {\\n      \\\"chemical\\\": \\\"Chemical\\\",\\n      \\\"biological\\\": \\\"Biological\\\",\\n      \\\"radiological\\\": \\\"Radiological\\\",\\n      \\\"electrical\\\": \\\"Electrical\\\",\\n      \\\"fire\\\": \\\"Fire\\\",\\n      \\\"explosion\\\": \\\"Explosion\\\",\\n      \\\"noise\\\": \\\"Noise\\\",\\n      \\\"vibration\\\": \\\"Vibration\\\",\\n      \\\"temperatureExtreme\\\": \\\"Temperature Extremes\\\",\\n      \\\"heat\\\": \\\"Heat\\\",\\n      \\\"cold\\\": \\\"Cold\\\",\\n      \\\"confinedSpace\\\": \\\"Confined Space\\\",\\n      \\\"workingAtHeights\\\": \\\"Working at Heights\\\",\\n      \\\"slipTripFall\\\": \\\"Slip/Trip/Fall\\\",\\n      \\\"ergonomic\\\": \\\"Ergonomic\\\",\\n      \\\"mechanical\\\": \\\"Mechanical\\\",\\n      \\\"hazardousMaterials\\\": \\\"Hazardous Materials\\\"\\n    };\\n    $lookup($map, $v) ?? $v\\n  ) : null\\n)\",\n  \"explanation\": \"Maps known hazard enumeration values to standardized labels; otherwise passes source through.\",\n  \"assumptions\": [\n    \"Source contains a single enumeration string value.\",\n    \"Unmapped values should be preserved as-is.\"\n  ],\n  \"confidence\": 3\n}"
+    },
+    {
+      "source_field": "Competency.performanceLevelType",
+      "target_field": "CompetencyFramework.Competency.level",
+      "jsonata_expression": "Competency.performanceLevelType ? $trim($string(Competency.performanceLevelType)) : null",
+      "explanation": "Copies performanceLevelType into competency level as a cleaned string; null if missing.",
+      "assumptions": [
+        "No lookup table provided; direct mapping is acceptable."
+      ],
+      "confidence": 3,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.00308525,
+      "time_seconds": 3.123476982116699,
+      "raw_response": "{\n  \"jsonata_expression\": \"Competency.performanceLevelType ? $trim($string(Competency.performanceLevelType)) : null\",\n  \"explanation\": \"Copies performanceLevelType into competency level as a cleaned string; null if missing.\",\n  \"assumptions\": [\"No lookup table provided; direct mapping is acceptable.\"],\n  \"confidence\": 3\n}"
+    },
+    {
+      "source_field": "DurationProfile.estimatedDuration",
+      "target_field": "Credential.Requirements.estimatedDuration",
+      "jsonata_expression": "DurationProfile.estimatedDuration ? $string(DurationProfile.estimatedDuration) : null",
+      "explanation": "Casts ISO 8601 duration value to a string; returns null when missing.",
+      "assumptions": [
+        "Source duration is already ISO 8601 compliant."
+      ],
+      "confidence": 4,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.0035315,
+      "time_seconds": 2.8291099071502686,
+      "raw_response": "{\n  \"jsonata_expression\": \"DurationProfile.estimatedDuration ? $string(DurationProfile.estimatedDuration) : null\",\n  \"explanation\": \"Casts ISO 8601 duration value to a string; returns null when missing.\",\n  \"assumptions\": [\"Source duration is already ISO 8601 compliant.\"],\n  \"confidence\": 4\n}"
+    },
+    {
+      "source_field": "AssessmentProfile.methodType",
+      "target_field": "Assessment.type",
+      "jsonata_expression": "AssessmentProfile.methodType ? ($lookup({\"F\":\"Formative\",\"S\":\"Summative\",\"D\":\"Diagnostic\",\"P\":\"Placement\"}, AssessmentProfile.methodType) ?? AssessmentProfile.methodType) : null",
+      "explanation": "Maps methodType enumeration codes to Assessment.type, defaulting to original value when unmapped.",
+      "assumptions": [
+        "methodType uses codes F,S,D,P; others pass through"
+      ],
+      "confidence": 3,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.0036085,
+      "time_seconds": 4.190127849578857,
+      "raw_response": "{\n  \"jsonata_expression\": \"AssessmentProfile.methodType ? ($lookup({\\\"F\\\":\\\"Formative\\\",\\\"S\\\":\\\"Summative\\\",\\\"D\\\":\\\"Diagnostic\\\",\\\"P\\\":\\\"Placement\\\"}, AssessmentProfile.methodType) ?? AssessmentProfile.methodType) : null\",\n  \"explanation\": \"Maps methodType enumeration codes to Assessment.type, defaulting to original value when unmapped.\",\n  \"assumptions\": [\"methodType uses codes F,S,D,P; others pass through\"],\n  \"confidence\": 3\n}"
+    },
+    {
+      "source_field": "AssessmentProfile.assessmentUseType",
+      "target_field": "Assessment.purpose",
+      "jsonata_expression": "(\n  $m := {\n    \"Placement\": \"Placement\",\n    \"Screening\": \"Screening\",\n    \"Diagnostic\": \"Diagnostic\",\n    \"ProgressMonitoring\": \"Progress monitoring\",\n    \"Formative\": \"Formative\",\n    \"Summative\": \"Summative\",\n    \"Benchmark\": \"Benchmark\",\n    \"Accountability\": \"Accountability\",\n    \"ProgramEvaluation\": \"Program evaluation\",\n    \"Certification\": \"Certification\"\n  };\n  $lookup($m, AssessmentProfile.assessmentUseType) ?? AssessmentProfile.assessmentUseType\n)",
+      "explanation": "Looks up assessmentUseType in a mapping table; falls back to original value when unmapped.",
+      "assumptions": [
+        "assessmentUseType values match keys in mapping table"
+      ],
+      "confidence": 3,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.00484575,
+      "time_seconds": 5.186963319778442,
+      "raw_response": "{\n  \"jsonata_expression\": \"(\\n  $m := {\\n    \\\"Placement\\\": \\\"Placement\\\",\\n    \\\"Screening\\\": \\\"Screening\\\",\\n    \\\"Diagnostic\\\": \\\"Diagnostic\\\",\\n    \\\"ProgressMonitoring\\\": \\\"Progress monitoring\\\",\\n    \\\"Formative\\\": \\\"Formative\\\",\\n    \\\"Summative\\\": \\\"Summative\\\",\\n    \\\"Benchmark\\\": \\\"Benchmark\\\",\\n    \\\"Accountability\\\": \\\"Accountability\\\",\\n    \\\"ProgramEvaluation\\\": \\\"Program evaluation\\\",\\n    \\\"Certification\\\": \\\"Certification\\\"\\n  };\\n  $lookup($m, AssessmentProfile.assessmentUseType) ?? AssessmentProfile.assessmentUseType\\n)\",\n  \"explanation\": \"Looks up assessmentUseType in a mapping table; falls back to original value when unmapped.\",\n  \"assumptions\": [\"assessmentUseType values match keys in mapping table\"],\n  \"confidence\": 3\n}"
+    },
+    {
+      "source_field": "AssessmentProfile.ceterms:assessmentDeliveryType",
+      "target_field": "Assessment.assessmentTypeAdministered",
+      "jsonata_expression": "AssessmentProfile.`ceterms:assessmentDeliveryType` ? $deliveryMethodToText(AssessmentProfile.`ceterms:assessmentDeliveryType`) : null",
+      "explanation": "Converts assessment delivery type code to administered assessment type text.",
+      "assumptions": [
+        "Source value uses expected delivery codes F/O/H/B."
+      ],
+      "confidence": 4,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.00349825,
+      "time_seconds": 3.1684207916259766,
+      "raw_response": "{\n  \"jsonata_expression\": \"AssessmentProfile.`ceterms:assessmentDeliveryType` ? $deliveryMethodToText(AssessmentProfile.`ceterms:assessmentDeliveryType`) : null\",\n  \"explanation\": \"Converts assessment delivery type code to administered assessment type text.\",\n  \"assumptions\": [\"Source value uses expected delivery codes F/O/H/B.\"],\n  \"confidence\": 4\n}"
+    },
+    {
+      "source_field": "Course.approvedBy",
+      "target_field": "Course.approvedByRefOrganization.name",
+      "jsonata_expression": "(Course.approvedBy.name ?? Course.approvedBy) ? $string(Course.approvedBy.name ?? Course.approvedBy) : null",
+      "explanation": "Use approvedBy.name when present; otherwise use approvedBy as the organization name.",
+      "assumptions": [
+        "approvedBy is either an object with name or a string name."
+      ],
+      "confidence": 4,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.003955,
+      "time_seconds": 4.206033945083618,
+      "raw_response": "{\n  \"jsonata_expression\": \"(Course.approvedBy.name ?? Course.approvedBy) ? $string(Course.approvedBy.name ?? Course.approvedBy) : null\",\n  \"explanation\": \"Use approvedBy.name when present; otherwise use approvedBy as the organization name.\",\n  \"assumptions\": [\"approvedBy is either an object with name or a string name.\"],\n  \"confidence\": 4\n}"
+    },
+    {
+      "source_field": "Learning Program.instructionalProgramType",
+      "target_field": "Program.instructionalProgramUse",
+      "jsonata_expression": "(\n  $t := `Learning Program`.instructionalProgramType;\n  $t ? (\n    $lookup({\n      \"CTE\":\"Career and Technical Education\",\n      \"DualEnrollment\":\"Dual Enrollment\",\n      \"AdultEd\":\"Adult Education\",\n      \"SpecialEd\":\"Special Education\"\n    }, $t) ?? $t\n  ) : null\n)",
+      "explanation": "Maps instructional program type to program use via lookup; defaults to original value.",
+      "assumptions": [
+        "Source values match the provided keys or already target-ready.",
+        "Unmapped values should pass through unchanged."
+      ],
+      "confidence": 2,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.00572775,
+      "time_seconds": 7.941145896911621,
+      "raw_response": "{\n  \"jsonata_expression\": \"(\\n  $t := `Learning Program`.instructionalProgramType;\\n  $t ? (\\n    $lookup({\\n      \\\"CTE\\\":\\\"Career and Technical Education\\\",\\n      \\\"DualEnrollment\\\":\\\"Dual Enrollment\\\",\\n      \\\"AdultEd\\\":\\\"Adult Education\\\",\\n      \\\"SpecialEd\\\":\\\"Special Education\\\"\\n    }, $t) ?? $t\\n  ) : null\\n)\",\n  \"explanation\": \"Maps instructional program type to program use via lookup; defaults to original value.\",\n  \"assumptions\": [\n    \"Source values match the provided keys or already target-ready.\",\n    \"Unmapped values should pass through unchanged.\"\n  ],\n  \"confidence\": 2\n}"
+    }
+  ]
+}

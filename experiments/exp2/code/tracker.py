@@ -49,6 +49,8 @@ class ExperimentTracker:
                     full_pass_rate REAL,
                     total_cost_usd REAL,
                     cost_per_expression REAL,
+                    total_time_seconds REAL,
+                    avg_time_seconds REAL,
                     FOREIGN KEY (run_id) REFERENCES runs(run_id)
                 );
 
@@ -66,6 +68,7 @@ class ExperimentTracker:
                     output_correct INTEGER,
                     validation_error TEXT,
                     cost_usd REAL,
+                    time_seconds REAL,
                     FOREIGN KEY (run_id) REFERENCES runs(run_id)
                 );
             """)
@@ -90,8 +93,8 @@ class ExperimentTracker:
                 INSERT INTO predictions
                 (run_id, source_field, target_field, jsonata_expression, explanation,
                  confidence, syntax_valid, functions_valid, execution_success, output_correct,
-                 validation_error, cost_usd)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                 validation_error, cost_usd, time_seconds)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """, (
                 run_id,
                 expr.source_field,
@@ -105,6 +108,7 @@ class ExperimentTracker:
                 1 if expr.output_correct else 0 if expr.output_correct is not None else None,
                 expr.validation_error,
                 expr.cost_usd,
+                expr.time_seconds,
             ))
 
     def save_metrics(self, run_id: str, metrics: EvaluationMetrics):
@@ -114,8 +118,9 @@ class ExperimentTracker:
                 INSERT OR REPLACE INTO metrics
                 (run_id, total, syntax_valid, functions_valid, execution_success, output_correct,
                  syntax_validity_rate, functions_validity_rate, execution_success_rate,
-                 output_correctness_rate, full_pass_rate, total_cost_usd, cost_per_expression)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                 output_correctness_rate, full_pass_rate, total_cost_usd, cost_per_expression,
+                 total_time_seconds, avg_time_seconds)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """, (
                 run_id,
                 metrics.total,
@@ -130,6 +135,8 @@ class ExperimentTracker:
                 metrics.full_pass_rate,
                 metrics.total_cost_usd,
                 metrics.cost_per_expression,
+                metrics.total_time_seconds,
+                metrics.avg_time_seconds,
             ))
 
     def complete_run(self, run_id: str, status: str = "completed"):
@@ -178,6 +185,7 @@ class ExperimentTracker:
                     "output_correct": e.output_correct,
                     "validation_error": e.validation_error,
                     "cost_usd": e.cost_usd,
+                    "time_seconds": e.time_seconds,
                     "raw_response": e.raw_response,
                 }
                 for e in expressions
@@ -192,7 +200,8 @@ class ExperimentTracker:
         with sqlite3.connect(self.db_path) as conn:
             conn.row_factory = sqlite3.Row
             cursor = conn.execute("""
-                SELECT r.*, m.syntax_validity_rate, m.full_pass_rate, m.total_cost_usd
+                SELECT r.*, m.syntax_validity_rate, m.full_pass_rate, m.total_cost_usd,
+                       m.total_time_seconds, m.avg_time_seconds
                 FROM runs r
                 LEFT JOIN metrics m ON r.run_id = m.run_id
                 ORDER BY r.timestamp DESC

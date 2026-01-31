@@ -6,6 +6,7 @@ Uses lib/ai.py for LLM calls.
 
 import json
 import re
+import time
 from dataclasses import dataclass
 
 from lib.ai import generate_text, TraceMetadata
@@ -27,6 +28,7 @@ class GeneratedExpression:
     confidence: int
     raw_response: str
     cost_usd: float
+    time_seconds: float  # Time taken to generate this expression
 
     # Validation results (populated by validator)
     syntax_valid: bool | None = None
@@ -93,13 +95,15 @@ def generate_jsonata(
     if trace:
         kwargs["trace"] = trace
 
+    start_time = time.time()
     result = generate_text(**kwargs)
+    elapsed_time = time.time() - start_time
 
     # Parse the response
-    return _parse_response(result.text, mapping, result.cost_usd)
+    return _parse_response(result.text, mapping, result.cost_usd, elapsed_time)
 
 
-def _parse_response(response: str, mapping: TransformMapping, cost_usd: float) -> GeneratedExpression:
+def _parse_response(response: str, mapping: TransformMapping, cost_usd: float, time_seconds: float) -> GeneratedExpression:
     """
     Parse LLM response into GeneratedExpression.
 
@@ -130,6 +134,7 @@ def _parse_response(response: str, mapping: TransformMapping, cost_usd: float) -
             confidence=parsed.get("confidence", 0),
             raw_response=response,
             cost_usd=cost_usd,
+            time_seconds=time_seconds,
         )
     except json.JSONDecodeError as e:
         return GeneratedExpression(
@@ -141,6 +146,7 @@ def _parse_response(response: str, mapping: TransformMapping, cost_usd: float) -
             confidence=0,
             raw_response=response,
             cost_usd=cost_usd,
+            time_seconds=time_seconds,
             syntax_valid=False,
             validation_error=f"JSON parse error: {e}",
         )

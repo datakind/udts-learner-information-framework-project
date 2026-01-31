@@ -145,9 +145,15 @@ Evaluated whether AI can identify correct field mappings (PDP/CDTL to LIF). Key 
 
 See `experiments/exp1/outputs/final/FINAL_REPORT.md` for complete results.
 
-### Experiment 2: Transform Expression Generation (In Progress)
+### Experiment 2: Transform Expression Generation (Complete)
 
-Tests whether LLMs can generate syntactically correct JSONata expressions for data transformations. Uses Gold-B transforms (12 PDP + 44 CDTL = 56 total).
+Tests whether LLMs can generate syntactically correct JSONata expressions for data transformations. Uses Gold-B transforms (12 PDP + 44 CDTL = 56 total). Key findings:
+- All models achieved >90% full pass rate (syntax valid + no hallucinated functions)
+- Tier 2 models (Gemini Flash, Claude Haiku) outperformed Tier 3 at lower cost
+- Gemini Flash 3 achieved best accuracy (98.2%) at lowest cost
+- Claude Haiku 4.5 offers best balance of speed, cost, and accuracy
+
+See `experiments/exp2/outputs/EXPERIMENT_REPORT.md` for complete results.
 
 ```bash
 # Run exp2 experiments
@@ -157,13 +163,14 @@ uv run python -m experiments.exp2.code.run_experiment --list
 ```
 
 **Exp2 Models:**
-| ID | Model | Rationale |
-|----|-------|-----------|
-| L-03 | Claude Haiku 4.5 | Reliable for CDTL, cost-effective |
-| L-06 | Claude Sonnet 4.5 | Strong transform detection |
-| L-08 | GPT-5.2 | Best overall accuracy for PDP |
+| ID | Model | Full Pass Rate | Cost | Avg Time |
+|----|-------|----------------|------|----------|
+| L-03 | Claude Haiku 4.5 | 96.4% | $0.128 | 5.2s |
+| L-05 | Gemini Flash 3 | 98.2% | $0.039 | 12.9s |
+| L-06 | Claude Sonnet 4.5 | 94.6% | $0.322 | 7.1s |
+| L-08 | GPT-5.2 | 91.1% | $0.282 | 5.8s |
 
-**Exp2 Metrics:** Syntax validity rate, execution success rate, full pass rate
+**Exp2 Metrics:** Syntax validity rate, functions validity rate, full pass rate, timing
 
 ## Model Tiers
 
@@ -214,7 +221,13 @@ uv run python -m experiments.exp1.code.run_experiment --compare --variant batch
 
 ## Experiment Database
 
-Experiment runs are tracked in a SQLite database at `experiments/exp1/outputs/experiment.db`. The database stores:
+**IMPORTANT: Always use CLI commands or direct SQLite queries to explore experiment data. Never read JSON run files directly.** The JSON files are for archival purposes; the SQLite database is the source of truth and provides efficient querying.
+
+Experiment runs are tracked in SQLite databases:
+- **Exp1:** `experiments/exp1/outputs/experiment.db`
+- **Exp2:** `experiments/exp2/outputs/experiment.db`
+
+The databases store:
 - **runs**: Run metadata (model, schema, timestamp, status, variant)
 - **metrics**: Evaluation metrics with `reference_id` (precision, recall, F0.5, MCC, etc.)
 - **tier2_metrics**: Type classification and transform detection metrics
@@ -223,34 +236,51 @@ Experiment runs are tracked in a SQLite database at `experiments/exp1/outputs/ex
 
 Predictions are stored separately from metrics, allowing re-evaluation against different reference datasets (gold or silver).
 
-Detailed predictions are also saved as JSON files in `experiments/exp1/outputs/runs/`.
+Detailed predictions are also saved as JSON files in `experiments/*/outputs/runs/` for archival.
+
+### CLI Commands for Experiment Data
+
+**Exp1 (Schema Mapping):**
+```bash
+uv run python -m experiments.exp1.code.run_experiment --list           # List all runs
+uv run python -m experiments.exp1.code.run_experiment --compare        # Compare metrics
+uv run python -m experiments.exp1.code.run_experiment --run-id <id>    # Get run details
+```
+
+**Exp2 (Transform Generation):**
+```bash
+uv run python -m experiments.exp2.code.run_experiment --list           # List all runs
+uv run python -m experiments.exp2.code.run_experiment --run-id <id>    # Get run details
+```
+
+### Direct SQLite Queries
+
+For detailed analysis, query the databases directly:
+
+```bash
+# Exp1: List runs with metrics
+sqlite3 -header -column experiments/exp1/outputs/experiment.db \
+  "SELECT run_id, model_id, schema, precision, recall, f05 FROM runs r JOIN metrics m ON r.run_id = m.run_id"
+
+# Exp2: List runs with timing and cost
+sqlite3 -header -column experiments/exp2/outputs/experiment.db \
+  "SELECT r.run_id, r.model_id, r.schema, m.full_pass_rate, m.total_cost_usd, m.total_time_seconds, m.avg_time_seconds
+   FROM runs r JOIN metrics m ON r.run_id = m.run_id ORDER BY r.schema, r.model_id"
+
+# Check database schema
+sqlite3 experiments/exp2/outputs/experiment.db ".schema"
+```
+
+### Python Tracker API (Exp1 only)
 
 ```python
 from experiments.exp1.code.tracker import ExperimentTracker
 
 tracker = ExperimentTracker()
-
-# List recent runs
-tracker.list_runs(20)
-
-# Get run details
-tracker.get_run("L-01_pdp_20260121-123456")
-
-# Delete a run (removes from DB and JSON)
-tracker.delete_run("L-01_pdp_20260121-123456")
-
-# Compare runs (filtered by tier, schema, etc.)
-tracker.compare_runs(tier=2, source_schema="pdp")
-
-# Get predictions for re-evaluation
-tracker.get_predictions_for_evaluation("L-01_pdp_20260121-123456")
-
-# Get metrics by reference dataset
-tracker.get_metrics_by_reference("gold")
-tracker.get_metrics_by_reference("silver")
-
-# Export summary to CSV
-tracker.export_summary_csv()
+tracker.list_runs(20)                          # List recent runs
+tracker.get_run("L-01_pdp_20260121-123456")    # Get run details
+tracker.compare_runs(tier=2, source_schema="pdp")  # Compare runs
+tracker.export_summary_csv()                   # Export to CSV
 ```
 
 ## Useful Commands

@@ -6,12 +6,22 @@
 
 Based on our findings, we recommend the following configurations for production use:
 
+**Experiment 1: Schema Mapping**
+
 | Schema Type | Model | Mode | Cost | Expected F0.5 | Notes |
 |-------------|-------|------|------|---------------|-------|
 | **PDP-like** (simple names) | GPT OSS 120b | Batch | $0.005 | 0.71 | Best value |
 | **PDP-like** (max accuracy) | GPT-5.2 | Batch | $0.12 | 0.74 | +4% accuracy for 24x cost |
 | **CDTL-like** (technical vocabulary) | Claude Haiku 4.5 | Batch | $0.05 | 0.62 | Only reliable option |
 | **Any schema** (transform detection critical) | Claude Haiku/Sonnet | Batch | $0.05-0.17 | 0.59-0.62 | GPT-5.2 has batch transform bug |
+
+**Experiment 2: Transform Expression Generation**
+
+| Use Case | Model | Cost/Transform | Pass Rate | Notes |
+|----------|-------|----------------|-----------|-------|
+| **Batch processing** | Gemini Flash 3 | $0.0007 | 98.2% | Cheapest, but 2.5x slower |
+| **Interactive use** | Claude Haiku 4.5 | $0.0023 | 96.4% | Best speed/accuracy balance |
+| **Avoid** | Claude Sonnet, GPT-5.2 | $0.005-0.006 | 91-95% | Higher cost, lower accuracy |
 
 ### Recommended Workflow
 
@@ -49,6 +59,16 @@ Based on our findings, we recommend the following configurations for production 
 - [ ] Human reviewer spot-checks sample of "no match" predictions
 - [ ] Human reviewer searches for potentially missed mappings among low-confidence "no match" results
 - [ ] Document any corrections for future reference
+
+**Transform expression generation (after mapping complete):**
+
+- [ ] Define custom function library for common transformation patterns
+- [ ] Include explicit function constraints in prompt
+- [ ] Add prompt guidance for quoting field names with special characters
+- [ ] Validate syntax of all generated expressions
+- [ ] Check for function hallucinations (calls to undefined functions)
+- [ ] Test expressions against sample data before production use
+- [ ] Human review of complex expressions (nested logic, multiple conditionals)
 
 ## 5.2 For Future Research
 
@@ -92,17 +112,31 @@ Test on additional education data schemas to verify generalizability:
 - Ed-Fi data standard
 - SIF (Schools Interoperability Framework)
 
+### Experiment 2 Follow-Up
+
+**6. Execution Testing**
+
+Validate generated expressions by running them against sample source data and comparing output to expected values. This is the critical next step for production readiness.
+
+**7. Field Name Quoting Prompt Enhancement**
+
+Test whether adding explicit guidance for quoting field names with special characters (`@`, spaces) improves CDTL syntax validity from 93-96% to 99%+.
+
+**8. Few-Shot Examples**
+
+Test whether providing 2-3 example transforms in the prompt improves handling of complex nested transformations.
+
 ### Lower-Priority Investigations
 
-**6. Fine-Tuning**
+**9. Fine-Tuning**
 
 Train a model specifically on schema mapping examples. This would require a larger labeled dataset but might improve accuracy.
 
-**7. Ensemble Methods**
+**10. Ensemble Methods**
 
 Require agreement across multiple models before proposing a mapping. This might improve precision at the cost of recall and increased expense.
 
-**8. Active Learning**
+**11. Active Learning**
 
 Develop a system that identifies the most informative examples for human labeling, building ground truth more efficiently.
 
@@ -139,3 +173,15 @@ Based on our findings, we recommend **against** the following approaches:
 **Don't do this:** "The AI is pretty accurate, so let's just use its output directly."
 
 **Why it won't help:** Even our best model is wrong 29% of the time when proposing a mapping. Wrong mappings cause data to flow to incorrect destinations, potentially corrupting downstream systems. Human review is not optional; it is essential.
+
+### Using Tier 3 Models for Transform Generation
+
+**Don't do this:** "Claude Sonnet is our best model, so use it for generating transforms too."
+
+**Why it won't help:** Tier 3 models perform worse than Tier 2 on transform generation (91-95% vs 96-98%) while costing 5-8x more. Use Gemini Flash 3 for batch processing or Claude Haiku 4.5 for interactive use.
+
+### Skipping Execution Testing
+
+**Don't do this:** "The expressions have valid syntax, so they must work correctly."
+
+**Why it won't help:** Syntax validity does not guarantee semantic correctness. An expression like `$lookup({'M': 'Male'}, gender)` is syntactically valid but will fail if the data contains 'MALE' instead of 'M'. Execution testing against sample data is required before production use.
