@@ -1,54 +1,68 @@
-# LIF Schema AI-Powered Schema Mapping
+# AI-Assisted Schema Mapping for Education Data
 
-Exploring AI-assisted schema mapping between education data standards (PDP, CDTL) and the Learner Information Framework (LIF). Comparing traditional NLP/embedding approaches against LLMs to determine minimum viable model complexity for reliable schema mapping.
+Evaluating agentic AI components for automating schema mapping and transform generation between education data standards (PDP, CDTL) and the Learner Information Framework (LIF).
 
 **Owner:** Olivier Mills (Baobab Tech)
 **Client:** DataKind
+
+## Key Findings
+
+- AI language models dramatically outperform traditional methods (+61% improvement)
+- Smaller models match larger ones at a fraction of the cost (96% accuracy at 24x less cost)
+- For transform code generation, Tier 2 models outperform Tier 3 (98% vs 91%)
+
+## Reports
+
+| Document | Description |
+|----------|-------------|
+| [Final Report (PDF/DOCX)](experiments/report/FINAL_REPORT.md) | Complete findings from both experiments |
+| [Interactive HTML Report](experiments/exp1/outputs/report.html) | Charts and detailed run data |
+
+## Experiments
+
+| Experiment | Description | Status |
+|------------|-------------|--------|
+| [Experiment 1](experiments/exp1/DESIGN.md) | Schema mapping: Can AI identify correct field correspondences? | Complete |
+| [Experiment 2](experiments/exp2/DESIGN.md) | Transform generation: Can AI write JSONata transformation code? | Complete |
 
 ## Project Structure
 
 ```
 ed-schema/
-├── experiments/          # Main work area
-│   └── exp1/             # Schema Mapping Baseline
-│       ├── DESIGN.md     # Experiment design & methodology
-│       ├── code/         # Implementation scripts
-│       └── outputs/      # Results and artifacts
+├── experiments/
+│   ├── exp1/              # Schema Mapping
+│   ├── exp2/              # Transform Expression Generation
+│   └── report/            # Final Report (source files)
 ├── data/
-│   ├── schemas/          # Raw PDP, LIF, CDTL schema CSVs
-│   ├── gold/             # Human-verified mapping ground truth
-│   ├── reference/        # Evaluation JSONs (gold_eval, lif_fields)
-│   └── silver/           # AI-generated intermediate mappings
-├── docs/                 # Finalized reports
-│   └── Sprint1.md        # Sprint 1 overview & findings
-├── lib/                  # Shared utilities
-│   └── ai.py             # LLM wrapper with tracing
-└── scraps/               # Working notes & drafts
+│   ├── schemas/           # PDP, LIF, CDTL schema definitions
+│   ├── gold/              # Human-verified ground truth
+│   └── silver/            # AI-generated mappings
+├── lib/                   # Shared utilities (ai.py)
+└── docs/                  # Sprint documentation
 ```
-
-## Key Documents
-
-- **[Sprint 1 Design](docs/Sprint1.md)** - High-level experiment design
-- **[Experiment 1 Design](experiments/exp1/DESIGN.md)** - Schema mapping baseline methodology
-- **[Tier 1 Results Report](experiments/exp1/outputs/report.html)** - Visual report with graphs and charts
-- **[Tier 1 Interpretation](experiments/exp1/outputs/TIER1_INTERPRETATION.md)** - Analysis and findings
 
 ## Setup
 
 ```bash
 uv sync                    # Install dependencies
-cp .env.example .env       # Configure API keys
+cp .env.example .env       # Configure API keys (ANTHROPIC, GOOGLE, GROQ, OPENAI)
 ```
 
-## Running Experiments
+## Quick Start
 
 ```bash
-# Run Tier 1 (embedding) experiments
-uv run python -m experiments.exp1.code.run_experiment --tier 1 --all-schemas
+# Run schema mapping experiment
+uv run python -m experiments.exp1.code.run_experiment --llm L-03 --batch --schema pdp
 
-# Compare results across tiers
-uv run python -m experiments.exp1.code.run_experiment --compare
+# Run transform generation experiment
+uv run python -m experiments.exp2.code.run_experiment --model L-03 --schema pdp
 
-# List recent runs
-uv run python -m experiments.exp1.code.run_experiment --list
+# Rebuild final report
+uv run python experiments/report/build.py
 ```
+
+## Documentation
+
+- [CLAUDE.md](CLAUDE.md) - Development guide and conventions
+- [Experiment 1 Design](experiments/exp1/DESIGN.md) - Schema mapping methodology
+- [Experiment 2 Design](experiments/exp2/DESIGN.md) - Transform generation methodology
