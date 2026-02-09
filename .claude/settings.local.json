@@ -22,7 +22,15 @@
       "Bash(sqlite3:*)",
       "Bash(done)",
       "Bash(xargs ls:*)",
-      "Bash(grep:*)"
+      "Bash(grep:*)",
+      "Bash(npx skills find \"vercel ai sdk\")",
+      "WebFetch(domain:ai-sdk.dev)",
+      "Bash(npx skills find:*)",
+      "Bash(npx skills add:*)",
+      "Bash(npx skills add existential-birds/beagle@react-flow-advanced -g -y)",
+      "WebFetch(domain:reactflow.dev)",
+      "Bash(pnpm tsc:*)",
+      "Bash(node -e:*)"
     ]
   }
 }

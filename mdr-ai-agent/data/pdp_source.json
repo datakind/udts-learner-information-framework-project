@@ -1,0 +1,1417 @@
+{
+  "dataModelId": 26,
+  "dataModelName": "PDP - Postsecondary Data Partnership",
+  "dataModelType": "SourceSchema",
+  "fields": [
+    {
+      "field": "student_id",
+      "fullPath": "student_id",
+      "description": "A unique ID number which is assigned to each student for PII purposes",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2001,
+      "entityIdPath": "1001,-2001"
+    },
+    {
+      "field": "cohort",
+      "fullPath": "cohort",
+      "description": "Academic year in which the student first enrolled in at least one course in YYYY-YY format.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2002,
+      "entityIdPath": "1001,-2002"
+    },
+    {
+      "field": "cohort_term",
+      "fullPath": "cohort_term",
+      "description": "The term a student first enrolled in at least one course at the institution",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2003,
+      "entityIdPath": "1001,-2003"
+    },
+    {
+      "field": "cohort_term_begin_date",
+      "fullPath": "cohort_term_begin_date",
+      "description": "Begin date of the term in which the student first enrolled in at least one course in YYYYMMDD format.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2004,
+      "entityIdPath": "1001,-2004"
+    },
+    {
+      "field": "cohort_term_end_date",
+      "fullPath": "cohort_term_end_date",
+      "description": "End date of the term in which the student first enrolled in at least one course in YYYYMMDD format.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2005,
+      "entityIdPath": "1001,-2005"
+    },
+    {
+      "field": "first_name",
+      "fullPath": "first_name",
+      "description": "Student’s first name in the submission file.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2006,
+      "entityIdPath": "1001,-2006"
+    },
+    {
+      "field": "middle_name",
+      "fullPath": "middle_name",
+      "description": "Student’s middle name or first initial of middle name in the submission file.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2007,
+      "entityIdPath": "1001,-2007"
+    },
+    {
+      "field": "last_name",
+      "fullPath": "last_name",
+      "description": "Student’s last name in the submission file.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2008,
+      "entityIdPath": "1001,-2008"
+    },
+    {
+      "field": "street_line_1",
+      "fullPath": "street_line_1",
+      "description": "First line of student’s address in the submission file.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2009,
+      "entityIdPath": "1001,-2009"
+    },
+    {
+      "field": "street_line_2",
+      "fullPath": "street_line_2",
+      "description": "Second line of student’s address in the submission file.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2010,
+      "entityIdPath": "1001,-2010"
+    },
+    {
+      "field": "city",
+      "fullPath": "city",
+      "description": "City of student’s address in the submission file.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2011,
+      "entityIdPath": "1001,-2011"
+    },
+    {
+      "field": "state",
+      "fullPath": "state",
+      "description": "State of student’s address in the submission file.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2012,
+      "entityIdPath": "1001,-2012"
+    },
+    {
+      "field": "zip_postal_code",
+      "fullPath": "zip_postal_code",
+      "description": "Postal code of student’s address in the submission file.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2013,
+      "entityIdPath": "1001,-2013"
+    },
+    {
+      "field": "country",
+      "fullPath": "country",
+      "description": "Country of student’s address in the submission file.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2014,
+      "entityIdPath": "1001,-2014"
+    },
+    {
+      "field": "date_of_birth",
+      "fullPath": "date_of_birth",
+      "description": "Student’s date of birth in the submission file in YYYYMMDD format.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2015,
+      "entityIdPath": "1001,-2015"
+    },
+    {
+      "field": "ethnicity",
+      "fullPath": "ethnicity",
+      "description": "Student ethnicity in the submission file.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2016,
+      "entityIdPath": "1001,-2016"
+    },
+    {
+      "field": "race",
+      "fullPath": "race",
+      "description": "Student race in the cohort data submission file.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2017,
+      "entityIdPath": "1001,-2017"
+    },
+    {
+      "field": "institution_id_type",
+      "fullPath": "institution_id_type",
+      "description": "ID type used for institution_id.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2018,
+      "entityIdPath": "1001,-2018"
+    },
+    {
+      "field": "institution_id",
+      "fullPath": "institution_id",
+      "description": "8-digit OPEID.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2019,
+      "entityIdPath": "1001,-2019"
+    },
+    {
+      "field": "hs_completion_status",
+      "fullPath": "hs_completion_status",
+      "description": "High School completion status prior to first enrolled term",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2020,
+      "entityIdPath": "1001,-2020"
+    },
+    {
+      "field": "hs_completion_year",
+      "fullPath": "hs_completion_year",
+      "description": "High school completion year prior to first enrolled term",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2021,
+      "entityIdPath": "1001,-2021"
+    },
+    {
+      "field": "hs_unweighted_gpa",
+      "fullPath": "hs_unweighted_gpa",
+      "description": "High school unweighted GPA prior to first enrolled term",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2022,
+      "entityIdPath": "1001,-2022"
+    },
+    {
+      "field": "hs_weighted_gpa",
+      "fullPath": "hs_weighted_gpa",
+      "description": "High school weighted GPA prior to first enrolled term",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2023,
+      "entityIdPath": "1001,-2023"
+    },
+    {
+      "field": "first_gen",
+      "fullPath": "first_gen",
+      "description": "First Generation Status: A student who is the first member of his or her immediate family to graduate from a college or university.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2024,
+      "entityIdPath": "1001,-2024"
+    },
+    {
+      "field": "dual_and_summer_enrollment",
+      "fullPath": "dual_and_summer_enrollment",
+      "description": "Student was a dual or concurrent high school enrollment student and/or enrolled in summer work prior to first enrolled term",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2025,
+      "entityIdPath": "1001,-2025"
+    },
+    {
+      "field": "enrollment_type",
+      "fullPath": "enrollment_type",
+      "description": "The student’s enrollment type at the time of their cohort (first-time admit, re-admit, or transfer-in)",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2026,
+      "entityIdPath": "1001,-2026"
+    },
+    {
+      "field": "number_of_college_credits_attempted_to_transfer",
+      "fullPath": "number_of_college_credits_attempted_to_transfer",
+      "description": "Number of college transfer credits the student attempted to transfer in at time of first enrollment",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2027,
+      "entityIdPath": "1001,-2027"
+    },
+    {
+      "field": "number_of_college_transfer_credits_accepted",
+      "fullPath": "number_of_college_transfer_credits_accepted",
+      "description": "Number of college transfer credits the student had accepted at time of first enrollment",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2028,
+      "entityIdPath": "1001,-2028"
+    },
+    {
+      "field": "math_placement",
+      "fullPath": "math_placement",
+      "description": "Wheter student was college ready (C), not college ready (N), or of unknown readiness (NA) in math upon entry",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2029,
+      "entityIdPath": "1001,-2029"
+    },
+    {
+      "field": "english_placement",
+      "fullPath": "english_placement",
+      "description": "Whether student was college ready (C), not college ready (N), or of unknown readiness (NA) in English upon entry",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2030,
+      "entityIdPath": "1001,-2030"
+    },
+    {
+      "field": "gateway_math_status",
+      "fullPath": "gateway_math_status",
+      "description": "Indicates whether the student is required to complete a gateway math course at time of first enrollment.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2031,
+      "entityIdPath": "1001,-2031"
+    },
+    {
+      "field": "gateway_english_status",
+      "fullPath": "gateway_english_status",
+      "description": "Indicates whether the student is required to complete a gateway English course at time of first enrollment.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2032,
+      "entityIdPath": "1001,-2032"
+    },
+    {
+      "field": "reading_placement",
+      "fullPath": "reading_placement",
+      "description": "Wheter student was college ready (C), not college ready (N), or of unknown readiness (NA) in reading upon entry",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2033,
+      "entityIdPath": "1001,-2033"
+    },
+    {
+      "field": "special_program",
+      "fullPath": "special_program",
+      "description": "Student is participating in a special program as reported by the data submitter",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2034,
+      "entityIdPath": "1001,-2034"
+    },
+    {
+      "field": "naspa_first_generation",
+      "fullPath": "naspa_first_generation",
+      "description": "NASPA coding for the student’s first generation status. Does not impact the first generation filter in the dashboard.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2035,
+      "entityIdPath": "1001,-2035"
+    },
+    {
+      "field": "gender",
+      "fullPath": "gender",
+      "description": "Student gender reported to the PDP.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2036,
+      "entityIdPath": "1001,-2036"
+    },
+    {
+      "field": "incarcerated_status",
+      "fullPath": "incarcerated_status",
+      "description": "Whether the student was reported as incarcerated or previously incarcerated when established in the cohort.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2037,
+      "entityIdPath": "1001,-2037"
+    },
+    {
+      "field": "military_status",
+      "fullPath": "military_status",
+      "description": "Whether the student was reported as a veteran or on active duty when the established in the cohort.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2038,
+      "entityIdPath": "1001,-2038"
+    },
+    {
+      "field": "employment_status",
+      "fullPath": "employment_status",
+      "description": "Whether the student was reported as employed when the established in the cohort.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2039,
+      "entityIdPath": "1001,-2039"
+    },
+    {
+      "field": "disability_status",
+      "fullPath": "disability_status",
+      "description": "Whether the student was reported as having a disability when the established in the cohort",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2040,
+      "entityIdPath": "1001,-2040"
+    },
+    {
+      "field": "cohort_year_start",
+      "fullPath": "cohort_year_start",
+      "description": "Calender year in which the student first enrolled in at least one course",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2041,
+      "entityIdPath": "1001,-2041"
+    },
+    {
+      "field": "retention",
+      "fullPath": "retention",
+      "description": "Retention is defined as either continued enrollment at the cohort institution in the second academic year or completion of any credential at the initial institution in the first or second academic year.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2042,
+      "entityIdPath": "1001,-2042"
+    },
+    {
+      "field": "student_age",
+      "fullPath": "student_age",
+      "description": "A student’s age is calculated as: Term Start Date of the institution term listed for the designated fall term in the cohort year minus Date of Birth divided by 365.25.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2043,
+      "entityIdPath": "1001,-2043"
+    },
+    {
+      "field": "most_recent_bachelors_at_other_institution_state",
+      "fullPath": "most_recent_bachelors_at_other_institution_state",
+      "description": "The OPEID of the institution other than the cohort institution that awarded the student their most recent bachelor’s degree.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2044,
+      "entityIdPath": "1001,-2044"
+    },
+    {
+      "field": "most_recent_associates_or_certificate_at_other_institution_state",
+      "fullPath": "most_recent_associates_or_certificate_at_other_institution_state",
+      "description": "The OPEID of the institution other than the cohort institution that awarded the student their most recent associate degree or certificate.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2045,
+      "entityIdPath": "1001,-2045"
+    },
+    {
+      "field": "most_recent_last_enrollment_at_other_institution_state",
+      "fullPath": "most_recent_last_enrollment_at_other_institution_state",
+      "description": "The OPEID of the institution other than the cohort institution where the student was most recently enrolled.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2046,
+      "entityIdPath": "1001,-2046"
+    },
+    {
+      "field": "first_bachelors_at_other_institution_state",
+      "fullPath": "first_bachelors_at_other_institution_state",
+      "description": "The state of the institution other than the cohort institution that awarded the student their first bachelor’s degree (after student’s start at the cohort institution)",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2047,
+      "entityIdPath": "1001,-2047"
+    },
+    {
+      "field": "first_associates_or_certificate_at_other_institution_state",
+      "fullPath": "first_associates_or_certificate_at_other_institution_state",
+      "description": "The state of the institution other than the cohort institution that awarded the student their first associate degree or certificate (after student’s start at the cohort institution).",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2048,
+      "entityIdPath": "1001,-2048"
+    },
+    {
+      "field": "most_recent_bachelors_at_other_institution_carnegie",
+      "fullPath": "most_recent_bachelors_at_other_institution_carnegie",
+      "description": "The Carnegie classification (rolled up like the PDP benchmarking dashboards) of the institution other than the cohort institution that awarded the student their most recent bachelor’s degree.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2049,
+      "entityIdPath": "1001,-2049"
+    },
+    {
+      "field": "most_recent_associates_or_certificate_at_other_institution_carnegie",
+      "fullPath": "most_recent_associates_or_certificate_at_other_institution_carnegie",
+      "description": "The Carnegie classification (rolled up like the PDP benchmarking dashboards) of the institution other than the cohort institution that awarded the student their most recent associate degree or certificate.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2050,
+      "entityIdPath": "1001,-2050"
+    },
+    {
+      "field": "most_recent_last_enrollment_at_other_institution_carnegie",
+      "fullPath": "most_recent_last_enrollment_at_other_institution_carnegie",
+      "description": "The Carnegie classification (rolled up like the PDP benchmarking dashboards) of the institution other than the cohort institution where the student was most recently enrolled.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2051,
+      "entityIdPath": "1001,-2051"
+    },
+    {
+      "field": "first_bachelors_at_other_institution_carnegie",
+      "fullPath": "first_bachelors_at_other_institution_carnegie",
+      "description": "The Carnegie classification (rolled up like the PDP benchmarking dashboards) of the institution other than the cohort institution that awarded the student their first bachelor’s degree (after student’s start at the cohort institution).",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2052,
+      "entityIdPath": "1001,-2052"
+    },
+    {
+      "field": "first_associates_or_certificate_at_other_institution_carnegie",
+      "fullPath": "first_associates_or_certificate_at_other_institution_carnegie",
+      "description": "The Carnegie classification (rolled up like the PDP benchmarking dashboards) of the institution other than the cohort institution that awarded the student their first associate degree or certificate (after student’s start at the cohort institution).",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2053,
+      "entityIdPath": "1001,-2053"
+    },
+    {
+      "field": "most_recent_bachelors_at_other_institution_locale",
+      "fullPath": "most_recent_bachelors_at_other_institution_locale",
+      "description": "The locale of the institution other than the cohort institution that awarded the student their most recent bachelor’s degree.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2054,
+      "entityIdPath": "1001,-2054"
+    },
+    {
+      "field": "most_recent_associates_or_certificate_at_other_institution_locale",
+      "fullPath": "most_recent_associates_or_certificate_at_other_institution_locale",
+      "description": "The locale of the institution other than the cohort institution that awarded the student their most recent associate degree or certificate.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2055,
+      "entityIdPath": "1001,-2055"
+    },
+    {
+      "field": "most_recent_last_enrollment_at_other_institution_locale",
+      "fullPath": "most_recent_last_enrollment_at_other_institution_locale",
+      "description": "The locale of the institution other than the cohort institution where the student was most recently enrolled.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2056,
+      "entityIdPath": "1001,-2056"
+    },
+    {
+      "field": "first_bachelors_at_other_institution_locale",
+      "fullPath": "first_bachelors_at_other_institution_locale",
+      "description": "The locale of the institution other than the cohort institution that awarded the student their first bachelor’s degree (after student’s start at the cohort institution).",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2057,
+      "entityIdPath": "1001,-2057"
+    },
+    {
+      "field": "first_associates_or_certificate_at_other_institution_locale",
+      "fullPath": "first_associates_or_certificate_at_other_institution_locale",
+      "description": "The locale of the institution other than the cohort institution that awarded the student their first associate degree or certificate (after student’s start at the cohort institution).",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2058,
+      "entityIdPath": "1001,-2058"
+    },
+    {
+      "field": "number_of_credits_attempted_year_1",
+      "fullPath": "number_of_credits_attempted_year_1",
+      "description": "Total number of academic credits a student attempted during their first year of enrollment",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2059,
+      "entityIdPath": "1001,-2059"
+    },
+    {
+      "field": "number_of_credits_attempted_year_2",
+      "fullPath": "number_of_credits_attempted_year_2",
+      "description": "Total number of academic credits a student attempted during their second year of enrollment",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2060,
+      "entityIdPath": "1001,-2060"
+    },
+    {
+      "field": "number_of_credits_attempted_year_3",
+      "fullPath": "number_of_credits_attempted_year_3",
+      "description": "Total number of academic credits a student attempted during their third year of enrollment",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2061,
+      "entityIdPath": "1001,-2061"
+    },
+    {
+      "field": "number_of_credits_attempted_year_4",
+      "fullPath": "number_of_credits_attempted_year_4",
+      "description": "Total number of academic credits a student attempted during their fourth year of enrollment",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2062,
+      "entityIdPath": "1001,-2062"
+    },
+    {
+      "field": "number_of_credits_earned_year_1",
+      "fullPath": "number_of_credits_earned_year_1",
+      "description": "Total number of academic credits a student earned during their first year of enrollment",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2063,
+      "entityIdPath": "1001,-2063"
+    },
+    {
+      "field": "number_of_credits_earned_year_2",
+      "fullPath": "number_of_credits_earned_year_2",
+      "description": "Total number of academic credits a student earned during their second year of enrollment",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2064,
+      "entityIdPath": "1001,-2064"
+    },
+    {
+      "field": "number_of_credits_earned_year_3",
+      "fullPath": "number_of_credits_earned_year_3",
+      "description": "Total number of academic credits a student earned during their third year of enrollment",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2065,
+      "entityIdPath": "1001,-2065"
+    },
+    {
+      "field": "number_of_credits_earned_year_4",
+      "fullPath": "number_of_credits_earned_year_4",
+      "description": "Total number of academic credits a student earned during their fourth year of enrollment",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2066,
+      "entityIdPath": "1001,-2066"
+    },
+    {
+      "field": "pell_status_first_year",
+      "fullPath": "pell_status_first_year",
+      "description": "If a student received a Pell Grant in any term within their first academic year.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2067,
+      "entityIdPath": "1001,-2067"
+    },
+    {
+      "field": "attempted_gateway_math_year_1",
+      "fullPath": "attempted_gateway_math_year_1",
+      "description": "If a student is required to complete a gateway math course in the first academic year and the number of credits attempted for a math gateway course are greater than 0, the student is considered to have attempted.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2068,
+      "entityIdPath": "1001,-2068"
+    },
+    {
+      "field": "attempted_gateway_english_year_1",
+      "fullPath": "attempted_gateway_english_year_1",
+      "description": "If a student is required to complete a gateway English course in the first academic year and the number of credits attempted for an English gateway course are greater than 0, the student is considered to have attempted.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2069,
+      "entityIdPath": "1001,-2069"
+    },
+    {
+      "field": "completed_gateway_math_year_1",
+      "fullPath": "completed_gateway_math_year_1",
+      "description": "For students who are required to take gateway math, and who receive a grade greater than or equal to 1 on a 4-point scale, or a “P” if the course is Pass/Fail during their first academic year.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2070,
+      "entityIdPath": "1001,-2070"
+    },
+    {
+      "field": "completed_gateway_english_year_1",
+      "fullPath": "completed_gateway_english_year_1",
+      "description": "Completed English Gateway Course First Year For students who are required to take gateway English, and who receive a grade greater than or equal to 1 on a 4-point scale, or a “P” if the course is Pass/Fail during their first academic year.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2071,
+      "entityIdPath": "1001,-2071"
+    },
+    {
+      "field": "completed_dev_math_y_1",
+      "fullPath": "completed_dev_math_y_1",
+      "description": "For students who were referred/placed into developmental math, whether the student completed final developmental Math requirement(s) during the term as reported in the submission file.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2072,
+      "entityIdPath": "1001,-2072"
+    },
+    {
+      "field": "completed_dev_english_y_1",
+      "fullPath": "completed_dev_english_y_1",
+      "description": "For students who were referred/placed into developmental math, whether the student completed final developmental English requirement(s) during the term as reported in the submission file.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2073,
+      "entityIdPath": "1001,-2073"
+    },
+    {
+      "field": "gateway_math_grade_y_1",
+      "fullPath": "gateway_math_grade_y_1",
+      "description": "For students who are required to take gateway math the highest grade they received in their attempted gateway math course in their first academic year.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2074,
+      "entityIdPath": "1001,-2074"
+    },
+    {
+      "field": "gateway_english_grade_y_1",
+      "fullPath": "gateway_english_grade_y_1",
+      "description": "For students who are required to take gateway English, the highest grade they received in their attempted gateway English course in their first academic year.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2075,
+      "entityIdPath": "1001,-2075"
+    },
+    {
+      "field": "attempted_dev_math_y_1",
+      "fullPath": "attempted_dev_math_y_1",
+      "description": "If in a student’s first academic year, the student is not considered college ready in math, and has at least one course in the Course Extended file with a course type that is developmental, remedial or preparatory, the student is assumed to have attempted developmental math.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2076,
+      "entityIdPath": "1001,-2076"
+    },
+    {
+      "field": "attempted_dev_english_y_1",
+      "fullPath": "attempted_dev_english_y_1",
+      "description": "If in a student’s first academic year, the student is not considered college ready in English, and has at least one course in the Course Extended file with a course type that is developmental, remedial or preparatory, the student is assumed to have attempted developmental English.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2077,
+      "entityIdPath": "1001,-2077"
+    },
+    {
+      "field": "years_of_last_enrollment_at_cohort_institution",
+      "fullPath": "years_of_last_enrollment_at_cohort_institution",
+      "description": "The year of the last term enrollment begin date that student was enrolled at the cohort institution.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2078,
+      "entityIdPath": "1001,-2078"
+    },
+    {
+      "field": "persistence",
+      "fullPath": "persistence",
+      "description": "A student is defined as having persisted if the student has a bachelor’s degree from another institution by second year, or an associate degree or certificate from another institution by second year, or is enrolled at other institution by second year.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2079,
+      "entityIdPath": "1001,-2079"
+    },
+    {
+      "field": "years_to_bachelors_at_cohort_inst",
+      "fullPath": "years_to_bachelors_at_cohort_inst",
+      "description": "The number of years it took the cohort institution to award the first bachelor’s degree to the student (as determined by the student’s reported cohort start date).",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2080,
+      "entityIdPath": "1001,-2080"
+    },
+    {
+      "field": "years_to_associates_or_certificate_at_cohort_inst",
+      "fullPath": "years_to_associates_or_certificate_at_cohort_inst",
+      "description": "The number of years it took the cohort institution to award the first associate degree or certificate to the student (as determined by the student’s reported cohort start date).",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2081,
+      "entityIdPath": "1001,-2081"
+    },
+    {
+      "field": "years_to_bachelor_at_other_inst",
+      "fullPath": "years_to_bachelor_at_other_inst",
+      "description": "The number of years it took an institution other than the cohort institution to award the first bachelor’s degree to the student (as determined by the student’s reported cohort start date).",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2082,
+      "entityIdPath": "1001,-2082"
+    },
+    {
+      "field": "years_to_associates_or_certificate_at_other_inst",
+      "fullPath": "years_to_associates_or_certificate_at_other_inst",
+      "description": "The number of years it took an institution other than the cohort institution to award the first associate degree or certificate to the student (as determined by the student’s reported cohort start date).",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2083,
+      "entityIdPath": "1001,-2083"
+    },
+    {
+      "field": "time_to_credential",
+      "fullPath": "time_to_credential",
+      "description": "The time it took the student to earn their first credential (bachelor's, associate's, or certificate) from either the cohort institution or another institution.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2084,
+      "entityIdPath": "1001,-2084"
+    },
+    {
+      "field": "first_year_to_bachelors_at_cohort_inst",
+      "fullPath": "first_year_to_bachelors_at_cohort_inst",
+      "description": "The academic year in which the cohort institution awarded the first bachelor’s degree to the student (as determined by the student’s reported cohort start date).",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2085,
+      "entityIdPath": "1001,-2085"
+    },
+    {
+      "field": "first_year_to_associates_or_certificate_at_cohort_inst",
+      "fullPath": "first_year_to_associates_or_certificate_at_cohort_inst",
+      "description": "The academic year in which the cohort institution awarded the first associate degree or certificate to the student (as determined by the student’s reported cohort start date).",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2086,
+      "entityIdPath": "1001,-2086"
+    },
+    {
+      "field": "first_year_to_bachelor_at_other_inst",
+      "fullPath": "first_year_to_bachelor_at_other_inst",
+      "description": "The academic year in which an institution other than the cohort institution awarded the first bachelor’s degree to the student (as determined by the student’s reported cohort start date).",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2087,
+      "entityIdPath": "1001,-2087"
+    },
+    {
+      "field": "first_year_to_associates_or_certificate_at_other_inst",
+      "fullPath": "first_year_to_associates_or_certificate_at_other_inst",
+      "description": "The academic year in which an institution other than the cohort institution awarded the first associate degree or certificate to the student (as determined by the student’s reported cohort start date).",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2088,
+      "entityIdPath": "1001,-2088"
+    },
+    {
+      "field": "attendance_status_term_1",
+      "fullPath": "attendance_status_term_1",
+      "description": "In a student’s first term of study, whether the student is a first-time freshman, a first-time transfer-in, or neither and whether the student is full-time or part-time.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2089,
+      "entityIdPath": "1001,-2089"
+    },
+    {
+      "field": "years_of_last_enrollment_at_other_institution",
+      "fullPath": "years_of_last_enrollment_at_other_institution",
+      "description": "The year of the last term enrollment begin date that student was enrolled at an institution other than the cohort institution.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2090,
+      "entityIdPath": "1001,-2090"
+    },
+    {
+      "field": "academic_year",
+      "fullPath": "academic_year",
+      "description": "Academic year in which the student was enrolled in the course in YYYY–YY format.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2091,
+      "entityIdPath": "1001,-2091"
+    },
+    {
+      "field": "academic_term",
+      "fullPath": "academic_term",
+      "description": "This feature labels each of a students' respective academic term enrollments as occuring during either: Fall, Winter, Spring, or Summer",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2092,
+      "entityIdPath": "1001,-2092"
+    },
+    {
+      "field": "suffix",
+      "fullPath": "suffix",
+      "description": "Student’s suffix (such as Jr., II, III). Can include a period.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2093,
+      "entityIdPath": "1001,-2093"
+    },
+    {
+      "field": "current_street_1",
+      "fullPath": "current_street_1",
+      "description": "First line of student’s current address in the submission file.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2094,
+      "entityIdPath": "1001,-2094"
+    },
+    {
+      "field": "current_street_2",
+      "fullPath": "current_street_2",
+      "description": "Second line of student’s current address in the submission file.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2095,
+      "entityIdPath": "1001,-2095"
+    },
+    {
+      "field": "current_city",
+      "fullPath": "current_city",
+      "description": "City of student’s current address in the submission file.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2096,
+      "entityIdPath": "1001,-2096"
+    },
+    {
+      "field": "current_state",
+      "fullPath": "current_state",
+      "description": "State of student’s current address in the submission file.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2097,
+      "entityIdPath": "1001,-2097"
+    },
+    {
+      "field": "current_zip_postal_code",
+      "fullPath": "current_zip_postal_code",
+      "description": "Postal code of student’s current address in the submission file.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2098,
+      "entityIdPath": "1001,-2098"
+    },
+    {
+      "field": "current_country",
+      "fullPath": "current_country",
+      "description": "Country of student’s current address in the submission file.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2099,
+      "entityIdPath": "1001,-2099"
+    },
+    {
+      "field": "student_phone_number",
+      "fullPath": "student_phone_number",
+      "description": "Phone number of the student in the submission file.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2100,
+      "entityIdPath": "1001,-2100"
+    },
+    {
+      "field": "pell_recipient",
+      "fullPath": "pell_recipient",
+      "description": "Whether the student received a Pell Grant during the term as reported in the submission file.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2101,
+      "entityIdPath": "1001,-2101"
+    },
+    {
+      "field": "student_email",
+      "fullPath": "student_email",
+      "description": "Email address of the student in the submission file.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2102,
+      "entityIdPath": "1001,-2102"
+    },
+    {
+      "field": "completedevmath",
+      "fullPath": "completedevmath",
+      "description": "For developmental math students, whether the student completed all developmental math requirements during the term. Valid codes: • C = Completed • D = Did not complete • NA = Not applicable",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2103,
+      "entityIdPath": "1001,-2103"
+    },
+    {
+      "field": "completedevenglish",
+      "fullPath": "completedevenglish",
+      "description": "For developmental English students, whether the student completed all developmental English requirements during the term. Valid codes: • C = Completed • D = Did not complete • NA = Not applicable",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2104,
+      "entityIdPath": "1001,-2104"
+    },
+    {
+      "field": "transferintent",
+      "fullPath": "transferintent",
+      "description": "Student's educational objective. Report term-by-term if possible. If you collect student intent once per year or only on entry, enter the intent for the student’s initial entry term. Enter I for intent to transfer or N for no intent to transfer",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2105,
+      "entityIdPath": "1001,-2105"
+    },
+    {
+      "field": "degree_type_sought",
+      "fullPath": "degree_type_sought",
+      "description": "Degree that the student is currently seeking. If unknown, enter UK. This field is used to populate the Credential Seeking Status dashboard filter and the Degree Type Sought field in the analysis-ready file. If you enter UK in this field for all students, it will seriously impact your ability to filter and analyze data in the dashboards and analysis-ready file. Valid codes: • C1 = Less than 1-year certificate, less than associate’s degree • C2 = 1-2 year certificate, less than associate’s degree • C4 = 2-4 year certificate, less than bachelor’s degree • A = Associate's degree • B = Bachelor's degree • PB = Post Baccalaureate Certificate • M = Master's degree • D = Doctoral degree • FP = First professional degree • PC = Graduate/professional certificate • NC = Non-credential program (preparatory coursework/teach certification) • UK = Unknown",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2106,
+      "entityIdPath": "1001,-2106"
+    },
+    {
+      "field": "course_prefix",
+      "fullPath": "course_prefix",
+      "description": "Course prefix as it appears in your institution’s catalog.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2107,
+      "entityIdPath": "1001,-2107"
+    },
+    {
+      "field": "course_number",
+      "fullPath": "course_number",
+      "description": "Course number as it appears in your institution’s catalog.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2108,
+      "entityIdPath": "1001,-2108"
+    },
+    {
+      "field": "section_id",
+      "fullPath": "section_id",
+      "description": "Section ID as it appears in your institution’s catalog.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2109,
+      "entityIdPath": "1001,-2109"
+    },
+    {
+      "field": "course_name",
+      "fullPath": "course_name",
+      "description": "Course name as it appears in your institution’s catalog",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2110,
+      "entityIdPath": "1001,-2110"
+    },
+    {
+      "field": "course_description",
+      "fullPath": "course_description",
+      "description": "Course description as it appears in your institution’s catalog.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2111,
+      "entityIdPath": "1001,-2111"
+    },
+    {
+      "field": "course_type",
+      "fullPath": "course_type",
+      "description": "Type of course.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2112,
+      "entityIdPath": "1001,-2112"
+    },
+    {
+      "field": "math_or_english_gateway",
+      "fullPath": "math_or_english_gateway",
+      "description": "Whether the course is considered a Math or English Gateway.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2113,
+      "entityIdPath": "1001,-2113"
+    },
+    {
+      "field": "co_requisite_course",
+      "fullPath": "co_requisite_course",
+      "description": "Whether or not this course was a co-requisite, which enrolls students in developmental (remedial) education and college‐level courses in the same subject at the same time.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2114,
+      "entityIdPath": "1001,-2114"
+    },
+    {
+      "field": "course_begin_date",
+      "fullPath": "course_begin_date",
+      "description": "Date the student began enrollment in the course (not the registration date) in YYYYMMDD format.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2115,
+      "entityIdPath": "1001,-2115"
+    },
+    {
+      "field": "course_end_date",
+      "fullPath": "course_end_date",
+      "description": "Date the student ended enrollment in the course in YYYYMMDD format.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2116,
+      "entityIdPath": "1001,-2116"
+    },
+    {
+      "field": "grade",
+      "fullPath": "grade",
+      "description": "Grade the student earned for the course in the submission file.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2117,
+      "entityIdPath": "1001,-2117"
+    },
+    {
+      "field": "number_of_credits_attempted",
+      "fullPath": "number_of_credits_attempted",
+      "description": "Attempted Number of credits the student attempted in the course. Should be a number between 0-20.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2118,
+      "entityIdPath": "1001,-2118"
+    },
+    {
+      "field": "number_of_credits_earned",
+      "fullPath": "number_of_credits_earned",
+      "description": "Number of credits the student earned for the course. Should be a number between 0-20; cannot be greater than number of credits attempted",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2119,
+      "entityIdPath": "1001,-2119"
+    },
+    {
+      "field": "delivery_method",
+      "fullPath": "delivery_method",
+      "description": "Describes how the course was administered between teacher and student.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2120,
+      "entityIdPath": "1001,-2120"
+    },
+    {
+      "field": "core_course",
+      "fullPath": "core_course",
+      "description": "Course is part of core competency/general education courses at the institution.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2121,
+      "entityIdPath": "1001,-2121"
+    },
+    {
+      "field": "core_course_type",
+      "fullPath": "core_course_type",
+      "description": "Type of core competency. Required if Core Course = Y. Can be up to 20 characters.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2122,
+      "entityIdPath": "1001,-2122"
+    },
+    {
+      "field": "core_competency_completed",
+      "fullPath": "core_competency_completed",
+      "description": "Student completed the core/general education course.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2123,
+      "entityIdPath": "1001,-2123"
+    },
+    {
+      "field": "purpose_of_course_exchange",
+      "fullPath": "purpose_of_course_exchange",
+      "description": "Purpose of the course exchange.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2124,
+      "entityIdPath": "1001,-2124"
+    },
+    {
+      "field": "certification_endorsed_curriculum_program",
+      "fullPath": "certification_endorsed_curriculum_program",
+      "description": "Certification or endorsed curriculum program associated with the course.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2125,
+      "entityIdPath": "1001,-2125"
+    },
+    {
+      "field": "certificate_endorsing_industry",
+      "fullPath": "certificate_endorsing_industry",
+      "description": "Industry associated with the certificate or endorsed curriculum program.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2126,
+      "entityIdPath": "1001,-2126"
+    },
+    {
+      "field": "grade_effective_date",
+      "fullPath": "grade_effective_date",
+      "description": "Date the grade was made effective in YYYYMMDD format.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2127,
+      "entityIdPath": "1001,-2127"
+    },
+    {
+      "field": "dgi_institution_id_type",
+      "fullPath": "dgi_institution_id_type",
+      "description": "Originating system of the DGI ID (OPEID, FICE, NCES, ACT, etc.). Currently you can only enter OPEID. Required if Purpose of Course Exchange = 1. Used for reverse transfer.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2128,
+      "entityIdPath": "1001,-2128"
+    },
+    {
+      "field": "credential_engine_identifier",
+      "fullPath": "credential_engine_identifier",
+      "description": "Course credential registry number or Credential Transparency Identifier (CTID).",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2129,
+      "entityIdPath": "1001,-2129"
+    },
+    {
+      "field": "course_instructor_employment_status",
+      "fullPath": "course_instructor_employment_status",
+      "description": "Employment status of the course instructor reported when the student was established in the cohort (can be updated by the data submitter).",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2130,
+      "entityIdPath": "1001,-2130"
+    },
+    {
+      "field": "course_instructor_rank",
+      "fullPath": "course_instructor_rank",
+      "description": "Academic rank of the course instructor reported when the student was established in the cohort (can be updated by the data submitter).",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2131,
+      "entityIdPath": "1001,-2131"
+    },
+    {
+      "field": "foreign_language_completion",
+      "fullPath": "foreign_language_completion",
+      "description": "Term and year in which the student completed a foreign language requirement",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2132,
+      "entityIdPath": "1001,-2132"
+    },
+    {
+      "field": "semester_session_gpa",
+      "fullPath": "semester_session_gpa",
+      "description": "GPA of the student for the academic term in which the course was taken",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2133,
+      "entityIdPath": "1001,-2133"
+    },
+    {
+      "field": "overall_gpa",
+      "fullPath": "overall_gpa",
+      "description": "Overall GPA of the student at the end of the academic term in which the course was taken",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2134,
+      "entityIdPath": "1001,-2134"
+    },
+    {
+      "field": "total_combined_earned_and_transferred_credits",
+      "fullPath": "total_combined_earned_and_transferred_credits",
+      "description": "Credits a student has earned at the institution combined with credits transferred in from other institutions",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2135,
+      "entityIdPath": "1001,-2135"
+    },
+    {
+      "field": "course_cip",
+      "fullPath": "course_cip",
+      "description": "Appropriate Course CIP Code.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2136,
+      "entityIdPath": "1001,-2136"
+    },
+    {
+      "field": "enrolled_at_other_institution_s",
+      "fullPath": "enrolled_at_other_institution_s",
+      "description": "Whether or not the student was enrolled at another institution at the same time as this course or during this academic term (if a course record is not available).",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2137,
+      "entityIdPath": "1001,-2137"
+    },
+    {
+      "field": "enrollment_record_at_other_institution_s_state_s",
+      "fullPath": "enrollment_record_at_other_institution_s_state_s",
+      "description": "State or states where student was enrolled at the same time as this course or during this academic term.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2138,
+      "entityIdPath": "1001,-2138"
+    },
+    {
+      "field": "enrollment_record_at_other_institution_s_carnegie_s",
+      "fullPath": "enrollment_record_at_other_institution_s_carnegie_s",
+      "description": "Carnegie classification or classifications where student was enrolled at the same time as this course or during this academic term.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2139,
+      "entityIdPath": "1001,-2139"
+    },
+    {
+      "field": "enrollment_record_at_other_institution_s_sector_s",
+      "fullPath": "enrollment_record_at_other_institution_s_sector_s",
+      "description": "Sector or sectors where student was enrolled at the same time as this course or during this academic term.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2140,
+      "entityIdPath": "1001,-2140"
+    },
+    {
+      "field": "enrollment_record_at_other_institution_s_locale_s",
+      "fullPath": "enrollment_record_at_other_institution_s_locale_s",
+      "description": "Locale or locales where student was enrolled at the same time as this course or during this academic term.",
+      "schema": "pdp",
+      "dataType": "string",
+      "entityId": 1001,
+      "attributeId": 2141,
+      "entityIdPath": "1001,-2141"
+    }
+  ]
+}

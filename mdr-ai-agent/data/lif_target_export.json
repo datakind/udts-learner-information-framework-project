@@ -1,0 +1,3385 @@
+{
+  "BaseDataModel": {
+    "DataModel": {
+      "Id": 1,
+      "Name": "BaseLIF",
+      "Type": "BaseLIF"
+    },
+    "Entities": [
+      {
+        "Id": 5001,
+        "Name": "Person",
+        "UniqueName": "Person",
+        "Description": "Root person entity representing a learner",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5002,
+        "Name": "CourseLearningExperience",
+        "UniqueName": "CourseLearningExperience",
+        "Description": "A course-based learning experience for a person",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5003,
+        "Name": "RefCourse",
+        "UniqueName": "RefCourse",
+        "Description": "Reference to a course entity",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5004,
+        "Name": "RefCredentialAward",
+        "UniqueName": "RefCredentialAward",
+        "Description": "Reference to a credential award",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5005,
+        "Name": "assertedByRefPerson",
+        "UniqueName": "assertedByRefPerson",
+        "Description": "Reference to the person who asserted a proficiency",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5006,
+        "Name": "RefCourseLearningExperience",
+        "UniqueName": "RefCourseLearningExperience",
+        "Description": "Reference to a course learning experience",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5007,
+        "Name": "RefEmploymentLearningExperience",
+        "UniqueName": "RefEmploymentLearningExperience",
+        "Description": "Reference to an employment learning experience",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5008,
+        "Name": "RefProficiency",
+        "UniqueName": "RefProficiency",
+        "Description": "Reference to a proficiency record",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5009,
+        "Name": "CredentialAward",
+        "UniqueName": "CredentialAward",
+        "Description": "A credential awarded to a person",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5010,
+        "Name": "Identity",
+        "UniqueName": "Identity",
+        "Description": "Identity information for a credential award",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5011,
+        "Name": "InstanceOfRefCredential",
+        "UniqueName": "InstanceOfRefCredential",
+        "Description": "Reference to the credential type for an award",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5012,
+        "Name": "EmploymentLearningExperience",
+        "UniqueName": "EmploymentLearningExperience",
+        "Description": "An employment-based learning experience for a person",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5013,
+        "Name": "RefPosition",
+        "UniqueName": "RefPosition",
+        "Description": "Reference to a position entity",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5014,
+        "Name": "Name",
+        "UniqueName": "Name",
+        "Description": "Person name information",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5015,
+        "Name": "Proficiency",
+        "UniqueName": "Proficiency",
+        "Description": "A measured or assessed proficiency for a person",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5016,
+        "Name": "Contact",
+        "UniqueName": "Contact",
+        "Description": "Contact information for a person",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5017,
+        "Name": "Address",
+        "UniqueName": "Address",
+        "Description": "Physical or mailing address",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5018,
+        "Name": "Email",
+        "UniqueName": "Email",
+        "Description": "Email address information",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5019,
+        "Name": "Telephone",
+        "UniqueName": "Telephone",
+        "Description": "Telephone number information",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5020,
+        "Name": "Identifier",
+        "UniqueName": "Identifier",
+        "Description": "An identifier for a person across systems",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5021,
+        "Name": "EmploymentPreferences",
+        "UniqueName": "EmploymentPreferences",
+        "Description": "Employment preferences for a person",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5022,
+        "Name": "Narrative",
+        "UniqueName": "Narrative",
+        "Description": "Narrative or biographical text about a person",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5023,
+        "Name": "Texts",
+        "UniqueName": "Texts",
+        "Description": "Text content associated with an entity",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5024,
+        "Name": "PositionPreferences",
+        "UniqueName": "PositionPreferences",
+        "Description": "Position preferences for a person",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5025,
+        "Name": "Relocation",
+        "UniqueName": "Relocation",
+        "Description": "Relocation preferences",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5026,
+        "Name": "RemoteWork",
+        "UniqueName": "RemoteWork",
+        "Description": "Remote work preferences",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5027,
+        "Name": "Travel",
+        "UniqueName": "Travel",
+        "Description": "Travel preferences",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5028,
+        "Name": "offeredByRefRemunerationPackage",
+        "UniqueName": "offeredByRefRemunerationPackage",
+        "Description": "Reference to a remuneration package offered with a position",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5029,
+        "Name": "Interactions",
+        "UniqueName": "Interactions",
+        "Description": "Interaction records for a person",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5030,
+        "Name": "Credential",
+        "UniqueName": "Credential",
+        "Description": "A credential definition (degree, certificate, etc.)",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5031,
+        "Name": "Requirements",
+        "UniqueName": "Requirements",
+        "Description": "Requirements for a credential or program",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5032,
+        "Name": "Criteria",
+        "UniqueName": "Criteria",
+        "Description": "Criteria for an assessment",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5033,
+        "Name": "Image",
+        "UniqueName": "Image",
+        "Description": "Image or media associated with a credential",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5034,
+        "Name": "CredentialAlignments",
+        "UniqueName": "CredentialAlignments",
+        "Description": "Alignment of a credential to standards or frameworks",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5035,
+        "Name": "Accreditation",
+        "UniqueName": "Accreditation",
+        "Description": "Accreditation information for a credential",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5036,
+        "Name": "alignedRefProgram",
+        "UniqueName": "alignedRefProgram",
+        "Description": "Reference to an aligned program",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5037,
+        "Name": "Course",
+        "UniqueName": "Course",
+        "Description": "A course definition",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5038,
+        "Name": "RemunerationPackage",
+        "UniqueName": "RemunerationPackage",
+        "Description": "A compensation or benefits package",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5039,
+        "Name": "Ranges",
+        "UniqueName": "Ranges",
+        "Description": "Range values for a remuneration package",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5040,
+        "Name": "MinimumAmount",
+        "UniqueName": "MinimumAmount",
+        "Description": "Minimum amount in a remuneration range",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5041,
+        "Name": "Assessment",
+        "UniqueName": "Assessment",
+        "Description": "An assessment or evaluation definition",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5042,
+        "Name": "Position",
+        "UniqueName": "Position",
+        "Description": "A job or employment position definition",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5043,
+        "Name": "OrganizationCode",
+        "UniqueName": "OrganizationCode",
+        "Description": "An organization code or identifier",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5044,
+        "Name": "OperationalStatus",
+        "UniqueName": "OperationalStatus",
+        "Description": "An operational status record",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      },
+      {
+        "Id": 5045,
+        "Name": "Program",
+        "UniqueName": "Program",
+        "Description": "An academic or training program definition",
+        "DataModelId": 1,
+        "Required": "No",
+        "Array": "Yes",
+        "Extension": false
+      }
+    ],
+    "Attributes": [
+      {
+        "Id": 556,
+        "Name": "identifier",
+        "UniqueName": "Person.CourseLearningExperience.identifier",
+        "Description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 561,
+        "Name": "startDate",
+        "UniqueName": "Person.CourseLearningExperience.startDate",
+        "Description": "The date on which the enrollment status began related to a student enrolled in an instance of a course.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 562,
+        "Name": "endDate",
+        "UniqueName": "Person.CourseLearningExperience.endDate",
+        "Description": "The date on which the enrollment status ended related to a student enrolled in an instance of a course.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1898,
+        "Name": "informationSourceId",
+        "UniqueName": "Common.informationSourceId",
+        "Description": "An identifier key that represents a combination of informationSourceOrganization and informationSourceSystem from which this entity data came. Typically, this value is configured in the orchestrator and applied to the LIF record as it is generated. This could be a human or machine-readable value.\n",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1899,
+        "Name": "informationSourceOrganization",
+        "UniqueName": "Common.informationSourceOrganization",
+        "Description": "The organization from which this entity data came, such as a school, college, employer, agency, or vendor. Typically, this value is configured in the orchestrator and applied to the LIF record as it is generated. This could be the organization’s name or another preferred way to indicate the organization. This value may be visible to students or instructors via external applications or an LLM advisor, so it should be something easily identifiable. This field should help users identify which system to refer to if they have questions about the data associated with this field.\n",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1900,
+        "Name": "informationSourceSystem",
+        "UniqueName": "Common.informationSourceSystem",
+        "Description": "The specific information system, application, or pipeline from which this entity data came. Examples include SIS, LMS, HR Systems, CRMs, and data warehouses. Typically, this value is configured in the orchestrator and applied to the LIF record as it is generated. This value may be visible to students, instructors, or staff via external applications or an LLM advisor, so it should be something easily identifiable. This field should help users identify which system to refer to if they have questions about the data associated with this field.\n",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1921,
+        "Name": "name",
+        "UniqueName": "CourseLearningExperience.name",
+        "Description": "",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 498,
+        "Name": "identifier",
+        "UniqueName": "Course.identifier",
+        "Description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 501,
+        "Name": "name",
+        "UniqueName": "Course.name",
+        "Description": "The descriptive name given to a course of study offered in a school or other institution or organization. In departmentalized classes at the elementary, secondary, and postsecondary levels (and for staff development activities), this refers to the name by which a course is identified (e.g., American History, English III). For elementary and other non-departmentalized classes, it refers to any portion of the instruction for which a grade or report is assigned (e.g., reading, composition, spelling, and language arts).",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 833,
+        "Name": "identifier",
+        "UniqueName": "Person.CredentialAward.identifier",
+        "Description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1919,
+        "Name": "name",
+        "UniqueName": "CredentialAward.name",
+        "Description": "",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1132,
+        "Name": "identifier",
+        "UniqueName": "Person.EmploymentLearningExperience.identifier",
+        "Description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1133,
+        "Name": "name",
+        "UniqueName": "Person.EmploymentLearningExperience.name",
+        "Description": "The descriptive name of a person's position.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 296,
+        "Name": "identifier",
+        "UniqueName": "Person.Proficiency.identifier",
+        "Description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 298,
+        "Name": "name",
+        "UniqueName": "Person.Proficiency.name",
+        "Description": "",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 834,
+        "Name": "uri",
+        "UniqueName": "Person.CredentialAward.uri",
+        "Description": "A unique IRI for the  issued credential award.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 835,
+        "Name": "expirationDate",
+        "UniqueName": "Person.CredentialAward.expirationDate",
+        "Description": "The expiration date of the credential, after which the credential will no longer be valid for the awardee.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 836,
+        "Name": "awardIssueDate",
+        "UniqueName": "Person.CredentialAward.awardIssueDate",
+        "Description": "Date the credential was asserted/awarded.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 837,
+        "Name": "credentialAwardee",
+        "UniqueName": "Person.CredentialAward.credentialAwardee",
+        "Description": "The person (subject) about which claims are made and who owns and has been awarded the credential.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 838,
+        "Name": "result",
+        "UniqueName": "Person.CredentialAward.result",
+        "Description": "The set of results being asserted.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 839,
+        "Name": "creditsEarned",
+        "UniqueName": "Person.CredentialAward.creditsEarned",
+        "Description": "The number of credits earned, generally in semester or quarter credit hours. This field correlates with the Achievement creditsAvailable field.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 845,
+        "Name": "proof",
+        "UniqueName": "Person.CredentialAward.proof",
+        "Description": "",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 846,
+        "Name": "termsOfUse",
+        "UniqueName": "Person.CredentialAward.termsOfUse",
+        "Description": "",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 857,
+        "Name": "selfAsserted",
+        "UniqueName": "Person.CredentialAward.selfAsserted",
+        "Description": "If True, the credential has been Self Asserted",
+        "DataType": "boolean",
+        "DataModelId": 1
+      },
+      {
+        "Id": 858,
+        "Name": "awardStatus",
+        "UniqueName": "Person.CredentialAward.awardStatus",
+        "Description": "The status of the awarded credential or achievement.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 859,
+        "Name": "revoked",
+        "UniqueName": "Person.CredentialAward.revoked",
+        "Description": "Indicates if the assertion of the credential has been revoked, thus invalidating the award.",
+        "DataType": "boolean",
+        "DataModelId": 1
+      },
+      {
+        "Id": 860,
+        "Name": "revocationReason",
+        "UniqueName": "Person.CredentialAward.revocationReason",
+        "Description": "Published reason for revocation, if the credential award has been revoked",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 861,
+        "Name": "narrative",
+        "UniqueName": "Person.CredentialAward.narrative",
+        "Description": "A narrative describing the work that the awardee did to earn the credential award.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 862,
+        "Name": "payload",
+        "UniqueName": "Person.CredentialAward.payload",
+        "Description": "Entire payload of the credential and credential award.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 863,
+        "Name": "signedPayload",
+        "UniqueName": "Person.CredentialAward.signedPayload",
+        "Description": "Signed version of the entire payload of the credential and credential award.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1873,
+        "Name": "instanceOfCredential",
+        "UniqueName": "Person.CredentialAward.instanceOfCredential",
+        "Description": "",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1874,
+        "Name": "verificationType",
+        "UniqueName": "Person.CredentialAward.verificationType",
+        "Description": "",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 841,
+        "Name": "hashed",
+        "UniqueName": "Person.CredentialAward.Identity.hashed",
+        "Description": "Whether or not the identityHash value is hashed.",
+        "DataType": "boolean",
+        "DataModelId": 1
+      },
+      {
+        "Id": 842,
+        "Name": "identityHash",
+        "UniqueName": "Person.CredentialAward.Identity.identityHash",
+        "Description": "A String consisting of an algorithm identifier, a $ separator, and a hash across an identifier and an optionally appended salt string. The only supported algorithms are MD5 [RFC1321] and SHA-256 [FIPS-180-4], identified by the strings 'md5' and 'sha256' respectively. Identifiers and salts MUST be encoded in UTF-8 prior to hashing, and the resulting hash MUST be expressed in hexadecimal using uppercase (A-F, 0-9) or lowercase character (a-f, 0-9) sets. For example: 'sha256$b5809d8a92f8858436d7e6b87c12ebc0ae1eac4baecc2c0b913aee2c922ef399' represents the result of calculating a SHA-256 hash on the string 'a@example.comKosher'. in which the email identifier 'a@example.com' is salted with 'Kosher'",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 843,
+        "Name": "identityType",
+        "UniqueName": "Person.CredentialAward.Identity.identityType",
+        "Description": "The identity type.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 844,
+        "Name": "salt",
+        "UniqueName": "Person.CredentialAward.Identity.salt",
+        "Description": "If the identityHash is hashed, this should contain the string used to salt the hash. If this value is not provided, it should be assumed that the hash was not salted.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1935,
+        "Name": "identifier",
+        "UniqueName": "Identity.identifier",
+        "Description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 792,
+        "Name": "identifier",
+        "UniqueName": "Credential.identifier",
+        "Description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 796,
+        "Name": "name",
+        "UniqueName": "Credential.name",
+        "Description": "Name of the credential.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1136,
+        "Name": "startDate",
+        "UniqueName": "Person.EmploymentLearningExperience.startDate",
+        "Description": "Date the validity or usefulness of the information in this resource begins.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1137,
+        "Name": "endDate",
+        "UniqueName": "Person.EmploymentLearningExperience.endDate",
+        "Description": "Date some event or activity ends.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1102,
+        "Name": "name",
+        "UniqueName": "Position.name",
+        "Description": "The descriptive name of a person's position.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1939,
+        "Name": "identifier",
+        "UniqueName": "Position.identifier",
+        "Description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1284,
+        "Name": "firstName",
+        "UniqueName": "Person.Name.firstName",
+        "Description": "The first name of a person or individual, further defined by nameType",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1285,
+        "Name": "lastName",
+        "UniqueName": "Person.Name.lastName",
+        "Description": "The last name of a person or individual",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1937,
+        "Name": "identifier",
+        "UniqueName": "Name.identifier",
+        "Description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 299,
+        "Name": "description",
+        "UniqueName": "Person.Proficiency.description",
+        "Description": "",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1330,
+        "Name": "websiteAddress",
+        "UniqueName": "Common.Contact.websiteAddress",
+        "Description": "The Uniform Resource Locator (URL) for the unique address of a Web page.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1331,
+        "Name": "dateEffective",
+        "UniqueName": "Common.Contact.dateEffective",
+        "Description": "The effective date for which the contact is valid.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1332,
+        "Name": "dateExpired",
+        "UniqueName": "Common.Contact.dateExpired",
+        "Description": "The expired date for which the contact  is valid.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1905,
+        "Name": "identifier",
+        "UniqueName": "Organization.Contact.identifier",
+        "Description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1306,
+        "Name": "addressType",
+        "UniqueName": "Common.Contact.Address.addressType",
+        "Description": "The type of address listed for an individual or organization. For example: Physical Address, Mailing Address, Home Address, etc.)",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1307,
+        "Name": "addressStreet",
+        "UniqueName": "Common.Contact.Address.addressStreet",
+        "Description": "The street number and street name or post office box number of an address.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1308,
+        "Name": "addressLine2",
+        "UniqueName": "Common.Contact.Address.addressLine2",
+        "Description": "The apartment, room, or suite number of an address.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1309,
+        "Name": "addressCity",
+        "UniqueName": "Common.Contact.Address.addressCity",
+        "Description": "The name of the city in which an address is located.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1310,
+        "Name": "addressState",
+        "UniqueName": "Common.Contact.Address.addressState",
+        "Description": "The abbreviation for the state (within the United States) or outlying area in which an address is located.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1311,
+        "Name": "addressPostalCode",
+        "UniqueName": "Common.Contact.Address.addressPostalCode",
+        "Description": "A number that identifies each postal delivery area in a country used as a portion of an address.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1312,
+        "Name": "addressCountyName",
+        "UniqueName": "Common.Contact.Address.addressCountyName",
+        "Description": "The name of the county, parish, borough, or comparable unit (within a state) in which an address is located.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1313,
+        "Name": "countryCode",
+        "UniqueName": "Common.Contact.Address.countryCode",
+        "Description": "The unique two character International Organization for Standardization (ISO) code for the country in which an address is located.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1316,
+        "Name": "latitude",
+        "UniqueName": "Common.Contact.Address.latitude",
+        "Description": "The north or south angular distance from the equator that, when combined with longitude, reflects an estimation of where the address is physically situated.",
+        "DataType": "number",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1317,
+        "Name": "longitude",
+        "UniqueName": "Common.Contact.Address.longitude",
+        "Description": "The east or west angular distance from the prime meridian that, when combined with latitude, reflects an estimation of where the address is physically situated.",
+        "DataType": "number",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1318,
+        "Name": "formattedAddress",
+        "UniqueName": "Common.Contact.Address.formattedAddress",
+        "Description": "Formatted address",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1319,
+        "Name": "residenceCountry",
+        "UniqueName": "Common.Contact.Address.residenceCountry",
+        "Description": "The country (or countries) where a person currently resides.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1320,
+        "Name": "dateEffective",
+        "UniqueName": "Common.Contact.Address.dateEffective",
+        "Description": "The effective date for which the address is valid. For physical addresses, the periods in which the person lived at that address.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1321,
+        "Name": "dateExpired",
+        "UniqueName": "Common.Contact.Address.dateExpired",
+        "Description": "The expired date for which the address is valid. For physical addresses, the periods in which the person lived at that address.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1924,
+        "Name": "identifier",
+        "UniqueName": "Address.identifier",
+        "Description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1288,
+        "Name": "emailAddress",
+        "UniqueName": "Common.Contact.Email.emailAddress",
+        "Description": "The numbers, letters, and symbols used to identify an electronic mail (Email) address of an individual or person.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1289,
+        "Name": "emailAddressType",
+        "UniqueName": "Common.Contact.Email.emailAddressType",
+        "Description": "The type of electronic mail (e-mail) address listed for an individual or person.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1335,
+        "Name": "primaryEmailAddressIndicator",
+        "UniqueName": "Common.Contact.Email.primaryEmailAddressIndicator",
+        "Description": "An indication that the electronic mail address should be used as the principal electronic mail address for an individual or organization.",
+        "DataType": "boolean",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1336,
+        "Name": "startPeriod",
+        "UniqueName": "Common.Contact.Email.startPeriod",
+        "Description": "Single period between date/times.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1337,
+        "Name": "endPeriod",
+        "UniqueName": "Common.Contact.Email.endPeriod",
+        "Description": "Single period between date/times.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1925,
+        "Name": "identifier",
+        "UniqueName": "Email.identifier",
+        "Description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1340,
+        "Name": "telephoneNumber",
+        "UniqueName": "Common.Contact.Telephone.telephoneNumber",
+        "Description": "The telephone number including the area code, and extension, if applicable.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1341,
+        "Name": "telephoneNumberType",
+        "UniqueName": "Common.Contact.Telephone.telephoneNumberType",
+        "Description": "The type of communication number listed for a person.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1342,
+        "Name": "primaryNumber",
+        "UniqueName": "Common.Contact.Telephone.primaryNumber",
+        "Description": "An indication that the telephone number should be used as the principal number for a person or organization.",
+        "DataType": "boolean",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1343,
+        "Name": "orderOfPriority",
+        "UniqueName": "Common.Contact.Telephone.orderOfPriority",
+        "Description": "The order of priority assigned to telephone numbers to define which number to attempt first, second, etc.",
+        "DataType": "boolean",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1344,
+        "Name": "doNotPublishIndicator",
+        "UniqueName": "Common.Contact.Telephone.doNotPublishIndicator",
+        "Description": "An indication that the telephone number should not be published. This may be a number that is confidential, private, or should not be shared.",
+        "DataType": "boolean",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1345,
+        "Name": "textMessageCapabilityIndicator",
+        "UniqueName": "Common.Contact.Telephone.textMessageCapabilityIndicator",
+        "Description": "An indication that the telephone number is technically capable of sending and receiving Short Message Service (SMS) text messages.",
+        "DataType": "boolean",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1346,
+        "Name": "dateEffective",
+        "UniqueName": "Common.Contact.Telephone.dateEffective",
+        "Description": "Single period between date/times.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1347,
+        "Name": "dateExpired",
+        "UniqueName": "Common.Contact.Telephone.dateExpired",
+        "Description": "Single period between date/times.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1926,
+        "Name": "identifier",
+        "UniqueName": "Telephone.identifier",
+        "Description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1290,
+        "Name": "identifier",
+        "UniqueName": "Common.Identifier.identifier",
+        "Description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1291,
+        "Name": "identifierType",
+        "UniqueName": "Common.Identifier.identifierType",
+        "Description": "The types of sources of identifiers used to uniquely identify the entity",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1292,
+        "Name": "identifierVerification",
+        "UniqueName": "Common.Identifier.identifierVerification",
+        "Description": "The evidence by which a persons name, address, date of birth, etc. is confirmed.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1875,
+        "Name": "organizationNames",
+        "UniqueName": "Person.EmploymentPreferences.organizationNames",
+        "Description": "The names of the preferred employment organizations.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1876,
+        "Name": "organizationTypes",
+        "UniqueName": "Person.employmentPreferences.organizationTypes",
+        "Description": "The preferred organization types.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1945,
+        "Name": "identifier",
+        "UniqueName": "EmploymentPreferences.identifier",
+        "Description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1862,
+        "Name": "name",
+        "UniqueName": "Narrative.name",
+        "Description": "",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1943,
+        "Name": "identifier",
+        "UniqueName": "Narrative.identifier",
+        "Description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1944,
+        "Name": "identifier",
+        "UniqueName": "Texts.identifier",
+        "Description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1864,
+        "Name": "positionOfferingTypeCodes",
+        "UniqueName": "Person.positionPreferences.positionOfferingTypeCodes",
+        "Description": "",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1865,
+        "Name": "positionScheduleTypeCodes",
+        "UniqueName": "Person.PositionPreferences.positionScheduleTypeCodes",
+        "Description": "",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1866,
+        "Name": "positionTitles",
+        "UniqueName": "Person.PositionPreferences.positionTitles",
+        "Description": "",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1946,
+        "Name": "identifier",
+        "UniqueName": "PositionPreferences.identifier",
+        "Description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1868,
+        "Name": "willingToRelocateIndicator",
+        "UniqueName": "Person.PositionPreferences.Relocation.willingToRelocateIndicator",
+        "Description": "",
+        "DataType": "boolean",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1869,
+        "Name": "willingToTravelIndicator",
+        "UniqueName": "willingToTravelIndicator",
+        "Description": "",
+        "DataType": "boolean",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1947,
+        "Name": "identifier",
+        "UniqueName": "Relocation.identifier",
+        "Description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1870,
+        "Name": "remoteWorkIndicator",
+        "UniqueName": "Person.PositionPreferences.RemoteWork.remoteWorkIndicator",
+        "Description": "",
+        "DataType": "boolean",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1948,
+        "Name": "identifier",
+        "UniqueName": "RemoteWork.identifier",
+        "Description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1871,
+        "Name": "percentage",
+        "UniqueName": "Person.PositionPreferences.Travel.percentage",
+        "Description": "",
+        "DataType": "number",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1872,
+        "Name": "willingToTravelIndicator",
+        "UniqueName": "Person.PositionPreferences.Travel.willingToTravelIndicator",
+        "Description": "",
+        "DataType": "boolean",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1949,
+        "Name": "identifier",
+        "UniqueName": "Travel.identifier",
+        "Description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1950,
+        "Name": "identifier",
+        "UniqueName": "RemunerationPackage.identifier",
+        "Description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1883,
+        "Name": "channel",
+        "UniqueName": "Person.Interactions.channel",
+        "Description": "The mechanism used for interaction between an individual and an organization",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1884,
+        "Name": "interactionId",
+        "UniqueName": "Person.Interactions.interactionId",
+        "Description": "A unique identifier assigned to each interaction between an individual and an organization, whether through a system or a staff member.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1885,
+        "Name": "channelIdentifier",
+        "UniqueName": "Person.Interactions.channelIdentifier",
+        "Description": "A unique identifier that specifies the particular channel through which an individual interacted with the organization or its system",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1886,
+        "Name": "interactionStart",
+        "UniqueName": "Person.Interactions.interactionStart",
+        "Description": "The specific date and time when the interaction between an individual and the organization or system was started",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1887,
+        "Name": "interactionEnd",
+        "UniqueName": "Person.Interactions.interactionEnd",
+        "Description": "The specific date and time when the interaction between an individual and the organization or system was ended",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1888,
+        "Name": "interactionType",
+        "UniqueName": "Person.Interactions.interactionType",
+        "Description": "The category of interaction, such as advisement, administrative, or other types, that occurred between the individual and the organization",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1889,
+        "Name": "summary",
+        "UniqueName": "Person.Interactions.summary",
+        "Description": "A brief summary describing the interaction between the individual and the organization, including discussed topics and any advice or resolution provided",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1890,
+        "Name": "sentiment",
+        "UniqueName": "Person.Interactions.sentiment",
+        "Description": "A rating that reflects the individual’s emotional sentiment at the end of the interaction, such as happy, frustrated, angry, or other",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1891,
+        "Name": "severity",
+        "UniqueName": "Person.Interactions.severity",
+        "Description": "A rating indicating the severity of the individual’s situation or need, as assessed in the context of the specific interaction",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1892,
+        "Name": "followupRequired",
+        "UniqueName": "Person.Interactions.followupRequired",
+        "Description": "An indicator specifying whether a follow-up action is needed to further address or resolve the individual’s concern or request",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1893,
+        "Name": "channelIdentifierType",
+        "UniqueName": "Person.Interactions.channelIdentifierType",
+        "Description": "Specifies the type of channel identifier used, such as a person or service identifier,  assigned by the educational institution",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1951,
+        "Name": "identifier",
+        "UniqueName": "Interactions.identifier",
+        "Description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 797,
+        "Name": "description",
+        "UniqueName": "Credential.description",
+        "Description": "Description of the credential.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 799,
+        "Name": "effectiveDate",
+        "UniqueName": "Credential.effectiveDate",
+        "Description": "The effective date of the credential, if not immediately effective.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 800,
+        "Name": "expirationDate",
+        "UniqueName": "Credential.expirationDate",
+        "Description": "The expiration date of the credential, after which the credential will no longer be valid regardless of the awardee.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 801,
+        "Name": "creditsAvailable",
+        "UniqueName": "Credential.creditsAvailable",
+        "Description": "Credit hours associated with this entity, or credit hours possible. For example 3.0.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 802,
+        "Name": "achievementType",
+        "UniqueName": "Credential.achievementType",
+        "Description": "Type of the Credential",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 803,
+        "Name": "format",
+        "UniqueName": "Credential.format",
+        "Description": "Digital Format of the Credential",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 804,
+        "Name": "schema",
+        "UniqueName": "Credential.schema",
+        "Description": "The data schema location",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 821,
+        "Name": "fieldOfStudy",
+        "UniqueName": "Credential.fieldOfStudy",
+        "Description": "Category, subject, area of study, discipline, or general branch of knowledge. Examples include Business, Education, Psychology, and Technology.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1904,
+        "Name": "identifier",
+        "UniqueName": "Credential.Requirements.identifier",
+        "Description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 808,
+        "Name": "uri",
+        "UniqueName": "Credential.Requirements.Criteria.uri",
+        "Description": "The URI of a webpage that describes in a human-readable format the criteria for the credential.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 809,
+        "Name": "narrative",
+        "UniqueName": "Credential.Requirements.Criteria.narrative",
+        "Description": "A narrative of what is needed to earn the credential.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1954,
+        "Name": "identifier",
+        "UniqueName": "Criteria.identifier",
+        "Description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 816,
+        "Name": "imageType",
+        "UniqueName": "Credential.Image.imageType",
+        "Description": "Type of Image, usually PNG or SVG",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 817,
+        "Name": "identifier",
+        "UniqueName": "Credential.Image.identifier",
+        "Description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 818,
+        "Name": "caption",
+        "UniqueName": "image.caption",
+        "Description": "The caption for the image",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1745,
+        "Name": "id",
+        "UniqueName": "image.id",
+        "Description": "",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1880,
+        "Name": "type",
+        "UniqueName": "Image.type",
+        "Description": "",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 825,
+        "Name": "url",
+        "UniqueName": "Credential.CredentialAlignments.url",
+        "Description": "URL linking to the official description of the alignment target, for example an individual standard within a learning framework.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 826,
+        "Name": "name",
+        "UniqueName": "Credential.CredentialAlignments.name",
+        "Description": "Name of the alignment.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 827,
+        "Name": "description",
+        "UniqueName": "Credential.CredentialAlignments.description",
+        "Description": "Description of the alignment target.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 828,
+        "Name": "framework",
+        "UniqueName": "Credential.CredentialAlignments.framework",
+        "Description": "Name of the framework being aligned.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 829,
+        "Name": "code",
+        "UniqueName": "Credential.CredentialAlignments.code",
+        "Description": "If applicable, a locally unique string identifier that identifies the alignment target within its framework and/or targetUrl.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 830,
+        "Name": "alignmentType",
+        "UniqueName": "Credential.CredentialAlignments.alignmentType",
+        "Description": "Type of alignment, RSD, CredentialEngine, CASE, ASN, etc.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1928,
+        "Name": "identifier",
+        "UniqueName": "CredentialAlignments.identifier",
+        "Description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1918,
+        "Name": "identifier",
+        "UniqueName": "Accreditation.identifier",
+        "Description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1624,
+        "Name": "name",
+        "UniqueName": "Program.name",
+        "Description": "The name of the program of instruction, training, services or benefits available through federal, state, or local agencies.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1627,
+        "Name": "identifier",
+        "UniqueName": "Program.identifier",
+        "Description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 503,
+        "Name": "courseBeginDate",
+        "UniqueName": "Course.courseBeginDate",
+        "Description": "The year, month and day an instance of a course officially began. This is the start date for the specific instance that was attended by the learner. If no official start data, please note \"Not Applicable\".",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 504,
+        "Name": "courseEndDate",
+        "UniqueName": "Course.courseEndDate",
+        "Description": "The year, month and day an instance of a course ends. This is the end date for the specific instance that was attended by the learner. If no official start data, please note \"Not Applicable\".",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 521,
+        "Name": "courseCreditValue",
+        "UniqueName": "Course.courseCreditValue",
+        "Description": "Number indicating the credit hours that may be earned in the course.",
+        "DataType": "number",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1858,
+        "Name": "basisCode",
+        "UniqueName": "RemunerationPackage.basisCode",
+        "Description": "",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1952,
+        "Name": "identifier",
+        "UniqueName": "Ranges.indentifier",
+        "Description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1860,
+        "Name": "currency",
+        "UniqueName": "MinimumAmount.currency",
+        "Description": "",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1861,
+        "Name": "value",
+        "UniqueName": "RemunerationPackage.Ranges.MinimumAmount.value",
+        "Description": "",
+        "DataType": "number",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1953,
+        "Name": "identifier",
+        "UniqueName": "MinimumAmount.identifier",
+        "Description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 2,
+        "Name": "identifier",
+        "UniqueName": "Assessment.identifier",
+        "Description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 4,
+        "Name": "name",
+        "UniqueName": "Assessment.name",
+        "Description": "The title name or name of the assessment",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1138,
+        "Name": "description",
+        "UniqueName": "Position.description",
+        "Description": "Descripiton of position tasks, roles, and responsibilities",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1206,
+        "Name": "organizationCodeValue",
+        "UniqueName": "Organization.OrganizationCode.organizationCodeValue",
+        "Description": "The types of industry to which the organization belongs. The Industry identifiers could be referenced to a standard taxonomy (such as NAICS) or a custom taxonomy. NAICS (https://www.census.gov/naics/), SIC, (https://www.dnb.com/resources/sic-naics-industry-codes.html) or ISIC (https://unstats.un.org/unsd/publication/seriesm/seriesm_4rev4e.pdf)",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1930,
+        "Name": "identifier",
+        "UniqueName": "OrganizationCode.identifier",
+        "Description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1906,
+        "Name": "identifier",
+        "UniqueName": "Organization.OperationalStatus.identifier",
+        "Description": "The primary key identifier for this entity data in the LIF data model. This value should uniquely identify this particular instance of the entity. The identifier can be created based on external identifiers, a newly created identifier unique to LIF, or a composite of other attributes related to the entity.",
+        "DataType": "string",
+        "DataModelId": 1
+      },
+      {
+        "Id": 1658,
+        "Name": "specialization",
+        "UniqueName": "Program.specialization",
+        "Description": "Words or brief phrases describing the topicality of the entity; select subject terms from an existing enumeration of such terms.",
+        "DataType": "string",
+        "DataModelId": 1
+      }
+    ],
+    "EntityAssociation": [
+      {
+        "Id": 1,
+        "ParentEntityId": 5001,
+        "ChildEntityId": 5002
+      },
+      {
+        "Id": 2,
+        "ParentEntityId": 5002,
+        "ChildEntityId": 5003
+      },
+      {
+        "Id": 3,
+        "ParentEntityId": 5002,
+        "ChildEntityId": 5004
+      },
+      {
+        "Id": 4,
+        "ParentEntityId": 5002,
+        "ChildEntityId": 5005
+      },
+      {
+        "Id": 5,
+        "ParentEntityId": 5002,
+        "ChildEntityId": 5006
+      },
+      {
+        "Id": 6,
+        "ParentEntityId": 5002,
+        "ChildEntityId": 5007
+      },
+      {
+        "Id": 7,
+        "ParentEntityId": 5002,
+        "ChildEntityId": 5008
+      },
+      {
+        "Id": 8,
+        "ParentEntityId": 5001,
+        "ChildEntityId": 5009
+      },
+      {
+        "Id": 9,
+        "ParentEntityId": 5009,
+        "ChildEntityId": 5010
+      },
+      {
+        "Id": 10,
+        "ParentEntityId": 5009,
+        "ChildEntityId": 5011
+      },
+      {
+        "Id": 11,
+        "ParentEntityId": 5001,
+        "ChildEntityId": 5012
+      },
+      {
+        "Id": 12,
+        "ParentEntityId": 5012,
+        "ChildEntityId": 5013
+      },
+      {
+        "Id": 13,
+        "ParentEntityId": 5012,
+        "ChildEntityId": 5005
+      },
+      {
+        "Id": 14,
+        "ParentEntityId": 5012,
+        "ChildEntityId": 5008
+      },
+      {
+        "Id": 15,
+        "ParentEntityId": 5012,
+        "ChildEntityId": 5006
+      },
+      {
+        "Id": 16,
+        "ParentEntityId": 5012,
+        "ChildEntityId": 5004
+      },
+      {
+        "Id": 17,
+        "ParentEntityId": 5012,
+        "ChildEntityId": 5007
+      },
+      {
+        "Id": 18,
+        "ParentEntityId": 5001,
+        "ChildEntityId": 5014
+      },
+      {
+        "Id": 19,
+        "ParentEntityId": 5001,
+        "ChildEntityId": 5015
+      },
+      {
+        "Id": 20,
+        "ParentEntityId": 5015,
+        "ChildEntityId": 5004
+      },
+      {
+        "Id": 21,
+        "ParentEntityId": 5001,
+        "ChildEntityId": 5016
+      },
+      {
+        "Id": 22,
+        "ParentEntityId": 5016,
+        "ChildEntityId": 5017
+      },
+      {
+        "Id": 23,
+        "ParentEntityId": 5016,
+        "ChildEntityId": 5018
+      },
+      {
+        "Id": 24,
+        "ParentEntityId": 5016,
+        "ChildEntityId": 5019
+      },
+      {
+        "Id": 25,
+        "ParentEntityId": 5001,
+        "ChildEntityId": 5020
+      },
+      {
+        "Id": 26,
+        "ParentEntityId": 5001,
+        "ChildEntityId": 5021
+      },
+      {
+        "Id": 27,
+        "ParentEntityId": 5001,
+        "ChildEntityId": 5022
+      },
+      {
+        "Id": 28,
+        "ParentEntityId": 5022,
+        "ChildEntityId": 5023
+      },
+      {
+        "Id": 29,
+        "ParentEntityId": 5001,
+        "ChildEntityId": 5024
+      },
+      {
+        "Id": 30,
+        "ParentEntityId": 5024,
+        "ChildEntityId": 5025
+      },
+      {
+        "Id": 31,
+        "ParentEntityId": 5024,
+        "ChildEntityId": 5026
+      },
+      {
+        "Id": 32,
+        "ParentEntityId": 5024,
+        "ChildEntityId": 5027
+      },
+      {
+        "Id": 33,
+        "ParentEntityId": 5024,
+        "ChildEntityId": 5028
+      },
+      {
+        "Id": 34,
+        "ParentEntityId": 5001,
+        "ChildEntityId": 5029
+      },
+      {
+        "Id": 35,
+        "ParentEntityId": 5030,
+        "ChildEntityId": 5031
+      },
+      {
+        "Id": 36,
+        "ParentEntityId": 5031,
+        "ChildEntityId": 5032
+      },
+      {
+        "Id": 37,
+        "ParentEntityId": 5030,
+        "ChildEntityId": 5033
+      },
+      {
+        "Id": 38,
+        "ParentEntityId": 5030,
+        "ChildEntityId": 5034
+      },
+      {
+        "Id": 39,
+        "ParentEntityId": 5030,
+        "ChildEntityId": 5035
+      },
+      {
+        "Id": 40,
+        "ParentEntityId": 5030,
+        "ChildEntityId": 5036
+      },
+      {
+        "Id": 41,
+        "ParentEntityId": 5037,
+        "ChildEntityId": 5020
+      },
+      {
+        "Id": 42,
+        "ParentEntityId": 5038,
+        "ChildEntityId": 5039
+      },
+      {
+        "Id": 43,
+        "ParentEntityId": 5039,
+        "ChildEntityId": 5040
+      }
+    ],
+    "EntityAttributeAssociation": [
+      {
+        "Id": 1,
+        "EntityId": 5002,
+        "AttributeId": 556
+      },
+      {
+        "Id": 2,
+        "EntityId": 5002,
+        "AttributeId": 561
+      },
+      {
+        "Id": 3,
+        "EntityId": 5002,
+        "AttributeId": 562
+      },
+      {
+        "Id": 4,
+        "EntityId": 5002,
+        "AttributeId": 1898
+      },
+      {
+        "Id": 5,
+        "EntityId": 5002,
+        "AttributeId": 1899
+      },
+      {
+        "Id": 6,
+        "EntityId": 5002,
+        "AttributeId": 1900
+      },
+      {
+        "Id": 7,
+        "EntityId": 5002,
+        "AttributeId": 1921
+      },
+      {
+        "Id": 8,
+        "EntityId": 5003,
+        "AttributeId": 498
+      },
+      {
+        "Id": 9,
+        "EntityId": 5003,
+        "AttributeId": 501
+      },
+      {
+        "Id": 10,
+        "EntityId": 5003,
+        "AttributeId": 1898
+      },
+      {
+        "Id": 11,
+        "EntityId": 5003,
+        "AttributeId": 1899
+      },
+      {
+        "Id": 12,
+        "EntityId": 5004,
+        "AttributeId": 833
+      },
+      {
+        "Id": 13,
+        "EntityId": 5004,
+        "AttributeId": 1898
+      },
+      {
+        "Id": 14,
+        "EntityId": 5004,
+        "AttributeId": 1899
+      },
+      {
+        "Id": 15,
+        "EntityId": 5004,
+        "AttributeId": 1919
+      },
+      {
+        "Id": 16,
+        "EntityId": 5006,
+        "AttributeId": 556
+      },
+      {
+        "Id": 17,
+        "EntityId": 5006,
+        "AttributeId": 1898
+      },
+      {
+        "Id": 18,
+        "EntityId": 5006,
+        "AttributeId": 1899
+      },
+      {
+        "Id": 19,
+        "EntityId": 5006,
+        "AttributeId": 1921
+      },
+      {
+        "Id": 20,
+        "EntityId": 5007,
+        "AttributeId": 1132
+      },
+      {
+        "Id": 21,
+        "EntityId": 5007,
+        "AttributeId": 1133
+      },
+      {
+        "Id": 22,
+        "EntityId": 5007,
+        "AttributeId": 1898
+      },
+      {
+        "Id": 23,
+        "EntityId": 5007,
+        "AttributeId": 1899
+      },
+      {
+        "Id": 24,
+        "EntityId": 5008,
+        "AttributeId": 296
+      },
+      {
+        "Id": 25,
+        "EntityId": 5008,
+        "AttributeId": 298
+      },
+      {
+        "Id": 26,
+        "EntityId": 5008,
+        "AttributeId": 1898
+      },
+      {
+        "Id": 27,
+        "EntityId": 5008,
+        "AttributeId": 1899
+      },
+      {
+        "Id": 28,
+        "EntityId": 5009,
+        "AttributeId": 833
+      },
+      {
+        "Id": 29,
+        "EntityId": 5009,
+        "AttributeId": 834
+      },
+      {
+        "Id": 30,
+        "EntityId": 5009,
+        "AttributeId": 835
+      },
+      {
+        "Id": 31,
+        "EntityId": 5009,
+        "AttributeId": 836
+      },
+      {
+        "Id": 32,
+        "EntityId": 5009,
+        "AttributeId": 837
+      },
+      {
+        "Id": 33,
+        "EntityId": 5009,
+        "AttributeId": 838
+      },
+      {
+        "Id": 34,
+        "EntityId": 5009,
+        "AttributeId": 839
+      },
+      {
+        "Id": 35,
+        "EntityId": 5009,
+        "AttributeId": 845
+      },
+      {
+        "Id": 36,
+        "EntityId": 5009,
+        "AttributeId": 846
+      },
+      {
+        "Id": 37,
+        "EntityId": 5009,
+        "AttributeId": 857
+      },
+      {
+        "Id": 38,
+        "EntityId": 5009,
+        "AttributeId": 858
+      },
+      {
+        "Id": 39,
+        "EntityId": 5009,
+        "AttributeId": 859
+      },
+      {
+        "Id": 40,
+        "EntityId": 5009,
+        "AttributeId": 860
+      },
+      {
+        "Id": 41,
+        "EntityId": 5009,
+        "AttributeId": 861
+      },
+      {
+        "Id": 42,
+        "EntityId": 5009,
+        "AttributeId": 862
+      },
+      {
+        "Id": 43,
+        "EntityId": 5009,
+        "AttributeId": 863
+      },
+      {
+        "Id": 44,
+        "EntityId": 5009,
+        "AttributeId": 1873
+      },
+      {
+        "Id": 45,
+        "EntityId": 5009,
+        "AttributeId": 1874
+      },
+      {
+        "Id": 46,
+        "EntityId": 5009,
+        "AttributeId": 1898
+      },
+      {
+        "Id": 47,
+        "EntityId": 5009,
+        "AttributeId": 1899
+      },
+      {
+        "Id": 48,
+        "EntityId": 5009,
+        "AttributeId": 1900
+      },
+      {
+        "Id": 49,
+        "EntityId": 5009,
+        "AttributeId": 1919
+      },
+      {
+        "Id": 50,
+        "EntityId": 5010,
+        "AttributeId": 841
+      },
+      {
+        "Id": 51,
+        "EntityId": 5010,
+        "AttributeId": 842
+      },
+      {
+        "Id": 52,
+        "EntityId": 5010,
+        "AttributeId": 843
+      },
+      {
+        "Id": 53,
+        "EntityId": 5010,
+        "AttributeId": 844
+      },
+      {
+        "Id": 54,
+        "EntityId": 5010,
+        "AttributeId": 1898
+      },
+      {
+        "Id": 55,
+        "EntityId": 5010,
+        "AttributeId": 1899
+      },
+      {
+        "Id": 56,
+        "EntityId": 5010,
+        "AttributeId": 1900
+      },
+      {
+        "Id": 57,
+        "EntityId": 5010,
+        "AttributeId": 1935
+      },
+      {
+        "Id": 58,
+        "EntityId": 5011,
+        "AttributeId": 792
+      },
+      {
+        "Id": 59,
+        "EntityId": 5011,
+        "AttributeId": 796
+      },
+      {
+        "Id": 60,
+        "EntityId": 5011,
+        "AttributeId": 1898
+      },
+      {
+        "Id": 61,
+        "EntityId": 5011,
+        "AttributeId": 1899
+      },
+      {
+        "Id": 62,
+        "EntityId": 5012,
+        "AttributeId": 1132
+      },
+      {
+        "Id": 63,
+        "EntityId": 5012,
+        "AttributeId": 1133
+      },
+      {
+        "Id": 64,
+        "EntityId": 5012,
+        "AttributeId": 1136
+      },
+      {
+        "Id": 65,
+        "EntityId": 5012,
+        "AttributeId": 1137
+      },
+      {
+        "Id": 66,
+        "EntityId": 5012,
+        "AttributeId": 1898
+      },
+      {
+        "Id": 67,
+        "EntityId": 5012,
+        "AttributeId": 1899
+      },
+      {
+        "Id": 68,
+        "EntityId": 5012,
+        "AttributeId": 1900
+      },
+      {
+        "Id": 69,
+        "EntityId": 5013,
+        "AttributeId": 1102
+      },
+      {
+        "Id": 70,
+        "EntityId": 5013,
+        "AttributeId": 1898
+      },
+      {
+        "Id": 71,
+        "EntityId": 5013,
+        "AttributeId": 1899
+      },
+      {
+        "Id": 72,
+        "EntityId": 5013,
+        "AttributeId": 1939
+      },
+      {
+        "Id": 73,
+        "EntityId": 5014,
+        "AttributeId": 1284
+      },
+      {
+        "Id": 74,
+        "EntityId": 5014,
+        "AttributeId": 1285
+      },
+      {
+        "Id": 75,
+        "EntityId": 5014,
+        "AttributeId": 1898
+      },
+      {
+        "Id": 76,
+        "EntityId": 5014,
+        "AttributeId": 1899
+      },
+      {
+        "Id": 77,
+        "EntityId": 5014,
+        "AttributeId": 1900
+      },
+      {
+        "Id": 78,
+        "EntityId": 5014,
+        "AttributeId": 1937
+      },
+      {
+        "Id": 79,
+        "EntityId": 5015,
+        "AttributeId": 296
+      },
+      {
+        "Id": 80,
+        "EntityId": 5015,
+        "AttributeId": 298
+      },
+      {
+        "Id": 81,
+        "EntityId": 5015,
+        "AttributeId": 299
+      },
+      {
+        "Id": 82,
+        "EntityId": 5015,
+        "AttributeId": 1898
+      },
+      {
+        "Id": 83,
+        "EntityId": 5015,
+        "AttributeId": 1899
+      },
+      {
+        "Id": 84,
+        "EntityId": 5015,
+        "AttributeId": 1900
+      },
+      {
+        "Id": 85,
+        "EntityId": 5016,
+        "AttributeId": 1330
+      },
+      {
+        "Id": 86,
+        "EntityId": 5016,
+        "AttributeId": 1331
+      },
+      {
+        "Id": 87,
+        "EntityId": 5016,
+        "AttributeId": 1332
+      },
+      {
+        "Id": 88,
+        "EntityId": 5016,
+        "AttributeId": 1898
+      },
+      {
+        "Id": 89,
+        "EntityId": 5016,
+        "AttributeId": 1899
+      },
+      {
+        "Id": 90,
+        "EntityId": 5016,
+        "AttributeId": 1900
+      },
+      {
+        "Id": 91,
+        "EntityId": 5016,
+        "AttributeId": 1905
+      },
+      {
+        "Id": 92,
+        "EntityId": 5017,
+        "AttributeId": 1306
+      },
+      {
+        "Id": 93,
+        "EntityId": 5017,
+        "AttributeId": 1307
+      },
+      {
+        "Id": 94,
+        "EntityId": 5017,
+        "AttributeId": 1308
+      },
+      {
+        "Id": 95,
+        "EntityId": 5017,
+        "AttributeId": 1309
+      },
+      {
+        "Id": 96,
+        "EntityId": 5017,
+        "AttributeId": 1310
+      },
+      {
+        "Id": 97,
+        "EntityId": 5017,
+        "AttributeId": 1311
+      },
+      {
+        "Id": 98,
+        "EntityId": 5017,
+        "AttributeId": 1312
+      },
+      {
+        "Id": 99,
+        "EntityId": 5017,
+        "AttributeId": 1313
+      },
+      {
+        "Id": 100,
+        "EntityId": 5017,
+        "AttributeId": 1316
+      },
+      {
+        "Id": 101,
+        "EntityId": 5017,
+        "AttributeId": 1317
+      },
+      {
+        "Id": 102,
+        "EntityId": 5017,
+        "AttributeId": 1318
+      },
+      {
+        "Id": 103,
+        "EntityId": 5017,
+        "AttributeId": 1319
+      },
+      {
+        "Id": 104,
+        "EntityId": 5017,
+        "AttributeId": 1320
+      },
+      {
+        "Id": 105,
+        "EntityId": 5017,
+        "AttributeId": 1321
+      },
+      {
+        "Id": 106,
+        "EntityId": 5017,
+        "AttributeId": 1898
+      },
+      {
+        "Id": 107,
+        "EntityId": 5017,
+        "AttributeId": 1899
+      },
+      {
+        "Id": 108,
+        "EntityId": 5017,
+        "AttributeId": 1900
+      },
+      {
+        "Id": 109,
+        "EntityId": 5017,
+        "AttributeId": 1924
+      },
+      {
+        "Id": 110,
+        "EntityId": 5018,
+        "AttributeId": 1288
+      },
+      {
+        "Id": 111,
+        "EntityId": 5018,
+        "AttributeId": 1289
+      },
+      {
+        "Id": 112,
+        "EntityId": 5018,
+        "AttributeId": 1335
+      },
+      {
+        "Id": 113,
+        "EntityId": 5018,
+        "AttributeId": 1336
+      },
+      {
+        "Id": 114,
+        "EntityId": 5018,
+        "AttributeId": 1337
+      },
+      {
+        "Id": 115,
+        "EntityId": 5018,
+        "AttributeId": 1898
+      },
+      {
+        "Id": 116,
+        "EntityId": 5018,
+        "AttributeId": 1899
+      },
+      {
+        "Id": 117,
+        "EntityId": 5018,
+        "AttributeId": 1900
+      },
+      {
+        "Id": 118,
+        "EntityId": 5018,
+        "AttributeId": 1925
+      },
+      {
+        "Id": 119,
+        "EntityId": 5019,
+        "AttributeId": 1340
+      },
+      {
+        "Id": 120,
+        "EntityId": 5019,
+        "AttributeId": 1341
+      },
+      {
+        "Id": 121,
+        "EntityId": 5019,
+        "AttributeId": 1342
+      },
+      {
+        "Id": 122,
+        "EntityId": 5019,
+        "AttributeId": 1343
+      },
+      {
+        "Id": 123,
+        "EntityId": 5019,
+        "AttributeId": 1344
+      },
+      {
+        "Id": 124,
+        "EntityId": 5019,
+        "AttributeId": 1345
+      },
+      {
+        "Id": 125,
+        "EntityId": 5019,
+        "AttributeId": 1346
+      },
+      {
+        "Id": 126,
+        "EntityId": 5019,
+        "AttributeId": 1347
+      },
+      {
+        "Id": 127,
+        "EntityId": 5019,
+        "AttributeId": 1898
+      },
+      {
+        "Id": 128,
+        "EntityId": 5019,
+        "AttributeId": 1899
+      },
+      {
+        "Id": 129,
+        "EntityId": 5019,
+        "AttributeId": 1900
+      },
+      {
+        "Id": 130,
+        "EntityId": 5019,
+        "AttributeId": 1926
+      },
+      {
+        "Id": 131,
+        "EntityId": 5020,
+        "AttributeId": 1290
+      },
+      {
+        "Id": 132,
+        "EntityId": 5020,
+        "AttributeId": 1291
+      },
+      {
+        "Id": 133,
+        "EntityId": 5020,
+        "AttributeId": 1292
+      },
+      {
+        "Id": 134,
+        "EntityId": 5020,
+        "AttributeId": 1898
+      },
+      {
+        "Id": 135,
+        "EntityId": 5020,
+        "AttributeId": 1899
+      },
+      {
+        "Id": 136,
+        "EntityId": 5020,
+        "AttributeId": 1900
+      },
+      {
+        "Id": 137,
+        "EntityId": 5021,
+        "AttributeId": 1875
+      },
+      {
+        "Id": 138,
+        "EntityId": 5021,
+        "AttributeId": 1876
+      },
+      {
+        "Id": 139,
+        "EntityId": 5021,
+        "AttributeId": 1945
+      },
+      {
+        "Id": 140,
+        "EntityId": 5022,
+        "AttributeId": 1862
+      },
+      {
+        "Id": 141,
+        "EntityId": 5022,
+        "AttributeId": 1898
+      },
+      {
+        "Id": 142,
+        "EntityId": 5022,
+        "AttributeId": 1899
+      },
+      {
+        "Id": 143,
+        "EntityId": 5022,
+        "AttributeId": 1900
+      },
+      {
+        "Id": 144,
+        "EntityId": 5022,
+        "AttributeId": 1943
+      },
+      {
+        "Id": 145,
+        "EntityId": 5023,
+        "AttributeId": 1898
+      },
+      {
+        "Id": 146,
+        "EntityId": 5023,
+        "AttributeId": 1899
+      },
+      {
+        "Id": 147,
+        "EntityId": 5023,
+        "AttributeId": 1900
+      },
+      {
+        "Id": 148,
+        "EntityId": 5023,
+        "AttributeId": 1944
+      },
+      {
+        "Id": 149,
+        "EntityId": 5024,
+        "AttributeId": 1864
+      },
+      {
+        "Id": 150,
+        "EntityId": 5024,
+        "AttributeId": 1865
+      },
+      {
+        "Id": 151,
+        "EntityId": 5024,
+        "AttributeId": 1866
+      },
+      {
+        "Id": 152,
+        "EntityId": 5024,
+        "AttributeId": 1898
+      },
+      {
+        "Id": 153,
+        "EntityId": 5024,
+        "AttributeId": 1899
+      },
+      {
+        "Id": 154,
+        "EntityId": 5024,
+        "AttributeId": 1900
+      },
+      {
+        "Id": 155,
+        "EntityId": 5024,
+        "AttributeId": 1946
+      },
+      {
+        "Id": 156,
+        "EntityId": 5025,
+        "AttributeId": 1868
+      },
+      {
+        "Id": 157,
+        "EntityId": 5025,
+        "AttributeId": 1869
+      },
+      {
+        "Id": 158,
+        "EntityId": 5025,
+        "AttributeId": 1898
+      },
+      {
+        "Id": 159,
+        "EntityId": 5025,
+        "AttributeId": 1899
+      },
+      {
+        "Id": 160,
+        "EntityId": 5025,
+        "AttributeId": 1900
+      },
+      {
+        "Id": 161,
+        "EntityId": 5025,
+        "AttributeId": 1947
+      },
+      {
+        "Id": 162,
+        "EntityId": 5026,
+        "AttributeId": 1870
+      },
+      {
+        "Id": 163,
+        "EntityId": 5026,
+        "AttributeId": 1898
+      },
+      {
+        "Id": 164,
+        "EntityId": 5026,
+        "AttributeId": 1899
+      },
+      {
+        "Id": 165,
+        "EntityId": 5026,
+        "AttributeId": 1900
+      },
+      {
+        "Id": 166,
+        "EntityId": 5026,
+        "AttributeId": 1948
+      },
+      {
+        "Id": 167,
+        "EntityId": 5027,
+        "AttributeId": 1871
+      },
+      {
+        "Id": 168,
+        "EntityId": 5027,
+        "AttributeId": 1872
+      },
+      {
+        "Id": 169,
+        "EntityId": 5027,
+        "AttributeId": 1898
+      },
+      {
+        "Id": 170,
+        "EntityId": 5027,
+        "AttributeId": 1899
+      },
+      {
+        "Id": 171,
+        "EntityId": 5027,
+        "AttributeId": 1900
+      },
+      {
+        "Id": 172,
+        "EntityId": 5027,
+        "AttributeId": 1949
+      },
+      {
+        "Id": 173,
+        "EntityId": 5028,
+        "AttributeId": 1898
+      },
+      {
+        "Id": 174,
+        "EntityId": 5028,
+        "AttributeId": 1899
+      },
+      {
+        "Id": 175,
+        "EntityId": 5028,
+        "AttributeId": 1950
+      },
+      {
+        "Id": 176,
+        "EntityId": 5029,
+        "AttributeId": 1883
+      },
+      {
+        "Id": 177,
+        "EntityId": 5029,
+        "AttributeId": 1884
+      },
+      {
+        "Id": 178,
+        "EntityId": 5029,
+        "AttributeId": 1885
+      },
+      {
+        "Id": 179,
+        "EntityId": 5029,
+        "AttributeId": 1886
+      },
+      {
+        "Id": 180,
+        "EntityId": 5029,
+        "AttributeId": 1887
+      },
+      {
+        "Id": 181,
+        "EntityId": 5029,
+        "AttributeId": 1888
+      },
+      {
+        "Id": 182,
+        "EntityId": 5029,
+        "AttributeId": 1889
+      },
+      {
+        "Id": 183,
+        "EntityId": 5029,
+        "AttributeId": 1890
+      },
+      {
+        "Id": 184,
+        "EntityId": 5029,
+        "AttributeId": 1891
+      },
+      {
+        "Id": 185,
+        "EntityId": 5029,
+        "AttributeId": 1892
+      },
+      {
+        "Id": 186,
+        "EntityId": 5029,
+        "AttributeId": 1893
+      },
+      {
+        "Id": 187,
+        "EntityId": 5029,
+        "AttributeId": 1898
+      },
+      {
+        "Id": 188,
+        "EntityId": 5029,
+        "AttributeId": 1899
+      },
+      {
+        "Id": 189,
+        "EntityId": 5029,
+        "AttributeId": 1900
+      },
+      {
+        "Id": 190,
+        "EntityId": 5029,
+        "AttributeId": 1951
+      },
+      {
+        "Id": 191,
+        "EntityId": 5030,
+        "AttributeId": 792
+      },
+      {
+        "Id": 192,
+        "EntityId": 5030,
+        "AttributeId": 796
+      },
+      {
+        "Id": 193,
+        "EntityId": 5030,
+        "AttributeId": 797
+      },
+      {
+        "Id": 194,
+        "EntityId": 5030,
+        "AttributeId": 799
+      },
+      {
+        "Id": 195,
+        "EntityId": 5030,
+        "AttributeId": 800
+      },
+      {
+        "Id": 196,
+        "EntityId": 5030,
+        "AttributeId": 801
+      },
+      {
+        "Id": 197,
+        "EntityId": 5030,
+        "AttributeId": 802
+      },
+      {
+        "Id": 198,
+        "EntityId": 5030,
+        "AttributeId": 803
+      },
+      {
+        "Id": 199,
+        "EntityId": 5030,
+        "AttributeId": 804
+      },
+      {
+        "Id": 200,
+        "EntityId": 5030,
+        "AttributeId": 821
+      },
+      {
+        "Id": 201,
+        "EntityId": 5030,
+        "AttributeId": 1898
+      },
+      {
+        "Id": 202,
+        "EntityId": 5030,
+        "AttributeId": 1899
+      },
+      {
+        "Id": 203,
+        "EntityId": 5030,
+        "AttributeId": 1900
+      },
+      {
+        "Id": 204,
+        "EntityId": 5031,
+        "AttributeId": 1898
+      },
+      {
+        "Id": 205,
+        "EntityId": 5031,
+        "AttributeId": 1899
+      },
+      {
+        "Id": 206,
+        "EntityId": 5031,
+        "AttributeId": 1900
+      },
+      {
+        "Id": 207,
+        "EntityId": 5031,
+        "AttributeId": 1904
+      },
+      {
+        "Id": 208,
+        "EntityId": 5032,
+        "AttributeId": 808
+      },
+      {
+        "Id": 209,
+        "EntityId": 5032,
+        "AttributeId": 809
+      },
+      {
+        "Id": 210,
+        "EntityId": 5032,
+        "AttributeId": 1898
+      },
+      {
+        "Id": 211,
+        "EntityId": 5032,
+        "AttributeId": 1899
+      },
+      {
+        "Id": 212,
+        "EntityId": 5032,
+        "AttributeId": 1900
+      },
+      {
+        "Id": 213,
+        "EntityId": 5032,
+        "AttributeId": 1954
+      },
+      {
+        "Id": 214,
+        "EntityId": 5033,
+        "AttributeId": 816
+      },
+      {
+        "Id": 215,
+        "EntityId": 5033,
+        "AttributeId": 817
+      },
+      {
+        "Id": 216,
+        "EntityId": 5033,
+        "AttributeId": 818
+      },
+      {
+        "Id": 217,
+        "EntityId": 5033,
+        "AttributeId": 1745
+      },
+      {
+        "Id": 218,
+        "EntityId": 5033,
+        "AttributeId": 1880
+      },
+      {
+        "Id": 219,
+        "EntityId": 5033,
+        "AttributeId": 1898
+      },
+      {
+        "Id": 220,
+        "EntityId": 5033,
+        "AttributeId": 1899
+      },
+      {
+        "Id": 221,
+        "EntityId": 5033,
+        "AttributeId": 1900
+      },
+      {
+        "Id": 222,
+        "EntityId": 5034,
+        "AttributeId": 825
+      },
+      {
+        "Id": 223,
+        "EntityId": 5034,
+        "AttributeId": 826
+      },
+      {
+        "Id": 224,
+        "EntityId": 5034,
+        "AttributeId": 827
+      },
+      {
+        "Id": 225,
+        "EntityId": 5034,
+        "AttributeId": 828
+      },
+      {
+        "Id": 226,
+        "EntityId": 5034,
+        "AttributeId": 829
+      },
+      {
+        "Id": 227,
+        "EntityId": 5034,
+        "AttributeId": 830
+      },
+      {
+        "Id": 228,
+        "EntityId": 5034,
+        "AttributeId": 1898
+      },
+      {
+        "Id": 229,
+        "EntityId": 5034,
+        "AttributeId": 1899
+      },
+      {
+        "Id": 230,
+        "EntityId": 5034,
+        "AttributeId": 1900
+      },
+      {
+        "Id": 231,
+        "EntityId": 5034,
+        "AttributeId": 1928
+      },
+      {
+        "Id": 232,
+        "EntityId": 5035,
+        "AttributeId": 1898
+      },
+      {
+        "Id": 233,
+        "EntityId": 5035,
+        "AttributeId": 1899
+      },
+      {
+        "Id": 234,
+        "EntityId": 5035,
+        "AttributeId": 1900
+      },
+      {
+        "Id": 235,
+        "EntityId": 5035,
+        "AttributeId": 1918
+      },
+      {
+        "Id": 236,
+        "EntityId": 5036,
+        "AttributeId": 1624
+      },
+      {
+        "Id": 237,
+        "EntityId": 5036,
+        "AttributeId": 1627
+      },
+      {
+        "Id": 238,
+        "EntityId": 5036,
+        "AttributeId": 1898
+      },
+      {
+        "Id": 239,
+        "EntityId": 5036,
+        "AttributeId": 1899
+      },
+      {
+        "Id": 240,
+        "EntityId": 5037,
+        "AttributeId": 498
+      },
+      {
+        "Id": 241,
+        "EntityId": 5037,
+        "AttributeId": 501
+      },
+      {
+        "Id": 242,
+        "EntityId": 5037,
+        "AttributeId": 503
+      },
+      {
+        "Id": 243,
+        "EntityId": 5037,
+        "AttributeId": 504
+      },
+      {
+        "Id": 244,
+        "EntityId": 5037,
+        "AttributeId": 521
+      },
+      {
+        "Id": 245,
+        "EntityId": 5037,
+        "AttributeId": 1898
+      },
+      {
+        "Id": 246,
+        "EntityId": 5037,
+        "AttributeId": 1899
+      },
+      {
+        "Id": 247,
+        "EntityId": 5037,
+        "AttributeId": 1900
+      },
+      {
+        "Id": 248,
+        "EntityId": 5038,
+        "AttributeId": 1858
+      },
+      {
+        "Id": 249,
+        "EntityId": 5038,
+        "AttributeId": 1898
+      },
+      {
+        "Id": 250,
+        "EntityId": 5038,
+        "AttributeId": 1899
+      },
+      {
+        "Id": 251,
+        "EntityId": 5038,
+        "AttributeId": 1900
+      },
+      {
+        "Id": 252,
+        "EntityId": 5038,
+        "AttributeId": 1950
+      },
+      {
+        "Id": 253,
+        "EntityId": 5039,
+        "AttributeId": 1898
+      },
+      {
+        "Id": 254,
+        "EntityId": 5039,
+        "AttributeId": 1899
+      },
+      {
+        "Id": 255,
+        "EntityId": 5039,
+        "AttributeId": 1900
+      },
+      {
+        "Id": 256,
+        "EntityId": 5039,
+        "AttributeId": 1952
+      },
+      {
+        "Id": 257,
+        "EntityId": 5040,
+        "AttributeId": 1860
+      },
+      {
+        "Id": 258,
+        "EntityId": 5040,
+        "AttributeId": 1861
+      },
+      {
+        "Id": 259,
+        "EntityId": 5040,
+        "AttributeId": 1898
+      },
+      {
+        "Id": 260,
+        "EntityId": 5040,
+        "AttributeId": 1899
+      },
+      {
+        "Id": 261,
+        "EntityId": 5040,
+        "AttributeId": 1900
+      },
+      {
+        "Id": 262,
+        "EntityId": 5040,
+        "AttributeId": 1953
+      },
+      {
+        "Id": 263,
+        "EntityId": 5041,
+        "AttributeId": 2
+      },
+      {
+        "Id": 264,
+        "EntityId": 5041,
+        "AttributeId": 4
+      },
+      {
+        "Id": 265,
+        "EntityId": 5041,
+        "AttributeId": 1898
+      },
+      {
+        "Id": 266,
+        "EntityId": 5041,
+        "AttributeId": 1899
+      },
+      {
+        "Id": 267,
+        "EntityId": 5041,
+        "AttributeId": 1900
+      },
+      {
+        "Id": 268,
+        "EntityId": 5042,
+        "AttributeId": 1102
+      },
+      {
+        "Id": 269,
+        "EntityId": 5042,
+        "AttributeId": 1138
+      },
+      {
+        "Id": 270,
+        "EntityId": 5042,
+        "AttributeId": 1898
+      },
+      {
+        "Id": 271,
+        "EntityId": 5042,
+        "AttributeId": 1899
+      },
+      {
+        "Id": 272,
+        "EntityId": 5042,
+        "AttributeId": 1900
+      },
+      {
+        "Id": 273,
+        "EntityId": 5042,
+        "AttributeId": 1939
+      },
+      {
+        "Id": 274,
+        "EntityId": 5043,
+        "AttributeId": 1206
+      },
+      {
+        "Id": 275,
+        "EntityId": 5043,
+        "AttributeId": 1898
+      },
+      {
+        "Id": 276,
+        "EntityId": 5043,
+        "AttributeId": 1899
+      },
+      {
+        "Id": 277,
+        "EntityId": 5043,
+        "AttributeId": 1900
+      },
+      {
+        "Id": 278,
+        "EntityId": 5043,
+        "AttributeId": 1930
+      },
+      {
+        "Id": 279,
+        "EntityId": 5044,
+        "AttributeId": 1898
+      },
+      {
+        "Id": 280,
+        "EntityId": 5044,
+        "AttributeId": 1899
+      },
+      {
+        "Id": 281,
+        "EntityId": 5044,
+        "AttributeId": 1900
+      },
+      {
+        "Id": 282,
+        "EntityId": 5044,
+        "AttributeId": 1906
+      },
+      {
+        "Id": 283,
+        "EntityId": 5045,
+        "AttributeId": 1624
+      },
+      {
+        "Id": 284,
+        "EntityId": 5045,
+        "AttributeId": 1627
+      },
+      {
+        "Id": 285,
+        "EntityId": 5045,
+        "AttributeId": 1658
+      },
+      {
+        "Id": 286,
+        "EntityId": 5045,
+        "AttributeId": 1898
+      },
+      {
+        "Id": 287,
+        "EntityId": 5045,
+        "AttributeId": 1899
+      },
+      {
+        "Id": 288,
+        "EntityId": 5045,
+        "AttributeId": 1900
+      }
+    ],
+    "ValueSets": [],
+    "Transformations": {
+      "SourceTransformations": [],
+      "TargetTransformations": []
+    },
+    "DataModelConstraints": []
+  },
+  "ExtendedDataModel": null
+}

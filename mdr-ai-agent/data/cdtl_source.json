@@ -1,0 +1,1397 @@
+{
+  "dataModelId": 27,
+  "dataModelName": "CDTL - Credential Transparency Description Language",
+  "dataModelType": "SourceSchema",
+  "fields": [
+    {
+      "field": "CTID",
+      "fullPath": "AssessmentProfile.CTID",
+      "description": "Alphanumeric token that identifies this resource and information about the token's originating context or scheme.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3001,
+      "attributeId": 4001,
+      "entityIdPath": "3001,-4001"
+    },
+    {
+      "field": "LifeCycleStatusType",
+      "fullPath": "AssessmentProfile.LifeCycleStatusType",
+      "description": "Type of state of the resource in terms of its stage in a life cycle; select from an enumeration of such types.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3001,
+      "attributeId": 4002,
+      "entityIdPath": "3001,-4002"
+    },
+    {
+      "field": "alternateName",
+      "fullPath": "AssessmentProfile.alternateName",
+      "description": "Alias for the entity including acronyms, alpha-numeric notations, and other forms of name abbreviations in common use such as PhD, MA, and BA.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3001,
+      "attributeId": 4003,
+      "entityIdPath": "3001,-4003"
+    },
+    {
+      "field": "approvedBy",
+      "fullPath": "AssessmentProfile.approvedBy",
+      "description": "Organization that pronounces favorable judgment for this  assessment.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3001,
+      "attributeId": 4004,
+      "entityIdPath": "3001,-4004"
+    },
+    {
+      "field": "assessmentMethodDescription",
+      "fullPath": "AssessmentProfile.assessmentMethodDescription",
+      "description": "Description of the methods used to conduct assessment.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3001,
+      "attributeId": 4005,
+      "entityIdPath": "3001,-4005"
+    },
+    {
+      "field": "assessmentUseType",
+      "fullPath": "AssessmentProfile.assessmentUseType",
+      "description": "Type of intended use of the assessment; select from an existing enumeration of such types.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3001,
+      "attributeId": 4006,
+      "entityIdPath": "3001,-4006"
+    },
+    {
+      "field": "audienceLevelType",
+      "fullPath": "AssessmentProfile.audienceLevelType",
+      "description": "Type of level indicating a point in a progression through an educational or training context, for which the resource is intended;",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3001,
+      "attributeId": 4007,
+      "entityIdPath": "3001,-4007"
+    },
+    {
+      "field": "ceterms:assessmentDeliveryType",
+      "fullPath": "AssessmentProfile.ceterms:assessmentDeliveryType",
+      "description": "Delivery type for the assessment for the credential.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3001,
+      "attributeId": 4008,
+      "entityIdPath": "3001,-4008"
+    },
+    {
+      "field": "creditUnitTypeDescription",
+      "fullPath": "AssessmentProfile.creditUnitTypeDescription",
+      "description": "Detailed description of credit unit type.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3001,
+      "attributeId": 4009,
+      "entityIdPath": "3001,-4009"
+    },
+    {
+      "field": "dateEffective",
+      "fullPath": "AssessmentProfile.dateEffective",
+      "description": "Effective date of this resource's content.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3001,
+      "attributeId": 4010,
+      "entityIdPath": "3001,-4010"
+    },
+    {
+      "field": "description",
+      "fullPath": "AssessmentProfile.description",
+      "description": "Statement, characterization or account of the entity.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3001,
+      "attributeId": 4011,
+      "entityIdPath": "3001,-4011"
+    },
+    {
+      "field": "expirationDate",
+      "fullPath": "AssessmentProfile.expirationDate",
+      "description": "Date beyond which the resource is no longer offered or available.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3001,
+      "attributeId": 4012,
+      "entityIdPath": "3001,-4012"
+    },
+    {
+      "field": "inLanguage",
+      "fullPath": "AssessmentProfile.inLanguage",
+      "description": "",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3001,
+      "attributeId": 4013,
+      "entityIdPath": "3001,-4013"
+    },
+    {
+      "field": "industryType",
+      "fullPath": "AssessmentProfile.industryType",
+      "description": "Type of industry; select from an existing enumeration of such types such as the SIC, NAICS, and ISIC classifications.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3001,
+      "attributeId": 4014,
+      "entityIdPath": "3001,-4014"
+    },
+    {
+      "field": "keyword",
+      "fullPath": "AssessmentProfile.keyword",
+      "description": "Keyword or key phrase describing relevant aspects of an entity.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3001,
+      "attributeId": 4015,
+      "entityIdPath": "3001,-4015"
+    },
+    {
+      "field": "methodType",
+      "fullPath": "AssessmentProfile.methodType",
+      "description": "Type of method used to conduct an assessment; select from an existing enumeration of such types.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3001,
+      "attributeId": 4016,
+      "entityIdPath": "3001,-4016"
+    },
+    {
+      "field": "name",
+      "fullPath": "AssessmentProfile.name",
+      "description": "",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3001,
+      "attributeId": 4017,
+      "entityIdPath": "3001,-4017"
+    },
+    {
+      "field": "occupationType",
+      "fullPath": "AssessmentProfile.occupationType",
+      "description": "Type of occupation; select from an existing enumeration of such types.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3001,
+      "attributeId": 4018,
+      "entityIdPath": "3001,-4018"
+    },
+    {
+      "field": "offeredBy",
+      "fullPath": "AssessmentProfile.offeredBy",
+      "description": "Agent that offers the resource.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3001,
+      "attributeId": 4019,
+      "entityIdPath": "3001,-4019"
+    },
+    {
+      "field": "ownedBy",
+      "fullPath": "AssessmentProfile.ownedBy",
+      "description": "Organization or person with an enforceable claim or legal title to the resource.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3001,
+      "attributeId": 4020,
+      "entityIdPath": "3001,-4020"
+    },
+    {
+      "field": "scoringMethodDescription",
+      "fullPath": "AssessmentProfile.scoringMethodDescription",
+      "description": "Textual description of the method used to score the assessment.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3001,
+      "attributeId": 4021,
+      "entityIdPath": "3001,-4021"
+    },
+    {
+      "field": "scoringMethodExample",
+      "fullPath": "AssessmentProfile.scoringMethodExample",
+      "description": "Webpage or online document providing an example of the method or tool used to score the assessment.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3001,
+      "attributeId": 4022,
+      "entityIdPath": "3001,-4022"
+    },
+    {
+      "field": "subject",
+      "fullPath": "AssessmentProfile.subject",
+      "description": "Words or brief phrases describing the topicality of the entity; select subject terms from an existing enumeration of such terms.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3001,
+      "attributeId": 4023,
+      "entityIdPath": "3001,-4023"
+    },
+    {
+      "field": "subjectWebpage",
+      "fullPath": "AssessmentProfile.subjectWebpage",
+      "description": "Webpage that describes this entity.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3001,
+      "attributeId": 4024,
+      "entityIdPath": "3001,-4024"
+    },
+    {
+      "field": "altCodedNotation",
+      "fullPath": "Competency.altCodedNotation",
+      "description": "An alphanumeric notation or ID code identifying this competency in common use among end-users.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3002,
+      "attributeId": 4025,
+      "entityIdPath": "3002,-4025"
+    },
+    {
+      "field": "ceasn:alignTo",
+      "fullPath": "Competency.ceasn:alignTo",
+      "description": "An alignment is an assertion of some degree of equivalency between the subject and the object of the assertion.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3002,
+      "attributeId": 4026,
+      "entityIdPath": "3002,-4026"
+    },
+    {
+      "field": "ceasn:listID",
+      "fullPath": "Competency.ceasn:listID",
+      "description": "An alphanumeric string indicating the relative position of a resource in an ordered list of resources such as \"A\", \"B\", or \"a\", \"b\", or \"I\", \"II\", or \"1\", \"2\".",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3002,
+      "attributeId": 4027,
+      "entityIdPath": "3002,-4027"
+    },
+    {
+      "field": "ceterms:environmentalHazardType",
+      "fullPath": "Competency.ceterms:environmentalHazardType",
+      "description": "Type of condition in the physical work performance environment that entails risk exposures requiring mitigating processes; select from an existing enumeration of such types.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3002,
+      "attributeId": 4028,
+      "entityIdPath": "3002,-4028"
+    },
+    {
+      "field": "ceterms:physicalCapabilityType",
+      "fullPath": "Competency.ceterms:physicalCapabilityType",
+      "description": "Type of physical activity required or expected in performance; select from an existing enumeration of such types.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3002,
+      "attributeId": 4029,
+      "entityIdPath": "3002,-4029"
+    },
+    {
+      "field": "ceterms:sensoryCapabilityType",
+      "fullPath": "Competency.ceterms:sensoryCapabilityType",
+      "description": "Type of required or expected sensory capability; select from an existing enumeration of such types.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3002,
+      "attributeId": 4030,
+      "entityIdPath": "3002,-4030"
+    },
+    {
+      "field": "codedNotation",
+      "fullPath": "Competency.codedNotation",
+      "description": "An alphanumeric notation or ID code as defined by the promulgating body to identify this resource.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3002,
+      "attributeId": 4031,
+      "entityIdPath": "3002,-4031"
+    },
+    {
+      "field": "competencyLabel",
+      "fullPath": "Competency.competencyLabel",
+      "description": "Short identifying phrase or name applied to a competency by the creator of the competency framework.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3002,
+      "attributeId": 4032,
+      "entityIdPath": "3002,-4032"
+    },
+    {
+      "field": "competencyText",
+      "fullPath": "Competency.competencyText",
+      "description": "The text of the competency.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3002,
+      "attributeId": 4033,
+      "entityIdPath": "3002,-4033"
+    },
+    {
+      "field": "complexityLevel",
+      "fullPath": "Competency.complexityLevel",
+      "description": "The expected performance level of a learner or professional as defined by a competency.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3002,
+      "attributeId": 4034,
+      "entityIdPath": "3002,-4034"
+    },
+    {
+      "field": "conceptKeyword",
+      "fullPath": "Competency.conceptKeyword",
+      "description": "A word or phrase used by the promulgating agency to refine and differentiate individual resources contextually.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3002,
+      "attributeId": 4035,
+      "entityIdPath": "3002,-4035"
+    },
+    {
+      "field": "conceptTerm",
+      "fullPath": "Competency.conceptTerm",
+      "description": "A term drawn from a controlled vocabulary used by the promulgating agency to refine and differentiate individual resources contextually.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3002,
+      "attributeId": 4036,
+      "entityIdPath": "3002,-4036"
+    },
+    {
+      "field": "educationLevelType",
+      "fullPath": "Competency.educationLevelType",
+      "description": "A general statement describing the education or training context. Alternatively, a more specific statement of the location of the audience in terms of its progression through an education or training context.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3002,
+      "attributeId": 4037,
+      "entityIdPath": "3002,-4037"
+    },
+    {
+      "field": "hasProgressionLevel",
+      "fullPath": "Competency.hasProgressionLevel",
+      "description": "Reference to a specific point in a progression model.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3002,
+      "attributeId": 4038,
+      "entityIdPath": "3002,-4038"
+    },
+    {
+      "field": "inLanguage",
+      "fullPath": "Competency.inLanguage",
+      "description": "The primary language used in or by this resource.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3002,
+      "attributeId": 4039,
+      "entityIdPath": "3002,-4039"
+    },
+    {
+      "field": "performanceLevelType",
+      "fullPath": "Competency.performanceLevelType",
+      "description": "Type of required or expected human performance level;",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3002,
+      "attributeId": 4040,
+      "entityIdPath": "3002,-4040"
+    },
+    {
+      "field": "author",
+      "fullPath": "CompetencyFramework.author",
+      "description": "A person or organization chiefly responsible for the intellectual or artistic content of this competency framework or competency.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3003,
+      "attributeId": 4041,
+      "entityIdPath": "3003,-4041"
+    },
+    {
+      "field": "ceasn:localSubject and \nceterms:instructionalProgramType",
+      "fullPath": "CompetencyFramework.ceasn:localSubject and \nceterms:instructionalProgramType",
+      "description": "The text string denoting the subject of the competency framework or competency as designated by the promulgating agency.\nType of instructional program; select from an existing enumeration of such types.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3003,
+      "attributeId": 4042,
+      "entityIdPath": "3003,-4042"
+    },
+    {
+      "field": "dateValidFrom",
+      "fullPath": "CompetencyFramework.dateValidFrom",
+      "description": "Beginning date of validity of this competency framework.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3003,
+      "attributeId": 4043,
+      "entityIdPath": "3003,-4043"
+    },
+    {
+      "field": "dateValidUntil",
+      "fullPath": "CompetencyFramework.dateValidUntil",
+      "description": "End date of validity of this competency framework.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3003,
+      "attributeId": 4044,
+      "entityIdPath": "3003,-4044"
+    },
+    {
+      "field": "description",
+      "fullPath": "CompetencyFramework.description",
+      "description": "A short description of this resource.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3003,
+      "attributeId": 4045,
+      "entityIdPath": "3003,-4045"
+    },
+    {
+      "field": "inLanguage",
+      "fullPath": "CompetencyFramework.inLanguage",
+      "description": "The primary language used in or by this resource.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3003,
+      "attributeId": 4046,
+      "entityIdPath": "3003,-4046"
+    },
+    {
+      "field": "license",
+      "fullPath": "CompetencyFramework.license",
+      "description": "A legal document giving official permission to do something with this resource.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3003,
+      "attributeId": 4047,
+      "entityIdPath": "3003,-4047"
+    },
+    {
+      "field": "name",
+      "fullPath": "CompetencyFramework.name",
+      "description": "The name or title of this resource.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3003,
+      "attributeId": 4048,
+      "entityIdPath": "3003,-4048"
+    },
+    {
+      "field": "publicationStatusType",
+      "fullPath": "CompetencyFramework.publicationStatusType",
+      "description": "The publication status of the of this resource.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3003,
+      "attributeId": 4049,
+      "entityIdPath": "3003,-4049"
+    },
+    {
+      "field": "publisher",
+      "fullPath": "CompetencyFramework.publisher",
+      "description": "An agent responsible for making this resource available.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3003,
+      "attributeId": 4050,
+      "entityIdPath": "3003,-4050"
+    },
+    {
+      "field": "rights",
+      "fullPath": "CompetencyFramework.rights",
+      "description": "Information about rights held in and over this resource.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3003,
+      "attributeId": 4051,
+      "entityIdPath": "3003,-4051"
+    },
+    {
+      "field": "rightsHolder",
+      "fullPath": "CompetencyFramework.rightsHolder",
+      "description": "An agent owning or managing rights over this resource.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3003,
+      "attributeId": 4052,
+      "entityIdPath": "3003,-4052"
+    },
+    {
+      "field": "source",
+      "fullPath": "CompetencyFramework.source",
+      "description": "The original competency framework which this resource is based on or derived from.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3003,
+      "attributeId": 4053,
+      "entityIdPath": "3003,-4053"
+    },
+    {
+      "field": "Requires ->minimumAge",
+      "fullPath": "ConditionProfile.Requires ->minimumAge",
+      "description": "Minimum allowed age at which a person is eligible for the credential.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3004,
+      "attributeId": 4054,
+      "entityIdPath": "3004,-4054"
+    },
+    {
+      "field": "Requires ->targetCompetency",
+      "fullPath": "ConditionProfile.Requires ->targetCompetency",
+      "description": "A competency relevant to the condition being described.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3004,
+      "attributeId": 4055,
+      "entityIdPath": "3004,-4055"
+    },
+    {
+      "field": "AvailableAt",
+      "fullPath": "Course.AvailableAt",
+      "description": "Physical location where the course can be pursued.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3005,
+      "attributeId": 4056,
+      "entityIdPath": "3005,-4056"
+    },
+    {
+      "field": "accreditedBy",
+      "fullPath": "Course.accreditedBy",
+      "description": "Quality assurance organization that provides official authorization to, or approval of, a credential, organization, assessment, or learning opportunity.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3005,
+      "attributeId": 4057,
+      "entityIdPath": "3005,-4057"
+    },
+    {
+      "field": "alternateName",
+      "fullPath": "Course.alternateName",
+      "description": "Alias for the entity including acronyms, alpha-numeric notations, and other forms of name abbreviations in common use such as PhD, MA, and BA.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3005,
+      "attributeId": 4058,
+      "entityIdPath": "3005,-4058"
+    },
+    {
+      "field": "approvedBy",
+      "fullPath": "Course.approvedBy",
+      "description": "Organization that pronounces favorable judgment for this  assessment.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3005,
+      "attributeId": 4059,
+      "entityIdPath": "3005,-4059"
+    },
+    {
+      "field": "assessmentMethodDescription",
+      "fullPath": "Course.assessmentMethodDescription",
+      "description": "Description of the methods used to conduct an assessment.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3005,
+      "attributeId": 4060,
+      "entityIdPath": "3005,-4060"
+    },
+    {
+      "field": "assessmentMethodType",
+      "fullPath": "Course.assessmentMethodType",
+      "description": "Type of method used to conduct an assessment; select from an existing enumeration of such types.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3005,
+      "attributeId": 4061,
+      "entityIdPath": "3005,-4061"
+    },
+    {
+      "field": "audienceLevelType",
+      "fullPath": "Course.audienceLevelType",
+      "description": "Type of level indicating a point in a progression through an educational or training context.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3005,
+      "attributeId": 4062,
+      "entityIdPath": "3005,-4062"
+    },
+    {
+      "field": "audienceType",
+      "fullPath": "Course.audienceType",
+      "description": "The type of credential seeker for whom the entity is applicable.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3005,
+      "attributeId": 4063,
+      "entityIdPath": "3005,-4063"
+    },
+    {
+      "field": "availabilityListing",
+      "fullPath": "Course.availabilityListing",
+      "description": "Entity describing an educational or training opportunity.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3005,
+      "attributeId": 4064,
+      "entityIdPath": "3005,-4064"
+    },
+    {
+      "field": "availableAt",
+      "fullPath": "Course.availableAt",
+      "description": "Physical location where the credential, assessment, or learning opportunity can be pursued.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3005,
+      "attributeId": 4065,
+      "entityIdPath": "3005,-4065"
+    },
+    {
+      "field": "availableOnlineAt",
+      "fullPath": "Course.availableOnlineAt",
+      "description": "Online location where the course can be pursued.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3005,
+      "attributeId": 4066,
+      "entityIdPath": "3005,-4066"
+    },
+    {
+      "field": "codedNotation",
+      "fullPath": "Course.codedNotation",
+      "description": "Set of alphanumeric symbols that uniquely identifies an item and supports its discovery and use.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3005,
+      "attributeId": 4067,
+      "entityIdPath": "3005,-4067"
+    },
+    {
+      "field": "creditUnitTypeDescription",
+      "fullPath": "Course.creditUnitTypeDescription",
+      "description": "Detailed description of credit unit type.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3005,
+      "attributeId": 4068,
+      "entityIdPath": "3005,-4068"
+    },
+    {
+      "field": "creditValue",
+      "fullPath": "Course.creditValue",
+      "description": "A credit-related value.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3005,
+      "attributeId": 4069,
+      "entityIdPath": "3005,-4069"
+    },
+    {
+      "field": "dateEffective",
+      "fullPath": "Course.dateEffective",
+      "description": "Effective date of this resource's content.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3005,
+      "attributeId": 4070,
+      "entityIdPath": "3005,-4070"
+    },
+    {
+      "field": "deliveryType",
+      "fullPath": "Course.deliveryType",
+      "description": "type of means by which a course is delivered to credential seekers and by which they interact; select from an existing enumeration of such types.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3005,
+      "attributeId": 4071,
+      "entityIdPath": "3005,-4071"
+    },
+    {
+      "field": "deliveryTypeDescription",
+      "fullPath": "Course.deliveryTypeDescription",
+      "description": "Detailed description of the delivery type of an assessment or learning opportunity.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3005,
+      "attributeId": 4072,
+      "entityIdPath": "3005,-4072"
+    },
+    {
+      "field": "description",
+      "fullPath": "Course.description",
+      "description": "Statement, characterization or account of the entity.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3005,
+      "attributeId": 4073,
+      "entityIdPath": "3005,-4073"
+    },
+    {
+      "field": "estimatedCost",
+      "fullPath": "Course.estimatedCost",
+      "description": "Estimated cost of a course.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3005,
+      "attributeId": 4074,
+      "entityIdPath": "3005,-4074"
+    },
+    {
+      "field": "estimatedDuration",
+      "fullPath": "Course.estimatedDuration",
+      "description": "Estimated time it will take to complete a course. [=>DurationProfile]",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3005,
+      "attributeId": 4075,
+      "entityIdPath": "3005,-4075"
+    },
+    {
+      "field": "expirationDate",
+      "fullPath": "Course.expirationDate",
+      "description": "Date beyond which the resource is no longer offered or available.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3005,
+      "attributeId": 4076,
+      "entityIdPath": "3005,-4076"
+    },
+    {
+      "field": "financialAssistance",
+      "fullPath": "Course.financialAssistance",
+      "description": "Entity that describes financial assistance for which this course qualifies.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3005,
+      "attributeId": 4077,
+      "entityIdPath": "3005,-4077"
+    },
+    {
+      "field": "inLanguage",
+      "fullPath": "Course.inLanguage",
+      "description": "The primary language or languages of the entity, even if it makes use of other languages; e.g., a course offered in English to teach Spanish would have an inLanguage of English, while a credential in Quebec could have an inLanguage of both French and English.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3005,
+      "attributeId": 4078,
+      "entityIdPath": "3005,-4078"
+    },
+    {
+      "field": "keyword",
+      "fullPath": "Course.keyword",
+      "description": "Keyword or key phrase describing relevant aspects of an entity.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3005,
+      "attributeId": 4079,
+      "entityIdPath": "3005,-4079"
+    },
+    {
+      "field": "learningMethodType\nlearningMethodDescription",
+      "fullPath": "Course.learningMethodType\nlearningMethodDescription",
+      "description": "- Types of methods used to conduct the learning opportunity; select from an existing enumeration of such types.\n- Description of the learning methods for a resource.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3005,
+      "attributeId": 4080,
+      "entityIdPath": "3005,-4080"
+    },
+    {
+      "field": "lifeCycleStatusType",
+      "fullPath": "Course.lifeCycleStatusType",
+      "description": "Type of state of the resource in terms of its stage in a life cycle; select from an enumeration of such types.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3005,
+      "attributeId": 4081,
+      "entityIdPath": "3005,-4081"
+    },
+    {
+      "field": "name",
+      "fullPath": "Course.name",
+      "description": "Name or title of the resource.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3005,
+      "attributeId": 4082,
+      "entityIdPath": "3005,-4082"
+    },
+    {
+      "field": "offerFrequencyType",
+      "fullPath": "Course.offerFrequencyType",
+      "description": "Type of frequency at which a resource is offered; select from an existing enumeration of such types.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3005,
+      "attributeId": 4083,
+      "entityIdPath": "3005,-4083"
+    },
+    {
+      "field": "offeredBy",
+      "fullPath": "Course.offeredBy",
+      "description": "Agent that offers the resource.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3005,
+      "attributeId": 4084,
+      "entityIdPath": "3005,-4084"
+    },
+    {
+      "field": "ownedBy",
+      "fullPath": "Course.ownedBy",
+      "description": "Organization or person with an enforceable claim or legal title to the resource.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3005,
+      "attributeId": 4085,
+      "entityIdPath": "3005,-4085"
+    },
+    {
+      "field": "recognizedBy",
+      "fullPath": "Course.recognizedBy",
+      "description": "Agent that acknowledges the validity of the course.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3005,
+      "attributeId": 4086,
+      "entityIdPath": "3005,-4086"
+    },
+    {
+      "field": "regulatedBy",
+      "fullPath": "Course.regulatedBy",
+      "description": "Quality assurance organization that enforces the legal requirements of the course.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3005,
+      "attributeId": 4087,
+      "entityIdPath": "3005,-4087"
+    },
+    {
+      "field": "subject",
+      "fullPath": "Course.subject",
+      "description": "Words or brief phrases describing the topicality of the entity; select subject terms from an existing enumeration of such terms.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3005,
+      "attributeId": 4088,
+      "entityIdPath": "3005,-4088"
+    },
+    {
+      "field": "subjectWebpage",
+      "fullPath": "Course.subjectWebpage",
+      "description": "The webpage that describes this entity.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3005,
+      "attributeId": 4089,
+      "entityIdPath": "3005,-4089"
+    },
+    {
+      "field": "targetAssessment",
+      "fullPath": "Course.targetAssessment",
+      "description": "Assessment that provides direct, indirect, formative or summative evaluation or estimation of the nature, ability, or quality for an entity.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3005,
+      "attributeId": 4090,
+      "entityIdPath": "3005,-4090"
+    },
+    {
+      "field": "targetLearningResource",
+      "fullPath": "Course.targetLearningResource",
+      "description": "Learning object or resource that is used as part of an learning activity.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3005,
+      "attributeId": 4091,
+      "entityIdPath": "3005,-4091"
+    },
+    {
+      "field": "teaches",
+      "fullPath": "Course.teaches",
+      "description": "Competency that the course is intended to teach.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3005,
+      "attributeId": 4092,
+      "entityIdPath": "3005,-4092"
+    },
+    {
+      "field": "ceterms:creditLevelType",
+      "fullPath": "Course.ValueProfile.ceterms:creditLevelType",
+      "description": "Credit Level Type",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3006,
+      "attributeId": 4093,
+      "entityIdPath": "3006,-4093"
+    },
+    {
+      "field": "creditUnitType and value",
+      "fullPath": "Course.ValueProfile.creditUnitType and value",
+      "description": "A description of value awarded for, required by, or otherwise related to the resource.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3006,
+      "attributeId": 4094,
+      "entityIdPath": "3006,-4094"
+    },
+    {
+      "field": "@type",
+      "fullPath": "Credential.@type",
+      "description": "Type of credential",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3007,
+      "attributeId": 4095,
+      "entityIdPath": "3007,-4095"
+    },
+    {
+      "field": "Expiration Date",
+      "fullPath": "Credential.Expiration Date",
+      "description": "Date beyond which the resource is no longer offered or available.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3007,
+      "attributeId": 4096,
+      "entityIdPath": "3007,-4096"
+    },
+    {
+      "field": "alternateName",
+      "fullPath": "Credential.alternateName",
+      "description": "Alias for the entity including acronyms, alphanumeric notations, and other forms of name abbreviations in common use such as PhD, MA, and BA.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3007,
+      "attributeId": 4097,
+      "entityIdPath": "3007,-4097"
+    },
+    {
+      "field": "assessmentMethodType",
+      "fullPath": "Credential.assessmentMethodType",
+      "description": "Type of method used to conduct an assessment; select from an existing enumeration of such types.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3007,
+      "attributeId": 4098,
+      "entityIdPath": "3007,-4098"
+    },
+    {
+      "field": "audienceLevelType",
+      "fullPath": "Credential.audienceLevelType",
+      "description": "Type of level indicating a point in a progression through an educational or training context, for which the credential is intended; select from an existing enumeration of such types.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3007,
+      "attributeId": 4099,
+      "entityIdPath": "3007,-4099"
+    },
+    {
+      "field": "ceterms:credentialId",
+      "fullPath": "Credential.ceterms:credentialId",
+      "description": "Globally unique identifier by which the creator, owner or provider of a credential recognizes that credential in transactions with the external environment (e.g., in verifiable claims involving the credential).",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3007,
+      "attributeId": 4100,
+      "entityIdPath": "3007,-4100"
+    },
+    {
+      "field": "credentialStatusType",
+      "fullPath": "Credential.credentialStatusType",
+      "description": "Type of official status of the credential; select from an enumeration of such types.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3007,
+      "attributeId": 4101,
+      "entityIdPath": "3007,-4101"
+    },
+    {
+      "field": "dateEffective",
+      "fullPath": "Credential.dateEffective",
+      "description": "Effective date of the content of a credential, assessment or learning opportunity.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3007,
+      "attributeId": 4102,
+      "entityIdPath": "3007,-4102"
+    },
+    {
+      "field": "description",
+      "fullPath": "Credential.description",
+      "description": "Statement, characterization or account of the entity.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3007,
+      "attributeId": 4103,
+      "entityIdPath": "3007,-4103"
+    },
+    {
+      "field": "estimatedDuration",
+      "fullPath": "Credential.estimatedDuration",
+      "description": "Estimated time it will take to complete a credential, learning opportunity or assessment.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3007,
+      "attributeId": 4104,
+      "entityIdPath": "3007,-4104"
+    },
+    {
+      "field": "image",
+      "fullPath": "Credential.image",
+      "description": "Image, icon or logo that represents the entity including registered trade or service marks.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3007,
+      "attributeId": 4105,
+      "entityIdPath": "3007,-4105"
+    },
+    {
+      "field": "instructionalProgramType",
+      "fullPath": "Credential.instructionalProgramType",
+      "description": "Type of instructional program; select from an existing enumeration of such types. For U.S. credentials, best practice is to use a framework such as the CIP (Classification of Instructional Programs). Other credentials may use any framework of the class CTDL InstructionalProgramClassification.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3007,
+      "attributeId": 4106,
+      "entityIdPath": "3007,-4106"
+    },
+    {
+      "field": "keyword",
+      "fullPath": "Credential.keyword",
+      "description": "Keyword or key phrase describing relevant aspects of an entity.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3007,
+      "attributeId": 4107,
+      "entityIdPath": "3007,-4107"
+    },
+    {
+      "field": "naics",
+      "fullPath": "Credential.naics",
+      "description": "North American Industry Classification System (NAICS) code of an organization or business person.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3007,
+      "attributeId": 4108,
+      "entityIdPath": "3007,-4108"
+    },
+    {
+      "field": "name",
+      "fullPath": "Credential.name",
+      "description": "Name or title of the resource.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3007,
+      "attributeId": 4109,
+      "entityIdPath": "3007,-4109"
+    },
+    {
+      "field": "occupationType",
+      "fullPath": "Credential.occupationType",
+      "description": "Type of occupation; select from an existing enumeration of such types. For U.S. credentials, best practice is to identify an occupation using a framework such as the O*NET. Other credentials may use any framework of the class ceterms:OccupationClassification, such as the EU's ESCO, ISCO-08, and SOC 2010.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3007,
+      "attributeId": 4110,
+      "entityIdPath": "3007,-4110"
+    },
+    {
+      "field": "requires",
+      "fullPath": "Credential.requires",
+      "description": "Requirement or set of requirements for this credential, learning opportunity, or assessment.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3007,
+      "attributeId": 4111,
+      "entityIdPath": "3007,-4111"
+    },
+    {
+      "field": "subject",
+      "fullPath": "Credential.subject",
+      "description": "Words or brief phrases describing the topicality of the entity; select subject terms from an existing enumeration of such terms.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3007,
+      "attributeId": 4112,
+      "entityIdPath": "3007,-4112"
+    },
+    {
+      "field": "subjectWebpage",
+      "fullPath": "Credential.subjectWebpage",
+      "description": "Webpage that describes this entity.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3007,
+      "attributeId": 4113,
+      "entityIdPath": "3007,-4113"
+    },
+    {
+      "field": "AccreditedBy",
+      "fullPath": "CredentialOrganization\nQACredentialOrganization.AccreditedBy",
+      "description": "Quality assurance relationships where an external org accredits/approves, etc the target organization",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3008,
+      "attributeId": 4114,
+      "entityIdPath": "3008,-4114"
+    },
+    {
+      "field": "AccreditedBy, ApprovedBy, recognizedBy, regulatedBy",
+      "fullPath": "CredentialOrganization\nQACredentialOrganization.AccreditedBy, ApprovedBy, recognizedBy, regulatedBy",
+      "description": "Quality assurance relationships where an external org accredits/approves, etc the target organization",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3008,
+      "attributeId": 4115,
+      "entityIdPath": "3008,-4115"
+    },
+    {
+      "field": "FEIN, DUNS, IPEDSID, ISICV4, LEI, NCESIS, OPEID",
+      "fullPath": "CredentialOrganization\nQACredentialOrganization.FEIN, DUNS, IPEDSID, ISICV4, LEI, NCESIS, OPEID",
+      "description": "There are concrete properties in CTDL for the references identifiers",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3008,
+      "attributeId": 4116,
+      "entityIdPath": "3008,-4116"
+    },
+    {
+      "field": "LifeCycleStatusType",
+      "fullPath": "CredentialOrganization\nQACredentialOrganization.LifeCycleStatusType",
+      "description": "Type of state of the resource in terms of its stage in a life cycle; select from an enumeration of such types.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3008,
+      "attributeId": 4117,
+      "entityIdPath": "3008,-4117"
+    },
+    {
+      "field": "accreditedBy",
+      "fullPath": "CredentialOrganization\nQACredentialOrganization.accreditedBy",
+      "description": "Quality assurance organization that provides official authorization to, or approval of, a credential, organization, assessment, or learning opportunity.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3008,
+      "attributeId": 4118,
+      "entityIdPath": "3008,-4118"
+    },
+    {
+      "field": "accreditedIn",
+      "fullPath": "CredentialOrganization\nQACredentialOrganization.accreditedIn",
+      "description": "Region or political jurisdiction such as a state, province or locale in which the credential, learning opportunity or assessment is accredited.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3008,
+      "attributeId": 4119,
+      "entityIdPath": "3008,-4119"
+    },
+    {
+      "field": "agentType",
+      "fullPath": "CredentialOrganization\nQACredentialOrganization.agentType",
+      "description": "Type of organization such as educational institution, credentialing organization or quality assurance body",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3008,
+      "attributeId": 4120,
+      "entityIdPath": "3008,-4120"
+    },
+    {
+      "field": "alternateName",
+      "fullPath": "CredentialOrganization\nQACredentialOrganization.alternateName",
+      "description": "Alias for the entity including acronyms, alphanumeric notations, and other forms of name abbreviations in common use such as PhD, MA, and BA.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3008,
+      "attributeId": 4121,
+      "entityIdPath": "3008,-4121"
+    },
+    {
+      "field": "description",
+      "fullPath": "CredentialOrganization\nQACredentialOrganization.description",
+      "description": "A description of the item.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3008,
+      "attributeId": 4122,
+      "entityIdPath": "3008,-4122"
+    },
+    {
+      "field": "image",
+      "fullPath": "CredentialOrganization\nQACredentialOrganization.image",
+      "description": "Image, icon or logo that represents the entity including registered trade or service marks.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3008,
+      "attributeId": 4123,
+      "entityIdPath": "3008,-4123"
+    },
+    {
+      "field": "naics",
+      "fullPath": "CredentialOrganization\nQACredentialOrganization.naics",
+      "description": "North American Industry Classification System (NAICS) code of an organization or business person.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3008,
+      "attributeId": 4124,
+      "entityIdPath": "3008,-4124"
+    },
+    {
+      "field": "name",
+      "fullPath": "CredentialOrganization\nQACredentialOrganization.name",
+      "description": "Name or title of the resource.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3008,
+      "attributeId": 4125,
+      "entityIdPath": "3008,-4125"
+    },
+    {
+      "field": "estimatedDuration",
+      "fullPath": "DurationProfile.estimatedDuration",
+      "description": "Estimated time it will take to complete a credential, learning opportunity or assessment.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3009,
+      "attributeId": 4126,
+      "entityIdPath": "3009,-4126"
+    },
+    {
+      "field": "maximumDuration",
+      "fullPath": "DurationProfile.maximumDuration",
+      "description": "Maximum amount of time it will take to complete the activity.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3009,
+      "attributeId": 4127,
+      "entityIdPath": "3009,-4127"
+    },
+    {
+      "field": "minimumDuration",
+      "fullPath": "DurationProfile.minimumDuration",
+      "description": "Minimum amount of time it will take to complete the activity.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3009,
+      "attributeId": 4128,
+      "entityIdPath": "3009,-4128"
+    },
+    {
+      "field": "identifier",
+      "fullPath": "IdentifierValue.identifier",
+      "description": "Alphanumeric token that identifies this resource and information about the token's originating context or scheme.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3010,
+      "attributeId": 4129,
+      "entityIdPath": "3010,-4129"
+    },
+    {
+      "field": "ceterms:learningMethodType->WorkBased",
+      "fullPath": "Learning Program.ceterms:learningMethodType->WorkBased",
+      "description": "Provides real-world work experiences that may be paid or unpaid and provided in group or individual formats normally outside the classroom.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3011,
+      "attributeId": 4130,
+      "entityIdPath": "3011,-4130"
+    },
+    {
+      "field": "codedNotation",
+      "fullPath": "Learning Program.codedNotation",
+      "description": "Set of alphanumeric symbols that uniquely identifies an item and supports its discovery and use.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3011,
+      "attributeId": 4131,
+      "entityIdPath": "3011,-4131"
+    },
+    {
+      "field": "deliveryType",
+      "fullPath": "Learning Program.deliveryType",
+      "description": "- Type of means by which a learning program is delivered to credential seekers and by which they interact; select from an existing enumeration of such types.\n- Detailed description of the delivery type of an assessment or learning opportunity.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3011,
+      "attributeId": 4132,
+      "entityIdPath": "3011,-4132"
+    },
+    {
+      "field": "instructionalProgramType",
+      "fullPath": "Learning Program.instructionalProgramType",
+      "description": "Type of instructional program; select from an existing enumeration of such types.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3011,
+      "attributeId": 4133,
+      "entityIdPath": "3011,-4133"
+    },
+    {
+      "field": "name",
+      "fullPath": "Learning Program.name",
+      "description": "Name or title of the resource.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3011,
+      "attributeId": 4134,
+      "entityIdPath": "3011,-4134"
+    },
+    {
+      "field": "accredits",
+      "fullPath": "QACredentialOrganization.accredits",
+      "description": "Credential, assessment, organization, or learning opportunity for which this organization provides official authorization or approval based on prescribed standards or criteria.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3012,
+      "attributeId": 4135,
+      "entityIdPath": "3012,-4135"
+    },
+    {
+      "field": "creditValue",
+      "fullPath": "QuantitativeValue.creditValue",
+      "description": "The value of the property value node.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3013,
+      "attributeId": 4136,
+      "entityIdPath": "3013,-4136"
+    },
+    {
+      "field": "ceterms:creditUnitType",
+      "fullPath": "ValueProfile.ceterms:creditUnitType",
+      "description": "The type of credit associated with the credit awarded or required.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3014,
+      "attributeId": 4137,
+      "entityIdPath": "3014,-4137"
+    },
+    {
+      "field": "ceterms:creditValue",
+      "fullPath": "ValueProfile.ceterms:creditValue",
+      "description": "A credit-related value.",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3014,
+      "attributeId": 4138,
+      "entityIdPath": "3014,-4138"
+    },
+    {
+      "field": "creditValue",
+      "fullPath": "ValueProfile.creditValue",
+      "description": "A credit-related value. [=>QuantitativeValue]",
+      "schema": "cdtl",
+      "dataType": "string",
+      "entityId": 3014,
+      "attributeId": 4139,
+      "entityIdPath": "3014,-4139"
+    }
+  ]
+}
