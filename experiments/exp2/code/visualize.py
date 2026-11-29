@@ -64,7 +64,8 @@ def get_combined_metrics():
             "tier": MODEL_TIERS[row["model_id"]],
             "full_pass_rate": full_pass_rate,
             "total_cost": row["total_cost"],
-            "avg_time": row["avg_time"],
+            # Time per transform over all transforms (total time / total), as in the report tables
+            "avg_time": row["total_time"] / row["total"],
             "total_time": row["total_time"],
         })
 
@@ -72,65 +73,53 @@ def get_combined_metrics():
     return results
 
 
+def _y_limits(metrics):
+    """Y range that keeps 100% points and their labels inside the frame."""
+    low = min(m["full_pass_rate"] for m in metrics)
+    return (min(low - 3, 90), 102.5)
+
+
+def _place_labels(ax, metrics, xkey, fmt):
+    """Label each point; points that share a pass rate alternate above and below."""
+    groups = {}
+    for m in sorted(metrics, key=lambda m: m[xkey]):
+        groups.setdefault(round(m["full_pass_rate"], 1), []).append(m)
+    for rate, ms in groups.items():
+        for k, m in enumerate(ms):
+            above = (k % 2 == 0) if rate < 100 else (k % 2 == 1)
+            if rate >= 100:
+                # at the ceiling, alternate below the point at two depths
+                dy = -26 if k % 2 == 0 else -46
+            else:
+                dy = -34 if k % 2 == 0 else -54  # below the point, clear of the 95% line
+            ax.annotate(fmt(m), (m[xkey], m["full_pass_rate"]), xytext=(0, dy), textcoords="offset points",
+                        ha="center", fontsize=9, fontweight="bold")
+
+
 def plot_cost_vs_accuracy(metrics, output_path):
     """Create scatter plot of cost vs accuracy."""
     fig, ax = plt.subplots(figsize=(10, 7))
 
     for m in metrics:
-        ax.scatter(
-            m["total_cost"],
-            m["full_pass_rate"],
-            s=300,
-            c=MODEL_COLORS[m["model_id"]],
-            edgecolors="white",
-            linewidths=2,
-            zorder=5,
-            label=f"{m['model_name']} (Tier {m['tier']})"
-        )
+        ax.scatter(m["total_cost"], m["full_pass_rate"], s=300, c=MODEL_COLORS[m["model_id"]],
+                   edgecolors="white", linewidths=2, zorder=5,
+                   label=f"{m['model_name']} (Tier {m['tier']})")
+    _place_labels(ax, metrics, "total_cost", lambda m: m["model_name"])
 
-        # Add label with offset
-        offset_x = 0.015
-        offset_y = 0.8
-        ha = "left"
-        if m["model_id"] == "L-06":  # Claude Sonnet - label to the left
-            offset_x = -0.015
-            ha = "right"
+    ax.axhline(y=95, color="gray", linestyle="--", alpha=0.4, linewidth=1)
+    ax.text(ax.get_xlim()[0], 95.2, " 95% pass rate", fontsize=8, color="gray", va="bottom")
 
-        ax.annotate(
-            m["model_name"],
-            (m["total_cost"], m["full_pass_rate"]),
-            xytext=(m["total_cost"] + offset_x, m["full_pass_rate"] + offset_y),
-            fontsize=10,
-            fontweight="bold",
-            ha=ha,
-        )
-
-    # Add quadrant shading
-    ax.axhline(y=95, color="gray", linestyle="--", alpha=0.3, linewidth=1)
-    ax.axvline(x=0.15, color="gray", linestyle="--", alpha=0.3, linewidth=1)
-
-    # Labels for quadrants
-    ax.text(0.07, 99, "Best Value\n(High accuracy, low cost)",
-            fontsize=9, ha="center", alpha=0.6, style="italic")
-    ax.text(0.27, 90, "Expensive\n(Low accuracy, high cost)",
-            fontsize=9, ha="center", alpha=0.6, style="italic")
-
-    ax.set_xlabel("Total Cost (USD)", fontsize=12, fontweight="bold")
+    ax.set_xlabel("Total Cost for 56 Transforms (USD)", fontsize=12, fontweight="bold")
     ax.set_ylabel("Full Pass Rate (%)", fontsize=12, fontweight="bold")
     ax.set_title("Experiment 2: Cost vs Accuracy\n(56 transforms: 12 PDP + 44 CDTL)",
                  fontsize=14, fontweight="bold", pad=15)
 
-    ax.set_xlim(0, 0.38)
-    ax.set_ylim(88, 100)
-
+    costs = [m["total_cost"] for m in metrics]
+    ax.set_xlim(0, max(costs) * 1.25)
+    ax.set_ylim(*_y_limits(metrics))
+    ax.set_yticks([t for t in ax.get_yticks() if t <= 100])
     ax.grid(True, alpha=0.3)
-    ax.legend(loc="lower right", framealpha=0.9)
-
-    # Add tier legend
-    tier2_patch = plt.Line2D([0], [0], marker='o', color='w',
-                              markerfacecolor='#2E86AB', markersize=10, label='Tier 2 (Small LLM)')
-    tier3_patch = plt.Line2D([0], [0], marker='o', color='w',
-                              markerfacecolor='#E07A5F', markersize=10, label='Tier 3 (Large LLM)')
+    ax.legend(loc="lower left", framealpha=0.9)
 
     plt.tight_layout()
     plt.savefig(output_path, dpi=150, bbox_inches="tight", facecolor="white")
@@ -142,60 +131,29 @@ def plot_speed_vs_accuracy(metrics, output_path):
     """Create scatter plot of speed vs accuracy with cost as bubble size."""
     fig, ax = plt.subplots(figsize=(10, 7))
 
-    # Normalize cost for bubble size (larger cost = larger bubble)
     costs = [m["total_cost"] for m in metrics]
     min_cost, max_cost = min(costs), max(costs)
-
     for m in metrics:
-        # Scale bubble size: 200 to 800 based on cost
-        size = 200 + (m["total_cost"] - min_cost) / (max_cost - min_cost) * 600
+        size = 200 + (m["total_cost"] - min_cost) / ((max_cost - min_cost) or 1) * 600
+        ax.scatter(m["avg_time"], m["full_pass_rate"], s=size, c=MODEL_COLORS[m["model_id"]],
+                   edgecolors="white", linewidths=2, alpha=0.85, zorder=5)
+    _place_labels(ax, metrics, "avg_time",
+                  lambda m: f"{m['model_name']}\n${m['total_cost']:.3f}")
 
-        ax.scatter(
-            m["avg_time"],
-            m["full_pass_rate"],
-            s=size,
-            c=MODEL_COLORS[m["model_id"]],
-            edgecolors="white",
-            linewidths=2,
-            alpha=0.8,
-            zorder=5,
-        )
-
-        # Custom label positions for each model to avoid overlap
-        label_positions = {
-            "L-03": {"offset_x": 0.4, "offset_y": 1.0, "ha": "left"},   # Claude Haiku - upper right
-            "L-05": {"offset_x": -0.5, "offset_y": -0.3, "ha": "right"},  # Gemini Flash - left of bubble
-            "L-06": {"offset_x": 0.5, "offset_y": -1.5, "ha": "left"},   # Claude Sonnet - lower right
-            "L-08": {"offset_x": -0.4, "offset_y": -1.8, "ha": "right"},  # GPT-5.2 - lower left
-        }
-        pos = label_positions[m["model_id"]]
-
-        ax.annotate(
-            f"{m['model_name']}\n${m['total_cost']:.3f}",
-            (m["avg_time"], m["full_pass_rate"]),
-            xytext=(m["avg_time"] + pos["offset_x"], m["full_pass_rate"] + pos["offset_y"]),
-            fontsize=9,
-            fontweight="bold",
-            ha=pos["ha"],
-        )
-
-    # Add reference lines
-    ax.axhline(y=95, color="green", linestyle="--", alpha=0.4, linewidth=1.5, label="95% threshold")
+    ax.axhline(y=95, color="green", linestyle="--", alpha=0.4, linewidth=1.5)
 
     ax.set_xlabel("Average Time per Transform (seconds)", fontsize=12, fontweight="bold")
     ax.set_ylabel("Full Pass Rate (%)", fontsize=12, fontweight="bold")
     ax.set_title("Experiment 2: Speed vs Accuracy\n(Bubble size = total cost)",
                  fontsize=14, fontweight="bold", pad=15)
 
-    ax.set_xlim(3, 15)
-    ax.set_ylim(88, 100)
-
+    times = [m["avg_time"] for m in metrics]
+    span = max(times) - min(times)
+    ax.set_xlim(max(0, min(times) - span * 0.35 - 0.5), max(times) + span * 0.35 + 0.5)
+    ax.set_ylim(*_y_limits(metrics))
+    ax.set_yticks([t for t in ax.get_yticks() if t <= 100])
+    ax.text(ax.get_xlim()[0], 95.2, " 95% pass rate", fontsize=8, color="green", alpha=0.7, va="bottom")
     ax.grid(True, alpha=0.3)
-
-    # Add annotations for tradeoffs
-    ax.annotate("", xy=(5, 97), xytext=(12, 97),
-                arrowprops=dict(arrowstyle="<->", color="gray", alpha=0.5))
-    ax.text(8.5, 97.5, "Speed vs Cost tradeoff", ha="center", fontsize=9, alpha=0.6, style="italic")
 
     plt.tight_layout()
     plt.savefig(output_path, dpi=150, bbox_inches="tight", facecolor="white")
