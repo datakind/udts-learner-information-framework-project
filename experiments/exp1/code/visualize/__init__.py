@@ -141,6 +141,8 @@ def generate_report(output_path: Path | None = None, tier_filter: int | None = N
 def main():
     parser = argparse.ArgumentParser(description="Generate interactive visualization report")
     parser.add_argument('--output', '-o', type=Path, help="Output HTML path")
+    parser.add_argument('--suite', choices=['v1', 'v2'], default='v1',
+                        help="Model suite (read by config at import; v2 writes outputs/v2/report.html)")
     parser.add_argument('--tier', type=int, choices=[1, 2, 3], help="Filter to specific tier")
     parser.add_argument('--reference', '-r', choices=['gold', 'silver', 'goldb'], default='silver',
                         help="Reference dataset for LLM metrics (default: silver)")

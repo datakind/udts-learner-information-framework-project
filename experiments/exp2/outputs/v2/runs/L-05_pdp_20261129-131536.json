@@ -1,0 +1,247 @@
+{
+  "run_id": "L-05_pdp_20261129-131536",
+  "model_id": "L-05",
+  "schema": "pdp",
+  "timestamp": "2026-11-29T13:16:01.692475",
+  "metrics": {
+    "total": 12,
+    "syntax_valid": 12,
+    "functions_valid": 12,
+    "execution_success": 0,
+    "output_correct": 0,
+    "syntax_validity_rate": 1.0,
+    "functions_validity_rate": 1.0,
+    "execution_success_rate": 0.0,
+    "output_correctness_rate": 0.0,
+    "full_pass_rate": 1.0,
+    "total_cost_usd": 0.012225,
+    "cost_per_expression": 0.00101875,
+    "total_time_seconds": 25.04205560684204,
+    "avg_time_seconds": 2.086837967236837
+  },
+  "predictions": [
+    {
+      "source_field": "country",
+      "target_field": "Person.Contact.Address.countryCode",
+      "jsonata_expression": "country ? $countryToISO(country) : undefined",
+      "explanation": "Converts source country name to an ISO 2-character code if present.",
+      "assumptions": [
+        "Source country contains full country names",
+        "Missing or null values should evaluate to undefined"
+      ],
+      "confidence": 5,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.0008565,
+      "time_seconds": 2.39902400970459,
+      "raw_response": "{\n  \"jsonata_expression\": \"country ? $countryToISO(country) : undefined\",\n  \"explanation\": \"Converts source country name to an ISO 2-character code if present.\",\n  \"assumptions\": [\n    \"Source country contains full country names\",\n    \"Missing or null values should evaluate to undefined\"\n  ],\n  \"confidence\": 5\n}"
+    },
+    {
+      "source_field": "course_cip",
+      "target_field": "Course.courseCodeSystem",
+      "jsonata_expression": "course_cip ? \"CIP\" : null",
+      "explanation": "Returns \"CIP\" as the coding system identifier when course_cip is present, otherwise null.",
+      "assumptions": [
+        "Course.courseCodeSystem specifically identifies the coding scheme rather than the code value",
+        "Missing or empty course_cip should map to null"
+      ],
+      "confidence": 4,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.00089475,
+      "time_seconds": 1.7887380123138428,
+      "raw_response": "{\n  \"jsonata_expression\": \"course_cip ? \\\"CIP\\\" : null\",\n  \"explanation\": \"Returns \\\"CIP\\\" as the coding system identifier when course_cip is present, otherwise null.\",\n  \"assumptions\": [\n    \"Course.courseCodeSystem specifically identifies the coding scheme rather than the code value\",\n    \"Missing or empty course_cip should map to null\"\n  ],\n  \"confidence\": 4\n}"
+    },
+    {
+      "source_field": "course_type",
+      "target_field": "Course.courseLevelCharacteristic",
+      "jsonata_expression": "$lookup({\n  'RE': 'Remedial',\n  'DEV': 'Developmental',\n  'COL': 'College-level',\n  'ESL': 'English as a Second Language',\n  'ABE': 'Adult Basic Education'\n}, course_type) ? $lookup({\n  'RE': 'Remedial',\n  'DEV': 'Developmental',\n  'COL': 'College-level',\n  'ESL': 'English as a Second Language',\n  'ABE': 'Adult Basic Education'\n}, course_type) : course_type",
+      "explanation": "Maps PDP course type codes to LIF course level characteristics using dictionary lookup, falling back to input.",
+      "assumptions": [
+        "Source contains standard PDP course type codes such as RE, DEV, or COL."
+      ],
+      "confidence": 4,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.00128025,
+      "time_seconds": 2.153419017791748,
+      "raw_response": "{\n  \"jsonata_expression\": \"$lookup({\\n  'RE': 'Remedial',\\n  'DEV': 'Developmental',\\n  'COL': 'College-level',\\n  'ESL': 'English as a Second Language',\\n  'ABE': 'Adult Basic Education'\\n}, course_type) ? $lookup({\\n  'RE': 'Remedial',\\n  'DEV': 'Developmental',\\n  'COL': 'College-level',\\n  'ESL': 'English as a Second Language',\\n  'ABE': 'Adult Basic Education'\\n}, course_type) : course_type\",\n  \"explanation\": \"Maps PDP course type codes to LIF course level characteristics using dictionary lookup, falling back to input.\",\n  \"assumptions\": [\n    \"Source contains standard PDP course type codes such as RE, DEV, or COL.\"\n  ],\n  \"confidence\": 4\n}"
+    },
+    {
+      "source_field": "course_end_date",
+      "target_field": "Course.courseEndDate",
+      "jsonata_expression": "course_end_date ? $substring($string(course_end_date), 0, 4) & '-' & $substring($string(course_end_date), 4, 2) & '-' & $substring($string(course_end_date), 6, 2) : null",
+      "explanation": "Extracts year, month, and day components from YYYYMMDD string and joins them with hyphens.",
+      "assumptions": [
+        "Source value is an 8-character string or number in YYYYMMDD format",
+        "Missing or null values should return null"
+      ],
+      "confidence": 5,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.0011295,
+      "time_seconds": 2.483412981033325,
+      "raw_response": "{\n  \"jsonata_expression\": \"course_end_date ? $substring($string(course_end_date), 0, 4) & '-' & $substring($string(course_end_date), 4, 2) & '-' & $substring($string(course_end_date), 6, 2) : null\",\n  \"explanation\": \"Extracts year, month, and day components from YYYYMMDD string and joins them with hyphens.\",\n  \"assumptions\": [\n    \"Source value is an 8-character string or number in YYYYMMDD format\",\n    \"Missing or null values should return null\"\n  ],\n  \"confidence\": 5\n}"
+    },
+    {
+      "source_field": "ethnicity",
+      "target_field": "Person.Culture.ethnicity",
+      "jsonata_expression": "ethnicity ? $ethnicityToText(ethnicity) : null",
+      "explanation": "Converts source ethnicity code to LIF ethnicity text, returning null if missing.",
+      "assumptions": [
+        "Source ethnicity contains standard LIF codes (H, N, U)"
+      ],
+      "confidence": 5,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.00083325,
+      "time_seconds": 1.5959551334381104,
+      "raw_response": "{\n  \"jsonata_expression\": \"ethnicity ? $ethnicityToText(ethnicity) : null\",\n  \"explanation\": \"Converts source ethnicity code to LIF ethnicity text, returning null if missing.\",\n  \"assumptions\": [\n    \"Source ethnicity contains standard LIF codes (H, N, U)\"\n  ],\n  \"confidence\": 5\n}"
+    },
+    {
+      "source_field": "date_of_birth",
+      "target_field": "Person.Birth.birthDate",
+      "jsonata_expression": "date_of_birth ? $substring($string(date_of_birth), 0, 4) & '-' & $substring($string(date_of_birth), 4, 2) & '-' & $substring($string(date_of_birth), 6, 2) : null",
+      "explanation": "Converts YYYYMMDD string to standard ISO YYYY-MM-DD format using string slicing and concatenation.",
+      "assumptions": [
+        "Input date_of_birth is an 8-character string or number in YYYYMMDD format",
+        "Missing or empty date_of_birth values evaluate to null"
+      ],
+      "confidence": 5,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.00117375,
+      "time_seconds": 1.9936089515686035,
+      "raw_response": "{\n  \"jsonata_expression\": \"date_of_birth ? $substring($string(date_of_birth), 0, 4) & '-' & $substring($string(date_of_birth), 4, 2) & '-' & $substring($string(date_of_birth), 6, 2) : null\",\n  \"explanation\": \"Converts YYYYMMDD string to standard ISO YYYY-MM-DD format using string slicing and concatenation.\",\n  \"assumptions\": [\n    \"Input date_of_birth is an 8-character string or number in YYYYMMDD format\",\n    \"Missing or empty date_of_birth values evaluate to null\"\n  ],\n  \"confidence\": 5\n}"
+    },
+    {
+      "source_field": "gender",
+      "target_field": "Person.SexAndGender.gender",
+      "jsonata_expression": "gender ? $genderToText(gender) : undefined",
+      "explanation": "Converts source gender code to LIF full text format using custom function if present.",
+      "assumptions": [
+        "Source gender field contains single-character codes (M/F/X/U)."
+      ],
+      "confidence": 5,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.0008415,
+      "time_seconds": 1.5166521072387695,
+      "raw_response": "{\n  \"jsonata_expression\": \"gender ? $genderToText(gender) : undefined\",\n  \"explanation\": \"Converts source gender code to LIF full text format using custom function if present.\",\n  \"assumptions\": [\n    \"Source gender field contains single-character codes (M/F/X/U).\"\n  ],\n  \"confidence\": 5\n}"
+    },
+    {
+      "source_field": "degree_type_sought",
+      "target_field": "Credential.level",
+      "jsonata_expression": "$lookup({\n  'C1': 'Certificate',\n  'C2': 'Certificate',\n  'C4': 'Certificate',\n  'A': 'Associate',\n  'B': 'Bachelor',\n  'PB': 'Post-Baccalaureate Certificate',\n  'M': 'Master',\n  'D': 'Doctoral',\n  'FP': 'Professional',\n  'PC': 'Graduate Certificate',\n  'NC': 'Non-Credential'\n}, degree_type_sought)",
+      "explanation": "Maps PDP degree_type_sought codes to standardized credential level values using a lookup table.",
+      "assumptions": [
+        "UK or unmatched codes resolve to undefined or null.",
+        "Input degree codes match the documented PDP standard."
+      ],
+      "confidence": 5,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.0013935,
+      "time_seconds": 2.737506866455078,
+      "raw_response": "{\n  \"jsonata_expression\": \"$lookup({\\n  'C1': 'Certificate',\\n  'C2': 'Certificate',\\n  'C4': 'Certificate',\\n  'A': 'Associate',\\n  'B': 'Bachelor',\\n  'PB': 'Post-Baccalaureate Certificate',\\n  'M': 'Master',\\n  'D': 'Doctoral',\\n  'FP': 'Professional',\\n  'PC': 'Graduate Certificate',\\n  'NC': 'Non-Credential'\\n}, degree_type_sought)\",\n  \"explanation\": \"Maps PDP degree_type_sought codes to standardized credential level values using a lookup table.\",\n  \"assumptions\": [\n    \"UK or unmatched codes resolve to undefined or null.\",\n    \"Input degree codes match the documented PDP standard.\"\n  ],\n  \"confidence\": 5\n}"
+    },
+    {
+      "source_field": "course_begin_date",
+      "target_field": "Course.courseBeginDate",
+      "jsonata_expression": "course_begin_date ? $substring($string(course_begin_date), 0, 4) & '-' & $substring($string(course_begin_date), 4, 2) & '-' & $substring($string(course_begin_date), 6, 2) : null",
+      "explanation": "Extracts year, month, and day substrings to format as YYYY-MM-DD.",
+      "assumptions": [
+        "Source value contains 8 characters representing YYYYMMDD",
+        "Missing or null dates should return null"
+      ],
+      "confidence": 5,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.001101,
+      "time_seconds": 2.119126081466675,
+      "raw_response": "{\n  \"jsonata_expression\": \"course_begin_date ? $substring($string(course_begin_date), 0, 4) & '-' & $substring($string(course_begin_date), 4, 2) & '-' & $substring($string(course_begin_date), 6, 2) : null\",\n  \"explanation\": \"Extracts year, month, and day substrings to format as YYYY-MM-DD.\",\n  \"assumptions\": [\n    \"Source value contains 8 characters representing YYYYMMDD\",\n    \"Missing or null dates should return null\"\n  ],\n  \"confidence\": 5\n}"
+    },
+    {
+      "source_field": "current_country",
+      "target_field": "Person.Contact.Address.countryCode",
+      "jsonata_expression": "current_country ? $countryToISO(current_country) : null",
+      "explanation": "Converts source country name to an ISO 2-character code, handling null or missing values gracefully.",
+      "assumptions": [
+        "current_country contains country names compatible with $countryToISO"
+      ],
+      "confidence": 5,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.00087,
+      "time_seconds": 1.7873821258544922,
+      "raw_response": "{\n  \"jsonata_expression\": \"current_country ? $countryToISO(current_country) : null\",\n  \"explanation\": \"Converts source country name to an ISO 2-character code, handling null or missing values gracefully.\",\n  \"assumptions\": [\n    \"current_country contains country names compatible with $countryToISO\"\n  ],\n  \"confidence\": 5\n}"
+    },
+    {
+      "source_field": "delivery_method",
+      "target_field": "Course.instructionalDelivery",
+      "jsonata_expression": "delivery_method ? $deliveryMethodToText(delivery_method) : undefined",
+      "explanation": "Converts source delivery method code to full text using the custom LIF function when present.",
+      "assumptions": [
+        "delivery_method contains single-character codes compatible with $deliveryMethodToText (F/O/H/B)"
+      ],
+      "confidence": 5,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.00089475,
+      "time_seconds": 1.9070172309875488,
+      "raw_response": "{\n  \"jsonata_expression\": \"delivery_method ? $deliveryMethodToText(delivery_method) : undefined\",\n  \"explanation\": \"Converts source delivery method code to full text using the custom LIF function when present.\",\n  \"assumptions\": [\n    \"delivery_method contains single-character codes compatible with $deliveryMethodToText (F/O/H/B)\"\n  ],\n  \"confidence\": 5\n}"
+    },
+    {
+      "source_field": "race",
+      "target_field": "Person.Culture.americanIndianOrAlaskan",
+      "jsonata_expression": "race ? ($contains($lowercase(race), 'american indian') or $contains($lowercase(race), 'alaska')) : null",
+      "explanation": "Evaluates race string case-insensitively to set boolean flag for American Indian or Alaska Native.",
+      "assumptions": [
+        "Source race contains text matching 'american indian' or 'alaska'",
+        "Returns null if race is null or undefined"
+      ],
+      "confidence": 4,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.00095625,
+      "time_seconds": 2.560213088989258,
+      "raw_response": "{\n  \"jsonata_expression\": \"race ? ($contains($lowercase(race), 'american indian') or $contains($lowercase(race), 'alaska')) : null\",\n  \"explanation\": \"Evaluates race string case-insensitively to set boolean flag for American Indian or Alaska Native.\",\n  \"assumptions\": [\n    \"Source race contains text matching 'american indian' or 'alaska'\",\n    \"Returns null if race is null or undefined\"\n  ],\n  \"confidence\": 4\n}"
+    }
+  ]
+}

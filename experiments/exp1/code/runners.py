@@ -163,8 +163,6 @@ def run_embedding_experiment(
             source_field=pred.source_field,
             predicted_target=target,
             similarity_score=pred.similarity_score,
-            is_correct=is_correct,
-            is_hallucination=is_hallucination
         )
 
     results["best_threshold"] = best_threshold
@@ -456,7 +454,8 @@ def run_t2s_llm_experiment(
         model_name=f"{config.name} (T2S)",
         source_schema=source_schema,
         tier=config.tier,
-        field_count=len(lif_fields)
+        field_count=len(lif_fields),
+        variant="t2s",
     )
 
     # Create T2S mapper

@@ -1,22 +1,22 @@
 """Generate visualizations for Experiment 2 results."""
 
 import sqlite3
+import sys
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
 
-# Paths
-DB_PATH = Path(__file__).parent.parent / "outputs" / "experiment.db"
-OUTPUT_DIR = Path(__file__).parent.parent / "outputs" / "images"
+# Paths follow the model suite (--suite v2 -> outputs/v2/); see config.py
+if __package__:
+    from .config import DB_PATH, OUTPUT_DIR as _SUITE_OUTPUT_DIR, MODELS
+else:  # run as a script
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+    from experiments.exp2.code.config import DB_PATH, OUTPUT_DIR as _SUITE_OUTPUT_DIR, MODELS
+OUTPUT_DIR = _SUITE_OUTPUT_DIR / "images"
 
 # Model display names and colors
-MODEL_NAMES = {
-    "L-03": "Claude Haiku 4.5",
-    "L-05": "Gemini Flash 3",
-    "L-06": "Claude Sonnet 4.5",
-    "L-08": "GPT-5.2",
-}
+MODEL_NAMES = {mid: cfg["name"] for mid, cfg in MODELS.items()}
 
 MODEL_TIERS = {
     "L-03": 2,

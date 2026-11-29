@@ -211,6 +211,11 @@ def evaluate_runs(
         if not model_id.startswith("L-"):
             results["skipped"] += 1
             continue
+        # T2S runs predict in the target-to-source direction; the source-to-target
+        # evaluator does not apply to them (they keep the gold metrics logged at run time)
+        if "_t2s_" in rid:
+            results["skipped"] += 1
+            continue
 
         metrics, tier2 = evaluate_single_run(
             tracker, rid, reference_id, gold_eval, tier2_dict, lif_keys, force
@@ -296,3 +301,60 @@ def compare_references(schema: str = "pdp"):
     print(f"\nAverage Precision: Gold={gold_prec_avg:.3f}, Silver={silver_prec_avg:.3f}")
     if gold_prec_avg > 0:
         print(f"Silver vs Gold: {(silver_prec_avg - gold_prec_avg) / gold_prec_avg * 100:+.1f}%")
+
+
+def evaluate_embedding_runs(reference_id: str, schema: str = "pdp", force: bool = False) -> dict:
+    """Re-score Tier 1 runs against another reference (e.g. Gold-B).
+
+    Tier 1 runs are scored against gold when they run. The predictions table
+    keeps only targets above the best gold threshold, so this reads the top
+    candidate and its score from each run's JSON file and repeats the same
+    threshold sweep against the requested reference. Metrics are logged per
+    threshold with the given reference_id.
+    """
+    import json
+    from .config import MODEL_THRESHOLDS, THRESHOLDS
+    from .embeddings import EmbeddingPrediction
+
+    if reference_id not in ("gold", "goldb"):
+        raise ValueError("Tier 1 re-evaluation supports 'gold' and 'goldb'")
+    tracker = ExperimentTracker()
+    lif_keys = get_lif_field_keys(load_lif_fields())
+    evaluator = Evaluator(load_gold_eval(schema, reference=reference_id), lif_keys)
+    results = {"success": 0, "skipped": 0}
+
+    for run in tracker.get_runs_for_schema(schema):
+        rid, model_id = run["run_id"], run["model_id"]
+        if not model_id.startswith("E-"):
+            continue
+        if tracker.has_metrics_for_reference(rid, reference_id):
+            if not force:
+                results["skipped"] += 1
+                continue
+            tracker.delete_metrics_for_reference(rid, reference_id)
+        data = json.loads((tracker.runs_dir / f"{rid}.json").read_text())
+        preds = []
+        for p in data["predictions"]:
+            top = p.get("top_5_candidates") or []
+            target, score = (top[0][0], float(top[0][1])) if top else (None, p["similarity_score"] or 0.0)
+            preds.append(EmbeddingPrediction(p["source_field"], target, score, top))
+        for threshold in MODEL_THRESHOLDS.get(model_id, THRESHOLDS):
+            thresholded = [
+                EmbeddingPrediction(p.source_field, p.predicted_target if p.similarity_score >= threshold else None,
+                                    p.similarity_score, p.all_scores)
+                for p in preds
+            ]
+            m = evaluator.evaluate_embedding_predictions(thresholded, threshold)
+            tracker.log_metrics(rid, {
+                "precision": m.precision.point, "precision_ci": [m.precision.lower, m.precision.upper],
+                "recall": m.recall.point, "recall_ci": [m.recall.lower, m.recall.upper],
+                "f05": m.f05.point, "f1": m.f1.point, "accuracy": m.accuracy,
+                "balanced_accuracy": m.balanced_accuracy, "mcc": m.mcc, "specificity": m.specificity,
+                "hallucination_rate": m.hallucination_rate.point, "confusion": {
+                    "tp": m.confusion.tp, "fp": m.confusion.fp, "fn": m.confusion.fn, "tn": m.confusion.tn,
+                    "hallucinations": m.confusion.hallucinations},
+            }, threshold=threshold, reference_id=reference_id)
+        results["success"] += 1
+        print(f"  {rid}: re-scored against {reference_id}")
+    print(f"\nTier 1 completed: {results['success']} evaluated, {results['skipped']} skipped")
+    return results

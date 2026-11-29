@@ -35,12 +35,13 @@ Usage:
 """
 
 import argparse
+import os
 import sys
 
 from .config import OUTPUT_DIR, EMBEDDING_MODELS, LLM_MODELS
 from .tracker import ExperimentTracker
 from .runners import run_embedding_experiment, run_llm_experiment, run_tier, run_t2s_llm_experiment, run_batch_llm_experiment
-from .evaluate import evaluate_runs, compare_references
+from .evaluate import evaluate_runs, compare_references, evaluate_embedding_runs
 
 
 # ============================================================================
@@ -194,6 +195,8 @@ def main():
     )
 
     # Run experiments
+    parser.add_argument("--suite", choices=["v1", "v2"], default="v1",
+                        help="Model suite: v1 (Jan 2026, default) or v2 (Nov 2026 refresh, outputs/v2/)")
     run_group = parser.add_argument_group("run experiments")
     run_group.add_argument("--embedding", choices=list(EMBEDDING_MODELS.keys()),
                            metavar="ID", help="Run embedding model (E-01 to E-04)")
@@ -265,6 +268,8 @@ def main():
                 run_id=args.run_id,
                 force=args.force
             )
+            if args.reference in ("gold", "goldb") and not args.run_id:
+                evaluate_embedding_runs(reference_id=args.reference, schema=schema, force=args.force)
     # Management commands
     elif args.delete:
         cmd_delete(None if args.delete == "INTERACTIVE" else args.delete)
