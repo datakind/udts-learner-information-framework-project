@@ -1,0 +1,936 @@
+{
+ "suite": "v1",
+ "tier1": {
+  "pdp": [
+   {
+    "model_id": "E-04",
+    "model": "Sentence Transformer B",
+    "threshold": 0.7,
+    "precision": 0.5,
+    "recall": 0.6052631578947368,
+    "f05": 0.518018018018018,
+    "mcc": 0.4536172950962405,
+    "tp": 23,
+    "proposals": 46,
+    "positives": 32
+   },
+   {
+    "model_id": "E-03",
+    "model": "Sentence Transformer A",
+    "threshold": 0.7,
+    "precision": 0.46153846153846156,
+    "recall": 0.15789473684210525,
+    "f05": 0.33333333333333337,
+    "mcc": 0.16420007712399434,
+    "tp": 6,
+    "proposals": 13,
+    "positives": 34
+   },
+   {
+    "model_id": "E-02",
+    "model": "Static Embedding",
+    "threshold": 0.6,
+    "precision": 0.3888888888888889,
+    "recall": 0.18421052631578946,
+    "f05": 0.3181818181818181,
+    "mcc": 0.14789884262977507,
+    "tp": 7,
+    "proposals": 18,
+    "positives": 32
+   },
+   {
+    "model_id": "E-01",
+    "model": "Fuzzy Matching",
+    "threshold": 0.95,
+    "precision": 0.4166666666666667,
+    "recall": 0.13157894736842105,
+    "f05": 0.29069767441860467,
+    "mcc": 0.1315540290466261,
+    "tp": 5,
+    "proposals": 12,
+    "positives": 33
+   }
+  ],
+  "cdtl": [
+   {
+    "model_id": "E-03",
+    "model": "Sentence Transformer A",
+    "threshold": 0.8,
+    "precision": 0.6739130434782609,
+    "recall": 0.31313131313131315,
+    "f05": 0.5477031802120141,
+    "mcc": 0.14989743861768248,
+    "tp": 31,
+    "proposals": 46,
+    "positives": 79
+   },
+   {
+    "model_id": "E-04",
+    "model": "Sentence Transformer B",
+    "threshold": 0.82,
+    "precision": 0.62,
+    "recall": 0.31313131313131315,
+    "f05": 0.5183946488294314,
+    "mcc": 0.06742290715941207,
+    "tp": 31,
+    "proposals": 50,
+    "positives": 80
+   },
+   {
+    "model_id": "E-02",
+    "model": "Static Embedding",
+    "threshold": 0.7,
+    "precision": 0.42028985507246375,
+    "recall": 0.29292929292929293,
+    "f05": 0.38666666666666666,
+    "mcc": -0.05143777572632063,
+    "tp": 29,
+    "proposals": 69,
+    "positives": 62
+   },
+   {
+    "model_id": "E-01",
+    "model": "Fuzzy Matching",
+    "threshold": 0.95,
+    "precision": 0.43333333333333335,
+    "recall": 0.26262626262626265,
+    "f05": 0.38348082595870214,
+    "mcc": -0.18574790850333,
+    "tp": 26,
+    "proposals": 60,
+    "positives": 75
+   }
+  ]
+ },
+ "batch": {
+  "pdp": [
+   {
+    "model_id": "L-08",
+    "model": "GPT-5.2",
+    "tier": 3,
+    "run_id": "L-08_batch_pdp_20260121-230658",
+    "precision": 0.8571428571428571,
+    "recall": 0.7894736842105263,
+    "f05": 0.8426966292134832,
+    "mcc": 0.8274757618798773,
+    "hallucinations": 0,
+    "tp": 30,
+    "fp": 5,
+    "fn": 4,
+    "tn": 102,
+    "cost": 0.11624025,
+    "api_model": null,
+    "serving_provider": null
+   },
+   {
+    "model_id": "L-01",
+    "model": "GPT OSS 120b",
+    "tier": 2,
+    "run_id": "L-01_batch_pdp_20260121-233609",
+    "precision": 0.8484848484848485,
+    "recall": 0.7368421052631579,
+    "f05": 0.8235294117647057,
+    "mcc": 0.7848234345885922,
+    "hallucinations": 0,
+    "tp": 28,
+    "fp": 5,
+    "fn": 6,
+    "tn": 102,
+    "cost": 0.00494265,
+    "api_model": null,
+    "serving_provider": null
+   },
+   {
+    "model_id": "L-06",
+    "model": "Claude Sonnet 4.5",
+    "tier": 3,
+    "run_id": "L-06_batch_pdp_20260121-230438",
+    "precision": 0.7368421052631579,
+    "recall": 0.7368421052631579,
+    "f05": 0.7368421052631579,
+    "mcc": 0.7582146455057255,
+    "hallucinations": 0,
+    "tp": 28,
+    "fp": 10,
+    "fn": 3,
+    "tn": 100,
+    "cost": 0.13864500000000002,
+    "api_model": null,
+    "serving_provider": null
+   },
+   {
+    "model_id": "L-02",
+    "model": "Llama 4 Maverick",
+    "tier": 2,
+    "run_id": "L-02_batch_pdp_20260130-122148",
+    "precision": 0.7428571428571429,
+    "recall": 0.6842105263157895,
+    "f05": 0.7303370786516854,
+    "mcc": 0.7262276564455183,
+    "hallucinations": 4,
+    "tp": 26,
+    "fp": 9,
+    "fn": 5,
+    "tn": 102,
+    "cost": 0.0056876,
+    "api_model": null,
+    "serving_provider": null
+   },
+   {
+    "model_id": "L-03",
+    "model": "Claude Haiku 4.5",
+    "tier": 2,
+    "run_id": "L-03_batch_pdp_20260121-225948",
+    "precision": 0.6744186046511628,
+    "recall": 0.7631578947368421,
+    "f05": 0.6904761904761905,
+    "mcc": 0.768190262285176,
+    "hallucinations": 0,
+    "tp": 29,
+    "fp": 14,
+    "fn": 0,
+    "tn": 98,
+    "cost": 0.04624500000000001,
+    "api_model": null,
+    "serving_provider": null
+   },
+   {
+    "model_id": "L-04",
+    "model": "GPT-5-mini",
+    "tier": 2,
+    "run_id": "L-04_batch_pdp_20260121-230831",
+    "precision": 0.5185185185185185,
+    "recall": 0.7368421052631579,
+    "f05": 0.5511811023622047,
+    "mcc": 0.5681418284598037,
+    "hallucinations": 5,
+    "tp": 28,
+    "fp": 26,
+    "fn": 3,
+    "tn": 84,
+    "cost": 0.01326975,
+    "api_model": null,
+    "serving_provider": null
+   },
+   {
+    "model_id": "L-07",
+    "model": "Gemini Pro 3",
+    "tier": 3,
+    "run_id": "L-07_batch_pdp_20260121-234221",
+    "precision": 0.4915254237288136,
+    "recall": 0.7631578947368421,
+    "f05": 0.5291970802919708,
+    "mcc": 0.5998890131409035,
+    "hallucinations": 5,
+    "tp": 29,
+    "fp": 30,
+    "fn": 0,
+    "tn": 82,
+    "cost": 0.09679199999999999,
+    "api_model": null,
+    "serving_provider": null
+   },
+   {
+    "model_id": "L-05",
+    "model": "Gemini Flash 3",
+    "tier": 2,
+    "run_id": "L-05_batch_pdp_20260122-005815",
+    "precision": 0.39473684210526316,
+    "recall": 0.7894736842105263,
+    "f05": 0.4385964912280702,
+    "mcc": 0.4807829082199318,
+    "hallucinations": 0,
+    "tp": 30,
+    "fp": 46,
+    "fn": 0,
+    "tn": 65,
+    "cost": 0.024327,
+    "api_model": null,
+    "serving_provider": null
+   }
+  ],
+  "cdtl": [
+   {
+    "model_id": "L-06",
+    "model": "Claude Sonnet 4.5",
+    "tier": 3,
+    "run_id": "L-06_batch_cdtl_20260121-235910",
+    "precision": 0.6701030927835051,
+    "recall": 0.6565656565656566,
+    "f05": 0.6673511293634496,
+    "mcc": 0.3550913050359115,
+    "hallucinations": 0,
+    "tp": 65,
+    "fp": 32,
+    "fn": 12,
+    "tn": 30,
+    "cost": 0.166659,
+    "api_model": null,
+    "serving_provider": null
+   },
+   {
+    "model_id": "L-03",
+    "model": "Claude Haiku 4.5",
+    "tier": 2,
+    "run_id": "L-03_batch_cdtl_20260122-000125",
+    "precision": 0.6292134831460674,
+    "recall": 0.5656565656565656,
+    "f05": 0.6153846153846152,
+    "mcc": 0.23995561777518912,
+    "hallucinations": 3,
+    "tp": 56,
+    "fp": 33,
+    "fn": 19,
+    "tn": 31,
+    "cost": 0.047588,
+    "api_model": null,
+    "serving_provider": null
+   },
+   {
+    "model_id": "L-07",
+    "model": "Gemini Pro 3",
+    "tier": 3,
+    "run_id": "L-07_batch_cdtl_20260122-000510",
+    "precision": 0.6078431372549019,
+    "recall": 0.6262626262626263,
+    "f05": 0.611439842209073,
+    "mcc": 0.22743316268862238,
+    "hallucinations": 0,
+    "tp": 62,
+    "fp": 40,
+    "fn": 13,
+    "tn": 24,
+    "cost": 0.093948,
+    "api_model": null,
+    "serving_provider": null
+   },
+   {
+    "model_id": "L-08",
+    "model": "GPT-5.2",
+    "tier": 3,
+    "run_id": "L-08_batch_cdtl_20260122-004416",
+    "precision": 0.6060606060606061,
+    "recall": 0.6060606060606061,
+    "f05": 0.6060606060606061,
+    "mcc": 0.20987121772721248,
+    "hallucinations": 2,
+    "tp": 60,
+    "fp": 39,
+    "fn": 15,
+    "tn": 25,
+    "cost": 0.14083125,
+    "api_model": null,
+    "serving_provider": null
+   },
+   {
+    "model_id": "L-05",
+    "model": "Gemini Flash 3",
+    "tier": 2,
+    "run_id": "L-05_batch_cdtl_20260130-124604",
+    "precision": 0.5785123966942148,
+    "recall": 0.7070707070707071,
+    "f05": 0.6003430531732418,
+    "mcc": 0.27690455989664514,
+    "hallucinations": 0,
+    "tp": 70,
+    "fp": 51,
+    "fn": 3,
+    "tn": 15,
+    "cost": 0.023763,
+    "api_model": null,
+    "serving_provider": null
+   },
+   {
+    "model_id": "L-01",
+    "model": "GPT OSS 120b",
+    "tier": 2,
+    "run_id": "L-01_batch_cdtl_20260121-234817",
+    "precision": 0.381294964028777,
+    "recall": 0.5353535353535354,
+    "f05": 0.4045801526717558,
+    "mcc": 0.0,
+    "hallucinations": 74,
+    "tp": 53,
+    "fp": 86,
+    "fn": 0,
+    "tn": 0,
+    "cost": 0.00465225,
+    "api_model": null,
+    "serving_provider": null
+   },
+   {
+    "model_id": "L-02",
+    "model": "Llama 4 Maverick",
+    "tier": 2,
+    "run_id": "L-02_batch_cdtl_20260130-123802",
+    "precision": 0.34394904458598724,
+    "recall": 0.5454545454545454,
+    "f05": 0.3713892709766162,
+    "mcc": -0.014684706687411498,
+    "hallucinations": 62,
+    "tp": 54,
+    "fp": 103,
+    "fn": 23,
+    "tn": 41,
+    "cost": 0.007156,
+    "api_model": null,
+    "serving_provider": null
+   },
+   {
+    "model_id": "L-04",
+    "model": "GPT-5-mini",
+    "tier": 2,
+    "run_id": "L-04_batch_cdtl_20260130-122148",
+    "precision": 0.19736842105263158,
+    "recall": 0.6060606060606061,
+    "f05": 0.22813688212927757,
+    "mcc": 0.020362788740501014,
+    "hallucinations": 28,
+    "tp": 60,
+    "fp": 244,
+    "fn": 1,
+    "tn": 6,
+    "cost": 0.02598875,
+    "api_model": null,
+    "serving_provider": null
+   }
+  ]
+ },
+ "tier_jump_pdp": {
+  "f05": {
+   "t1": 0.518018018018018,
+   "t2": 0.8235294117647057,
+   "t3": 0.8426966292134832
+  },
+  "precision": {
+   "t1": 0.5,
+   "t2": 0.8484848484848485,
+   "t3": 0.8571428571428571
+  },
+  "mcc": {
+   "t1": 0.4536172950962405,
+   "t2": 0.7848234345885922,
+   "t3": 0.8274757618798773
+  }
+ },
+ "batch_vs_standard": {
+  "pdp": [
+   {
+    "model_id": "L-01",
+    "model": "GPT OSS 120b",
+    "std_f05": 0.5511811023622047,
+    "std_cost": 0.14592674999999997,
+    "batch_f05": 0.8235294117647057,
+    "batch_cost": 0.00494265
+   },
+   {
+    "model_id": "L-02",
+    "model": "Llama 4 Maverick",
+    "std_f05": 0.4142011834319526,
+    "std_cost": 0.34454460000000003,
+    "batch_f05": 0.7303370786516854,
+    "batch_cost": 0.0056876
+   },
+   {
+    "model_id": "L-03",
+    "model": "Claude Haiku 4.5",
+    "std_f05": 0.6521739130434783,
+    "std_cost": 2.2477130000000005,
+    "batch_f05": 0.6904761904761905,
+    "batch_cost": 0.04624500000000001
+   },
+   {
+    "model_id": "L-04",
+    "model": "GPT-5-mini",
+    "std_f05": 0.5620155038759689,
+    "std_cost": 0.14392624999999998,
+    "batch_f05": 0.5511811023622047,
+    "batch_cost": 0.01326975
+   },
+   {
+    "model_id": "L-05",
+    "model": "Gemini Flash 3",
+    "std_f05": 0.6086956521739131,
+    "std_cost": 0.963504,
+    "batch_f05": 0.4385964912280702,
+    "batch_cost": 0.024327
+   },
+   {
+    "model_id": "L-07",
+    "model": "Gemini Pro 3",
+    "std_f05": 0.7216494845360825,
+    "std_cost": 0.9578741999999999,
+    "batch_f05": 0.5291970802919708,
+    "batch_cost": 0.09679199999999999
+   },
+   {
+    "model_id": "L-08",
+    "model": "GPT-5.2",
+    "std_f05": 0.7631578947368421,
+    "std_cost": 0.8310781499999995,
+    "batch_f05": 0.8426966292134832,
+    "batch_cost": 0.11624025
+   }
+  ],
+  "cdtl": [
+   {
+    "model_id": "L-01",
+    "model": "GPT OSS 120b",
+    "std_f05": 0.5495495495495496,
+    "std_cost": 0.1536965999999999,
+    "batch_f05": 0.4045801526717558,
+    "batch_cost": 0.00465225
+   },
+   {
+    "model_id": "L-02",
+    "model": "Llama 4 Maverick",
+    "std_f05": 0.42789223454833597,
+    "std_cost": 0.3389760000000001,
+    "batch_f05": 0.3713892709766162,
+    "batch_cost": 0.007156
+   },
+   {
+    "model_id": "L-03",
+    "model": "Claude Haiku 4.5",
+    "std_f05": 0.5027422303473492,
+    "std_cost": 2.214792999999999,
+    "batch_f05": 0.6153846153846152,
+    "batch_cost": 0.047588
+   },
+   {
+    "model_id": "L-04",
+    "model": "GPT-5-mini",
+    "std_f05": 0.5652173913043478,
+    "std_cost": 0.1289356,
+    "batch_f05": 0.22813688212927757,
+    "batch_cost": 0.02598875
+   },
+   {
+    "model_id": "L-05",
+    "model": "Gemini Flash 3",
+    "std_f05": 0.5911330049261084,
+    "std_cost": 0.9070464999999996,
+    "batch_f05": 0.6003430531732418,
+    "batch_cost": 0.023763
+   },
+   {
+    "model_id": "L-06",
+    "model": "Claude Sonnet 4.5",
+    "std_f05": 0.5660377358490566,
+    "std_cost": 6.626499,
+    "batch_f05": 0.6673511293634496,
+    "batch_cost": 0.166659
+   },
+   {
+    "model_id": "L-07",
+    "model": "Gemini Pro 3",
+    "std_f05": 0.13513513513513514,
+    "std_cost": 0.4481,
+    "batch_f05": 0.611439842209073,
+    "batch_cost": 0.093948
+   },
+   {
+    "model_id": "L-08",
+    "model": "GPT-5.2",
+    "std_f05": 0.6015779092702169,
+    "std_cost": 0.8070944000000004,
+    "batch_f05": 0.6060606060606061,
+    "batch_cost": 0.14083125
+   }
+  ]
+ },
+ "schema_comparison": {
+  "pdp": {
+   "best_f05": 0.8426966292134832,
+   "best_precision": 0.8571428571428571,
+   "avg_halluc_batch": 1.75,
+   "avg_halluc_all": 1.2666666666666666
+  },
+  "cdtl": {
+   "best_f05": 0.6673511293634496,
+   "best_precision": 0.6701030927835051,
+   "avg_halluc_batch": 21.125,
+   "avg_halluc_all": 13.8125
+  }
+ },
+ "tier2": {
+  "L-01": {
+   "model": "GPT OSS 120b",
+   "batch_pdp": {
+    "type_accuracy": 1.0,
+    "transform_accuracy": 0.9473684210526315,
+    "transform_precision": 0.75,
+    "transform_recall": 0.3333333333333333
+   },
+   "batch_cdtl": {
+    "type_accuracy": 0.9508196721311475,
+    "transform_accuracy": 0.7704918032786885,
+    "transform_precision": 1.0,
+    "transform_recall": 0.2631578947368421
+   },
+   "standard_pdp": {
+    "type_accuracy": 1.0,
+    "transform_accuracy": 0.9658119658119658,
+    "transform_precision": 1.0,
+    "transform_recall": 0.6363636363636364
+   },
+   "standard_cdtl": {
+    "type_accuracy": 0.9550561797752809,
+    "transform_accuracy": 0.7640449438202247,
+    "transform_precision": 1.0,
+    "transform_recall": 0.19230769230769232
+   }
+  },
+  "L-02": {
+   "model": "Llama 4 Maverick",
+   "batch_pdp": {
+    "type_accuracy": 0.9846153846153847,
+    "transform_accuracy": 0.9538461538461539,
+    "transform_precision": 0.6666666666666666,
+    "transform_recall": 0.6666666666666666
+   },
+   "batch_cdtl": {
+    "type_accuracy": 0.978494623655914,
+    "transform_accuracy": 0.8817204301075269,
+    "transform_precision": 0.7894736842105263,
+    "transform_recall": 0.6818181818181818
+   },
+   "standard_pdp": {
+    "type_accuracy": 0.9896907216494846,
+    "transform_accuracy": 0.9587628865979382,
+    "transform_precision": 1.0,
+    "transform_recall": 0.5555555555555556
+   },
+   "standard_cdtl": {
+    "type_accuracy": 0.9571428571428572,
+    "transform_accuracy": 0.6857142857142857,
+    "transform_precision": 1.0,
+    "transform_recall": 0.12
+   }
+  },
+  "L-03": {
+   "model": "Claude Haiku 4.5",
+   "batch_pdp": {
+    "type_accuracy": 1.0,
+    "transform_accuracy": 0.9696969696969697,
+    "transform_precision": 1.0,
+    "transform_recall": 0.6
+   },
+   "batch_cdtl": {
+    "type_accuracy": 1.0,
+    "transform_accuracy": 0.84375,
+    "transform_precision": 0.8,
+    "transform_recall": 0.38095238095238093
+   },
+   "standard_pdp": {
+    "type_accuracy": 0.9844961240310077,
+    "transform_accuracy": 0.9534883720930233,
+    "transform_precision": 0.875,
+    "transform_recall": 0.5833333333333334
+   },
+   "standard_cdtl": {
+    "type_accuracy": 0.8333333333333334,
+    "transform_accuracy": 0.8333333333333334,
+    "transform_precision": 0.8666666666666667,
+    "transform_recall": 0.52
+   }
+  },
+  "L-04": {
+   "model": "GPT-5-mini",
+   "batch_pdp": {
+    "type_accuracy": 0.9827586206896551,
+    "transform_accuracy": 0.9310344827586207,
+    "transform_precision": 0.625,
+    "transform_recall": 0.5
+   },
+   "batch_cdtl": {
+    "type_accuracy": 0.9871794871794872,
+    "transform_accuracy": 0.7307692307692307,
+    "transform_precision": 0.5357142857142857,
+    "transform_recall": 0.6521739130434783
+   },
+   "standard_pdp": {
+    "type_accuracy": 0.9914529914529915,
+    "transform_accuracy": 0.9658119658119658,
+    "transform_precision": 0.6923076923076923,
+    "transform_recall": 1.0
+   },
+   "standard_cdtl": {
+    "type_accuracy": 0.978021978021978,
+    "transform_accuracy": 0.7362637362637363,
+    "transform_precision": 1.0,
+    "transform_recall": 0.1724137931034483
+   }
+  },
+  "L-05": {
+   "model": "Gemini Flash 3",
+   "batch_pdp": {
+    "type_accuracy": 1.0,
+    "transform_accuracy": 1.0,
+    "transform_precision": 1.0,
+    "transform_recall": 1.0
+   },
+   "batch_cdtl": {
+    "type_accuracy": 1.0,
+    "transform_accuracy": 0.8627450980392157,
+    "transform_precision": 0.7727272727272727,
+    "transform_recall": 0.8947368421052632
+   },
+   "standard_pdp": {
+    "type_accuracy": 1.0,
+    "transform_accuracy": 1.0,
+    "transform_precision": 1.0,
+    "transform_recall": 1.0
+   },
+   "standard_cdtl": {
+    "type_accuracy": 1.0,
+    "transform_accuracy": 0.9230769230769231,
+    "transform_precision": 0.0,
+    "transform_recall": 0.0
+   }
+  },
+  "L-06": {
+   "model": "Claude Sonnet 4.5",
+   "batch_pdp": {
+    "type_accuracy": 1.0,
+    "transform_accuracy": 0.9924812030075187,
+    "transform_precision": 1.0,
+    "transform_recall": 0.8888888888888888
+   },
+   "batch_cdtl": {
+    "type_accuracy": 1.0,
+    "transform_accuracy": 0.8636363636363636,
+    "transform_precision": 1.0,
+    "transform_recall": 0.5588235294117647
+   },
+   "standard_pdp": null,
+   "standard_cdtl": {
+    "type_accuracy": 0.9574468085106383,
+    "transform_accuracy": 0.7872340425531915,
+    "transform_precision": 1.0,
+    "transform_recall": 0.2857142857142857
+   }
+  },
+  "L-07": {
+   "model": "Gemini Pro 3",
+   "batch_pdp": {
+    "type_accuracy": 1.0,
+    "transform_accuracy": 0.9743589743589743,
+    "transform_precision": 0.8333333333333334,
+    "transform_recall": 0.9090909090909091
+   },
+   "batch_cdtl": {
+    "type_accuracy": 0.9900990099009901,
+    "transform_accuracy": 0.8316831683168316,
+    "transform_precision": 0.8888888888888888,
+    "transform_recall": 0.5161290322580645
+   },
+   "standard_pdp": {
+    "type_accuracy": 1.0,
+    "transform_accuracy": 1.0,
+    "transform_precision": 1.0,
+    "transform_recall": 1.0
+   },
+   "standard_cdtl": {
+    "type_accuracy": 1.0,
+    "transform_accuracy": 1.0,
+    "transform_precision": 0.0,
+    "transform_recall": 0.0
+   }
+  },
+  "L-08": {
+   "model": "GPT-5.2",
+   "batch_pdp": {
+    "type_accuracy": 1.0,
+    "transform_accuracy": 0.4264705882352941,
+    "transform_precision": 0.11363636363636363,
+    "transform_recall": 1.0
+   },
+   "batch_cdtl": {
+    "type_accuracy": 1.0,
+    "transform_accuracy": 0.75,
+    "transform_precision": 0.5454545454545454,
+    "transform_recall": 1.0
+   },
+   "standard_pdp": {
+    "type_accuracy": 1.0,
+    "transform_accuracy": 0.9465648854961832,
+    "transform_precision": 0.5882352941176471,
+    "transform_recall": 1.0
+   },
+   "standard_cdtl": {
+    "type_accuracy": 0.9690721649484536,
+    "transform_accuracy": 0.8247422680412371,
+    "transform_precision": 0.7096774193548387,
+    "transform_recall": 0.7333333333333333
+   }
+  }
+ },
+ "variance": {},
+ "t2s": {},
+ "exp2": {
+  "L-03": {
+   "total": 56,
+   "syntax_rate": 0.9642857142857143,
+   "functions_rate": 0.9642857142857143,
+   "full_pass_rate": 0.9642857142857143,
+   "cost": 0.127259,
+   "time_s": 291.5440237522125,
+   "avg_time_s": 5.206143281289509,
+   "cost_per_transform": 0.002272482142857143,
+   "pdp_pass": 1.0,
+   "cdtl_pass": 0.9545454545454546,
+   "function_hallucinations": 2,
+   "model": "Claude Haiku 4.5",
+   "tier": 2
+  },
+  "L-05": {
+   "total": 56,
+   "syntax_rate": 0.9821428571428571,
+   "functions_rate": 0.9821428571428571,
+   "full_pass_rate": 0.9821428571428571,
+   "cost": 0.039429,
+   "time_s": 724.4110867977142,
+   "avg_time_s": 12.935912264244896,
+   "cost_per_transform": 0.0007040892857142856,
+   "pdp_pass": 0.9166666666666666,
+   "cdtl_pass": 1.0,
+   "function_hallucinations": 1,
+   "model": "Gemini Flash 3",
+   "tier": 2
+  },
+  "L-06": {
+   "total": 56,
+   "syntax_rate": 0.9464285714285714,
+   "functions_rate": 0.9464285714285714,
+   "full_pass_rate": 0.9464285714285714,
+   "cost": 0.321657,
+   "time_s": 396.0718677043915,
+   "avg_time_s": 7.072711923292705,
+   "cost_per_transform": 0.005743875000000001,
+   "pdp_pass": 1.0,
+   "cdtl_pass": 0.9318181818181818,
+   "function_hallucinations": 3,
+   "model": "Claude Sonnet 4.5",
+   "tier": 3
+  },
+  "L-08": {
+   "total": 56,
+   "syntax_rate": 0.9285714285714286,
+   "functions_rate": 0.9107142857142857,
+   "full_pass_rate": 0.9107142857142857,
+   "cost": 0.28151899999999996,
+   "time_s": 324.6433491706848,
+   "avg_time_s": 5.797202663762229,
+   "cost_per_transform": 0.0050271249999999995,
+   "pdp_pass": 1.0,
+   "cdtl_pass": 0.8863636363636364,
+   "function_hallucinations": 5,
+   "model": "GPT-5.2",
+   "tier": 3
+  }
+ },
+ "exp2_failures": [
+  {
+   "model_id": "L-03",
+   "schema": "cdtl",
+   "source_field": "Credential.@type",
+   "target_field": "Credential.level",
+   "syntax_valid": 0,
+   "functions_valid": null,
+   "validation_error": "The symbol @ cannot be used as a unary operator"
+  },
+  {
+   "model_id": "L-06",
+   "schema": "cdtl",
+   "source_field": "Credential.@type",
+   "target_field": "Credential.level",
+   "syntax_valid": 0,
+   "functions_valid": null,
+   "validation_error": "The symbol @ cannot be used as a unary operator"
+  },
+  {
+   "model_id": "L-05",
+   "schema": "pdp",
+   "source_field": "course_cip",
+   "target_field": "Course.courseCodeSystem",
+   "syntax_valid": 0,
+   "functions_valid": null,
+   "validation_error": "Empty expression"
+  },
+  {
+   "model_id": "L-06",
+   "schema": "cdtl",
+   "source_field": "Competency.ceasn:alignTo",
+   "target_field": "CompetencyFramework.Competency.CompetencyAlignments.alignsToUri",
+   "syntax_valid": 0,
+   "functions_valid": null,
+   "validation_error": "Expected ), got :"
+  },
+  {
+   "model_id": "L-06",
+   "schema": "cdtl",
+   "source_field": "Course.ValueProfile.ceterms:creditLevelType",
+   "target_field": "Course.courseCreditLevelType",
+   "syntax_valid": 0,
+   "functions_valid": null,
+   "validation_error": "Syntax error: :"
+  },
+  {
+   "model_id": "L-03",
+   "schema": "cdtl",
+   "source_field": "Learning Program.instructionalProgramType",
+   "target_field": "Program.instructionalProgramUse",
+   "syntax_valid": 0,
+   "functions_valid": null,
+   "validation_error": "Syntax error: Program"
+  },
+  {
+   "model_id": "L-08",
+   "schema": "cdtl",
+   "source_field": "CredentialOrganization|QACredentialOrganization.agentType",
+   "target_field": "Credential.Accreditation.ctdlOrganizationType",
+   "syntax_valid": 0,
+   "functions_valid": null,
+   "validation_error": "Expected ), got |"
+  },
+  {
+   "model_id": "L-08",
+   "schema": "cdtl",
+   "source_field": "Competency.ceterms:physicalCapabilityType",
+   "target_field": "CompetencyFramework.Competency.Accessibility.physicalCapabilityType",
+   "syntax_valid": 0,
+   "functions_valid": null,
+   "validation_error": "Syntax error: :"
+  },
+  {
+   "model_id": "L-08",
+   "schema": "cdtl",
+   "source_field": "Competency.ceasn:alignTo",
+   "target_field": "CompetencyFramework.Competency.CompetencyAlignments.alignsToUri",
+   "syntax_valid": 0,
+   "functions_valid": null,
+   "validation_error": "Syntax error: :"
+  },
+  {
+   "model_id": "L-08",
+   "schema": "cdtl",
+   "source_field": "Course.estimatedDuration",
+   "target_field": "Course.courseSectionTimeRequiredFor",
+   "syntax_valid": 1,
+   "functions_valid": 0,
+   "validation_error": "Hallucinated functions: $let, $let"
+  },
+  {
+   "model_id": "L-08",
+   "schema": "cdtl",
+   "source_field": "CredentialOrganization|QACredentialOrganization.accreditedBy",
+   "target_field": "Credential.Accreditation.accreditedBy",
+   "syntax_valid": 0,
+   "functions_valid": null,
+   "validation_error": "Syntax error: |"
+  }
+ ],
+ "exp1_total_cost": 18.44604455,
+ "exp1_completed_runs": 41
+}

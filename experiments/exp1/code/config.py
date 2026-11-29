@@ -4,8 +4,20 @@ Configuration for Experiment 1: Schema Mapping Baseline.
 Paths, model configurations, thresholds, and prompt templates.
 """
 
+import os
+import sys
 from pathlib import Path
 from dataclasses import dataclass
+
+# Model suite: "v1" (Jan 2026 official runs, default) or "v2" (Nov 2026 model refresh).
+# Select with ED_SCHEMA_SUITE=v2 or the --suite flag of run_experiment.
+# --suite on the command line wins: config can be imported (via the package
+# __init__) before run_experiment parses its arguments.
+if "--suite" in sys.argv[:-1]:
+    os.environ["ED_SCHEMA_SUITE"] = sys.argv[sys.argv.index("--suite") + 1]
+SUITE = os.getenv("ED_SCHEMA_SUITE", "v1")
+if SUITE not in ("v1", "v2"):
+    raise ValueError(f"ED_SCHEMA_SUITE must be 'v1' or 'v2', got {SUITE!r}")
 
 # Project paths
 PROJECT_ROOT = Path(__file__).parent.parent.parent.parent
@@ -13,7 +25,7 @@ DATA_DIR = PROJECT_ROOT / "data"
 REFERENCE_DIR = DATA_DIR / "reference"
 PROCESSED_DIR = DATA_DIR / "processed"
 EXP_DIR = PROJECT_ROOT / "experiments" / "exp1"
-OUTPUT_DIR = EXP_DIR / "outputs"
+OUTPUT_DIR = EXP_DIR / "outputs" if SUITE == "v1" else EXP_DIR / "outputs" / "v2"
 
 # Reference data files
 PDP_GOLD_EVAL = REFERENCE_DIR / "pdp_gold_eval.json"
@@ -47,8 +59,17 @@ THRESHOLDS = [0.5, 0.6, 0.7, 0.8, 0.9, 0.95]
 BGE_THRESHOLDS = [0.70, 0.75, 0.78, 0.80, 0.82, 0.85]
 
 # Model-specific threshold overrides
-MODEL_THRESHOLDS = {
+V1_MODEL_THRESHOLDS = {
     "E-04": BGE_THRESHOLDS,  # BGE-large needs higher thresholds
+}
+# v2: one grid for every Tier 1 method, 0.30 to 0.95 in 0.05 steps. Median
+# best-match scores range from 0.38 (UltraBERT) to 0.76 (EmbeddingGemma 2), so
+# the v1 grid would miss both ends (v1 gave BGE its own grid for the same reason).
+# Predictions store raw scores, so any threshold can be re-evaluated later.
+V2_THRESHOLDS = [round(0.30 + 0.05 * i, 2) for i in range(14)]
+V2_MODEL_THRESHOLDS: dict[str, list[float]] = {
+    "E-01": V2_THRESHOLDS, "E-02": V2_THRESHOLDS, "E-03": V2_THRESHOLDS,
+    "E-04": V2_THRESHOLDS, "E-05": V2_THRESHOLDS, "E-06": V2_THRESHOLDS,
 }
 
 # Embedding model configurations
@@ -58,12 +79,25 @@ class EmbeddingConfig:
     name: str
     model_name: str
     dimensions: int
+    loader: str = ""  # v2: "static" (model2vec), "prompted" (local sentence-transformers with query/document prompts), "gateway" (remote, same prompts)
 
-EMBEDDING_MODELS = {
+V1_EMBEDDING_MODELS = {
     "E-01": EmbeddingConfig("E-01", "Fuzzy Matching", "rapidfuzz", 0),
     "E-02": EmbeddingConfig("E-02", "Static Embedding", "minishlab/potion-retrieval-32M", 512),
     "E-03": EmbeddingConfig("E-03", "Sentence Transformer A", "all-MiniLM-L6-v2", 384),
     "E-04": EmbeddingConfig("E-04", "Sentence Transformer B", "BAAI/bge-large-en-v1.5", 1024),
+}
+
+# v2 Tier 1: open-weights models run locally, each with its documented query/document
+# prompts (v1 applied BGE's documented query instruction the same way).
+V2_EMBEDDING_MODELS = {
+    "E-01": EmbeddingConfig("E-01", "Fuzzy Matching", "rapidfuzz", 0),
+    "E-02": EmbeddingConfig("E-02", "blink-8M (static)", "minishlab/blink-8M", 256, "static"),
+    "E-03": EmbeddingConfig("E-03", "UltraBERT-Embed-150M", "dmis-lab/UltraBERT-Embed-150M", 768, "prompted"),
+    "E-04": EmbeddingConfig("E-04", "EmbeddingGemma 2", "google/embeddinggemma-2", 768, "prompted"),
+    "E-05": EmbeddingConfig("E-05", "Qwen3-Embedding-0.6B", "Qwen/Qwen3-Embedding-0.6B", 1024, "prompted"),
+    # 16 GB of weights: served remotely via Vercel AI Gateway (ZDR, nebius host, full precision)
+    "E-06": EmbeddingConfig("E-06", "Qwen3-Embedding-8B", "alibaba/qwen3-embedding-8b", 4096, "gateway"),
 }
 
 # LLM model configurations (using lib/ai.py shortcuts)
@@ -75,7 +109,7 @@ class LLMConfig:
     tier: int
     batch_max_tokens: int = 16000  # Default, override for models with lower limits
 
-LLM_MODELS = {
+V1_LLM_MODELS = {
     # Tier 2: Small LLMs (ordered by model size)
     "L-01": LLMConfig("L-01", "GPT OSS 120b", "gpt-oss", 2, batch_max_tokens=8000),  # Groq limit
     "L-02": LLMConfig("L-02", "Llama 4 Maverick", "llama-maverick", 2, batch_max_tokens=8000),  # Groq limit
@@ -87,6 +121,47 @@ LLM_MODELS = {
     "L-07": LLMConfig("L-07", "Gemini Pro 3", "gemini-pro", 3),
     "L-08": LLMConfig("L-08", "GPT-5.2", "gpt-5.2", 3),
 }
+
+# v2: same slots, newer models, all via Vercel AI Gateway with ZDR and a pinned host
+# (see lib/ai.py GATEWAY_MODELS). v1's 8000-token batch cap was a Groq limit; v2 uses
+# the 16000 default for every model.
+V2_LLM_MODELS = {
+    # Tier 2
+    "L-01": LLMConfig("L-01", "Qwen 3.8 27B", "qwen-3.8-27b", 2),
+    "L-02": LLMConfig("L-02", "GLM-5.3-Flash", "glm-5.3-flash", 2),
+    "L-03": LLMConfig("L-03", "Claude Haiku 5.5", "claude-haiku-5.5", 2),
+    "L-04": LLMConfig("L-04", "GPT-6 Luna", "gpt-6-luna", 2),
+    "L-05": LLMConfig("L-05", "Gemini 3.8 Flash", "gemini-3.8-flash", 2),
+    # Tier 3
+    "L-06": LLMConfig("L-06", "Claude Sonnet 5.5", "claude-sonnet-5.5", 3),
+    "L-07": LLMConfig("L-07", "Gemini 3.1 Pro", "gemini-3.1-pro", 3),
+    "L-08": LLMConfig("L-08", "GPT-6.2 Sol", "gpt-6.2-sol", 3),
+}
+
+if SUITE == "v1":
+    EMBEDDING_MODELS = V1_EMBEDDING_MODELS
+    LLM_MODELS = V1_LLM_MODELS
+    MODEL_THRESHOLDS = V1_MODEL_THRESHOLDS
+else:
+    EMBEDDING_MODELS = V2_EMBEDDING_MODELS
+    LLM_MODELS = V2_LLM_MODELS
+    MODEL_THRESHOLDS = V2_MODEL_THRESHOLDS
+
+
+def get_model_provenance(model_id: str) -> tuple[str | None, str | None]:
+    """Return (api_model, serving_host) for a model ID in the active suite."""
+    if model_id in EMBEDDING_MODELS:
+        cfg = EMBEDDING_MODELS[model_id]
+        if cfg.loader == "gateway":
+            from lib.ai import GATEWAY_EMBEDDING_MODELS
+            return cfg.model_name, GATEWAY_EMBEDDING_MODELS[cfg.model_name]["host"]
+        return cfg.model_name, "local"
+    if model_id in LLM_MODELS:
+        from lib.ai import MODELS, GATEWAY_MODELS
+        api_model = MODELS.get(LLM_MODELS[model_id].model_shortcut, LLM_MODELS[model_id].model_shortcut)
+        host = GATEWAY_MODELS.get(api_model, {}).get("host")
+        return api_model, host
+    return None, None
 
 # Mapping types
 MAPPING_TYPES = ["CLEAN_MATCH", "SPLIT", "MERGE", "NO_MATCH"]

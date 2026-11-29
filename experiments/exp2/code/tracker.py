@@ -5,12 +5,13 @@ SQLite-based tracking of runs, metrics, and predictions.
 """
 
 import json
+import os
 import sqlite3
 from dataclasses import asdict
 from datetime import datetime
 from pathlib import Path
 
-from .config import DB_PATH, RUNS_DIR
+from .config import DB_PATH, RUNS_DIR, SUITE
 from .generator import GeneratedExpression
 from .evaluator import EvaluationMetrics
 
@@ -24,7 +25,7 @@ class ExperimentTracker:
 
     def _init_db(self):
         """Initialize database schema."""
-        with sqlite3.connect(self.db_path) as conn:
+        with sqlite3.connect(self.db_path, timeout=120) as conn:
             conn.executescript("""
                 CREATE TABLE IF NOT EXISTS runs (
                     run_id TEXT PRIMARY KEY,
@@ -75,10 +76,16 @@ class ExperimentTracker:
 
     def create_run(self, model_id: str, schema: str, prompt_version: str) -> str:
         """Create a new run and return its ID."""
+        # v1 results are frozen (tag v1.0). New runs go to the v2 suite.
+        if SUITE == "v1" and os.getenv("ED_SCHEMA_ALLOW_V1_WRITES") != "1":
+            raise RuntimeError(
+                "v1 suite is frozen; run with --suite v2 "
+                "(set ED_SCHEMA_ALLOW_V1_WRITES=1 to override)"
+            )
         timestamp = datetime.now().strftime("%Y%m%d-%H%M%S")
         run_id = f"{model_id}_{schema}_{timestamp}"
 
-        with sqlite3.connect(self.db_path) as conn:
+        with sqlite3.connect(self.db_path, timeout=120) as conn:
             conn.execute(
                 "INSERT INTO runs (run_id, model_id, schema, timestamp, prompt_version) VALUES (?, ?, ?, ?, ?)",
                 (run_id, model_id, schema, timestamp, prompt_version)
@@ -88,7 +95,7 @@ class ExperimentTracker:
 
     def save_prediction(self, run_id: str, expr: GeneratedExpression):
         """Save a generated expression prediction."""
-        with sqlite3.connect(self.db_path) as conn:
+        with sqlite3.connect(self.db_path, timeout=120) as conn:
             conn.execute("""
                 INSERT INTO predictions
                 (run_id, source_field, target_field, jsonata_expression, explanation,
@@ -113,7 +120,7 @@ class ExperimentTracker:
 
     def save_metrics(self, run_id: str, metrics: EvaluationMetrics):
         """Save evaluation metrics for a run."""
-        with sqlite3.connect(self.db_path) as conn:
+        with sqlite3.connect(self.db_path, timeout=120) as conn:
             conn.execute("""
                 INSERT OR REPLACE INTO metrics
                 (run_id, total, syntax_valid, functions_valid, execution_success, output_correct,
@@ -141,7 +148,7 @@ class ExperimentTracker:
 
     def complete_run(self, run_id: str, status: str = "completed"):
         """Mark a run as completed."""
-        with sqlite3.connect(self.db_path) as conn:
+        with sqlite3.connect(self.db_path, timeout=120) as conn:
             conn.execute(
                 "UPDATE runs SET status = ? WHERE run_id = ?",
                 (status, run_id)
@@ -197,7 +204,7 @@ class ExperimentTracker:
 
     def list_runs(self, limit: int = 20) -> list[dict]:
         """List recent runs."""
-        with sqlite3.connect(self.db_path) as conn:
+        with sqlite3.connect(self.db_path, timeout=120) as conn:
             conn.row_factory = sqlite3.Row
             cursor = conn.execute("""
                 SELECT r.*, m.syntax_validity_rate, m.full_pass_rate, m.total_cost_usd,
@@ -211,7 +218,7 @@ class ExperimentTracker:
 
     def get_run(self, run_id: str) -> dict | None:
         """Get details for a specific run."""
-        with sqlite3.connect(self.db_path) as conn:
+        with sqlite3.connect(self.db_path, timeout=120) as conn:
             conn.row_factory = sqlite3.Row
             cursor = conn.execute("""
                 SELECT r.*, m.*
@@ -224,7 +231,7 @@ class ExperimentTracker:
 
     def delete_run(self, run_id: str):
         """Delete a run and its associated data."""
-        with sqlite3.connect(self.db_path) as conn:
+        with sqlite3.connect(self.db_path, timeout=120) as conn:
             conn.execute("DELETE FROM predictions WHERE run_id = ?", (run_id,))
             conn.execute("DELETE FROM metrics WHERE run_id = ?", (run_id,))
             conn.execute("DELETE FROM runs WHERE run_id = ?", (run_id,))

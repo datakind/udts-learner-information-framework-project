@@ -7,8 +7,8 @@ requires-python = ">=3.12"
 dependencies = [
     # Tier 1: Embedding/NLP
     "rapidfuzz>=3.0", # Fuzzy string matching
-    "sentence-transformers>=3.0", # Sentence embeddings (all-MiniLM, bge-large)
-    "model2vec>=0.3", # Static embeddings (potion-base-32M)
+    "sentence-transformers[image]>=6.0", # Sentence embeddings (all-MiniLM, bge-large)
+    "model2vec>=0.8", # Static embeddings (potion-base-32M)
     # LLM API clients
     "anthropic>=0.76", # Claude models (latest: 0.76.0)
     "google-genai>=1.57", # Gemini models (google-generativeai deprecated Aug 2025)
@@ -31,6 +31,7 @@ dependencies = [
     "tqdm>=4.66", # Progress bars
     "questionary>=2.1.1",
     "jsonata-python>=0.6.1",
+    "transformers>=5.20",
 ]
 
 [project.optional-dependencies]

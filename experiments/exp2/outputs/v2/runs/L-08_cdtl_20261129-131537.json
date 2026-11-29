@@ -1,0 +1,824 @@
+{
+  "run_id": "L-08_cdtl_20261129-131537",
+  "model_id": "L-08",
+  "schema": "cdtl",
+  "timestamp": "2026-11-29T13:17:18.149395",
+  "metrics": {
+    "total": 44,
+    "syntax_valid": 44,
+    "functions_valid": 44,
+    "execution_success": 0,
+    "output_correct": 0,
+    "syntax_validity_rate": 1.0,
+    "functions_validity_rate": 1.0,
+    "execution_success_rate": 0.0,
+    "output_correctness_rate": 0.0,
+    "full_pass_rate": 1.0,
+    "total_cost_usd": 0.100202,
+    "cost_per_expression": 0.002277318181818182,
+    "total_time_seconds": 100.72826957702637,
+    "avg_time_seconds": 2.2892788540233266
+  },
+  "predictions": [
+    {
+      "source_field": "Credential.assessmentMethodType",
+      "target_field": "Credential.Requirements.assessmentMethodType",
+      "jsonata_expression": "Credential.assessmentMethodType ?? null",
+      "explanation": "Copies the assessment method enumeration value unchanged and returns null if missing.",
+      "assumptions": [
+        "Source and target use the same enumeration values."
+      ],
+      "confidence": 3,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.002034,
+      "time_seconds": 3.3679661750793457,
+      "raw_response": "{\n  \"jsonata_expression\": \"Credential.assessmentMethodType ?? null\",\n  \"explanation\": \"Copies the assessment method enumeration value unchanged and returns null if missing.\",\n  \"assumptions\": [\"Source and target use the same enumeration values.\"],\n  \"confidence\": 3\n}"
+    },
+    {
+      "source_field": "Course.ValueProfile.creditUnitType and value",
+      "target_field": "Course.courseCreditUnits",
+      "jsonata_expression": "{\"Course\": {\"courseCreditUnits\": [Course.ValueProfile.{\"creditUnitType\": creditUnitType ?? null, \"value\": value ?? null}]}}",
+      "explanation": "Maps each value profile to a credit unit with separate type and value fields.",
+      "assumptions": [
+        "creditUnitType and value are sibling fields.",
+        "courseCreditUnits is an array."
+      ],
+      "confidence": 4,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.00239,
+      "time_seconds": 2.445617198944092,
+      "raw_response": "{\n  \"jsonata_expression\": \"{\\\"Course\\\": {\\\"courseCreditUnits\\\": [Course.ValueProfile.{\\\"creditUnitType\\\": creditUnitType ?? null, \\\"value\\\": value ?? null}]}}\",\n  \"explanation\": \"Maps each value profile to a credit unit with separate type and value fields.\",\n  \"assumptions\": [\"creditUnitType and value are sibling fields.\", \"courseCreditUnits is an array.\"],\n  \"confidence\": 4\n}"
+    },
+    {
+      "source_field": "Credential.@type",
+      "target_field": "Credential.level",
+      "jsonata_expression": "$lookup({\"Certificate\":\"Certificate\",\"AssociateDegree\":\"Associate\",\"BachelorDegree\":\"Bachelor\",\"MasterDegree\":\"Master\",\"DoctoralDegree\":\"Doctorate\"}, Credential.`@type` ?? \"\") ?? null",
+      "explanation": "Maps credential types to level values and returns null for missing or unmapped types.",
+      "assumptions": [
+        "Source type identifiers and target enumeration values are illustrative; verify them against your schema."
+      ],
+      "confidence": 2,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.002424,
+      "time_seconds": 2.5327999591827393,
+      "raw_response": "{\n  \"jsonata_expression\": \"$lookup({\\\"Certificate\\\":\\\"Certificate\\\",\\\"AssociateDegree\\\":\\\"Associate\\\",\\\"BachelorDegree\\\":\\\"Bachelor\\\",\\\"MasterDegree\\\":\\\"Master\\\",\\\"DoctoralDegree\\\":\\\"Doctorate\\\"}, Credential.`@type` ?? \\\"\\\") ?? null\",\n  \"explanation\": \"Maps credential types to level values and returns null for missing or unmapped types.\",\n  \"assumptions\": [\"Source type identifiers and target enumeration values are illustrative; verify them against your schema.\"],\n  \"confidence\": 2\n}"
+    },
+    {
+      "source_field": "Learning Program.deliveryType",
+      "target_field": "Program.distanceEducationProgram",
+      "jsonata_expression": "($type := $lowercase($trim(deliveryType ?? '')); $type in ['o', 'online'] ? true : $type in ['f', 'face-to-face'] ? false : null)",
+      "explanation": "Maps online to true and face-to-face to false; returns null for missing or unrecognized values.",
+      "assumptions": [
+        "Only fully online programs qualify as distance education.",
+        "O and F are source codes for online and face-to-face."
+      ],
+      "confidence": 3,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.00267,
+      "time_seconds": 2.8449738025665283,
+      "raw_response": "{\n  \"jsonata_expression\": \"($type := $lowercase($trim(deliveryType ?? '')); $type in ['o', 'online'] ? true : $type in ['f', 'face-to-face'] ? false : null)\",\n  \"explanation\": \"Maps online to true and face-to-face to false; returns null for missing or unrecognized values.\",\n  \"assumptions\": [\n    \"Only fully online programs qualify as distance education.\",\n    \"O and F are source codes for online and face-to-face.\"\n  ],\n  \"confidence\": 3\n}"
+    },
+    {
+      "source_field": "Competency.ceterms:sensoryCapabilityType",
+      "target_field": "CompetencyFramework.Competency.Accessibility.sensoryCapabilityType",
+      "jsonata_expression": "Competency.\"ceterms:sensoryCapabilityType\" ?? null",
+      "explanation": "Copies the sensory capability value unchanged, returning null for missing or null input.",
+      "assumptions": [
+        "Source and target use identical enumeration values."
+      ],
+      "confidence": 3,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.002134,
+      "time_seconds": 2.226274013519287,
+      "raw_response": "{\n  \"jsonata_expression\": \"Competency.\\\"ceterms:sensoryCapabilityType\\\" ?? null\",\n  \"explanation\": \"Copies the sensory capability value unchanged, returning null for missing or null input.\",\n  \"assumptions\": [\"Source and target use identical enumeration values.\"],\n  \"confidence\": 3\n}"
+    },
+    {
+      "source_field": "AssessmentProfile.audienceLevelType",
+      "target_field": "Assessment.audienceLevelType",
+      "jsonata_expression": "$lookup($$.ctdlToLifAudienceLevel ?? {}, AssessmentProfile.audienceLevelType ?? '') ?? null",
+      "explanation": "Looks up the CTDL value in a supplied crosswalk and returns null for missing or unmapped values.",
+      "assumptions": [
+        "The source field is a single CTDL enumeration key.",
+        "The root input supplies ctdlToLifAudienceLevel, keyed by exact CTDL values."
+      ],
+      "confidence": 3,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.002552,
+      "time_seconds": 2.779845952987671,
+      "raw_response": "{\n  \"jsonata_expression\": \"$lookup($$.ctdlToLifAudienceLevel ?? {}, AssessmentProfile.audienceLevelType ?? '') ?? null\",\n  \"explanation\": \"Looks up the CTDL value in a supplied crosswalk and returns null for missing or unmapped values.\",\n  \"assumptions\": [\n    \"The source field is a single CTDL enumeration key.\",\n    \"The root input supplies ctdlToLifAudienceLevel, keyed by exact CTDL values.\"\n  ],\n  \"confidence\": 3\n}"
+    },
+    {
+      "source_field": "Competency.complexityLevel",
+      "target_field": "CompetencyFramework.Competency.level",
+      "jsonata_expression": "(complexityLevel ?? null)",
+      "explanation": "Copies the complexity level to the competency level, returning null when the source is missing or null.",
+      "assumptions": [
+        "Source and target use the same level values."
+      ],
+      "confidence": 4,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.002072,
+      "time_seconds": 1.9764211177825928,
+      "raw_response": "{\n  \"jsonata_expression\": \"(complexityLevel ?? null)\",\n  \"explanation\": \"Copies the complexity level to the competency level, returning null when the source is missing or null.\",\n  \"assumptions\": [\"Source and target use the same level values.\"],\n  \"confidence\": 4\n}"
+    },
+    {
+      "source_field": "Course.creditValue",
+      "target_field": "Course.courseCreditValue",
+      "jsonata_expression": "$v := Course.creditValue.value",
+      "explanation": "Extracts the credit value from the nested object.",
+      "assumptions": [
+        "The credit value object stores a number under value."
+      ],
+      "confidence": 4,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.001974,
+      "time_seconds": 2.164867877960205,
+      "raw_response": "{\n  \"jsonata_expression\": \"$v := Course.creditValue.value\",\n  \"explanation\": \"Extracts the credit value from the nested object.\",\n  \"assumptions\": [\"The credit value object stores a number under value.\"],\n  \"confidence\": 4\n}"
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.agentType",
+      "target_field": "Credential.Accreditation.ctdlOrganizationType",
+      "jsonata_expression": "$lookup({\"educational institution\": \"EducationalInstitution\", \"credentialing organization\": \"CredentialingOrganization\", \"quality assurance body\": \"QualityAssuranceOrganization\"}, $lowercase($trim(`CredentialOrganization|QACredentialOrganization.agentType` ? `CredentialOrganization|QACredentialOrganization.agentType` : \"\"))) ?? null",
+      "explanation": "Maps normalized agent types to organization type codes and returns null for missing or unmapped values.",
+      "assumptions": [
+        "The source uses the three example labels and stores the field as a literal key.",
+        "The target accepts the mapped codes; verify them against the CTDL vocabulary."
+      ],
+      "confidence": 2,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.002988,
+      "time_seconds": 3.080995798110962,
+      "raw_response": "{\n  \"jsonata_expression\": \"$lookup({\\\"educational institution\\\": \\\"EducationalInstitution\\\", \\\"credentialing organization\\\": \\\"CredentialingOrganization\\\", \\\"quality assurance body\\\": \\\"QualityAssuranceOrganization\\\"}, $lowercase($trim(`CredentialOrganization|QACredentialOrganization.agentType` ? `CredentialOrganization|QACredentialOrganization.agentType` : \\\"\\\"))) ?? null\",\n  \"explanation\": \"Maps normalized agent types to organization type codes and returns null for missing or unmapped values.\",\n  \"assumptions\": [\n    \"The source uses the three example labels and stores the field as a literal key.\",\n    \"The target accepts the mapped codes; verify them against the CTDL vocabulary.\"\n  ],\n  \"confidence\": 2\n}"
+    },
+    {
+      "source_field": "Competency.ceterms:physicalCapabilityType",
+      "target_field": "CompetencyFramework.Competency.Accessibility.physicalCapabilityType",
+      "jsonata_expression": "Competency.`ceterms:physicalCapabilityType` ?? null",
+      "explanation": "Preserves the enumeration value and returns null when the source is missing or null.",
+      "assumptions": [
+        "Source and target use identical enumeration values."
+      ],
+      "confidence": 3,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.002134,
+      "time_seconds": 2.135756015777588,
+      "raw_response": "{\n  \"jsonata_expression\": \"Competency.`ceterms:physicalCapabilityType` ?? null\",\n  \"explanation\": \"Preserves the enumeration value and returns null when the source is missing or null.\",\n  \"assumptions\": [\"Source and target use identical enumeration values.\"],\n  \"confidence\": 3\n}"
+    },
+    {
+      "source_field": "Competency.ceasn:alignTo",
+      "target_field": "CompetencyFramework.Competency.CompetencyAlignments.alignsToUri",
+      "jsonata_expression": "Competency.`ceasn:alignTo`.`@id` ?? null",
+      "explanation": "Extracts the URI from each alignment reference\u2019s @id, or returns null if none is present.",
+      "assumptions": [
+        "Alignment references are JSON-LD objects with URIs stored in @id."
+      ],
+      "confidence": 4,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.002264,
+      "time_seconds": 2.175895929336548,
+      "raw_response": "{\n  \"jsonata_expression\": \"Competency.`ceasn:alignTo`.`@id` ?? null\",\n  \"explanation\": \"Extracts the URI from each alignment reference\u2019s @id, or returns null if none is present.\",\n  \"assumptions\": [\"Alignment references are JSON-LD objects with URIs stored in @id.\"],\n  \"confidence\": 4\n}"
+    },
+    {
+      "source_field": "QuantitativeValue.creditValue",
+      "target_field": "Assessment.creditValue",
+      "jsonata_expression": "QuantitativeValue.creditValue.value ?? null",
+      "explanation": "Extracts the numeric value, preserving zero and returning null when the value is missing or null.",
+      "assumptions": [
+        "The quantitative value object stores its numeric amount in the value property."
+      ],
+      "confidence": 4,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.00212,
+      "time_seconds": 2.1443212032318115,
+      "raw_response": "{\n  \"jsonata_expression\": \"QuantitativeValue.creditValue.value ?? null\",\n  \"explanation\": \"Extracts the numeric value, preserving zero and returning null when the value is missing or null.\",\n  \"assumptions\": [\"The quantitative value object stores its numeric amount in the value property.\"],\n  \"confidence\": 4\n}"
+    },
+    {
+      "source_field": "CompetencyFramework.ceasn:localSubject and |ceterms:instructionalProgramType",
+      "target_field": "CompetencyFramework.subject",
+      "jsonata_expression": "CompetencyFramework.($subject := $trim($string(`ceasn:localSubject` ?? '')); $program := $trim($string(`ceterms:instructionalProgramType` ?? '')); $join([$subject, $program][$ != ''], ' | '))",
+      "explanation": "Combines local subject and program type with a pipe separator, skipping blank or missing values.",
+      "assumptions": [
+        "Both source fields are scalar values under CompetencyFramework."
+      ],
+      "confidence": 4,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.002658,
+      "time_seconds": 2.436640977859497,
+      "raw_response": "{\n  \"jsonata_expression\": \"CompetencyFramework.($subject := $trim($string(`ceasn:localSubject` ?? '')); $program := $trim($string(`ceterms:instructionalProgramType` ?? '')); $join([$subject, $program][$ != ''], ' | '))\",\n  \"explanation\": \"Combines local subject and program type with a pipe separator, skipping blank or missing values.\",\n  \"assumptions\": [\"Both source fields are scalar values under CompetencyFramework.\"],\n  \"confidence\": 4\n}"
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.FEIN, DUNS, IPEDSID, ISICV4, LEI, NCESIS, OPEID",
+      "target_field": "Person.Identifier.identifier",
+      "jsonata_expression": "($orgs := [CredentialOrganization, QACredentialOrganization]; $types := ['FEIN', 'DUNS', 'IPEDSID', 'ISICV4', 'LEI', 'NCESIS', 'OPEID']; {'Person': {'Identifier': [$orgs.($org := $; $types.($type := $; $lookup($org, $type).($ != null ? {'identifier': $string($), 'type': $type}))) ]}})",
+      "explanation": "Maps non-null organization identifiers to Person.Identifier entries, using each source field name as its type.",
+      "assumptions": [
+        "CredentialOrganization and QACredentialOrganization are separate source fields.",
+        "The target accepts type as a sibling of identifier."
+      ],
+      "confidence": 4,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.003228,
+      "time_seconds": 3.277340888977051,
+      "raw_response": "{\n  \"jsonata_expression\": \"($orgs := [CredentialOrganization, QACredentialOrganization]; $types := ['FEIN', 'DUNS', 'IPEDSID', 'ISICV4', 'LEI', 'NCESIS', 'OPEID']; {'Person': {'Identifier': [$orgs.($org := $; $types.($type := $; $lookup($org, $type).($ != null ? {'identifier': $string($), 'type': $type}))) ]}})\",\n  \"explanation\": \"Maps non-null organization identifiers to Person.Identifier entries, using each source field name as its type.\",\n  \"assumptions\": [\"CredentialOrganization and QACredentialOrganization are separate source fields.\", \"The target accepts type as a sibling of identifier.\"],\n  \"confidence\": 4\n}"
+    },
+    {
+      "source_field": "ValueProfile.creditValue",
+      "target_field": "Assessment.creditValue",
+      "jsonata_expression": "ValueProfile.creditValue ?? null",
+      "explanation": "Copies the credit value unchanged, returning null if it is missing or null.",
+      "assumptions": [],
+      "confidence": 5,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.001922,
+      "time_seconds": 1.8270018100738525,
+      "raw_response": "{\n  \"jsonata_expression\": \"ValueProfile.creditValue ?? null\",\n  \"explanation\": \"Copies the credit value unchanged, returning null if it is missing or null.\",\n  \"assumptions\": [],\n  \"confidence\": 5\n}"
+    },
+    {
+      "source_field": "ValueProfile.ceterms:creditValue",
+      "target_field": "Course.courseCreditValue",
+      "jsonata_expression": "( $credit := ValueProfile.`ceterms:creditValue` ?? null; $credit = null ? null : $number($credit) )",
+      "explanation": "Converts the credit value to a number and returns null when the source is missing or null.",
+      "assumptions": [
+        "Non-null credit values are numbers or numeric strings."
+      ],
+      "confidence": 4,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.002296,
+      "time_seconds": 2.101763963699341,
+      "raw_response": "{\n  \"jsonata_expression\": \"( $credit := ValueProfile.`ceterms:creditValue` ?? null; $credit = null ? null : $number($credit) )\",\n  \"explanation\": \"Converts the credit value to a number and returns null when the source is missing or null.\",\n  \"assumptions\": [\"Non-null credit values are numbers or numeric strings.\"],\n  \"confidence\": 4\n}"
+    },
+    {
+      "source_field": "Course.ValueProfile.ceterms:creditLevelType",
+      "target_field": "Course.courseCreditLevelType",
+      "jsonata_expression": "Course.ValueProfile.`ceterms:creditLevelType` ?? null",
+      "explanation": "Passes through the source value; an explicit mapping requires the source and target enumeration values.",
+      "assumptions": [
+        "Source and target enumeration values are identical."
+      ],
+      "confidence": 2,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.002122,
+      "time_seconds": 2.076145887374878,
+      "raw_response": "{\n  \"jsonata_expression\": \"Course.ValueProfile.`ceterms:creditLevelType` ?? null\",\n  \"explanation\": \"Passes through the source value; an explicit mapping requires the source and target enumeration values.\",\n  \"assumptions\": [\"Source and target enumeration values are identical.\"],\n  \"confidence\": 2\n}"
+    },
+    {
+      "source_field": "Course.deliveryType",
+      "target_field": "Course.instructionalDelivery",
+      "jsonata_expression": "(deliveryType ?? null) = null ? null : $deliveryMethodToText(deliveryType)",
+      "explanation": "Converts the delivery type code to its instructional delivery label, returning null when absent.",
+      "assumptions": [
+        "Delivery type uses F, O, H, or B.",
+        "The target expects a text label."
+      ],
+      "confidence": 4,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.002308,
+      "time_seconds": 2.341110944747925,
+      "raw_response": "{\n  \"jsonata_expression\": \"(deliveryType ?? null) = null ? null : $deliveryMethodToText(deliveryType)\",\n  \"explanation\": \"Converts the delivery type code to its instructional delivery label, returning null when absent.\",\n  \"assumptions\": [\"Delivery type uses F, O, H, or B.\", \"The target expects a text label.\"],\n  \"confidence\": 4\n}"
+    },
+    {
+      "source_field": "Course.estimatedDuration",
+      "target_field": "Course.courseSectionTimeRequiredFor",
+      "jsonata_expression": "($d := estimatedDuration; $d = null ? null : $d ?? null ? (($d.days ?? 0) * 1440 + ($d.hours ?? 0) * 60 + ($d.minutes ?? 0) + ($d.seconds ?? 0) / 60) : null)",
+      "explanation": "Converts duration components to minutes, preserving fractional minutes and returning null for an absent duration.",
+      "assumptions": [
+        "DurationProfile contains numeric days, hours, minutes, and seconds; omitted components count as zero."
+      ],
+      "confidence": 2,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.002724,
+      "time_seconds": 2.852944850921631,
+      "raw_response": "{\n  \"jsonata_expression\": \"($d := estimatedDuration; $d = null ? null : $d ?? null ? (($d.days ?? 0) * 1440 + ($d.hours ?? 0) * 60 + ($d.minutes ?? 0) + ($d.seconds ?? 0) / 60) : null)\",\n  \"explanation\": \"Converts duration components to minutes, preserving fractional minutes and returning null for an absent duration.\",\n  \"assumptions\": [\"DurationProfile contains numeric days, hours, minutes, and seconds; omitted components count as zero.\"],\n  \"confidence\": 2\n}"
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.AccreditedBy",
+      "target_field": "Credential.Accreditation.accreditedBy",
+      "jsonata_expression": "`CredentialOrganization|QACredentialOrganization`.AccreditedBy ?? null",
+      "explanation": "Returns the accrediting organization reference, or null if missing.",
+      "assumptions": [
+        "AccreditedBy contains the reference directly."
+      ],
+      "confidence": 4,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.002118,
+      "time_seconds": 1.8965840339660645,
+      "raw_response": "{\n  \"jsonata_expression\": \"`CredentialOrganization|QACredentialOrganization`.AccreditedBy ?? null\",\n  \"explanation\": \"Returns the accrediting organization reference, or null if missing.\",\n  \"assumptions\": [\"AccreditedBy contains the reference directly.\"],\n  \"confidence\": 4\n}"
+    },
+    {
+      "source_field": "Course.learningMethodType|learningMethodDescription",
+      "target_field": "Course.courseInstructionMethod",
+      "jsonata_expression": "(Course.learningMethodType ?? Course.learningMethodDescription) ?? null",
+      "explanation": "Uses the learning method type as the instruction method, falling back to the description.",
+      "assumptions": [
+        "The target accepts source enumeration values and free-text descriptions."
+      ],
+      "confidence": 3,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.002162,
+      "time_seconds": 2.1590800285339355,
+      "raw_response": "{\n  \"jsonata_expression\": \"(Course.learningMethodType ?? Course.learningMethodDescription) ?? null\",\n  \"explanation\": \"Uses the learning method type as the instruction method, falling back to the description.\",\n  \"assumptions\": [\"The target accepts source enumeration values and free-text descriptions.\"],\n  \"confidence\": 3\n}"
+    },
+    {
+      "source_field": "Competency.educationLevelType",
+      "target_field": "CompetencyFramework.Competency.level",
+      "jsonata_expression": "Competency.educationLevelType ?? null",
+      "explanation": "Uses the education level type as the competency level, returning null when the source is missing or null.",
+      "assumptions": [
+        "The target accepts source values unchanged; no conversion table was provided."
+      ],
+      "confidence": 3,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.002192,
+      "time_seconds": 2.3704850673675537,
+      "raw_response": "{\n  \"jsonata_expression\": \"Competency.educationLevelType ?? null\",\n  \"explanation\": \"Uses the education level type as the competency level, returning null when the source is missing or null.\",\n  \"assumptions\": [\"The target accepts source values unchanged; no conversion table was provided.\"],\n  \"confidence\": 3\n}"
+    },
+    {
+      "source_field": "Credential.requires",
+      "target_field": "Credential.Requirements.Criteria.narrative",
+      "jsonata_expression": "Credential.requires.description ?? null",
+      "explanation": "Extracts the condition profile description as the requirements narrative.",
+      "assumptions": [
+        "The condition profile stores its narrative in description."
+      ],
+      "confidence": 4,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.001984,
+      "time_seconds": 1.885084867477417,
+      "raw_response": "{\n  \"jsonata_expression\": \"Credential.requires.description ?? null\",\n  \"explanation\": \"Extracts the condition profile description as the requirements narrative.\",\n  \"assumptions\": [\"The condition profile stores its narrative in description.\"],\n  \"confidence\": 4\n}"
+    },
+    {
+      "source_field": "ConditionProfile.Requires ->targetCompetency",
+      "target_field": "CompetencyFramework.Competency.requiresRefCredential.identifier",
+      "jsonata_expression": "ConditionProfile.`Requires ->targetCompetency`.identifier ?? null",
+      "explanation": "Extracts the competency reference identifier and returns null if it is missing.",
+      "assumptions": [
+        "`Requires ->targetCompetency` is a literal key under ConditionProfile.",
+        "The competency reference object stores its identifier in `identifier`."
+      ],
+      "confidence": 3,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.002274,
+      "time_seconds": 2.2958149909973145,
+      "raw_response": "{\n  \"jsonata_expression\": \"ConditionProfile.`Requires ->targetCompetency`.identifier ?? null\",\n  \"explanation\": \"Extracts the competency reference identifier and returns null if it is missing.\",\n  \"assumptions\": [\"`Requires ->targetCompetency` is a literal key under ConditionProfile.\", \"The competency reference object stores its identifier in `identifier`.\"],\n  \"confidence\": 3\n}"
+    },
+    {
+      "source_field": "Course.financialAssistance",
+      "target_field": "Course.courseFundingProgram",
+      "jsonata_expression": "financialAssistance.fundingProgramName ?? null",
+      "explanation": "Extracts the funding program name and returns null if it is missing or null.",
+      "assumptions": [
+        "The financial assistance entity stores the name in fundingProgramName."
+      ],
+      "confidence": 3,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.0021,
+      "time_seconds": 1.9453587532043457,
+      "raw_response": "{\n  \"jsonata_expression\": \"financialAssistance.fundingProgramName ?? null\",\n  \"explanation\": \"Extracts the funding program name and returns null if it is missing or null.\",\n  \"assumptions\": [\"The financial assistance entity stores the name in fundingProgramName.\"],\n  \"confidence\": 3\n}"
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.accreditedBy",
+      "target_field": "Credential.Accreditation.accreditedBy",
+      "jsonata_expression": "`CredentialOrganization|QACredentialOrganization`.accreditedBy ?? null",
+      "explanation": "Returns the accrediting organization reference, or null if it is missing.",
+      "assumptions": [
+        "The pipe is part of the parent key, and accreditedBy already contains the reference."
+      ],
+      "confidence": 4,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.002218,
+      "time_seconds": 2.141788959503174,
+      "raw_response": "{\n  \"jsonata_expression\": \"`CredentialOrganization|QACredentialOrganization`.accreditedBy ?? null\",\n  \"explanation\": \"Returns the accrediting organization reference, or null if it is missing.\",\n  \"assumptions\": [\"The pipe is part of the parent key, and accreditedBy already contains the reference.\"],\n  \"confidence\": 4\n}"
+    },
+    {
+      "source_field": "Course.assessmentMethodType",
+      "target_field": "Course.assessmentReportingMethod",
+      "jsonata_expression": "($method := assessmentMethodType ?? null; $method = null ? null : ($lookup({}, $method) ?? null))",
+      "explanation": "Looks up the reporting method and returns null for missing or unmapped assessment types.",
+      "assumptions": [
+        "Replace the empty object with the authoritative assessment-to-reporting mapping."
+      ],
+      "confidence": 2,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.002284,
+      "time_seconds": 2.2126660346984863,
+      "raw_response": "{\n  \"jsonata_expression\": \"($method := assessmentMethodType ?? null; $method = null ? null : ($lookup({}, $method) ?? null))\",\n  \"explanation\": \"Looks up the reporting method and returns null for missing or unmapped assessment types.\",\n  \"assumptions\": [\"Replace the empty object with the authoritative assessment-to-reporting mapping.\"],\n  \"confidence\": 2\n}"
+    },
+    {
+      "source_field": "Course.lifeCycleStatusType",
+      "target_field": "Course.lifeCycleStatusType",
+      "jsonata_expression": "Course.lifeCycleStatusType ?? null",
+      "explanation": "Preserves the lifecycle status and returns null when it is missing or null.",
+      "assumptions": [
+        "Source and target use identical enumeration values; no mapping table was provided."
+      ],
+      "confidence": 3,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.00211,
+      "time_seconds": 1.9786500930786133,
+      "raw_response": "{\n  \"jsonata_expression\": \"Course.lifeCycleStatusType ?? null\",\n  \"explanation\": \"Preserves the lifecycle status and returns null when it is missing or null.\",\n  \"assumptions\": [\"Source and target use identical enumeration values; no mapping table was provided.\"],\n  \"confidence\": 3\n}"
+    },
+    {
+      "source_field": "CompetencyFramework.publicationStatusType",
+      "target_field": "CompetencyFramework.publicationStatus",
+      "jsonata_expression": "$lookup({\"Draft\": \"Draft\", \"Published\": \"Published\", \"Retired\": \"Retired\"}, CompetencyFramework.publicationStatusType ?? \"\") ?? null",
+      "explanation": "Maps publication status to LIF status; returns null for missing or unrecognized values.",
+      "assumptions": [
+        "Draft, Published, and Retired are assumed to be valid in both enumerations."
+      ],
+      "confidence": 2,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.002426,
+      "time_seconds": 2.498080015182495,
+      "raw_response": "{\n  \"jsonata_expression\": \"$lookup({\\\"Draft\\\": \\\"Draft\\\", \\\"Published\\\": \\\"Published\\\", \\\"Retired\\\": \\\"Retired\\\"}, CompetencyFramework.publicationStatusType ?? \\\"\\\") ?? null\",\n  \"explanation\": \"Maps publication status to LIF status; returns null for missing or unrecognized values.\",\n  \"assumptions\": [\"Draft, Published, and Retired are assumed to be valid in both enumerations.\"],\n  \"confidence\": 2\n}"
+    },
+    {
+      "source_field": "Credential.estimatedDuration",
+      "target_field": "Credential.Requirements.estimatedDuration",
+      "jsonata_expression": "$string(Credential.estimatedDuration ?? '')",
+      "explanation": "Converts the duration profile to text and returns an empty string when the value is null or missing.",
+      "assumptions": [
+        "Structured duration profiles should be serialized as JSON text."
+      ],
+      "confidence": 4,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.002126,
+      "time_seconds": 2.198261022567749,
+      "raw_response": "{\n  \"jsonata_expression\": \"$string(Credential.estimatedDuration ?? '')\",\n  \"explanation\": \"Converts the duration profile to text and returns an empty string when the value is null or missing.\",\n  \"assumptions\": [\"Structured duration profiles should be serialized as JSON text.\"],\n  \"confidence\": 4\n}"
+    },
+    {
+      "source_field": "Credential.instructionalProgramType",
+      "target_field": "Credential.fieldOfStudy",
+      "jsonata_expression": "instructionalProgramType ?? null",
+      "explanation": "Copies the instructional program classification to fieldOfStudy without translating it.",
+      "assumptions": [
+        "The target accepts the source classification as-is."
+      ],
+      "confidence": 4,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.002098,
+      "time_seconds": 1.9228920936584473,
+      "raw_response": "{\n  \"jsonata_expression\": \"instructionalProgramType ?? null\",\n  \"explanation\": \"Copies the instructional program classification to fieldOfStudy without translating it.\",\n  \"assumptions\": [\"The target accepts the source classification as-is.\"],\n  \"confidence\": 4\n}"
+    },
+    {
+      "source_field": "AssessmentProfile.offeredBy",
+      "target_field": "Assessment.offeredByRefOrganization.name",
+      "jsonata_expression": "AssessmentProfile.offeredBy.name ?? null",
+      "explanation": "Extracts the organization name from the offeredBy reference, returning null if unavailable.",
+      "assumptions": [
+        "offeredBy is an expanded organization reference with a name field."
+      ],
+      "confidence": 4,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.002094,
+      "time_seconds": 1.9733362197875977,
+      "raw_response": "{\n  \"jsonata_expression\": \"AssessmentProfile.offeredBy.name ?? null\",\n  \"explanation\": \"Extracts the organization name from the offeredBy reference, returning null if unavailable.\",\n  \"assumptions\": [\"offeredBy is an expanded organization reference with a name field.\"],\n  \"confidence\": 4\n}"
+    },
+    {
+      "source_field": "ValueProfile.ceterms:creditUnitType",
+      "target_field": "Course.courseCreditUnits",
+      "jsonata_expression": "$lookup({\"creditUnit:SemesterCredit\": \"Semester\", \"creditUnit:QuarterCredit\": \"Quarter\"}, ValueProfile.`ceterms:creditUnitType` ?? \"\") ?? null",
+      "explanation": "Maps semester and quarter credit types to target labels; returns null for missing or unmapped values.",
+      "assumptions": [
+        "Source and target enum literals are illustrative; verify against the actual codebooks."
+      ],
+      "confidence": 2,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.002494,
+      "time_seconds": 2.855078935623169,
+      "raw_response": "{\n  \"jsonata_expression\": \"$lookup({\\\"creditUnit:SemesterCredit\\\": \\\"Semester\\\", \\\"creditUnit:QuarterCredit\\\": \\\"Quarter\\\"}, ValueProfile.`ceterms:creditUnitType` ?? \\\"\\\") ?? null\",\n  \"explanation\": \"Maps semester and quarter credit types to target labels; returns null for missing or unmapped values.\",\n  \"assumptions\": [\n    \"Source and target enum literals are illustrative; verify against the actual codebooks.\"\n  ],\n  \"confidence\": 2\n}"
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.AccreditedBy, ApprovedBy, recognizedBy, regulatedBy",
+      "target_field": "Credential.Accreditation.accreditedBy",
+      "jsonata_expression": "((AccreditedBy[$ != null])[0]) ?? null",
+      "explanation": "Returns the first non-null accrediting organization, or null if none exists.",
+      "assumptions": [
+        "AccreditedBy is ordered with the primary accreditor first.",
+        "Approval, recognition, and regulation do not imply accreditation."
+      ],
+      "confidence": 4,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.002314,
+      "time_seconds": 2.1612610816955566,
+      "raw_response": "{\n  \"jsonata_expression\": \"((AccreditedBy[$ != null])[0]) ?? null\",\n  \"explanation\": \"Returns the first non-null accrediting organization, or null if none exists.\",\n  \"assumptions\": [\"AccreditedBy is ordered with the primary accreditor first.\", \"Approval, recognition, and regulation do not imply accreditation.\"],\n  \"confidence\": 4\n}"
+    },
+    {
+      "source_field": "AssessmentProfile.approvedBy",
+      "target_field": "Assessment.awardedByRefOrganization.name",
+      "jsonata_expression": "approvedBy.name ?? null",
+      "explanation": "Extracts the organization name from approvedBy, returning null if the name is missing.",
+      "assumptions": [
+        "approvedBy is an expanded organization reference with a name property."
+      ],
+      "confidence": 4,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.002074,
+      "time_seconds": 1.93404221534729,
+      "raw_response": "{\n  \"jsonata_expression\": \"approvedBy.name ?? null\",\n  \"explanation\": \"Extracts the organization name from approvedBy, returning null if the name is missing.\",\n  \"assumptions\": [\"approvedBy is an expanded organization reference with a name property.\"],\n  \"confidence\": 4\n}"
+    },
+    {
+      "source_field": "Course.accreditedBy",
+      "target_field": "Course.accreditedByRefOrganization.name",
+      "jsonata_expression": "accreditedBy.name ?? null",
+      "explanation": "Extracts the organization name from accreditedBy, returning null if unavailable.",
+      "assumptions": [
+        "The accreditedBy reference embeds the organization\u2019s name in its name field."
+      ],
+      "confidence": 4,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.002098,
+      "time_seconds": 1.9820659160614014,
+      "raw_response": "{\n  \"jsonata_expression\": \"accreditedBy.name ?? null\",\n  \"explanation\": \"Extracts the organization name from accreditedBy, returning null if unavailable.\",\n  \"assumptions\": [\"The accreditedBy reference embeds the organization\u2019s name in its name field.\"],\n  \"confidence\": 4\n}"
+    },
+    {
+      "source_field": "Competency.ceterms:environmentalHazardType",
+      "target_field": "CompetencyFramework.Competency.environmentalHazard",
+      "jsonata_expression": "`Competency.ceterms:environmentalHazardType` ?? null",
+      "explanation": "Passes through the hazard enumeration value; returns null when the source is missing or null.",
+      "assumptions": [
+        "The source field is a literal key.",
+        "Source and target use the same enumeration values."
+      ],
+      "confidence": 3,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.002278,
+      "time_seconds": 2.2260589599609375,
+      "raw_response": "{\n  \"jsonata_expression\": \"`Competency.ceterms:environmentalHazardType` ?? null\",\n  \"explanation\": \"Passes through the hazard enumeration value; returns null when the source is missing or null.\",\n  \"assumptions\": [\"The source field is a literal key.\", \"Source and target use the same enumeration values.\"],\n  \"confidence\": 3\n}"
+    },
+    {
+      "source_field": "Competency.performanceLevelType",
+      "target_field": "CompetencyFramework.Competency.level",
+      "jsonata_expression": "Competency.performanceLevelType ?? null",
+      "explanation": "Passes through the performance level type and returns null when the source is missing or null.",
+      "assumptions": [
+        "The target accepts source values unchanged; no lookup table was provided."
+      ],
+      "confidence": 4,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.00211,
+      "time_seconds": 1.9788448810577393,
+      "raw_response": "{\n  \"jsonata_expression\": \"Competency.performanceLevelType ?? null\",\n  \"explanation\": \"Passes through the performance level type and returns null when the source is missing or null.\",\n  \"assumptions\": [\"The target accepts source values unchanged; no lookup table was provided.\"],\n  \"confidence\": 4\n}"
+    },
+    {
+      "source_field": "DurationProfile.estimatedDuration",
+      "target_field": "Credential.Requirements.estimatedDuration",
+      "jsonata_expression": "DurationProfile.estimatedDuration ? $string(DurationProfile.estimatedDuration) : null",
+      "explanation": "Returns the duration as a string, or null if the source is missing, null, or empty.",
+      "assumptions": [
+        "The target string retains ISO 8601 notation, such as P3D."
+      ],
+      "confidence": 5,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.002264,
+      "time_seconds": 2.0410361289978027,
+      "raw_response": "{\n  \"jsonata_expression\": \"DurationProfile.estimatedDuration ? $string(DurationProfile.estimatedDuration) : null\",\n  \"explanation\": \"Returns the duration as a string, or null if the source is missing, null, or empty.\",\n  \"assumptions\": [\"The target string retains ISO 8601 notation, such as P3D.\"],\n  \"confidence\": 5\n}"
+    },
+    {
+      "source_field": "AssessmentProfile.methodType",
+      "target_field": "Assessment.type",
+      "jsonata_expression": "AssessmentProfile.methodType ?? null",
+      "explanation": "Passes through the method type and returns null when the source is missing or null.",
+      "assumptions": [
+        "Source and target enumerations use identical values."
+      ],
+      "confidence": 3,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.002056,
+      "time_seconds": 1.8818128108978271,
+      "raw_response": "{\n  \"jsonata_expression\": \"AssessmentProfile.methodType ?? null\",\n  \"explanation\": \"Passes through the method type and returns null when the source is missing or null.\",\n  \"assumptions\": [\"Source and target enumerations use identical values.\"],\n  \"confidence\": 3\n}"
+    },
+    {
+      "source_field": "AssessmentProfile.assessmentUseType",
+      "target_field": "Assessment.purpose",
+      "jsonata_expression": "($code := assessmentUseType ?? ''; $code = '' ? null : ($lookup(assessmentUseTypeDescriptions ?? {}, $code) ?? null))",
+      "explanation": "Looks up the purpose description and returns null for missing or unmapped codes.",
+      "assumptions": [
+        "Input includes assessmentUseTypeDescriptions, an authoritative code-to-description dictionary."
+      ],
+      "confidence": 3,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.002332,
+      "time_seconds": 2.3572332859039307,
+      "raw_response": "{\n  \"jsonata_expression\": \"($code := assessmentUseType ?? ''; $code = '' ? null : ($lookup(assessmentUseTypeDescriptions ?? {}, $code) ?? null))\",\n  \"explanation\": \"Looks up the purpose description and returns null for missing or unmapped codes.\",\n  \"assumptions\": [\"Input includes assessmentUseTypeDescriptions, an authoritative code-to-description dictionary.\"],\n  \"confidence\": 3\n}"
+    },
+    {
+      "source_field": "AssessmentProfile.ceterms:assessmentDeliveryType",
+      "target_field": "Assessment.assessmentTypeAdministered",
+      "jsonata_expression": "($type := AssessmentProfile.`ceterms:assessmentDeliveryType`; $type != null and $type != '' ? $deliveryMethodToText($type) : null)",
+      "explanation": "Converts the delivery method code to the administered assessment type label; returns null when the source is absent or blank.",
+      "assumptions": [
+        "The source contains a single LIF delivery method code: F, O, H, or B.",
+        "The target accepts the delivery method label."
+      ],
+      "confidence": 3,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.002598,
+      "time_seconds": 2.702937126159668,
+      "raw_response": "{\n  \"jsonata_expression\": \"($type := AssessmentProfile.`ceterms:assessmentDeliveryType`; $type != null and $type != '' ? $deliveryMethodToText($type) : null)\",\n  \"explanation\": \"Converts the delivery method code to the administered assessment type label; returns null when the source is absent or blank.\",\n  \"assumptions\": [\"The source contains a single LIF delivery method code: F, O, H, or B.\", \"The target accepts the delivery method label.\"],\n  \"confidence\": 3\n}"
+    },
+    {
+      "source_field": "Course.approvedBy",
+      "target_field": "Course.approvedByRefOrganization.name",
+      "jsonata_expression": "approvedBy.name ?? null",
+      "explanation": "Extracts the organization name from approvedBy, returning null if the reference or name is missing.",
+      "assumptions": [
+        "approvedBy is an embedded organization reference with a name field."
+      ],
+      "confidence": 4,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.002092,
+      "time_seconds": 2.1026768684387207,
+      "raw_response": "{\n  \"jsonata_expression\": \"approvedBy.name ?? null\",\n  \"explanation\": \"Extracts the organization name from approvedBy, returning null if the reference or name is missing.\",\n  \"assumptions\": [\"approvedBy is an embedded organization reference with a name field.\"],\n  \"confidence\": 4\n}"
+    },
+    {
+      "source_field": "Learning Program.instructionalProgramType",
+      "target_field": "Program.instructionalProgramUse",
+      "jsonata_expression": "($type := instructionalProgramType ?? null; $type = null ? null : ($lookup({}, $type) ?? null))",
+      "explanation": "Looks up the program use and returns null for missing or unmapped types.",
+      "assumptions": [
+        "Replace the empty lookup object with the approved type-to-use mapping before deployment."
+      ],
+      "confidence": 2,
+      "syntax_valid": true,
+      "functions_valid": true,
+      "execution_success": null,
+      "output_correct": null,
+      "validation_error": null,
+      "cost_usd": 0.002292,
+      "time_seconds": 2.238454818725586,
+      "raw_response": "{\n  \"jsonata_expression\": \"($type := instructionalProgramType ?? null; $type = null ? null : ($lookup({}, $type) ?? null))\",\n  \"explanation\": \"Looks up the program use and returns null for missing or unmapped types.\",\n  \"assumptions\": [\"Replace the empty lookup object with the approved type-to-use mapping before deployment.\"],\n  \"confidence\": 2\n}"
+    }
+  ]
+}

@@ -1,0 +1,4423 @@
+{
+  "run_id": "E-01_cdtl_20261129-132123",
+  "model_id": "E-01",
+  "model_name": "Fuzzy Matching",
+  "source_schema": "cdtl",
+  "timestamp": "2026-11-29T13:21:23.034576",
+  "field_count": 139,
+  "threshold_results": {
+    "0.3": {
+      "threshold": 0.3,
+      "precision": 0.2014388489208633,
+      "precision_ci": [
+        0.1432060631755529,
+        0.27573071714614605
+      ],
+      "recall": 0.42424242424242425,
+      "recall_ci": [
+        0.31242322955377905,
+        0.5443956291207072
+      ],
+      "f05": 0.22508038585209,
+      "f1": 0.2731707317073171,
+      "accuracy": 0.2014388489208633,
+      "balanced_accuracy": 0.21212121212121213,
+      "mcc": 0.0,
+      "specificity": 0.0,
+      "hallucination_rate": 0.0,
+      "confusion": {
+        "tp": 28,
+        "fp": 111,
+        "fn": 0,
+        "tn": 0,
+        "hallucinations": 0
+      }
+    },
+    "0.35": {
+      "threshold": 0.35,
+      "precision": 0.2014388489208633,
+      "precision_ci": [
+        0.1432060631755529,
+        0.27573071714614605
+      ],
+      "recall": 0.42424242424242425,
+      "recall_ci": [
+        0.31242322955377905,
+        0.5443956291207072
+      ],
+      "f05": 0.22508038585209,
+      "f1": 0.2731707317073171,
+      "accuracy": 0.2014388489208633,
+      "balanced_accuracy": 0.21212121212121213,
+      "mcc": 0.0,
+      "specificity": 0.0,
+      "hallucination_rate": 0.0,
+      "confusion": {
+        "tp": 28,
+        "fp": 111,
+        "fn": 0,
+        "tn": 0,
+        "hallucinations": 0
+      }
+    },
+    "0.4": {
+      "threshold": 0.4,
+      "precision": 0.2014388489208633,
+      "precision_ci": [
+        0.1432060631755529,
+        0.27573071714614605
+      ],
+      "recall": 0.42424242424242425,
+      "recall_ci": [
+        0.31242322955377905,
+        0.5443956291207072
+      ],
+      "f05": 0.22508038585209,
+      "f1": 0.2731707317073171,
+      "accuracy": 0.2014388489208633,
+      "balanced_accuracy": 0.21212121212121213,
+      "mcc": 0.0,
+      "specificity": 0.0,
+      "hallucination_rate": 0.0,
+      "confusion": {
+        "tp": 28,
+        "fp": 111,
+        "fn": 0,
+        "tn": 0,
+        "hallucinations": 0
+      }
+    },
+    "0.45": {
+      "threshold": 0.45,
+      "precision": 0.2014388489208633,
+      "precision_ci": [
+        0.1432060631755529,
+        0.27573071714614605
+      ],
+      "recall": 0.42424242424242425,
+      "recall_ci": [
+        0.31242322955377905,
+        0.5443956291207072
+      ],
+      "f05": 0.22508038585209,
+      "f1": 0.2731707317073171,
+      "accuracy": 0.2014388489208633,
+      "balanced_accuracy": 0.21212121212121213,
+      "mcc": 0.0,
+      "specificity": 0.0,
+      "hallucination_rate": 0.0,
+      "confusion": {
+        "tp": 28,
+        "fp": 111,
+        "fn": 0,
+        "tn": 0,
+        "hallucinations": 0
+      }
+    },
+    "0.5": {
+      "threshold": 0.5,
+      "precision": 0.2014388489208633,
+      "precision_ci": [
+        0.1432060631755529,
+        0.27573071714614605
+      ],
+      "recall": 0.42424242424242425,
+      "recall_ci": [
+        0.31242322955377905,
+        0.5443956291207072
+      ],
+      "f05": 0.22508038585209,
+      "f1": 0.2731707317073171,
+      "accuracy": 0.2014388489208633,
+      "balanced_accuracy": 0.21212121212121213,
+      "mcc": 0.0,
+      "specificity": 0.0,
+      "hallucination_rate": 0.0,
+      "confusion": {
+        "tp": 28,
+        "fp": 111,
+        "fn": 0,
+        "tn": 0,
+        "hallucinations": 0
+      }
+    },
+    "0.55": {
+      "threshold": 0.55,
+      "precision": 0.2014388489208633,
+      "precision_ci": [
+        0.1432060631755529,
+        0.27573071714614605
+      ],
+      "recall": 0.42424242424242425,
+      "recall_ci": [
+        0.31242322955377905,
+        0.5443956291207072
+      ],
+      "f05": 0.22508038585209,
+      "f1": 0.2731707317073171,
+      "accuracy": 0.2014388489208633,
+      "balanced_accuracy": 0.21212121212121213,
+      "mcc": 0.0,
+      "specificity": 0.0,
+      "hallucination_rate": 0.0,
+      "confusion": {
+        "tp": 28,
+        "fp": 111,
+        "fn": 0,
+        "tn": 0,
+        "hallucinations": 0
+      }
+    },
+    "0.6": {
+      "threshold": 0.6,
+      "precision": 0.2014388489208633,
+      "precision_ci": [
+        0.1432060631755529,
+        0.27573071714614605
+      ],
+      "recall": 0.42424242424242425,
+      "recall_ci": [
+        0.31242322955377905,
+        0.5443956291207072
+      ],
+      "f05": 0.22508038585209,
+      "f1": 0.2731707317073171,
+      "accuracy": 0.2014388489208633,
+      "balanced_accuracy": 0.21212121212121213,
+      "mcc": 0.0,
+      "specificity": 0.0,
+      "hallucination_rate": 0.0,
+      "confusion": {
+        "tp": 28,
+        "fp": 111,
+        "fn": 0,
+        "tn": 0,
+        "hallucinations": 0
+      }
+    },
+    "0.65": {
+      "threshold": 0.65,
+      "precision": 0.2014388489208633,
+      "precision_ci": [
+        0.1432060631755529,
+        0.27573071714614605
+      ],
+      "recall": 0.42424242424242425,
+      "recall_ci": [
+        0.31242322955377905,
+        0.5443956291207072
+      ],
+      "f05": 0.22508038585209,
+      "f1": 0.2731707317073171,
+      "accuracy": 0.2014388489208633,
+      "balanced_accuracy": 0.21212121212121213,
+      "mcc": 0.0,
+      "specificity": 0.0,
+      "hallucination_rate": 0.0,
+      "confusion": {
+        "tp": 28,
+        "fp": 111,
+        "fn": 0,
+        "tn": 0,
+        "hallucinations": 0
+      }
+    },
+    "0.7": {
+      "threshold": 0.7,
+      "precision": 0.2014388489208633,
+      "precision_ci": [
+        0.1432060631755529,
+        0.27573071714614605
+      ],
+      "recall": 0.42424242424242425,
+      "recall_ci": [
+        0.31242322955377905,
+        0.5443956291207072
+      ],
+      "f05": 0.22508038585209,
+      "f1": 0.2731707317073171,
+      "accuracy": 0.2014388489208633,
+      "balanced_accuracy": 0.21212121212121213,
+      "mcc": 0.0,
+      "specificity": 0.0,
+      "hallucination_rate": 0.0,
+      "confusion": {
+        "tp": 28,
+        "fp": 111,
+        "fn": 0,
+        "tn": 0,
+        "hallucinations": 0
+      }
+    },
+    "0.75": {
+      "threshold": 0.75,
+      "precision": 0.2014388489208633,
+      "precision_ci": [
+        0.1432060631755529,
+        0.27573071714614605
+      ],
+      "recall": 0.42424242424242425,
+      "recall_ci": [
+        0.31242322955377905,
+        0.5443956291207072
+      ],
+      "f05": 0.22508038585209,
+      "f1": 0.2731707317073171,
+      "accuracy": 0.2014388489208633,
+      "balanced_accuracy": 0.21212121212121213,
+      "mcc": 0.0,
+      "specificity": 0.0,
+      "hallucination_rate": 0.0,
+      "confusion": {
+        "tp": 28,
+        "fp": 111,
+        "fn": 0,
+        "tn": 0,
+        "hallucinations": 0
+      }
+    },
+    "0.8": {
+      "threshold": 0.8,
+      "precision": 0.20437956204379562,
+      "precision_ci": [
+        0.1453583868498058,
+        0.2795274423370254
+      ],
+      "recall": 0.42424242424242425,
+      "recall_ci": [
+        0.31242322955377905,
+        0.5443956291207072
+      ],
+      "f05": 0.22801302931596093,
+      "f1": 0.27586206896551724,
+      "accuracy": 0.20863309352517986,
+      "balanced_accuracy": 0.21666666666666667,
+      "mcc": -0.08663919250842411,
+      "specificity": 0.00909090909090909,
+      "hallucination_rate": 0.0,
+      "confusion": {
+        "tp": 28,
+        "fp": 109,
+        "fn": 1,
+        "tn": 1,
+        "hallucinations": 0
+      }
+    },
+    "0.85": {
+      "threshold": 0.85,
+      "precision": 0.208955223880597,
+      "precision_ci": [
+        0.14871120011463207,
+        0.2854218917821538
+      ],
+      "recall": 0.42424242424242425,
+      "recall_ci": [
+        0.31242322955377905,
+        0.5443956291207072
+      ],
+      "f05": 0.23255813953488372,
+      "f1": 0.27999999999999997,
+      "accuracy": 0.22302158273381295,
+      "balanced_accuracy": 0.22588268001112038,
+      "mcc": -0.08647661709246289,
+      "specificity": 0.027522935779816515,
+      "hallucination_rate": 0.0,
+      "confusion": {
+        "tp": 28,
+        "fp": 106,
+        "fn": 2,
+        "tn": 3,
+        "hallucinations": 0
+      }
+    },
+    "0.9": {
+      "threshold": 0.9,
+      "precision": 0.26666666666666666,
+      "precision_ci": [
+        0.19141558416037008,
+        0.35838890235948995
+      ],
+      "recall": 0.42424242424242425,
+      "recall_ci": [
+        0.31242322955377905,
+        0.5443956291207072
+      ],
+      "f05": 0.28806584362139914,
+      "f1": 0.3274853801169591,
+      "accuracy": 0.3669064748201439,
+      "balanced_accuracy": 0.32712121212121215,
+      "mcc": -0.05440384897512487,
+      "specificity": 0.23,
+      "hallucination_rate": 0.0,
+      "confusion": {
+        "tp": 28,
+        "fp": 77,
+        "fn": 11,
+        "tn": 23,
+        "hallucinations": 0
+      }
+    },
+    "0.95": {
+      "threshold": 0.95,
+      "precision": 0.45901639344262296,
+      "precision_ci": [
+        0.3401273088828912,
+        0.5827617006418584
+      ],
+      "recall": 0.42424242424242425,
+      "recall_ci": [
+        0.31242322955377905,
+        0.5443956291207072
+      ],
+      "f05": 0.45161290322580644,
+      "f1": 0.4409448818897638,
+      "accuracy": 0.5755395683453237,
+      "balanced_accuracy": 0.5180035650623886,
+      "mcc": 0.12796247232531416,
+      "specificity": 0.611764705882353,
+      "hallucination_rate": 0.0,
+      "confusion": {
+        "tp": 28,
+        "fp": 33,
+        "fn": 26,
+        "tn": 52,
+        "hallucinations": 0
+      }
+    }
+  },
+  "predictions": [
+    {
+      "source_field": "AssessmentProfile.CTID",
+      "predicted_target": "Assessment.ctid",
+      "similarity_score": 0.9709999999999999,
+      "top_5_candidates": [
+        [
+          "Assessment.ctid",
+          0.9709999999999999
+        ],
+        [
+          "Credential.Accreditation.ctid",
+          0.935794685990338
+        ],
+        [
+          "Course.ctid",
+          0.9142367149758454
+        ],
+        [
+          "Program.ctid",
+          0.9138571428571427
+        ],
+        [
+          "Assessment.assessmentLevel",
+          0.8838804347826086
+        ]
+      ],
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.LifeCycleStatusType",
+      "predicted_target": "Assessment.type",
+      "similarity_score": 0.9709999999999999,
+      "top_5_candidates": [
+        [
+          "Assessment.type",
+          0.9709999999999999
+        ],
+        [
+          "Assessment.status",
+          0.9709999999999999
+        ],
+        [
+          "Program.lifeCycleStatusType",
+          0.9464039762246362
+        ],
+        [
+          "Course.lifeCycleStatusType",
+          0.9408494084940849
+        ],
+        [
+          "Credential.status",
+          0.9077855446267201
+        ]
+      ],
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.alternateName",
+      "predicted_target": "Assessment.alternateName",
+      "similarity_score": 1.0,
+      "top_5_candidates": [
+        [
+          "Assessment.alternateName",
+          1.0
+        ],
+        [
+          "Assessment.name",
+          0.9709999999999999
+        ],
+        [
+          "Assessment.awardedByRefOrganization.name",
+          0.9564999999999999
+        ],
+        [
+          "Assessment.offeredByRefOrganization.name",
+          0.9564999999999999
+        ],
+        [
+          "Credential.name",
+          0.9349141414141413
+        ]
+      ],
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.approvedBy",
+      "predicted_target": null,
+      "similarity_score": 0.9406614620350628,
+      "top_5_candidates": [
+        [
+          "Program.approvedBy",
+          0.9406614620350628
+        ],
+        [
+          "Assessment.assessmentLevel",
+          0.8922499999999999
+        ],
+        [
+          "Assessment.assessmentTypeAdministered",
+          0.8438503983416776
+        ],
+        [
+          "Assessment.assessmentObjective",
+          0.8409397475882481
+        ],
+        [
+          "Assessment.assessmentLevelOther",
+          0.8357783147743658
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.assessmentMethodDescription",
+      "predicted_target": "Assessment.methodDescription",
+      "similarity_score": 1.0,
+      "top_5_candidates": [
+        [
+          "Assessment.methodDescription",
+          1.0
+        ],
+        [
+          "Course.assessmentMethodDescription",
+          0.9385416666666666
+        ],
+        [
+          "Credential.description",
+          0.9334447294374099
+        ],
+        [
+          "Assessment.description",
+          0.9311498412796969
+        ],
+        [
+          "Credential.CredentialAlignments.description",
+          0.9223566216464478
+        ]
+      ],
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.assessmentUseType",
+      "predicted_target": "Assessment.type",
+      "similarity_score": 0.9709999999999999,
+      "top_5_candidates": [
+        [
+          "Assessment.type",
+          0.9709999999999999
+        ],
+        [
+          "Assessment.audienceLevelType",
+          0.8695258620689654
+        ],
+        [
+          "Assessment.assessmentObjective",
+          0.8694999999999998
+        ],
+        [
+          "Assessment.assessmentLevel",
+          0.8694999999999998
+        ],
+        [
+          "Assessment.assessmentTypeAdministered",
+          0.8644210526315789
+        ]
+      ],
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.audienceLevelType",
+      "predicted_target": "Assessment.audienceLevelType",
+      "similarity_score": 0.9915887720275822,
+      "top_5_candidates": [
+        [
+          "Assessment.audienceLevelType",
+          0.9915887720275822
+        ],
+        [
+          "Assessment.type",
+          0.9709999999999999
+        ],
+        [
+          "Assessment.assessmentLevel",
+          0.9344377894459284
+        ],
+        [
+          "Credential.level",
+          0.8873986010627789
+        ],
+        [
+          "Assessment.assessmentObjective",
+          0.8694999999999998
+        ]
+      ],
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.ceterms:assessmentDeliveryType",
+      "predicted_target": null,
+      "similarity_score": 0.9320565956361655,
+      "top_5_candidates": [
+        [
+          "Assessment.type",
+          0.9320565956361655
+        ],
+        [
+          "Assessment.assessmentLevel",
+          0.8694999999999998
+        ],
+        [
+          "Assessment.scoreMetricType",
+          0.8694999999999998
+        ],
+        [
+          "Assessment.audienceLevelType",
+          0.8694999999999998
+        ],
+        [
+          "Assessment.assessmentLevelOther",
+          0.8684728231786559
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.creditUnitTypeDescription",
+      "predicted_target": "Assessment.creditUnitTypeDescription",
+      "similarity_score": 1.0,
+      "top_5_candidates": [
+        [
+          "Assessment.creditUnitTypeDescription",
+          1.0
+        ],
+        [
+          "Program.creditUnitTypeDescription",
+          0.9523092439151897
+        ],
+        [
+          "Course.creditUnitTypeDescription",
+          0.9489100839651096
+        ],
+        [
+          "Assessment.description",
+          0.9306370341128405
+        ],
+        [
+          "Assessment.type",
+          0.9221900616455038
+        ]
+      ],
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.dateEffective",
+      "predicted_target": "Assessment.dateEffective",
+      "similarity_score": 1.0,
+      "top_5_candidates": [
+        [
+          "Assessment.dateEffective",
+          1.0
+        ],
+        [
+          "Program.dateEffective",
+          0.9455266955266954
+        ],
+        [
+          "Credential.effectiveDate",
+          0.925786815050001
+        ],
+        [
+          "Person.Contact.dateEffective",
+          0.8917740123732935
+        ],
+        [
+          "Assessment.assessmentLevel",
+          0.8728939393939392
+        ]
+      ],
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.description",
+      "predicted_target": "Assessment.description",
+      "similarity_score": 1.0,
+      "top_5_candidates": [
+        [
+          "Assessment.description",
+          1.0
+        ],
+        [
+          "Program.description",
+          0.9386625882280073
+        ],
+        [
+          "Credential.description",
+          0.9357222222222221
+        ],
+        [
+          "Course.description",
+          0.9143333333333332
+        ],
+        [
+          "Credential.CredentialAlignments.description",
+          0.8988376837462639
+        ]
+      ],
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.expirationDate",
+      "predicted_target": "Assessment.expirationDate",
+      "similarity_score": 1.0,
+      "top_5_candidates": [
+        [
+          "Assessment.expirationDate",
+          1.0
+        ],
+        [
+          "Program.expirationDate",
+          0.9463305322128852
+        ],
+        [
+          "Credential.expirationDate",
+          0.9265316749236184
+        ],
+        [
+          "Assessment.assessmentTypeAdministered",
+          0.8716850970657052
+        ],
+        [
+          "Assessment.assessmentLevel",
+          0.8711470588235293
+        ]
+      ],
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.inLanguage",
+      "predicted_target": null,
+      "similarity_score": 0.9301855365802235,
+      "top_5_candidates": [
+        [
+          "CompetencyFramework.Competency.language",
+          0.9301855365802235
+        ],
+        [
+          "CompetencyFramework.language",
+          0.7955277777777777
+        ],
+        [
+          "Assessment.assessmentLevel",
+          0.7505833333333332
+        ],
+        [
+          "Assessment.assessmentObjective",
+          0.7412499999999999
+        ],
+        [
+          "Assessment.assessmentLevelOther",
+          0.737962121212121
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.industryType",
+      "predicted_target": "Assessment.type",
+      "similarity_score": 0.9709999999999999,
+      "top_5_candidates": [
+        [
+          "Assessment.type",
+          0.9709999999999999
+        ],
+        [
+          "Assessment.assessmentTypeAdministered",
+          0.8868333333333333
+        ],
+        [
+          "Assessment.assessmentObjective",
+          0.8694999999999998
+        ],
+        [
+          "Assessment.audienceLevelType",
+          0.8694999999999998
+        ],
+        [
+          "Assessment.assessmentLevel",
+          0.8606778545422642
+        ]
+      ],
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.keyword",
+      "predicted_target": null,
+      "similarity_score": 0.8888846153846153,
+      "top_5_candidates": [
+        [
+          "Assessment.assessmentLevel",
+          0.8888846153846153
+        ],
+        [
+          "Assessment.assessmentTypeAdministered",
+          0.857158914464207
+        ],
+        [
+          "Assessment.assessmentLevelOther",
+          0.8560355537817754
+        ],
+        [
+          "Course.assessmentReportingMethod",
+          0.8307435897435896
+        ],
+        [
+          "Assessment.assessmentObjective",
+          0.8220918257958159
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.methodType",
+      "predicted_target": "Assessment.type",
+      "similarity_score": 0.9709999999999999,
+      "top_5_candidates": [
+        [
+          "Assessment.type",
+          0.9709999999999999
+        ],
+        [
+          "Credential.Requirements.assessmentMethodType",
+          0.9254328200685215
+        ],
+        [
+          "Assessment.assessmentLevel",
+          0.8788333333333331
+        ],
+        [
+          "Assessment.assessmentTypeAdministered",
+          0.8782121212121212
+        ],
+        [
+          "Assessment.methodDescription",
+          0.8694999999999998
+        ]
+      ],
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.name",
+      "predicted_target": "Assessment.demonstratesRefCompetency.name",
+      "similarity_score": 0.978555809814391,
+      "top_5_candidates": [
+        [
+          "Assessment.demonstratesRefCompetency.name",
+          0.978555809814391
+        ],
+        [
+          "CompetencyFramework.Competency.name",
+          0.9436055369751022
+        ],
+        [
+          "Program.demonstratesRefCompetency.name",
+          0.9342413685348467
+        ],
+        [
+          "CompetencyFramework.Competency.entailedRefCompetency.name",
+          0.9336055369751022
+        ],
+        [
+          "CompetencyFramework.Association.competencyAssociationDestinationName",
+          0.8497059643255295
+        ]
+      ],
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.occupationType",
+      "predicted_target": null,
+      "similarity_score": 0.9367091958273954,
+      "top_5_candidates": [
+        [
+          "Assessment.type",
+          0.9367091958273954
+        ],
+        [
+          "Assessment.audienceLevelType",
+          0.8762499999999999
+        ],
+        [
+          "Assessment.assessmentLevel",
+          0.8694999999999998
+        ],
+        [
+          "Assessment.scoreMetricType",
+          0.8694999999999998
+        ],
+        [
+          "Assessment.assessmentTypeAdministered",
+          0.8509823176268791
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.offeredBy",
+      "predicted_target": null,
+      "similarity_score": 0.8810862068965515,
+      "top_5_candidates": [
+        [
+          "Assessment.assessmentLevel",
+          0.8810862068965515
+        ],
+        [
+          "Assessment.assessmentLevelOther",
+          0.869108672936259
+        ],
+        [
+          "Assessment.assessmentObjective",
+          0.8508331792728343
+        ],
+        [
+          "Credential.Requirements.assessmentMethodType",
+          0.8346968312380606
+        ],
+        [
+          "Program.accreditedBy",
+          0.8190566502463053
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.ownedBy",
+      "predicted_target": null,
+      "similarity_score": 0.8860925925925924,
+      "top_5_candidates": [
+        [
+          "Assessment.assessmentLevel",
+          0.8860925925925924
+        ],
+        [
+          "Assessment.assessmentTypeAdministered",
+          0.8603497678295567
+        ],
+        [
+          "Assessment.assessmentObjective",
+          0.8551591518596651
+        ],
+        [
+          "Assessment.ownedBy",
+          0.85
+        ],
+        [
+          "Credential.Accreditation.accreditedBy",
+          0.8266818613485278
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.scoringMethodDescription",
+      "predicted_target": "Assessment.methodDescription",
+      "similarity_score": 0.9757017947537966,
+      "top_5_candidates": [
+        [
+          "Assessment.methodDescription",
+          0.9757017947537966
+        ],
+        [
+          "Credential.CredentialAlignments.description",
+          0.9301845627139743
+        ],
+        [
+          "Credential.description",
+          0.9298888888888888
+        ],
+        [
+          "Assessment.description",
+          0.9290250137054823
+        ],
+        [
+          "Course.assessmentMethodDescription",
+          0.9224814814814813
+        ]
+      ],
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.scoringMethodExample",
+      "predicted_target": null,
+      "similarity_score": 0.8694999999999998,
+      "top_5_candidates": [
+        [
+          "Assessment.assessmentObjective",
+          0.8694999999999998
+        ],
+        [
+          "Assessment.methodDescription",
+          0.8694999999999998
+        ],
+        [
+          "Assessment.assessmentLevel",
+          0.8678736904210502
+        ],
+        [
+          "Assessment.assessmentTypeAdministered",
+          0.8637845528455284
+        ],
+        [
+          "Assessment.scoringMethodExample",
+          0.85
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.subject",
+      "predicted_target": null,
+      "similarity_score": 0.9246480186480185,
+      "top_5_candidates": [
+        [
+          "CompetencyFramework.subject",
+          0.9246480186480185
+        ],
+        [
+          "Assessment.assessmentObjective",
+          0.9042024291497974
+        ],
+        [
+          "Assessment.assessmentTypeAdministered",
+          0.8662024291497975
+        ],
+        [
+          "Assessment.assessmentLevelOther",
+          0.8553175725579862
+        ],
+        [
+          "Assessment.assessmentLevel",
+          0.8514658211524716
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "AssessmentProfile.subjectWebpage",
+      "predicted_target": "Assessment.subjectWebpage",
+      "similarity_score": 1.0,
+      "top_5_candidates": [
+        [
+          "Assessment.subjectWebpage",
+          1.0
+        ],
+        [
+          "Program.subjectWebpage",
+          0.9433543417366947
+        ],
+        [
+          "Course.subjectWebpage",
+          0.9378555025613848
+        ],
+        [
+          "CompetencyFramework.subject",
+          0.8837536235226775
+        ],
+        [
+          "Assessment.assessmentLevelOther",
+          0.8694999999999998
+        ]
+      ],
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.altCodedNotation",
+      "predicted_target": "CompetencyFramework.Competency.code",
+      "similarity_score": 0.9532266009852216,
+      "top_5_candidates": [
+        [
+          "CompetencyFramework.Competency.code",
+          0.9532266009852216
+        ],
+        [
+          "Credential.CredentialAlignments.code",
+          0.8970365173843674
+        ],
+        [
+          "Program.codedNotation",
+          0.8872957779349535
+        ],
+        [
+          "CompetencyFramework.Competency.ProficiencyDefinition.competencyUri",
+          0.8592266009852216
+        ],
+        [
+          "CompetencyFramework.Competency.altCodedNotation",
+          0.8249766009852216
+        ]
+      ],
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.ceasn:alignTo",
+      "predicted_target": null,
+      "similarity_score": 0.8607714285714285,
+      "top_5_candidates": [
+        [
+          "CompetencyFramework.Competency.ProficiencyDefinition.competencyUri",
+          0.8607714285714285
+        ],
+        [
+          "CompetencyFramework.Competency.CompetencyAlignments",
+          0.7638547619047618
+        ],
+        [
+          "CompetencyFramework.Association.competencyAssociationWeight",
+          0.7504737796686074
+        ],
+        [
+          "CompetencyFramework.Association.competencyAssociationUri",
+          0.7382137362637362
+        ],
+        [
+          "CompetencyFramework.Association.competencyAssociationOriginUri",
+          0.7376002164502163
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.ceasn:listID",
+      "predicted_target": "Person.Identifier.identifier",
+      "similarity_score": 0.9564999999999999,
+      "top_5_candidates": [
+        [
+          "Person.Identifier.identifier",
+          0.9564999999999999
+        ],
+        [
+          "CompetencyFramework.identifier",
+          0.9564999999999999
+        ],
+        [
+          "CompetencyFramework.Competency.identifier",
+          0.9564999999999999
+        ],
+        [
+          "CompetencyFramework.Association.identifier",
+          0.9564999999999999
+        ],
+        [
+          "CompetencyFramework.CompetencyAlignments.identifier",
+          0.9564999999999999
+        ]
+      ],
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.ceterms:environmentalHazardType",
+      "predicted_target": null,
+      "similarity_score": 0.9233232323232322,
+      "top_5_candidates": [
+        [
+          "Assessment.type",
+          0.9233232323232322
+        ],
+        [
+          "CompetencyFramework.Competency.ProficiencyDefinition.competencyUri",
+          0.8624999999999999
+        ],
+        [
+          "CompetencyFramework.Competency.ProficiencyDefinition.proficiencyScaleType",
+          0.8449999999999999
+        ],
+        [
+          "CompetencyFramework.Competency.Identifier.identifierType",
+          0.8449999999999999
+        ],
+        [
+          "Credential.CredentialAlignments.alignmentType",
+          0.829934704184704
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.ceterms:physicalCapabilityType",
+      "predicted_target": null,
+      "similarity_score": 0.9188073089700995,
+      "top_5_candidates": [
+        [
+          "Assessment.type",
+          0.9188073089700995
+        ],
+        [
+          "CompetencyFramework.Competency.ProficiencyDefinition.proficiencyScaleType",
+          0.8449999999999999
+        ],
+        [
+          "CompetencyFramework.Competency.Identifier.identifierType",
+          0.8377306942772403
+        ],
+        [
+          "Credential.idType",
+          0.836106373815676
+        ],
+        [
+          "Credential.CredentialAlignments.alignmentType",
+          0.8312310490087507
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.ceterms:sensoryCapabilityType",
+      "predicted_target": null,
+      "similarity_score": 0.9209999999999999,
+      "top_5_candidates": [
+        [
+          "Assessment.type",
+          0.9209999999999999
+        ],
+        [
+          "CompetencyFramework.Competency.ProficiencyDefinition.proficiencyScaleType",
+          0.8380354489313455
+        ],
+        [
+          "Person.Name.nameType",
+          0.8327756132756131
+        ],
+        [
+          "Credential.CredentialAlignments.alignmentType",
+          0.8315448179271707
+        ],
+        [
+          "Course.creditUnitTypeDescription",
+          0.8279126984126982
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.codedNotation",
+      "predicted_target": "CompetencyFramework.Competency.code",
+      "similarity_score": 0.9547714285714285,
+      "top_5_candidates": [
+        [
+          "CompetencyFramework.Competency.code",
+          0.9547714285714285
+        ],
+        [
+          "Credential.CredentialAlignments.code",
+          0.9168704020597485
+        ],
+        [
+          "Program.codedNotation",
+          0.8884334819031111
+        ],
+        [
+          "CompetencyFramework.Competency.ProficiencyDefinition.competencyUri",
+          0.8607714285714285
+        ],
+        [
+          "CompetencyFramework.Competency.altCodedNotation",
+          0.7628850649350649
+        ]
+      ],
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.competencyLabel",
+      "predicted_target": null,
+      "similarity_score": 0.8947835963306088,
+      "top_5_candidates": [
+        [
+          "Assessment.AssessmentPerformanceLevel.label",
+          0.8947835963306088
+        ],
+        [
+          "CompetencyFramework.Competency.ProficiencyDefinition.competencyUri",
+          0.8617777777777776
+        ],
+        [
+          "CompetencyFramework.Association.competencyAssociationType",
+          0.7339351851851851
+        ],
+        [
+          "CompetencyFramework.Association.competencyAssociationConnectionCitation",
+          0.7260277777777776
+        ],
+        [
+          "CompetencyFramework.Competency.CompetencyAlignments",
+          0.724303376906318
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.competencyText",
+      "predicted_target": null,
+      "similarity_score": 0.8600410393984315,
+      "top_5_candidates": [
+        [
+          "CompetencyFramework.Competency.ProficiencyDefinition.competencyUri",
+          0.8600410393984315
+        ],
+        [
+          "CompetencyFramework.Association.competencyAssociationType",
+          0.7280255799770626
+        ],
+        [
+          "CompetencyFramework.Competency.code",
+          0.7243663003663003
+        ],
+        [
+          "CompetencyFramework.CompetencyAlignments.alignsToText",
+          0.7223811998811999
+        ],
+        [
+          "CompetencyFramework.Association.competencyAssociationDestinationName",
+          0.7155763673083825
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.complexityLevel",
+      "predicted_target": null,
+      "similarity_score": 0.8951969490623136,
+      "top_5_candidates": [
+        [
+          "Credential.level",
+          0.8951969490623136
+        ],
+        [
+          "CompetencyFramework.Competency.ProficiencyDefinition.competencyUri",
+          0.8599417989417989
+        ],
+        [
+          "CompetencyFramework.Competency.level",
+          0.8256917989417989
+        ],
+        [
+          "Course.courseLevelType",
+          0.8240454545454544
+        ],
+        [
+          "Assessment.assessmentLevel",
+          0.8123395061728393
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.conceptKeyword",
+      "predicted_target": null,
+      "similarity_score": 0.8628076923076923,
+      "top_5_candidates": [
+        [
+          "CompetencyFramework.Competency.ProficiencyDefinition.competencyUri",
+          0.8628076923076923
+        ],
+        [
+          "CompetencyFramework.Competency.keywords",
+          0.7818910256410255
+        ],
+        [
+          "CompetencyFramework.Competency.ProficiencyDefinition.ProficiencyLevel.order",
+          0.7324396837932414
+        ],
+        [
+          "CompetencyFramework.Association.competencyAssociationType",
+          0.7319537037037037
+        ],
+        [
+          "CompetencyFramework.Association.competencyAssociationConnectionCitation",
+          0.7270576923076922
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.conceptTerm",
+      "predicted_target": null,
+      "similarity_score": 0.8623768115942029,
+      "top_5_candidates": [
+        [
+          "CompetencyFramework.Competency.ProficiencyDefinition.competencyUri",
+          0.8623768115942029
+        ],
+        [
+          "CompetencyFramework.Association.competencyAssociationType",
+          0.7401922408678702
+        ],
+        [
+          "CompetencyFramework.Competency.CompetencyAlignments",
+          0.7300978260869565
+        ],
+        [
+          "CompetencyFramework.Association.competencyAssociationUri",
+          0.7266729457669355
+        ],
+        [
+          "CompetencyFramework.Association.competencyAssociationConnectionCitation",
+          0.7266268115942028
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.educationLevelType",
+      "predicted_target": null,
+      "similarity_score": 0.9366033452807645,
+      "top_5_candidates": [
+        [
+          "Credential.level",
+          0.9366033452807645
+        ],
+        [
+          "Assessment.type",
+          0.913043010752688
+        ],
+        [
+          "CompetencyFramework.Competency.ProficiencyDefinition.competencyUri",
+          0.8624999999999999
+        ],
+        [
+          "CompetencyFramework.Competency.Identifier.identifierType",
+          0.8449999999999999
+        ],
+        [
+          "Credential.idType",
+          0.8351033452807645
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.hasProgressionLevel",
+      "predicted_target": null,
+      "similarity_score": 0.9155480185327504,
+      "top_5_candidates": [
+        [
+          "Credential.level",
+          0.9155480185327504
+        ],
+        [
+          "Course.courseLevelType",
+          0.8291527777777776
+        ],
+        [
+          "CompetencyFramework.Competency.ProficiencyDefinition.competencyUri",
+          0.8288479157454491
+        ],
+        [
+          "CompetencyFramework.Competency.hasProgressionLevel",
+          0.8287432432432432
+        ],
+        [
+          "CompetencyFramework.Competency.level",
+          0.8282499999999999
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.inLanguage",
+      "predicted_target": "CompetencyFramework.language",
+      "similarity_score": 0.9558181818181817,
+      "top_5_candidates": [
+        [
+          "CompetencyFramework.language",
+          0.9558181818181817
+        ],
+        [
+          "CompetencyFramework.Competency.ProficiencyDefinition.competencyUri",
+          0.854656050108247
+        ],
+        [
+          "Credential.Accreditation.accreditedIn",
+          0.8277653457653457
+        ],
+        [
+          "CompetencyFramework.Competency.language",
+          0.8275681818181817
+        ],
+        [
+          "CompetencyFramework.Competency.CompetencyAlignments",
+          0.7587803030303029
+        ]
+      ],
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Competency.performanceLevelType",
+      "predicted_target": null,
+      "similarity_score": 0.9249172886500472,
+      "top_5_candidates": [
+        [
+          "Credential.level",
+          0.9249172886500472
+        ],
+        [
+          "Assessment.type",
+          0.8587300787247742
+        ],
+        [
+          "Program.lifeCycleStatusType",
+          0.8409285714285712
+        ],
+        [
+          "CompetencyFramework.Competency.ProficiencyDefinition.competencyUri",
+          0.8327976377133337
+        ],
+        [
+          "Course.courseLevelType",
+          0.8322121212121212
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CompetencyFramework.author",
+      "predicted_target": null,
+      "similarity_score": 0.9281971238637904,
+      "top_5_candidates": [
+        [
+          "Credential.CredentialAlignments.framework",
+          0.9281971238637904
+        ],
+        [
+          "CompetencyFramework.Competency.ProficiencyDefinition.competencyUri",
+          0.883222222222222
+        ],
+        [
+          "CompetencyFramework.name",
+          0.8080508474576269
+        ],
+        [
+          "CompetencyFramework.Competency.requiresRefCredential.name",
+          0.7859999999999998
+        ],
+        [
+          "CompetencyFramework.creator",
+          0.7584736251402917
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CompetencyFramework.ceasn:localSubject and |ceterms:instructionalProgramType",
+      "predicted_target": "CompetencyFramework.subject",
+      "similarity_score": 0.9709999999999999,
+      "top_5_candidates": [
+        [
+          "CompetencyFramework.subject",
+          0.9709999999999999
+        ],
+        [
+          "Credential.CredentialAlignments.framework",
+          0.930128028404344
+        ],
+        [
+          "Assessment.type",
+          0.9218333333333332
+        ],
+        [
+          "Program.instructionalProgramUse",
+          0.8869999999999999
+        ],
+        [
+          "CompetencyFramework.Competency.ProficiencyDefinition.competencyUri",
+          0.883222222222222
+        ]
+      ],
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CompetencyFramework.dateValidFrom",
+      "predicted_target": null,
+      "similarity_score": 0.9289122627510157,
+      "top_5_candidates": [
+        [
+          "Credential.CredentialAlignments.framework",
+          0.9289122627510157
+        ],
+        [
+          "CompetencyFramework.validStartDate",
+          0.8694999999999998
+        ],
+        [
+          "CompetencyFramework.validStartDateStatus",
+          0.8694999999999998
+        ],
+        [
+          "CompetencyFramework.validEndDate",
+          0.8694999999999998
+        ],
+        [
+          "CompetencyFramework.validEndDateStatus",
+          0.8694999999999998
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CompetencyFramework.dateValidUntil",
+      "predicted_target": null,
+      "similarity_score": 0.8927926827380911,
+      "top_5_candidates": [
+        [
+          "Credential.CredentialAlignments.framework",
+          0.8927926827380911
+        ],
+        [
+          "CompetencyFramework.validStartDate",
+          0.8694999999999998
+        ],
+        [
+          "CompetencyFramework.validStartDateStatus",
+          0.8694999999999998
+        ],
+        [
+          "CompetencyFramework.validEndDate",
+          0.8694999999999998
+        ],
+        [
+          "CompetencyFramework.validEndDateStatus",
+          0.8694999999999998
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CompetencyFramework.description",
+      "predicted_target": "CompetencyFramework.description",
+      "similarity_score": 0.9709999999999999,
+      "top_5_candidates": [
+        [
+          "CompetencyFramework.description",
+          0.9709999999999999
+        ],
+        [
+          "Course.description",
+          0.9255454545454544
+        ],
+        [
+          "Credential.description",
+          0.9057227443609023
+        ],
+        [
+          "Credential.CredentialAlignments.description",
+          0.8978353297840874
+        ],
+        [
+          "Program.description",
+          0.8917926108531231
+        ]
+      ],
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CompetencyFramework.inLanguage",
+      "predicted_target": "CompetencyFramework.language",
+      "similarity_score": 0.9655227272727271,
+      "top_5_candidates": [
+        [
+          "CompetencyFramework.language",
+          0.9655227272727271
+        ],
+        [
+          "Credential.CredentialAlignments.framework",
+          0.8949684380276302
+        ],
+        [
+          "CompetencyFramework.Competency.ProficiencyDefinition.competencyUri",
+          0.8525674184111146
+        ],
+        [
+          "CompetencyFramework.Competency.language",
+          0.85
+        ],
+        [
+          "Credential.Accreditation.accreditedIn",
+          0.8304272875816993
+        ]
+      ],
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CompetencyFramework.license",
+      "predicted_target": "CompetencyFramework.license",
+      "similarity_score": 0.9863648648648647,
+      "top_5_candidates": [
+        [
+          "CompetencyFramework.license",
+          0.9863648648648647
+        ],
+        [
+          "Credential.CredentialAlignments.framework",
+          0.8970601343101342
+        ],
+        [
+          "CompetencyFramework.Competency.license",
+          0.85
+        ],
+        [
+          "CompetencyFramework.Competency.ProficiencyDefinition.competencyUri",
+          0.8478065828936465
+        ],
+        [
+          "Person.SexAndGender.sex",
+          0.7578545181789981
+        ]
+      ],
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CompetencyFramework.name",
+      "predicted_target": "CompetencyFramework.name",
+      "similarity_score": 0.975692156862745,
+      "top_5_candidates": [
+        [
+          "CompetencyFramework.name",
+          0.975692156862745
+        ],
+        [
+          "CompetencyFramework.Association.offeredByRefOrganization.name",
+          0.9609999999999999
+        ],
+        [
+          "CompetencyFramework.Competency.requiresRefCredential.name",
+          0.9609166666666665
+        ],
+        [
+          "CompetencyFramework.Competency.Identifier.issuedByRefOrganization.name",
+          0.9509999999999998
+        ],
+        [
+          "Credential.name",
+          0.9322380952380951
+        ]
+      ],
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CompetencyFramework.publicationStatusType",
+      "predicted_target": "CompetencyFramework.publicationStatus",
+      "similarity_score": 0.9796562060450722,
+      "top_5_candidates": [
+        [
+          "CompetencyFramework.publicationStatus",
+          0.9796562060450722
+        ],
+        [
+          "Credential.status",
+          0.9221562974062973
+        ],
+        [
+          "Assessment.status",
+          0.9217343646691473
+        ],
+        [
+          "Assessment.type",
+          0.8860952507375073
+        ],
+        [
+          "Credential.CredentialAlignments.framework",
+          0.8815546158531996
+        ]
+      ],
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CompetencyFramework.publisher",
+      "predicted_target": "CompetencyFramework.publisher",
+      "similarity_score": 0.9594307796111146,
+      "top_5_candidates": [
+        [
+          "CompetencyFramework.publisher",
+          0.9594307796111146
+        ],
+        [
+          "Credential.CredentialAlignments.framework",
+          0.8956714109069362
+        ],
+        [
+          "CompetencyFramework.Competency.ProficiencyDefinition.competencyUri",
+          0.8441429500626461
+        ],
+        [
+          "CompetencyFramework.Association.offeredByRefOrganization.name",
+          0.7776386848905207
+        ],
+        [
+          "CompetencyFramework.Competency.Identifier.issuedByRefOrganization.name",
+          0.7676386848905207
+        ]
+      ],
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CompetencyFramework.rights",
+      "predicted_target": "CompetencyFramework.rights",
+      "similarity_score": 0.9948781821495838,
+      "top_5_candidates": [
+        [
+          "CompetencyFramework.rights",
+          0.9948781821495838
+        ],
+        [
+          "Credential.CredentialAlignments.framework",
+          0.888403576090541
+        ],
+        [
+          "CompetencyFramework.Competency.ProficiencyDefinition.competencyUri",
+          0.8514967142128175
+        ],
+        [
+          "CompetencyFramework.Competency.CompetencyAlignments",
+          0.7605277777777777
+        ],
+        [
+          "CompetencyFramework.name",
+          0.7489110334110333
+        ]
+      ],
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CompetencyFramework.rightsHolder",
+      "predicted_target": null,
+      "similarity_score": 0.9475931490977033,
+      "top_5_candidates": [
+        [
+          "CompetencyFramework.rights",
+          0.9475931490977033
+        ],
+        [
+          "Credential.CredentialAlignments.framework",
+          0.8847455019359578
+        ],
+        [
+          "CompetencyFramework.Competency.rightsHolder",
+          0.85
+        ],
+        [
+          "CompetencyFramework.Competency.ProficiencyDefinition.competencyUri",
+          0.8299263806314484
+        ],
+        [
+          "CompetencyFramework.Association.offeredByRefOrganization.name",
+          0.777318099199678
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CompetencyFramework.source",
+      "predicted_target": null,
+      "similarity_score": 0.927084656084656,
+      "top_5_candidates": [
+        [
+          "Credential.CredentialAlignments.framework",
+          0.927084656084656
+        ],
+        [
+          "CompetencyFramework.Competency.ProficiencyDefinition.competencyUri",
+          0.8823415087678396
+        ],
+        [
+          "CompetencyFramework.name",
+          0.7964285714285713
+        ],
+        [
+          "CompetencyFramework.Competency.requiresRefCredential.name",
+          0.7859999999999998
+        ],
+        [
+          "Course.name",
+          0.7687272727272726
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "ConditionProfile.Requires ->minimumAge",
+      "predicted_target": null,
+      "similarity_score": 0.9255153474863598,
+      "top_5_candidates": [
+        [
+          "Credential.Requirements.minimumAge",
+          0.9255153474863598
+        ],
+        [
+          "CompetencyFramework.Competency.code",
+          0.7594285714285712
+        ],
+        [
+          "Credential.CredentialAlignments.code",
+          0.7547612334863661
+        ],
+        [
+          "Course.Identifier.informationSourceId",
+          0.7328553076402974
+        ],
+        [
+          "Person.Identifier.informationSourceId",
+          0.7307719743069641
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "ConditionProfile.Requires ->targetCompetency",
+      "predicted_target": null,
+      "similarity_score": 0.8032724965700475,
+      "top_5_candidates": [
+        [
+          "CompetencyFramework.Competency.ProficiencyDefinition.competencyUri",
+          0.8032724965700475
+        ],
+        [
+          "CompetencyFramework.Competency.code",
+          0.7814999999999999
+        ],
+        [
+          "Credential.CredentialAlignments.code",
+          0.7568715950148174
+        ],
+        [
+          "CompetencyFramework.informationSourceId",
+          0.7337943528235882
+        ],
+        [
+          "CompetencyFramework.Competency.informationSourceId",
+          0.7337943528235882
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.AvailableAt",
+      "predicted_target": null,
+      "similarity_score": 0.8834973302822271,
+      "top_5_candidates": [
+        [
+          "Course.courseGPAApplicability",
+          0.8834973302822271
+        ],
+        [
+          "Course.courseBeginDate",
+          0.8723098356751605
+        ],
+        [
+          "Course.courseLevelType",
+          0.8723098356751605
+        ],
+        [
+          "Course.courseSectionTimeRequiredFor",
+          0.8694999999999998
+        ],
+        [
+          "Course.courseAcademicGradeScaleCode",
+          0.8694999999999998
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.accreditedBy",
+      "predicted_target": "Credential.Accreditation.accreditedBy",
+      "similarity_score": 0.9655298997746128,
+      "top_5_candidates": [
+        [
+          "Credential.Accreditation.accreditedBy",
+          0.9655298997746128
+        ],
+        [
+          "Program.accreditedBy",
+          0.9338425851863701
+        ],
+        [
+          "Course.courseCreditValue",
+          0.8858947368421051
+        ],
+        [
+          "Course.courseSectionTimeRequiredFor",
+          0.8694999999999998
+        ],
+        [
+          "Course.courseInteractionMode",
+          0.8638675169859104
+        ]
+      ],
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.alternateName",
+      "predicted_target": "Course.name",
+      "similarity_score": 0.9709999999999999,
+      "top_5_candidates": [
+        [
+          "Course.name",
+          0.9709999999999999
+        ],
+        [
+          "Course.accreditedByRefOrganization.name",
+          0.948594560687281
+        ],
+        [
+          "Assessment.alternateName",
+          0.945035360678925
+        ],
+        [
+          "Course.approvedByRefOrganization.name",
+          0.9405652173913043
+        ],
+        [
+          "Credential.CredentialAlignments.name",
+          0.9386190476190475
+        ]
+      ],
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.approvedBy",
+      "predicted_target": null,
+      "similarity_score": 0.9443651657387664,
+      "top_5_candidates": [
+        [
+          "Program.approvedBy",
+          0.9443651657387664
+        ],
+        [
+          "Course.courseSectionTimeRequiredFor",
+          0.8694999999999998
+        ],
+        [
+          "Course.courseCertificationDescription",
+          0.8694999999999998
+        ],
+        [
+          "Course.courseCodeSystem",
+          0.8659999999999999
+        ],
+        [
+          "Course.courseNumber",
+          0.8624700854700853
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.assessmentMethodDescription",
+      "predicted_target": "Assessment.methodDescription",
+      "similarity_score": 1.0,
+      "top_5_candidates": [
+        [
+          "Assessment.methodDescription",
+          1.0
+        ],
+        [
+          "Course.assessmentMethodDescription",
+          0.9947766691220786
+        ],
+        [
+          "Course.description",
+          0.9625663817906032
+        ],
+        [
+          "Assessment.description",
+          0.9330300031509708
+        ],
+        [
+          "Credential.description",
+          0.9248917694693556
+        ]
+      ],
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.assessmentMethodType",
+      "predicted_target": "Assessment.type",
+      "similarity_score": 0.9709999999999999,
+      "top_5_candidates": [
+        [
+          "Assessment.type",
+          0.9709999999999999
+        ],
+        [
+          "Credential.Requirements.assessmentMethodType",
+          0.9256361450454994
+        ],
+        [
+          "Assessment.assessmentLevel",
+          0.8694999999999998
+        ],
+        [
+          "Assessment.methodDescription",
+          0.8694999999999998
+        ],
+        [
+          "Assessment.audienceLevelType",
+          0.8694999999999998
+        ]
+      ],
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.audienceLevelType",
+      "predicted_target": "Course.courseLevelType",
+      "similarity_score": 0.9709999999999999,
+      "top_5_candidates": [
+        [
+          "Course.courseLevelType",
+          0.9709999999999999
+        ],
+        [
+          "Assessment.audienceLevelType",
+          0.9459364831446049
+        ],
+        [
+          "Assessment.type",
+          0.9207435897435896
+        ],
+        [
+          "Credential.level",
+          0.8941165147525385
+        ],
+        [
+          "Course.courseCreditLevelType",
+          0.8823993722096135
+        ]
+      ],
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.audienceType",
+      "predicted_target": null,
+      "similarity_score": 0.9042941176470587,
+      "top_5_candidates": [
+        [
+          "Course.courseLevelType",
+          0.9042941176470587
+        ],
+        [
+          "Assessment.type",
+          0.8923753733649191
+        ],
+        [
+          "Course.courseEndDate",
+          0.8896666666666664
+        ],
+        [
+          "Course.courseBeginDate",
+          0.8821960784313725
+        ],
+        [
+          "Course.courseCreditLevelType",
+          0.8702837847245203
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.availabilityListing",
+      "predicted_target": null,
+      "similarity_score": 0.8861207729468598,
+      "top_5_candidates": [
+        [
+          "Course.courseGPAApplicability",
+          0.8861207729468598
+        ],
+        [
+          "Course.courseBeginDate",
+          0.8694999999999998
+        ],
+        [
+          "Course.courseEndDate",
+          0.8694999999999998
+        ],
+        [
+          "Course.courseLevelType",
+          0.8694999999999998
+        ],
+        [
+          "Course.courseStandardAlignment",
+          0.8496422657952069
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.availableAt",
+      "predicted_target": null,
+      "similarity_score": 0.8723098356751605,
+      "top_5_candidates": [
+        [
+          "Course.courseBeginDate",
+          0.8723098356751605
+        ],
+        [
+          "Course.courseLevelType",
+          0.8723098356751605
+        ],
+        [
+          "Course.courseSectionTimeRequiredFor",
+          0.8694999999999998
+        ],
+        [
+          "Course.courseEndDate",
+          0.8619920255183413
+        ],
+        [
+          "Course.courseGPAApplicability",
+          0.8584081646372453
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.availableOnlineAt",
+      "predicted_target": null,
+      "similarity_score": 0.8694999999999998,
+      "top_5_candidates": [
+        [
+          "Course.courseBeginDate",
+          0.8694999999999998
+        ],
+        [
+          "Course.courseEndDate",
+          0.8694999999999998
+        ],
+        [
+          "Course.courseLevelType",
+          0.8694999999999998
+        ],
+        [
+          "Course.courseNumber",
+          0.8694999999999998
+        ],
+        [
+          "Course.courseGPAApplicability",
+          0.8570451505016722
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.codedNotation",
+      "predicted_target": null,
+      "similarity_score": 0.9347654628476546,
+      "top_5_candidates": [
+        [
+          "Program.codedNotation",
+          0.9347654628476546
+        ],
+        [
+          "CompetencyFramework.Competency.code",
+          0.9268730158730157
+        ],
+        [
+          "Credential.CredentialAlignments.code",
+          0.8987680578124186
+        ],
+        [
+          "Course.courseEndDate",
+          0.8949999999999998
+        ],
+        [
+          "Course.courseBeginDate",
+          0.8696274509803921
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.creditUnitTypeDescription",
+      "predicted_target": "Course.creditUnitTypeDescription",
+      "similarity_score": 1.0,
+      "top_5_candidates": [
+        [
+          "Course.creditUnitTypeDescription",
+          1.0
+        ],
+        [
+          "Course.description",
+          0.9709999999999999
+        ],
+        [
+          "Course.courseCreditUnits",
+          0.952081081081081
+        ],
+        [
+          "Assessment.creditUnitTypeDescription",
+          0.9442490842490843
+        ],
+        [
+          "Program.creditUnitTypeDescription",
+          0.9353420908593322
+        ]
+      ],
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.creditValue",
+      "predicted_target": null,
+      "similarity_score": 0.9482995951417004,
+      "top_5_candidates": [
+        [
+          "Assessment.creditValue",
+          0.9482995951417004
+        ],
+        [
+          "Course.courseCreditValue",
+          0.9276474822855418
+        ],
+        [
+          "CompetencyFramework.Competency.ProficiencyDefinition.ProficiencyLevel.value",
+          0.911877192982456
+        ],
+        [
+          "Course.courseCreditLevelType",
+          0.8732378904878904
+        ],
+        [
+          "Course.courseCreditUnits",
+          0.872438995215311
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.dateEffective",
+      "predicted_target": null,
+      "similarity_score": 0.9406705903335117,
+      "top_5_candidates": [
+        [
+          "Assessment.dateEffective",
+          0.9406705903335117
+        ],
+        [
+          "Program.dateEffective",
+          0.9373372570001783
+        ],
+        [
+          "Credential.effectiveDate",
+          0.9243224485765502
+        ],
+        [
+          "Person.Contact.dateEffective",
+          0.8976479034845263
+        ],
+        [
+          "Course.courseEndDate",
+          0.8774615384615384
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.deliveryType",
+      "predicted_target": null,
+      "similarity_score": 0.9243333333333332,
+      "top_5_candidates": [
+        [
+          "Assessment.type",
+          0.9243333333333332
+        ],
+        [
+          "Course.courseLevelType",
+          0.9032849910891696
+        ],
+        [
+          "Course.courseCreditLevelType",
+          0.8979912280701753
+        ],
+        [
+          "Course.courseCreditValue",
+          0.8946447368421051
+        ],
+        [
+          "Course.courseDepartmentName",
+          0.8727878787878787
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.deliveryTypeDescription",
+      "predicted_target": null,
+      "similarity_score": 0.9392218720821661,
+      "top_5_candidates": [
+        [
+          "Credential.CredentialAlignments.description",
+          0.9392218720821661
+        ],
+        [
+          "Course.description",
+          0.9373766969712832
+        ],
+        [
+          "Credential.description",
+          0.9351666666666666
+        ],
+        [
+          "Assessment.description",
+          0.9218333333333332
+        ],
+        [
+          "Program.description",
+          0.9106329365079364
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.description",
+      "predicted_target": "Course.description",
+      "similarity_score": 0.9709999999999999,
+      "top_5_candidates": [
+        [
+          "Course.description",
+          0.9709999999999999
+        ],
+        [
+          "Course.courseCertificationDescription",
+          0.9709999999999999
+        ],
+        [
+          "Assessment.description",
+          0.9500000000000001
+        ],
+        [
+          "Credential.description",
+          0.9314155972081504
+        ],
+        [
+          "Program.description",
+          0.9313610009264199
+        ]
+      ],
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.estimatedCost",
+      "predicted_target": null,
+      "similarity_score": 0.889454106280193,
+      "top_5_candidates": [
+        [
+          "Course.courseInteractionMode",
+          0.889454106280193
+        ],
+        [
+          "Course.courseCertificationDescription",
+          0.8786864035087718
+        ],
+        [
+          "Course.courseCreditUnits",
+          0.8774912280701753
+        ],
+        [
+          "Course.courseEndDate",
+          0.8774615384615384
+        ],
+        [
+          "Course.courseCreditBasisType",
+          0.877111111111111
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.estimatedDuration",
+      "predicted_target": null,
+      "similarity_score": 0.9223101089822241,
+      "top_5_candidates": [
+        [
+          "Credential.Requirements.estimatedDuration",
+          0.9223101089822241
+        ],
+        [
+          "Course.courseSubjectAbbreviation",
+          0.8841555555555554
+        ],
+        [
+          "Course.courseEndDate",
+          0.8700666666666665
+        ],
+        [
+          "Course.courseNumber",
+          0.8694999999999998
+        ],
+        [
+          "Course.courseCertificationDescription",
+          0.8671416666666666
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.expirationDate",
+      "predicted_target": "Program.expirationDate",
+      "similarity_score": 0.9558226486888907,
+      "top_5_candidates": [
+        [
+          "Program.expirationDate",
+          0.9558226486888907
+        ],
+        [
+          "Assessment.expirationDate",
+          0.9486797915460335
+        ],
+        [
+          "Credential.expirationDate",
+          0.9335108225108224
+        ],
+        [
+          "Course.courseBeginDate",
+          0.8913172905525845
+        ],
+        [
+          "Course.courseEndDate",
+          0.8907575757575755
+        ]
+      ],
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.financialAssistance",
+      "predicted_target": null,
+      "similarity_score": 0.8694999999999998,
+      "top_5_candidates": [
+        [
+          "Course.courseBeginDate",
+          0.8694999999999998
+        ],
+        [
+          "Course.courseEndDate",
+          0.8694999999999998
+        ],
+        [
+          "Course.courseCodeSystem",
+          0.8694999999999998
+        ],
+        [
+          "Course.courseLevelType",
+          0.8694999999999998
+        ],
+        [
+          "Course.courseNumber",
+          0.8694999999999998
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.inLanguage",
+      "predicted_target": null,
+      "similarity_score": 0.9283148148148147,
+      "top_5_candidates": [
+        [
+          "CompetencyFramework.language",
+          0.9283148148148147
+        ],
+        [
+          "Course.courseStandardAlignment",
+          0.8787944444444443
+        ],
+        [
+          "Course.courseFundingProgram",
+          0.875121212121212
+        ],
+        [
+          "Course.courseBeginDate",
+          0.8736027396682737
+        ],
+        [
+          "Course.courseEndDate",
+          0.8732998073435381
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.keyword",
+      "predicted_target": null,
+      "similarity_score": 0.8779230769230768,
+      "top_5_candidates": [
+        [
+          "Course.courseNumber",
+          0.8779230769230768
+        ],
+        [
+          "Course.courseGPAApplicability",
+          0.8694999999999998
+        ],
+        [
+          "Course.courseSectionTimeRequiredFor",
+          0.8694999999999998
+        ],
+        [
+          "Course.courseStandardAlignment",
+          0.8694999999999998
+        ],
+        [
+          "Course.courseLevelCharacteristic",
+          0.8694999999999998
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.learningMethodType|learningMethodDescription",
+      "predicted_target": "Course.description",
+      "similarity_score": 0.9709999999999999,
+      "top_5_candidates": [
+        [
+          "Course.description",
+          0.9709999999999999
+        ],
+        [
+          "Credential.description",
+          0.9370606060606059
+        ],
+        [
+          "Credential.CredentialAlignments.description",
+          0.933726513252829
+        ],
+        [
+          "Assessment.methodDescription",
+          0.9289709887730168
+        ],
+        [
+          "Program.description",
+          0.9276233766233765
+        ]
+      ],
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.lifeCycleStatusType",
+      "predicted_target": "Course.lifeCycleStatusType",
+      "similarity_score": 1.0,
+      "top_5_candidates": [
+        [
+          "Course.lifeCycleStatusType",
+          1.0
+        ],
+        [
+          "Program.lifeCycleStatusType",
+          0.9348217861433721
+        ],
+        [
+          "Assessment.type",
+          0.9200804597701149
+        ],
+        [
+          "Assessment.status",
+          0.9200804597701149
+        ],
+        [
+          "Credential.status",
+          0.9063351006008399
+        ]
+      ],
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.name",
+      "predicted_target": "Course.approvedByRefOrganization.name",
+      "similarity_score": 0.9593636363636363,
+      "top_5_candidates": [
+        [
+          "Course.approvedByRefOrganization.name",
+          0.9593636363636363
+        ],
+        [
+          "Course.accreditedByRefOrganization.name",
+          0.9579518716577539
+        ],
+        [
+          "Course.courseDepartmentName",
+          0.947235705865016
+        ],
+        [
+          "Course.Identifier.issuedByRefOrganization.name",
+          0.9464999999999999
+        ],
+        [
+          "Course.name",
+          0.934516523867809
+        ]
+      ],
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.offerFrequencyType",
+      "predicted_target": null,
+      "similarity_score": 0.9385528724391283,
+      "top_5_candidates": [
+        [
+          "Program.offerFrequencyType",
+          0.9385528724391283
+        ],
+        [
+          "Assessment.type",
+          0.9226049382716048
+        ],
+        [
+          "Course.courseBeginDate",
+          0.8694999999999998
+        ],
+        [
+          "Course.courseEndDate",
+          0.8694999999999998
+        ],
+        [
+          "Course.courseLevelType",
+          0.8694999999999998
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.offeredBy",
+      "predicted_target": null,
+      "similarity_score": 0.8776314731020612,
+      "top_5_candidates": [
+        [
+          "Course.courseCodeSystem",
+          0.8776314731020612
+        ],
+        [
+          "Course.courseLevelType",
+          0.8721764705882351
+        ],
+        [
+          "Course.courseEndDate",
+          0.8715276292335115
+        ],
+        [
+          "Course.courseAcademicGradeScaleCode",
+          0.8694999999999998
+        ],
+        [
+          "Course.courseLevelCharacteristic",
+          0.8694999999999998
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.ownedBy",
+      "predicted_target": null,
+      "similarity_score": 0.8901568627450979,
+      "top_5_candidates": [
+        [
+          "Course.courseBeginDate",
+          0.8901568627450979
+        ],
+        [
+          "Course.courseCodeSystem",
+          0.8846666666666665
+        ],
+        [
+          "Course.courseEndDate",
+          0.8836060606060605
+        ],
+        [
+          "Course.courseNumber",
+          0.878025641025641
+        ],
+        [
+          "Course.courseGPAApplicability",
+          0.8694999999999998
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.recognizedBy",
+      "predicted_target": null,
+      "similarity_score": 0.8842941176470587,
+      "top_5_candidates": [
+        [
+          "Course.courseBeginDate",
+          0.8842941176470587
+        ],
+        [
+          "Course.courseEndDate",
+          0.8753333333333332
+        ],
+        [
+          "Course.courseSectionTimeRequiredFor",
+          0.8694999999999998
+        ],
+        [
+          "Course.courseAcademicGradeScaleCode",
+          0.8694999999999998
+        ],
+        [
+          "Course.courseCertificationDescription",
+          0.8694999999999998
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.regulatedBy",
+      "predicted_target": null,
+      "similarity_score": 0.8894520123839008,
+      "top_5_candidates": [
+        [
+          "Course.courseBeginDate",
+          0.8894520123839008
+        ],
+        [
+          "Course.courseEndDate",
+          0.8865843454790822
+        ],
+        [
+          "Course.courseCreditValue",
+          0.8769268862676787
+        ],
+        [
+          "Course.courseLevelType",
+          0.8723098356751605
+        ],
+        [
+          "Course.courseSectionTimeRequiredFor",
+          0.8694999999999998
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.subject",
+      "predicted_target": "Course.courseSubjectAbbreviation",
+      "similarity_score": 0.9534133088935812,
+      "top_5_candidates": [
+        [
+          "Course.courseSubjectAbbreviation",
+          0.9534133088935812
+        ],
+        [
+          "CompetencyFramework.subject",
+          0.9242142857142855
+        ],
+        [
+          "Course.courseNumber",
+          0.8986923076923076
+        ],
+        [
+          "Course.courseSectionTimeRequiredFor",
+          0.8869999999999999
+        ],
+        [
+          "Course.courseBeginDate",
+          0.8733529411764704
+        ]
+      ],
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.subjectWebpage",
+      "predicted_target": "Course.subjectWebpage",
+      "similarity_score": 1.0,
+      "top_5_candidates": [
+        [
+          "Course.subjectWebpage",
+          1.0
+        ],
+        [
+          "Assessment.subjectWebpage",
+          0.9461264822134388
+        ],
+        [
+          "Program.subjectWebpage",
+          0.9328282828282828
+        ],
+        [
+          "CompetencyFramework.subject",
+          0.9171465792118669
+        ],
+        [
+          "Course.courseSubjectAbbreviation",
+          0.89110101010101
+        ]
+      ],
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.targetAssessment",
+      "predicted_target": null,
+      "similarity_score": 0.8564270216039755,
+      "top_5_candidates": [
+        [
+          "Course.courseInteractionMode",
+          0.8564270216039755
+        ],
+        [
+          "Course.courseCreditBasisType",
+          0.8514166666666665
+        ],
+        [
+          "Course.courseInstructionMethod",
+          0.8476833333333332
+        ],
+        [
+          "Course.courseCodeSystem",
+          0.8460437112650123
+        ],
+        [
+          "Course.courseDepartmentName",
+          0.8411739331579133
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.targetLearningResource",
+      "predicted_target": null,
+      "similarity_score": 0.8694999999999998,
+      "top_5_candidates": [
+        [
+          "Course.courseBeginDate",
+          0.8694999999999998
+        ],
+        [
+          "Course.courseEndDate",
+          0.8694999999999998
+        ],
+        [
+          "Course.courseCodeSystem",
+          0.8694999999999998
+        ],
+        [
+          "Course.courseLevelType",
+          0.8694999999999998
+        ],
+        [
+          "Course.courseNumber",
+          0.8694999999999998
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.teaches",
+      "predicted_target": null,
+      "similarity_score": 0.8909393939393938,
+      "top_5_candidates": [
+        [
+          "Course.courseEndDate",
+          0.8909393939393938
+        ],
+        [
+          "Course.courseInteractionMode",
+          0.8840434782608694
+        ],
+        [
+          "Course.courseLevelCharacteristic",
+          0.8835925925925925
+        ],
+        [
+          "Course.courseCodeSystem",
+          0.8809999999999999
+        ],
+        [
+          "Course.courseBeginDate",
+          0.8733529411764704
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.ValueProfile.ceterms:creditLevelType",
+      "predicted_target": null,
+      "similarity_score": 0.9316388888888888,
+      "top_5_candidates": [
+        [
+          "Course.courseLevelType",
+          0.9316388888888888
+        ],
+        [
+          "Credential.level",
+          0.9309999999999999
+        ],
+        [
+          "Course.courseCreditLevelType",
+          0.8694999999999998
+        ],
+        [
+          "Course.courseCreditUnits",
+          0.8694999999999998
+        ],
+        [
+          "Course.courseCreditBasisType",
+          0.8694999999999998
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Course.ValueProfile.creditUnitType and value",
+      "predicted_target": null,
+      "similarity_score": 0.9410453317616484,
+      "top_5_candidates": [
+        [
+          "Course.courseCreditValue",
+          0.9410453317616484
+        ],
+        [
+          "Assessment.creditValue",
+          0.9174775413711583
+        ],
+        [
+          "CompetencyFramework.Competency.ProficiencyDefinition.ProficiencyLevel.value",
+          0.9066382978723403
+        ],
+        [
+          "Assessment.type",
+          0.8789851433103427
+        ],
+        [
+          "Course.creditUnitTypeDescription",
+          0.871455882352941
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.@type",
+      "predicted_target": null,
+      "similarity_score": 0.9259999999999998,
+      "top_5_candidates": [
+        [
+          "Assessment.type",
+          0.9259999999999998
+        ],
+        [
+          "Credential.idType",
+          0.8365061327561328
+        ],
+        [
+          "Credential.Accreditation.ctdlOrganizationType",
+          0.8046563852813852
+        ],
+        [
+          "Credential.CredentialAlignments.alignmentType",
+          0.7815145502645502
+        ],
+        [
+          "Assessment.creditValue",
+          0.7801839199447895
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.Expiration Date",
+      "predicted_target": "Credential.expirationDate",
+      "similarity_score": 0.9709999999999999,
+      "top_5_candidates": [
+        [
+          "Credential.expirationDate",
+          0.9709999999999999
+        ],
+        [
+          "Assessment.expirationDate",
+          0.9438424492604058
+        ],
+        [
+          "Program.expirationDate",
+          0.9404761904761905
+        ],
+        [
+          "Credential.deletedDate",
+          0.8595022097531739
+        ],
+        [
+          "Credential.CredentialAlignments.deletedDate",
+          0.8594483323693849
+        ]
+      ],
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.alternateName",
+      "predicted_target": "Credential.name",
+      "similarity_score": 0.97825,
+      "top_5_candidates": [
+        [
+          "Credential.name",
+          0.97825
+        ],
+        [
+          "Credential.CredentialAlignments.name",
+          0.9709999999999999
+        ],
+        [
+          "Credential.issuedByRefOrganization.name",
+          0.9547176470588234
+        ],
+        [
+          "Assessment.alternateName",
+          0.944797082737658
+        ],
+        [
+          "Course.name",
+          0.9376666666666665
+        ]
+      ],
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.assessmentMethodType",
+      "predicted_target": "Assessment.type",
+      "similarity_score": 0.9709999999999999,
+      "top_5_candidates": [
+        [
+          "Assessment.type",
+          0.9709999999999999
+        ],
+        [
+          "Credential.Requirements.assessmentMethodType",
+          0.9504134103080008
+        ],
+        [
+          "Assessment.assessmentLevel",
+          0.8694999999999998
+        ],
+        [
+          "Assessment.methodDescription",
+          0.8694999999999998
+        ],
+        [
+          "Assessment.audienceLevelType",
+          0.8694999999999998
+        ]
+      ],
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.audienceLevelType",
+      "predicted_target": "Credential.level",
+      "similarity_score": 0.9709999999999999,
+      "top_5_candidates": [
+        [
+          "Credential.level",
+          0.9709999999999999
+        ],
+        [
+          "Assessment.audienceLevelType",
+          0.9405753767406924
+        ],
+        [
+          "Assessment.type",
+          0.9180588235294117
+        ],
+        [
+          "Credential.idType",
+          0.8694999999999998
+        ],
+        [
+          "Credential.CredentialAlignments.alignmentType",
+          0.8694999999999998
+        ]
+      ],
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.ceterms:credentialId",
+      "predicted_target": null,
+      "similarity_score": 0.9410034241319893,
+      "top_5_candidates": [
+        [
+          "Credential.CredentialAlignments.identifier",
+          0.9410034241319893
+        ],
+        [
+          "Credential.identifier",
+          0.9408614185895087
+        ],
+        [
+          "Credential.alignedRefProgram.identifier",
+          0.9266731945447498
+        ],
+        [
+          "Credential.Accreditation.identifier",
+          0.9265987181438483
+        ],
+        [
+          "Course.Identifier.identifier",
+          0.9263336542001561
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.credentialStatusType",
+      "predicted_target": "Credential.status",
+      "similarity_score": 0.9529537453260918,
+      "top_5_candidates": [
+        [
+          "Credential.status",
+          0.9529537453260918
+        ],
+        [
+          "Assessment.status",
+          0.9209999999999999
+        ],
+        [
+          "Assessment.type",
+          0.893821957000936
+        ],
+        [
+          "Course.courseLevelType",
+          0.8361666666666665
+        ],
+        [
+          "Credential.CredentialAlignments.alignmentType",
+          0.8353282920303066
+        ]
+      ],
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.dateEffective",
+      "predicted_target": "Credential.effectiveDate",
+      "similarity_score": 0.9575920835623969,
+      "top_5_candidates": [
+        [
+          "Credential.effectiveDate",
+          0.9575920835623969
+        ],
+        [
+          "Assessment.dateEffective",
+          0.9180588235294117
+        ],
+        [
+          "Program.dateEffective",
+          0.9165238095238094
+        ],
+        [
+          "Person.Contact.dateEffective",
+          0.915154163513533
+        ],
+        [
+          "Credential.deletedDate",
+          0.8694999999999998
+        ]
+      ],
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.description",
+      "predicted_target": "Credential.description",
+      "similarity_score": 0.97825,
+      "top_5_candidates": [
+        [
+          "Credential.description",
+          0.97825
+        ],
+        [
+          "Assessment.description",
+          0.9473562967807572
+        ],
+        [
+          "Course.description",
+          0.9376666666666665
+        ],
+        [
+          "Program.description",
+          0.9351849547503738
+        ],
+        [
+          "Credential.CredentialAlignments.description",
+          0.9323754578754577
+        ]
+      ],
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.estimatedDuration",
+      "predicted_target": "Credential.Requirements.estimatedDuration",
+      "similarity_score": 0.9546500940706116,
+      "top_5_candidates": [
+        [
+          "Credential.Requirements.estimatedDuration",
+          0.9546500940706116
+        ],
+        [
+          "Credential.Requirements.maximumDuration",
+          0.8246953492832086
+        ],
+        [
+          "Credential.Requirements.minimumDuration",
+          0.8246804365278655
+        ],
+        [
+          "Program.programDuration",
+          0.8122990185827276
+        ],
+        [
+          "Assessment.creditValue",
+          0.7974091655470965
+        ]
+      ],
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.image",
+      "predicted_target": null,
+      "similarity_score": 0.8364590320078827,
+      "top_5_candidates": [
+        [
+          "Credential.creditsAvailable",
+          0.8364590320078827
+        ],
+        [
+          "Program.creditsRequired",
+          0.7808013195715727
+        ],
+        [
+          "Course.courseEndDate",
+          0.7679166666666665
+        ],
+        [
+          "Assessment.creditValue",
+          0.7645126390495143
+        ],
+        [
+          "Credential.Accreditation.accreditedIn",
+          0.7473919413919415
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.instructionalProgramType",
+      "predicted_target": null,
+      "similarity_score": 0.9180588235294117,
+      "top_5_candidates": [
+        [
+          "Assessment.type",
+          0.9180588235294117
+        ],
+        [
+          "Program.instructionalProgramUse",
+          0.9101304347826086
+        ],
+        [
+          "Credential.idType",
+          0.8694999999999998
+        ],
+        [
+          "Credential.CredentialAlignments.alignmentType",
+          0.8694999999999998
+        ],
+        [
+          "Program.programDuration",
+          0.8694999999999998
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.keyword",
+      "predicted_target": null,
+      "similarity_score": 0.7939118566618566,
+      "top_5_candidates": [
+        [
+          "Program.creditsRequired",
+          0.7939118566618566
+        ],
+        [
+          "Assessment.creditValue",
+          0.7610575342497187
+        ],
+        [
+          "CompetencyFramework.Competency.keywords",
+          0.7519658119658119
+        ],
+        [
+          "Credential.Accreditation.accreditedIn",
+          0.7460133385133385
+        ],
+        [
+          "CompetencyFramework.Competency.ProficiencyDefinition.ProficiencyLevel.order",
+          0.7448176638176637
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.naics",
+      "predicted_target": null,
+      "similarity_score": 0.7744340885511035,
+      "top_5_candidates": [
+        [
+          "Assessment.creditValue",
+          0.7744340885511035
+        ],
+        [
+          "Credential.Accreditation.accreditedIn",
+          0.7493090185676393
+        ],
+        [
+          "Credential.Accreditation.accredits",
+          0.7442199872286078
+        ],
+        [
+          "Credential.identifier",
+          0.7364166666666666
+        ],
+        [
+          "Credential.CredentialAlignments.identifier",
+          0.7364166666666666
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.name",
+      "predicted_target": "Credential.name",
+      "similarity_score": 0.9748328108672936,
+      "top_5_candidates": [
+        [
+          "Credential.name",
+          0.9748328108672936
+        ],
+        [
+          "Credential.alignedRefProgram.name",
+          0.9637936507936508
+        ],
+        [
+          "Credential.issuedByRefOrganization.name",
+          0.9611176470588234
+        ],
+        [
+          "Credential.CredentialAlignments.name",
+          0.9438657407407407
+        ],
+        [
+          "Assessment.awardedByRefOrganization.name",
+          0.9298888888888888
+        ]
+      ],
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.occupationType",
+      "predicted_target": null,
+      "similarity_score": 0.9180588235294117,
+      "top_5_candidates": [
+        [
+          "Assessment.type",
+          0.9180588235294117
+        ],
+        [
+          "Credential.idType",
+          0.8694999999999998
+        ],
+        [
+          "Credential.CredentialAlignments.alignmentType",
+          0.8694999999999998
+        ],
+        [
+          "Course.courseLevelType",
+          0.8361666666666665
+        ],
+        [
+          "Course.Identifier.identifierType",
+          0.834733785822021
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.requires",
+      "predicted_target": null,
+      "similarity_score": 0.8002938596491227,
+      "top_5_candidates": [
+        [
+          "CompetencyFramework.Competency.requiresRefCredential",
+          0.8002938596491227
+        ],
+        [
+          "Program.creditsRequired",
+          0.7844758629673277
+        ],
+        [
+          "Assessment.creditValue",
+          0.7750032161251202
+        ],
+        [
+          "Course.courseEndDate",
+          0.7260292397660818
+        ],
+        [
+          "Credential.Accreditation.accreditedIn",
+          0.7171998527788
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.subject",
+      "predicted_target": null,
+      "similarity_score": 0.9248888888888888,
+      "top_5_candidates": [
+        [
+          "CompetencyFramework.subject",
+          0.9248888888888888
+        ],
+        [
+          "Credential.creditsAvailable",
+          0.847265354221791
+        ],
+        [
+          "Course.courseSubjectAbbreviation",
+          0.8146336698194023
+        ],
+        [
+          "Program.creditsRequired",
+          0.7830411229314046
+        ],
+        [
+          "Assessment.creditValue",
+          0.7659162247678588
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Credential.subjectWebpage",
+      "predicted_target": "Course.subjectWebpage",
+      "similarity_score": 0.9617117117117117,
+      "top_5_candidates": [
+        [
+          "Course.subjectWebpage",
+          0.9617117117117117
+        ],
+        [
+          "Assessment.subjectWebpage",
+          0.9421407907425264
+        ],
+        [
+          "Program.subjectWebpage",
+          0.9396317717370348
+        ],
+        [
+          "CompetencyFramework.subject",
+          0.88333874901317
+        ],
+        [
+          "Assessment.creditValue",
+          0.7499729823561109
+        ]
+      ],
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.AccreditedBy",
+      "predicted_target": "Credential.Accreditation.accreditedBy",
+      "similarity_score": 0.9564999999999999,
+      "top_5_candidates": [
+        [
+          "Credential.Accreditation.accreditedBy",
+          0.9564999999999999
+        ],
+        [
+          "Program.accreditedBy",
+          0.9165944321984965
+        ],
+        [
+          "Credential.Accreditation.accredits",
+          0.8787222222222221
+        ],
+        [
+          "Credential.informationSourceOrganization",
+          0.8694999999999998
+        ],
+        [
+          "Credential.CredentialAlignments.informationSourceOrganization",
+          0.8694999999999998
+        ]
+      ],
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.AccreditedBy, ApprovedBy, recognizedBy, regulatedBy",
+      "predicted_target": null,
+      "similarity_score": 0.9490250176451337,
+      "top_5_candidates": [
+        [
+          "Credential.Accreditation.accreditedBy",
+          0.9490250176451337
+        ],
+        [
+          "Program.accreditedBy",
+          0.9232668737721448
+        ],
+        [
+          "Program.approvedBy",
+          0.9230634920634919
+        ],
+        [
+          "Credential.Accreditation.accredits",
+          0.8717337490551775
+        ],
+        [
+          "Credential.informationSourceOrganization",
+          0.8694999999999998
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.FEIN, DUNS, IPEDSID, ISICV4, LEI, NCESIS, OPEID",
+      "predicted_target": "Credential.identifier",
+      "similarity_score": 0.9709999999999999,
+      "top_5_candidates": [
+        [
+          "Credential.identifier",
+          0.9709999999999999
+        ],
+        [
+          "Credential.CredentialAlignments.identifier",
+          0.9709999999999999
+        ],
+        [
+          "Person.Identifier.identifier",
+          0.9576666666666666
+        ],
+        [
+          "Credential.Requirements.identifier",
+          0.9564999999999999
+        ],
+        [
+          "Credential.Accreditation.identifier",
+          0.9564999999999999
+        ]
+      ],
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.LifeCycleStatusType",
+      "predicted_target": "Course.lifeCycleStatusType",
+      "similarity_score": 0.9653751537515375,
+      "top_5_candidates": [
+        [
+          "Course.lifeCycleStatusType",
+          0.9653751537515375
+        ],
+        [
+          "Credential.status",
+          0.9537595271700775
+        ],
+        [
+          "Program.lifeCycleStatusType",
+          0.9513204170557112
+        ],
+        [
+          "Assessment.type",
+          0.9209999999999999
+        ],
+        [
+          "Assessment.status",
+          0.9209999999999999
+        ]
+      ],
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.accreditedBy",
+      "predicted_target": "Credential.Accreditation.accreditedBy",
+      "similarity_score": 0.982005376344086,
+      "top_5_candidates": [
+        [
+          "Credential.Accreditation.accreditedBy",
+          0.982005376344086
+        ],
+        [
+          "Program.accreditedBy",
+          0.9441071354509204
+        ],
+        [
+          "Credential.Accreditation.accredits",
+          0.8776701602157875
+        ],
+        [
+          "Credential.informationSourceOrganization",
+          0.8694999999999998
+        ],
+        [
+          "Credential.CredentialAlignments.informationSourceOrganization",
+          0.8694999999999998
+        ]
+      ],
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.accreditedIn",
+      "predicted_target": "Credential.Accreditation.accreditedIn",
+      "similarity_score": 0.9799444444444444,
+      "top_5_candidates": [
+        [
+          "Credential.Accreditation.accreditedIn",
+          0.9799444444444444
+        ],
+        [
+          "Credential.Accreditation.accredits",
+          0.8731724520530119
+        ],
+        [
+          "Credential.informationSourceOrganization",
+          0.8694999999999998
+        ],
+        [
+          "Credential.CredentialAlignments.informationSourceOrganization",
+          0.8694999999999998
+        ],
+        [
+          "Credential.Accreditation.accreditedBy",
+          0.8651956521739129
+        ]
+      ],
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.agentType",
+      "predicted_target": null,
+      "similarity_score": 0.9209999999999999,
+      "top_5_candidates": [
+        [
+          "Assessment.type",
+          0.9209999999999999
+        ],
+        [
+          "Credential.idType",
+          0.8694999999999998
+        ],
+        [
+          "Credential.informationSourceOrganization",
+          0.8694999999999998
+        ],
+        [
+          "Credential.CredentialAlignments.alignmentType",
+          0.8694999999999998
+        ],
+        [
+          "Credential.CredentialAlignments.informationSourceOrganization",
+          0.8694999999999998
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.alternateName",
+      "predicted_target": "Credential.name",
+      "similarity_score": 0.97825,
+      "top_5_candidates": [
+        [
+          "Credential.name",
+          0.97825
+        ],
+        [
+          "Credential.CredentialAlignments.name",
+          0.9709999999999999
+        ],
+        [
+          "Credential.issuedByRefOrganization.name",
+          0.9564999999999999
+        ],
+        [
+          "Assessment.alternateName",
+          0.9479368805425143
+        ],
+        [
+          "Course.name",
+          0.9376666666666665
+        ]
+      ],
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.description",
+      "predicted_target": "Credential.description",
+      "similarity_score": 0.9795454545454545,
+      "top_5_candidates": [
+        [
+          "Credential.description",
+          0.9795454545454545
+        ],
+        [
+          "Credential.CredentialAlignments.description",
+          0.9682121212121211
+        ],
+        [
+          "Course.description",
+          0.9364232961644177
+        ],
+        [
+          "Program.description",
+          0.9168996788414543
+        ],
+        [
+          "CompetencyFramework.description",
+          0.9149608221450626
+        ]
+      ],
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.image",
+      "predicted_target": null,
+      "similarity_score": 0.8694999999999998,
+      "top_5_candidates": [
+        [
+          "Credential.informationSourceOrganization",
+          0.8694999999999998
+        ],
+        [
+          "Credential.CredentialAlignments.informationSourceOrganization",
+          0.8694999999999998
+        ],
+        [
+          "Credential.Requirements.informationSourceOrganization",
+          0.8549999999999999
+        ],
+        [
+          "Credential.Accreditation.informationSourceOrganization",
+          0.8549999999999999
+        ],
+        [
+          "Credential.alignedRefProgram.informationSourceOrganization",
+          0.8549999999999999
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.naics",
+      "predicted_target": null,
+      "similarity_score": 0.8694999999999998,
+      "top_5_candidates": [
+        [
+          "Credential.informationSourceOrganization",
+          0.8694999999999998
+        ],
+        [
+          "Credential.CredentialAlignments.informationSourceOrganization",
+          0.8694999999999998
+        ],
+        [
+          "Credential.Requirements.informationSourceOrganization",
+          0.8549999999999999
+        ],
+        [
+          "Credential.Accreditation.informationSourceOrganization",
+          0.8549999999999999
+        ],
+        [
+          "Credential.alignedRefProgram.informationSourceOrganization",
+          0.8549999999999999
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "CredentialOrganization|QACredentialOrganization.name",
+      "predicted_target": "Credential.name",
+      "similarity_score": 0.9748328108672936,
+      "top_5_candidates": [
+        [
+          "Credential.name",
+          0.9748328108672936
+        ],
+        [
+          "Credential.alignedRefProgram.name",
+          0.9564999999999999
+        ],
+        [
+          "Credential.issuedByRefOrganization.name",
+          0.949225546975547
+        ],
+        [
+          "Credential.CredentialAlignments.name",
+          0.9458749999999999
+        ],
+        [
+          "Course.accreditedByRefOrganization.name",
+          0.921024851882695
+        ]
+      ],
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "DurationProfile.estimatedDuration",
+      "predicted_target": null,
+      "similarity_score": 0.9296379649632698,
+      "top_5_candidates": [
+        [
+          "Credential.Requirements.estimatedDuration",
+          0.9296379649632698
+        ],
+        [
+          "Program.programDuration",
+          0.8191299293540181
+        ],
+        [
+          "Credential.Requirements.minimumDuration",
+          0.8031410643923815
+        ],
+        [
+          "Credential.Requirements.maximumDuration",
+          0.8029618529228475
+        ],
+        [
+          "Program.programDurationType",
+          0.7857510575142344
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "DurationProfile.maximumDuration",
+      "predicted_target": null,
+      "similarity_score": 0.9206666035690344,
+      "top_5_candidates": [
+        [
+          "Credential.Requirements.maximumDuration",
+          0.9206666035690344
+        ],
+        [
+          "Credential.Requirements.minimumDuration",
+          0.8330312630872042
+        ],
+        [
+          "Program.programDuration",
+          0.8263542568542567
+        ],
+        [
+          "Program.programDurationType",
+          0.8153692499058189
+        ],
+        [
+          "Credential.Requirements.estimatedDuration",
+          0.7874152202996857
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "DurationProfile.minimumDuration",
+      "predicted_target": null,
+      "similarity_score": 0.9227499369023678,
+      "top_5_candidates": [
+        [
+          "Credential.Requirements.minimumDuration",
+          0.9227499369023678
+        ],
+        [
+          "Credential.Requirements.maximumDuration",
+          0.8286297991990634
+        ],
+        [
+          "Program.programDuration",
+          0.8263542568542567
+        ],
+        [
+          "Program.programDurationType",
+          0.8149568371879786
+        ],
+        [
+          "Credential.Requirements.minimumAge",
+          0.7900443603232687
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "IdentifierValue.identifier",
+      "predicted_target": "Course.Identifier.identifier",
+      "similarity_score": 0.9576666666666666,
+      "top_5_candidates": [
+        [
+          "Course.Identifier.identifier",
+          0.9576666666666666
+        ],
+        [
+          "Person.Identifier.identifier",
+          0.9564999999999999
+        ],
+        [
+          "Course.Identifier.issuedByRefOrganization.identifier",
+          0.9476666666666665
+        ],
+        [
+          "Person.Identifier.issuedByRefOrganization.identifier",
+          0.9464999999999999
+        ],
+        [
+          "Credential.Requirements.identifier",
+          0.9378276972624797
+        ]
+      ],
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Learning Program.ceterms:learningMethodType->WorkBased",
+      "predicted_target": null,
+      "similarity_score": 0.922236424394319,
+      "top_5_candidates": [
+        [
+          "Assessment.type",
+          0.922236424394319
+        ],
+        [
+          "Program.instructionalProgramVersion",
+          0.8694999999999998
+        ],
+        [
+          "Program.distanceEducationProgram",
+          0.8694999999999998
+        ],
+        [
+          "Program.programIdentifierSystem",
+          0.8694999999999998
+        ],
+        [
+          "Program.postSecondaryProgramLevel",
+          0.8694999999999998
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Learning Program.codedNotation",
+      "predicted_target": "Program.codedNotation",
+      "similarity_score": 1.0,
+      "top_5_candidates": [
+        [
+          "Program.codedNotation",
+          1.0
+        ],
+        [
+          "CompetencyFramework.Competency.code",
+          0.9233476702508959
+        ],
+        [
+          "Credential.CredentialAlignments.code",
+          0.8939229833733923
+        ],
+        [
+          "Program.programDuration",
+          0.8630127373784158
+        ],
+        [
+          "Program.programVersion",
+          0.8190277777777777
+        ]
+      ],
+      "is_correct": true,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Learning Program.deliveryType",
+      "predicted_target": null,
+      "similarity_score": 0.9132222222222222,
+      "top_5_candidates": [
+        [
+          "Assessment.type",
+          0.9132222222222222
+        ],
+        [
+          "Program.programDuration",
+          0.8694999999999998
+        ],
+        [
+          "Program.offerFrequencyType",
+          0.8694999999999998
+        ],
+        [
+          "Person.Name.nameType",
+          0.8375808080808079
+        ],
+        [
+          "Credential.CredentialAlignments.alignmentType",
+          0.8369416433239961
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Learning Program.instructionalProgramType",
+      "predicted_target": null,
+      "similarity_score": 0.9042505682642549,
+      "top_5_candidates": [
+        [
+          "Program.instructionalProgramUse",
+          0.9042505682642549
+        ],
+        [
+          "Assessment.type",
+          0.8917330341357269
+        ],
+        [
+          "Program.distanceEducationProgram",
+          0.8694999999999998
+        ],
+        [
+          "Program.programIdentifierSystem",
+          0.8694999999999998
+        ],
+        [
+          "Program.creditUnitTypeDescription",
+          0.8694999999999998
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "Learning Program.name",
+      "predicted_target": null,
+      "similarity_score": 0.9376666666666665,
+      "top_5_candidates": [
+        [
+          "Program.offeredByRefOrganization.name",
+          0.9376666666666665
+        ],
+        [
+          "Credential.alignedRefProgram.name",
+          0.9300428090428089
+        ],
+        [
+          "Course.approvedByRefOrganization.name",
+          0.9264761904761903
+        ],
+        [
+          "Credential.issuedByRefOrganization.name",
+          0.9243846872082165
+        ],
+        [
+          "Assessment.awardedByRefOrganization.name",
+          0.9241746031746031
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "QACredentialOrganization.accredits",
+      "predicted_target": "Credential.Accreditation.accredits",
+      "similarity_score": 0.9796039106400476,
+      "top_5_candidates": [
+        [
+          "Credential.Accreditation.accredits",
+          0.9796039106400476
+        ],
+        [
+          "Credential.Accreditation.ctdlOrganizationType",
+          0.8442063187832989
+        ],
+        [
+          "Credential.Accreditation.accreditedBy",
+          0.7579373476234128
+        ],
+        [
+          "Credential.informationSourceOrganization",
+          0.7394805984104722
+        ],
+        [
+          "Credential.Accreditation.accreditationExpirationDate",
+          0.7390263977855576
+        ]
+      ],
+      "is_correct": false,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "QuantitativeValue.creditValue",
+      "predicted_target": null,
+      "similarity_score": 0.8857797323667643,
+      "top_5_candidates": [
+        [
+          "CompetencyFramework.Competency.ProficiencyDefinition.ProficiencyLevel.value",
+          0.8857797323667643
+        ],
+        [
+          "Assessment.creditValue",
+          0.8667124976888353
+        ],
+        [
+          "Course.courseCreditValue",
+          0.8363730556052208
+        ],
+        [
+          "Course.courseCreditUnits",
+          0.8264999999999999
+        ],
+        [
+          "CompetencyFramework.Competency.ProficiencyDefinition.requiredValue",
+          0.802695937873357
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "ValueProfile.ceterms:creditUnitType",
+      "predicted_target": null,
+      "similarity_score": 0.8810043020023763,
+      "top_5_candidates": [
+        [
+          "CompetencyFramework.Competency.ProficiencyDefinition.ProficiencyLevel.value",
+          0.8810043020023763
+        ],
+        [
+          "Assessment.type",
+          0.8742977029957323
+        ],
+        [
+          "Credential.Accreditation.ctdlOrganizationType",
+          0.8318538011695905
+        ],
+        [
+          "Course.courseCreditLevelType",
+          0.8270295897290982
+        ],
+        [
+          "Person.Name.nameType",
+          0.8268896863370546
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "ValueProfile.ceterms:creditValue",
+      "predicted_target": null,
+      "similarity_score": 0.933451482805174,
+      "top_5_candidates": [
+        [
+          "Assessment.creditValue",
+          0.933451482805174
+        ],
+        [
+          "CompetencyFramework.Competency.ProficiencyDefinition.ProficiencyLevel.value",
+          0.8964246415296969
+        ],
+        [
+          "CompetencyFramework.Competency.ProficiencyDefinition.requiredValue",
+          0.8132254901960783
+        ],
+        [
+          "CompetencyFramework.Competency.ProficiencyDefinition.valueMin",
+          0.8132254901960783
+        ],
+        [
+          "CompetencyFramework.Competency.ProficiencyDefinition.valueMax",
+          0.8042620887996106
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    },
+    {
+      "source_field": "ValueProfile.creditValue",
+      "predicted_target": null,
+      "similarity_score": 0.9482234432234433,
+      "top_5_candidates": [
+        [
+          "Assessment.creditValue",
+          0.9482234432234433
+        ],
+        [
+          "CompetencyFramework.Competency.ProficiencyDefinition.ProficiencyLevel.value",
+          0.8489378665598178
+        ],
+        [
+          "CompetencyFramework.Competency.ProficiencyDefinition.requiredValue",
+          0.8101177156177155
+        ],
+        [
+          "Course.courseCreditValue",
+          0.7684227046150134
+        ],
+        [
+          "CompetencyFramework.Competency.ProficiencyDefinition.valueMin",
+          0.7667397283448207
+        ]
+      ],
+      "is_correct": null,
+      "is_hallucination": false
+    }
+  ],
+  "best_threshold": 0.95,
+  "best_f05": 0.45161290322580644
+}

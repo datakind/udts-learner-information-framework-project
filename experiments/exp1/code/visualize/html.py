@@ -6,10 +6,10 @@ import json
 from datetime import datetime
 from pathlib import Path
 
-from ..config import EMBEDDING_MODELS, LLM_MODELS, OUTPUT_DIR, get_baseline_accuracies, get_schema_stats
+from ..config import EMBEDDING_MODELS, LLM_MODELS, OUTPUT_DIR, SUITE, get_baseline_accuracies, get_schema_stats
 
 # Base paths for documentation
-EXP_DIR = OUTPUT_DIR.parent
+from ..config import EXP_DIR  # experiments/exp1 (OUTPUT_DIR is one level deeper in v2)
 CODE_DIR = EXP_DIR / "code"
 DOCS_DIR = CODE_DIR / "docs"
 
@@ -22,6 +22,8 @@ COLORS = {
         "E-02": "#8b5cf6",
         "E-03": "#a855f7",
         "E-04": "#d946ef",
+        "E-05": "#c026d3",
+        "E-06": "#db2777",
         "L-01": "#14b8a6",
         "L-02": "#22c55e",
         "L-03": "#84cc16",
@@ -182,6 +184,24 @@ def generate_html(runs: list[dict], docs: dict[str, str], timestamp: str, refere
     }
     reference_label = reference_labels.get(reference, reference)
 
+    # Short model labels per suite (v1 names kept identical to the v1 report)
+    if SUITE == "v1":
+        short_by_id = {"L-01": "GPT-OSS", "L-02": "Maverick", "L-03": "Haiku", "L-04": "GPT-mini",
+                       "L-05": "Flash", "L-06": "Sonnet", "L-07": "Gemini Pro", "L-08": "GPT-5.2"}
+        threshold_notes = [("E-01 Fuzzy", "0.90-0.95 (character overlap)"),
+                           ("E-02, E-03", "0.5-0.8 (semantic similarity)"),
+                           ("E-04 BGE", "0.70-0.85 (compressed range)")]
+    else:
+        short_by_id = {"L-01": "Qwen 27B", "L-02": "GLM Flash", "L-03": "Haiku 5.5", "L-04": "Luna",
+                       "L-05": "Flash 3.8", "L-06": "Sonnet 5.5", "L-07": "Gemini Pro", "L-08": "Sol",
+                       "E-01": "Fuzzy", "E-02": "blink", "E-03": "UltraBERT", "E-04": "Gemma2",
+                       "E-05": "Qwen 0.6B", "E-06": "Qwen 8B"}
+        threshold_notes = [("All methods", "one grid, 0.30-0.95 in 0.05 steps"),
+                           ("E-01 Fuzzy", "best at 0.95 (character overlap)"),
+                           ("E-04 EmbeddingGemma 2", "scores sit high, 0.69-0.81")]
+    threshold_notes_html = "\n".join(
+        f"<li><strong>{k}:</strong> {v}</li>" for k, v in threshold_notes)
+
     return HTML_TEMPLATE.format(
         timestamp=timestamp,
         run_count=len(runs),
@@ -191,6 +211,9 @@ def generate_html(runs: list[dict], docs: dict[str, str], timestamp: str, refere
         schema_stats_json=schema_stats_json,
         reference=reference,
         reference_label=reference_label,
+        short_by_id_json=json.dumps(short_by_id),
+        threshold_notes_html=threshold_notes_html,
+        suite_label="" if SUITE == "v1" else " (v2 model suite, November 2026)",
     )
 
 
@@ -199,7 +222,7 @@ HTML_TEMPLATE = '''<!DOCTYPE html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Experiment 1: Schema Mapping Results</title>
+    <title>Experiment 1: Schema Mapping Results{suite_label}</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script src="https://cdn.plot.ly/plotly-3.3.1.min.js" charset="utf-8"></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
@@ -214,7 +237,7 @@ HTML_TEMPLATE = '''<!DOCTYPE html>
     <div class="max-w-7xl mx-auto px-4 py-8">
         <!-- Header -->
         <header class="text-center mb-10 pb-6 border-b-2 border-slate-200">
-            <h1 class="text-3xl font-bold text-slate-900 mb-2">Experiment 1: Schema Mapping Baseline</h1>
+            <h1 class="text-3xl font-bold text-slate-900 mb-2">Experiment 1: Schema Mapping Baseline{suite_label}</h1>
             <p class="text-slate-500">Generated: {timestamp} | Runs: {run_count} | Schemas: PDP, CDTL</p>
             <p class="text-sm text-slate-400 mt-1">Reference: <span class="font-medium text-slate-600">{reference_label}</span></p>
         </header>
@@ -257,9 +280,7 @@ HTML_TEMPLATE = '''<!DOCTYPE html>
                         <div class="bg-slate-50 p-4 rounded-lg">
                             <h4 class="font-semibold text-slate-700 mb-2">Threshold Scales Differ</h4>
                             <ul class="text-sm space-y-1">
-                                <li><strong>E-01 Fuzzy:</strong> 0.90-0.95 (character overlap)</li>
-                                <li><strong>E-02, E-03:</strong> 0.5-0.8 (semantic similarity)</li>
-                                <li><strong>E-04 BGE:</strong> 0.70-0.85 (compressed range)</li>
+                                {threshold_notes_html}
                             </ul>
                         </div>
                         <div class="bg-slate-50 p-4 rounded-lg">
@@ -520,6 +541,7 @@ HTML_TEMPLATE = '''<!DOCTYPE html>
     // Embedded data
     const RUNS = {runs_json};
     const COLORS = {colors_json};
+    const SHORT_BY_ID = {short_by_id_json};
     const DOCS = {docs_json};
     const SCHEMA_STATS = {schema_stats_json};
 
@@ -566,7 +588,7 @@ HTML_TEMPLATE = '''<!DOCTYPE html>
             'Llama 4 Maverick': 'Maverick',
             'Llama 4 Maverick (Batch)': 'Maverick',
         }};
-        const short = shortNames[run.model_name] || run.model_name;
+        const short = shortNames[run.model_name] || SHORT_BY_ID[run.model_id] || run.model_name;
         const suffix = run.variant === 'batch' ? ' (batch)' : (run.variant === 't2s' ? ' (t2s)' : '');
         return `${{run.model_id}} ${{short}}${{suffix}}`;
     }}
@@ -1127,16 +1149,7 @@ HTML_TEMPLATE = '''<!DOCTYPE html>
 
         const modelIds = Object.keys(modelGroups).sort();
 
-        const shortNames = {{
-            'L-01': 'GPT-OSS',
-            'L-02': 'Maverick',
-            'L-03': 'Haiku',
-            'L-04': 'GPT-mini',
-            'L-05': 'Flash',
-            'L-06': 'Sonnet',
-            'L-07': 'Gemini Pro',
-            'L-08': 'GPT-5.2',
-        }};
+        const shortNames = SHORT_BY_ID;
         const labels = modelIds.map(id => `${{id}} ${{shortNames[id] || id}}`);
 
         // Get MCC values for each variant/schema combination
@@ -1276,16 +1289,7 @@ HTML_TEMPLATE = '''<!DOCTYPE html>
         }});
 
         const modelIds = Object.keys(modelGroups).sort();
-        const shortNames = {{
-            'L-01': 'GPT-OSS',
-            'L-02': 'Maverick',
-            'L-03': 'Haiku',
-            'L-04': 'GPT-mini',
-            'L-05': 'Flash',
-            'L-06': 'Sonnet',
-            'L-07': 'Gemini Pro',
-            'L-08': 'GPT-5.2',
-        }};
+        const shortNames = SHORT_BY_ID;
         const labels = modelIds.map(id => `${{id}} ${{shortNames[id] || id}}`);
 
         // Get F0.5 values for each variant/schema combination
@@ -1361,10 +1365,7 @@ HTML_TEMPLATE = '''<!DOCTYPE html>
         const standardRuns = runs.filter(r => r.variant !== 'batch');
         const batchRuns = runs.filter(r => r.variant === 'batch');
 
-        const shortNames = {{
-            'L-01': 'GPT-OSS', 'L-02': 'Maverick', 'L-03': 'Haiku', 'L-04': 'GPT-mini',
-            'L-05': 'Flash', 'L-06': 'Sonnet', 'L-07': 'Gemini Pro', 'L-08': 'GPT-5.2',
-        }};
+        const shortNames = SHORT_BY_ID;
 
         const traces = [];
 
@@ -1539,16 +1540,7 @@ HTML_TEMPLATE = '''<!DOCTYPE html>
             return;
         }}
 
-        const shortNames = {{
-            'L-01': 'GPT-OSS',
-            'L-02': 'Maverick',
-            'L-03': 'Haiku',
-            'L-04': 'GPT-mini',
-            'L-05': 'Flash',
-            'L-06': 'Sonnet',
-            'L-07': 'Gemini Pro',
-            'L-08': 'GPT-5.2',
-        }};
+        const shortNames = SHORT_BY_ID;
 
         const metrics = ['precision', 'recall', 'f05', 'mcc', 'type_accuracy', 'transform_accuracy'];
         const metricLabels = ['Precision', 'Recall', 'F0.5', 'MCC', 'Type Acc', 'Xform Acc'];

@@ -1,0 +1,114 @@
+{
+ "L-04_pdp": {
+  "run_id": "L-04_pdp_20261129-131612",
+  "measured": 0.21705405000000005,
+  "list": 0.17555500000000002,
+  "input_tokens": 1660385,
+  "output_tokens": 19033
+ },
+ "L-02_pdp": {
+  "run_id": "L-02_pdp_20261129-131612",
+  "measured": 0.0721906,
+  "list": 0.2595826,
+  "input_tokens": 1667024,
+  "output_tokens": 19058
+ },
+ "L-03_pdp": {
+  "run_id": "L-03_pdp_20261129-131612",
+  "measured": 0.3894235250000001,
+  "list": 0.31742600000000004,
+  "input_tokens": 2880465,
+  "output_tokens": 58759
+ },
+ "L-05_pdp": {
+  "run_id": "L-05_pdp_20261129-131612",
+  "measured": 1.2284982000000002,
+  "list": 1.43142075,
+  "input_tokens": 1812486,
+  "output_tokens": 19215
+ },
+ "L-08_pdp": {
+  "run_id": "L-08_pdp_20261129-131613",
+  "measured": 4.293731000000002,
+  "list": 3.46375,
+  "input_tokens": 1660385,
+  "output_tokens": 14298
+ },
+ "L-06_pdp": {
+  "run_id": "L-06_pdp_20261129-131613",
+  "measured": 7.5502605,
+  "list": 6.11031,
+  "input_tokens": 2880465,
+  "output_tokens": 34938
+ },
+ "L-07_pdp": {
+  "run_id": "L-07_pdp_20261129-131613",
+  "measured": 3.9056737999999998,
+  "list": 4.0127,
+  "input_tokens": 1799656,
+  "output_tokens": 34449
+ },
+ "L-04_cdtl": {
+  "run_id": "L-04_cdtl_20261129-131613",
+  "measured": 0.21526107500000002,
+  "list": 0.1743829,
+  "input_tokens": 1635544,
+  "output_tokens": 21657
+ },
+ "L-01_pdp": {
+  "run_id": "L-01_pdp_20261129-131613",
+  "measured": 1.3250753749999993,
+  "list": 1.1085055,
+  "input_tokens": 1733687,
+  "output_tokens": 80554
+ },
+ "L-01_cdtl": {
+  "run_id": "L-01_cdtl_20261129-131613",
+  "measured": 1.3437325000000009,
+  "list": 1.130407,
+  "input_tokens": 1707716,
+  "output_tokens": 92183
+ },
+ "L-08_cdtl": {
+  "run_id": "L-08_cdtl_20261129-131613",
+  "measured": 4.230001500000001,
+  "list": 3.4124380000000003,
+  "input_tokens": 1635544,
+  "output_tokens": 14135
+ },
+ "L-05_cdtl": {
+  "run_id": "L-05_cdtl_20261129-131613",
+  "measured": 1.1576576250000006,
+  "list": 1.4044545000000002,
+  "input_tokens": 1784871,
+  "output_tokens": 17547
+ },
+ "L-02_cdtl": {
+  "run_id": "L-02_cdtl_20261129-131613",
+  "measured": 0.06853691999999997,
+  "list": 0.2557446,
+  "input_tokens": 1642114,
+  "output_tokens": 18855
+ },
+ "L-06_cdtl": {
+  "run_id": "L-06_cdtl_20261129-131614",
+  "measured": 7.4378294999999985,
+  "list": 6.019274,
+  "input_tokens": 2837667,
+  "output_tokens": 34394
+ },
+ "L-07_cdtl": {
+  "run_id": "L-07_cdtl_20261129-131614",
+  "measured": 3.701882999999999,
+  "list": 3.906138,
+  "input_tokens": 1733523,
+  "output_tokens": 36591
+ },
+ "L-03_cdtl": {
+  "run_id": "L-03_cdtl_20261129-131614",
+  "measured": 0.39484247499999997,
+  "list": 0.32391470000000006,
+  "input_tokens": 2837667,
+  "output_tokens": 80296
+ }
+}

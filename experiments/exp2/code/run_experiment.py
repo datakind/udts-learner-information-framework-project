@@ -7,6 +7,8 @@ Usage:
 """
 
 import argparse
+import os
+import sys
 
 from lib.ai import TraceMetadata, flush_traces
 from .config import MODELS, PROMPT_VERSION
@@ -152,6 +154,8 @@ def main():
     parser = argparse.ArgumentParser(description="Experiment 2: JSONata Generation")
 
     # Run experiments
+    parser.add_argument("--suite", choices=["v1", "v2"], default="v1",
+                        help="Model suite: v1 (Jan 2026, default) or v2 (Nov 2026 refresh, outputs/v2/)")
     run_group = parser.add_argument_group("run experiments")
     run_group.add_argument("--model", "-m", choices=list(MODELS.keys()), help="Model to run")
     run_group.add_argument("--schema", "-s", choices=["pdp", "cdtl", "all"], default="all", help="Schema to process")

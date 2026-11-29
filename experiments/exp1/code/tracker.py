@@ -6,6 +6,7 @@ JSON files store detailed predictions for each run.
 """
 
 import json
+import os
 import sqlite3
 import subprocess
 from dataclasses import asdict
@@ -13,7 +14,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from .config import OUTPUT_DIR, PROMPT_VERSION
+from .config import OUTPUT_DIR, PROMPT_VERSION, SUITE, get_model_provenance
 
 
 def get_git_commit() -> str | None:
@@ -47,7 +48,7 @@ class ExperimentTracker:
 
     def _init_db(self):
         """Initialize database schema."""
-        with sqlite3.connect(self.db_path) as conn:
+        with sqlite3.connect(self.db_path, timeout=120) as conn:
             conn.executescript("""
                 CREATE TABLE IF NOT EXISTS runs (
                     run_id TEXT PRIMARY KEY,
@@ -145,6 +146,13 @@ class ExperimentTracker:
                 CREATE INDEX IF NOT EXISTS idx_predictions_run ON predictions(run_id);
                 CREATE INDEX IF NOT EXISTS idx_tier2_metrics_run ON tier2_metrics(run_id);
             """)
+            # v2 provenance columns. Added only to the v2 database so the v1
+            # database file stays unchanged.
+            if SUITE == "v2":
+                cols = {r[1] for r in conn.execute("PRAGMA table_info(runs)")}
+                for col in ("suite", "api_model", "serving_provider"):
+                    if col not in cols:
+                        conn.execute(f"ALTER TABLE runs ADD COLUMN {col} TEXT")
 
     def start_run(
         self,
@@ -172,18 +180,30 @@ class ExperimentTracker:
         Returns:
             run_id
         """
+        # v1 results are frozen (tag v1.0). New runs go to the v2 suite.
+        if SUITE == "v1" and os.getenv("ED_SCHEMA_ALLOW_V1_WRITES") != "1":
+            raise RuntimeError(
+                "v1 suite is frozen; run with --suite v2 "
+                "(set ED_SCHEMA_ALLOW_V1_WRITES=1 to override)"
+            )
         timestamp = datetime.now().isoformat()
         git_commit = get_git_commit()
         json_file = f"{run_id}.json"
         pv = prompt_version or PROMPT_VERSION
 
-        with sqlite3.connect(self.db_path) as conn:
+        with sqlite3.connect(self.db_path, timeout=120) as conn:
             conn.execute("""
                 INSERT INTO runs (run_id, model_id, model_name, tier, source_schema,
                                   timestamp, git_commit, prompt_version, field_count, json_file, variant)
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """, (run_id, model_id, model_name, tier, source_schema,
                   timestamp, git_commit, pv, field_count, json_file, variant))
+            if SUITE == "v2":
+                api_model, host = get_model_provenance(model_id)
+                conn.execute(
+                    "UPDATE runs SET suite = ?, api_model = ?, serving_provider = ? WHERE run_id = ?",
+                    (SUITE, api_model, host, run_id),
+                )
 
         return run_id
 
@@ -209,7 +229,7 @@ class ExperimentTracker:
         Note: is_correct and is_hallucination are computed during evaluation,
         not stored with the raw prediction.
         """
-        with sqlite3.connect(self.db_path) as conn:
+        with sqlite3.connect(self.db_path, timeout=120) as conn:
             conn.execute("""
                 INSERT INTO predictions (run_id, source_field, predicted_target, target_fields_json,
                                          mapping_type, confidence, similarity_score,
@@ -239,7 +259,7 @@ class ExperimentTracker:
             threshold: Optional threshold (for embedding methods)
             reference_id: Which reference dataset was used ('gold', 'silver', etc.)
         """
-        with sqlite3.connect(self.db_path) as conn:
+        with sqlite3.connect(self.db_path, timeout=120) as conn:
             conn.execute("""
                 INSERT INTO metrics (run_id, reference_id, threshold, precision, precision_lower, precision_upper,
                                      recall, recall_lower, recall_upper, f05, f1,
@@ -273,7 +293,7 @@ class ExperimentTracker:
         cached_tokens: int
     ):
         """Log cost information for a run."""
-        with sqlite3.connect(self.db_path) as conn:
+        with sqlite3.connect(self.db_path, timeout=120) as conn:
             conn.execute("""
                 INSERT INTO costs (run_id, total_usd, cost_per_correct,
                                    total_input_tokens, total_output_tokens, total_cached_tokens)
@@ -299,7 +319,7 @@ class ExperimentTracker:
         Args:
             reference_id: Which reference dataset was used ('silver', etc.)
         """
-        with sqlite3.connect(self.db_path) as conn:
+        with sqlite3.connect(self.db_path, timeout=120) as conn:
             conn.execute("""
                 INSERT INTO tier2_metrics (
                     run_id, reference_id, type_accuracy, type_accuracy_lower, type_accuracy_upper,
@@ -325,7 +345,7 @@ class ExperimentTracker:
 
     def complete_run(self, run_id: str, status: str = "completed"):
         """Mark run as completed."""
-        with sqlite3.connect(self.db_path) as conn:
+        with sqlite3.connect(self.db_path, timeout=120) as conn:
             conn.execute("UPDATE runs SET status = ? WHERE run_id = ?", (status, run_id))
 
     def save_run_json(self, run_id: str, data: dict):
@@ -337,14 +357,14 @@ class ExperimentTracker:
 
     def get_run(self, run_id: str) -> dict | None:
         """Get run metadata."""
-        with sqlite3.connect(self.db_path) as conn:
+        with sqlite3.connect(self.db_path, timeout=120) as conn:
             conn.row_factory = sqlite3.Row
             row = conn.execute("SELECT * FROM runs WHERE run_id = ?", (run_id,)).fetchone()
             return dict(row) if row else None
 
     def get_run_predictions(self, run_id: str) -> list[dict]:
         """Get all predictions for a run."""
-        with sqlite3.connect(self.db_path) as conn:
+        with sqlite3.connect(self.db_path, timeout=120) as conn:
             conn.row_factory = sqlite3.Row
             rows = conn.execute(
                 "SELECT * FROM predictions WHERE run_id = ? ORDER BY id", (run_id,)
@@ -411,7 +431,7 @@ class ExperimentTracker:
 
         query += " ORDER BY m.f05 DESC"
 
-        with sqlite3.connect(self.db_path) as conn:
+        with sqlite3.connect(self.db_path, timeout=120) as conn:
             conn.row_factory = sqlite3.Row
             rows = conn.execute(query, params).fetchall()
             return [dict(row) for row in rows]
@@ -433,7 +453,7 @@ class ExperimentTracker:
             query += " AND r.timestamp >= ?"
             params.append(since)
 
-        with sqlite3.connect(self.db_path) as conn:
+        with sqlite3.connect(self.db_path, timeout=120) as conn:
             conn.row_factory = sqlite3.Row
             row = conn.execute(query, params).fetchone()
             return dict(row) if row else {}
@@ -470,7 +490,7 @@ class ExperimentTracker:
             return False
 
         # Delete from all tables
-        with sqlite3.connect(self.db_path) as conn:
+        with sqlite3.connect(self.db_path, timeout=120) as conn:
             conn.execute("DELETE FROM predictions WHERE run_id = ?", (run_id,))
             conn.execute("DELETE FROM metrics WHERE run_id = ?", (run_id,))
             conn.execute("DELETE FROM costs WHERE run_id = ?", (run_id,))
@@ -490,7 +510,7 @@ class ExperimentTracker:
         Returns:
             Number of runs deleted
         """
-        with sqlite3.connect(self.db_path) as conn:
+        with sqlite3.connect(self.db_path, timeout=120) as conn:
             count = conn.execute("SELECT COUNT(*) FROM runs").fetchone()[0]
             conn.execute("DELETE FROM predictions")
             conn.execute("DELETE FROM metrics")
@@ -514,7 +534,7 @@ class ExperimentTracker:
         Returns:
             List of run metadata dicts
         """
-        with sqlite3.connect(self.db_path) as conn:
+        with sqlite3.connect(self.db_path, timeout=120) as conn:
             conn.row_factory = sqlite3.Row
             query = """
                 SELECT run_id, model_id, model_name, tier, source_schema,
@@ -540,7 +560,7 @@ class ExperimentTracker:
         Returns:
             Number of rows deleted
         """
-        with sqlite3.connect(self.db_path) as conn:
+        with sqlite3.connect(self.db_path, timeout=120) as conn:
             cursor = conn.execute(
                 "DELETE FROM metrics WHERE run_id = ? AND reference_id = ?",
                 (run_id, reference_id)
@@ -565,7 +585,7 @@ class ExperimentTracker:
         Returns:
             True if metrics exist
         """
-        with sqlite3.connect(self.db_path) as conn:
+        with sqlite3.connect(self.db_path, timeout=120) as conn:
             row = conn.execute(
                 "SELECT COUNT(*) FROM metrics WHERE run_id = ? AND reference_id = ?",
                 (run_id, reference_id)
@@ -577,7 +597,7 @@ class ExperimentTracker:
 
         Returns predictions with target_fields parsed from JSON.
         """
-        with sqlite3.connect(self.db_path) as conn:
+        with sqlite3.connect(self.db_path, timeout=120) as conn:
             conn.row_factory = sqlite3.Row
             rows = conn.execute("""
                 SELECT source_field, predicted_target, target_fields_json,
@@ -612,7 +632,7 @@ class ExperimentTracker:
         Returns:
             List of run metadata dicts
         """
-        with sqlite3.connect(self.db_path) as conn:
+        with sqlite3.connect(self.db_path, timeout=120) as conn:
             conn.row_factory = sqlite3.Row
             rows = conn.execute("""
                 SELECT run_id, model_id, model_name, tier, source_schema,
@@ -632,7 +652,7 @@ class ExperimentTracker:
         Returns:
             List of metric dicts with run info
         """
-        with sqlite3.connect(self.db_path) as conn:
+        with sqlite3.connect(self.db_path, timeout=120) as conn:
             conn.row_factory = sqlite3.Row
             rows = conn.execute("""
                 SELECT r.run_id, r.model_id, r.model_name, r.tier, r.source_schema,

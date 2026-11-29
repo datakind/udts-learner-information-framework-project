@@ -6,6 +6,9 @@ Providers:
 - Google Gemini: Native API for JSON mode, OpenAI-compatible for standard calls
 - Groq: OpenAI-compatible API with JSON mode support
 - OpenAI: Native OpenAI API with JSON mode support
+- Gateway: Vercel AI Gateway (OpenAI-compatible) for the v2 model suite.
+  Every request enforces zero data retention and is pinned to one serving host.
+  See: https://vercel.com/docs/ai-gateway/security-and-compliance/zdr
 
 Caching:
 - Anthropic prompt caching requires native client with cache_control parameter
@@ -63,6 +66,7 @@ class Provider(Enum):
     GOOGLE = "google"
     GROQ = "groq"
     OPENAI = "openai"
+    GATEWAY = "gateway"
 
 
 @dataclass
@@ -82,6 +86,8 @@ class GenerationResult:
     provider: Provider
     usage: TokenUsage
     cost_usd: float
+    generation_id: str | None = None  # Gateway generation id (look up via /v1/generation)
+    serving_provider: str | None = None  # Gateway host the request was pinned to
 
 
 # Provider configurations for OpenAI-compatible APIs
@@ -98,6 +104,29 @@ PROVIDER_CONFIG = {
         "base_url": "https://api.openai.com/v1",
         "api_key_env": "OPENAI_API_KEY",
     },
+    Provider.GATEWAY: {
+        "base_url": "https://ai-gateway.vercel.sh/v1",
+        "api_key_env": "AI_GATEWAY_API_KEY",
+    },
+}
+
+# Vercel AI Gateway models (v2 suite). Each is pinned to one ZDR-capable host
+# ("only" routing) so runs are reproducible. "temperature" is False where the
+# model rejects the parameter (catalog field, checked 2026-11-29).
+GATEWAY_MODELS = {
+    "alibaba/qwen3.8-27b": {"host": "alibaba", "temperature": True},
+    "zai/glm-5.3-flash": {"host": "fireworks", "temperature": True},
+    "anthropic/claude-haiku-5.5": {"host": "anthropic", "temperature": False},
+    "openai/gpt-6-luna": {"host": "openai", "temperature": True},
+    "google/gemini-3.8-flash": {"host": "vertex", "temperature": True},
+    "anthropic/claude-sonnet-5.5": {"host": "anthropic", "temperature": False},
+    "google/gemini-3.1-pro-preview": {"host": "vertex", "temperature": True},
+    "openai/gpt-6.2-sol": {"host": "openai", "temperature": False},
+}
+
+# Gateway embedding models (v2 suite), pinned to one ZDR host.
+GATEWAY_EMBEDDING_MODELS = {
+    "alibaba/qwen3-embedding-8b": {"host": "nebius"},
 }
 
 # Model shortcuts mapping to full model names
@@ -115,6 +144,15 @@ MODELS = {
     # OpenAI (GPT-5 series uses internal reasoning, no temperature support)
     "gpt-5-mini": "gpt-5-mini",
     "gpt-5.2": "gpt-5.2",
+    # Vercel AI Gateway (v2 suite)
+    "qwen-3.8-27b": "alibaba/qwen3.8-27b",
+    "glm-5.3-flash": "zai/glm-5.3-flash",
+    "claude-haiku-5.5": "anthropic/claude-haiku-5.5",
+    "gpt-6-luna": "openai/gpt-6-luna",
+    "gemini-3.8-flash": "google/gemini-3.8-flash",
+    "claude-sonnet-5.5": "anthropic/claude-sonnet-5.5",
+    "gemini-3.1-pro": "google/gemini-3.1-pro-preview",
+    "gpt-6.2-sol": "openai/gpt-6.2-sol",
 }
 
 # Pricing per million tokens (USD)
@@ -132,6 +170,16 @@ PRICING = {
     # OpenAI (GPT-5 uses internal reasoning, temperature not supported)
     "gpt-5-mini": {"input": 0.25, "output": 2.00, "cached": 0.025},
     "gpt-5.2": {"input": 1.75, "output": 14.00, "cached": 0.175},
+    # Vercel AI Gateway, pinned host list prices (2026-11-29). Fallback only:
+    # Gateway calls use the cost the Gateway reports per request.
+    "alibaba/qwen3.8-27b": {"input": 0.50, "output": 3.00, "cached": 0.10},
+    "zai/glm-5.3-flash": {"input": 0.15, "output": 0.50, "cached": 0.03},
+    "anthropic/claude-haiku-5.5": {"input": 0.10, "output": 0.50, "cached": 0.01},
+    "openai/gpt-6-luna": {"input": 0.10, "output": 0.50, "cached": 0.01},
+    "google/gemini-3.8-flash": {"input": 0.75, "output": 3.75, "cached": 0.075},
+    "anthropic/claude-sonnet-5.5": {"input": 2.00, "output": 10.00, "cached": 0.20},
+    "google/gemini-3.1-pro-preview": {"input": 2.00, "output": 12.00, "cached": 0.20},
+    "openai/gpt-6.2-sol": {"input": 2.00, "output": 10.00, "cached": 0.20},
 }
 
 
@@ -142,6 +190,8 @@ def _resolve_model(model: str) -> str:
 
 def _infer_provider(model: str) -> Provider:
     """Infer provider from model name."""
+    if model in GATEWAY_MODELS:
+        return Provider.GATEWAY
     model_lower = model.lower()
     if "claude" in model_lower:
         return Provider.ANTHROPIC
@@ -175,7 +225,11 @@ def _get_openai_client(provider: Provider) -> OpenAI:
     api_key = os.getenv(config["api_key_env"])
     if not api_key:
         raise ValueError(f"Missing API key: set {config['api_key_env']}")
-    return OpenAI(base_url=config["base_url"], api_key=api_key)
+    # Gateway: more retries (exponential backoff on 429/5xx/timeouts) because v2
+    # runs execute many experiments in parallel; an unretried error is scored as
+    # a wrong prediction.
+    max_retries = 8 if provider == Provider.GATEWAY else 2
+    return OpenAI(base_url=config["base_url"], api_key=api_key, max_retries=max_retries, timeout=600)
 
 
 def _get_anthropic_client() -> anthropic.Anthropic:
@@ -386,6 +440,73 @@ def _call_openai_compat(
     return text, token_usage
 
 
+def _call_gateway(
+    client: OpenAI,
+    model: str,
+    prompt: str,
+    system: str | None,
+    temperature: float,
+    max_tokens: int,
+    reasoning_effort: str | None,
+    json_mode: bool,
+    cache_system: bool,
+) -> tuple[str, TokenUsage, float | None, str | None, str]:
+    """Call Vercel AI Gateway (OpenAI Chat Completions format).
+
+    Enforces zero data retention and pins the request to one host.
+    Returns (text, usage, gateway_cost_usd, generation_id, host).
+
+    See: https://vercel.com/docs/ai-gateway/sdks-and-apis/openai-chat-completions
+    """
+    spec = GATEWAY_MODELS[model]
+    messages = []
+    if system:
+        messages.append({"role": "system", "content": system})
+    messages.append({"role": "user", "content": prompt})
+
+    gateway_options = {"zeroDataRetention": True, "only": [spec["host"]]}
+    if cache_system:
+        gateway_options["caching"] = "auto"
+    extra_body = {"providerOptions": {"gateway": gateway_options}}
+    if reasoning_effort:
+        extra_body["reasoning"] = {"effort": reasoning_effort}
+
+    kwargs = {
+        "model": model,
+        "messages": messages,
+        "max_tokens": max_tokens,
+        "extra_body": extra_body,
+    }
+    if spec["temperature"]:
+        kwargs["temperature"] = temperature
+    if json_mode:
+        kwargs["response_format"] = {"type": "json_object"}
+
+    response = client.chat.completions.create(**kwargs)
+
+    usage = response.usage
+    input_tokens = getattr(usage, "prompt_tokens", 0) or 0
+    output_tokens = getattr(usage, "completion_tokens", 0) or 0
+    cached_tokens = 0
+    prompt_details = getattr(usage, "prompt_tokens_details", None)
+    if prompt_details:
+        cached_tokens = getattr(prompt_details, "cached_tokens", 0) or 0
+    token_usage = TokenUsage(
+        input_tokens=input_tokens,
+        output_tokens=output_tokens,
+        cached_tokens=cached_tokens,
+        total_tokens=input_tokens + output_tokens,
+    )
+
+    extra = getattr(usage, "model_extra", None) or {}
+    gateway_cost = extra.get("gateway_cost", extra.get("cost"))
+    gateway_cost = float(gateway_cost) if gateway_cost is not None else None
+    generation_id = (response.model_extra or {}).get("generationId")
+
+    text = response.choices[0].message.content or ""
+    return text, token_usage, gateway_cost, generation_id, spec["host"]
+
+
 def generate_text(
     prompt: str,
     model: str = "claude-sonnet",
@@ -424,8 +545,18 @@ def generate_text(
     resolved_model = _resolve_model(model)
     resolved_provider = provider or _infer_provider(resolved_model)
 
+    generation_id = None
+    serving_provider = None
+    gateway_cost = None
+
     # Call the appropriate API
-    if resolved_provider == Provider.ANTHROPIC:
+    if resolved_provider == Provider.GATEWAY:
+        client = _get_openai_client(Provider.GATEWAY)
+        text, usage, gateway_cost, generation_id, serving_provider = _call_gateway(
+            client, resolved_model, prompt, system, temperature, max_tokens,
+            reasoning_effort, json_mode, cache_system,
+        )
+    elif resolved_provider == Provider.ANTHROPIC:
         client = _get_anthropic_client()
         text, usage = _call_anthropic(
             client, resolved_model, prompt, system, temperature, max_tokens, cache_system
@@ -443,7 +574,7 @@ def generate_text(
             resolved_provider, reasoning_effort, json_mode
         )
 
-    cost = _calculate_cost(resolved_model, usage)
+    cost = gateway_cost if gateway_cost is not None else _calculate_cost(resolved_model, usage)
 
     result = GenerationResult(
         text=text,
@@ -451,6 +582,8 @@ def generate_text(
         provider=resolved_provider,
         usage=usage,
         cost_usd=cost,
+        generation_id=generation_id,
+        serving_provider=serving_provider,
     )
 
     # Log to Langfuse if tracing enabled
@@ -471,6 +604,8 @@ def generate_text(
                 "cached_tokens": usage.cached_tokens,
                 "cost_usd": cost,
                 "provider": resolved_provider.value,
+                "serving_provider": serving_provider,
+                "generation_id": generation_id,
                 "cache_system": cache_system,
             },
         )
@@ -485,6 +620,25 @@ def generate_text(
         generation.end()
 
     return result
+
+
+def embed_texts(texts: list[str], model: str, batch_size: int = 128) -> tuple[list[list[float]], int]:
+    """Embed texts through Vercel AI Gateway with ZDR and a pinned host.
+
+    Returns (embeddings, total_prompt_tokens). Embeddings are returned as the
+    provider sends them (not normalized).
+    See: https://vercel.com/docs/ai-gateway/modalities/embeddings
+    """
+    spec = GATEWAY_EMBEDDING_MODELS[model]
+    client = _get_openai_client(Provider.GATEWAY)
+    extra_body = {"providerOptions": {"gateway": {"zeroDataRetention": True, "only": [spec["host"]]}}}
+    vectors: list[list[float]] = []
+    tokens = 0
+    for i in range(0, len(texts), batch_size):
+        response = client.embeddings.create(model=model, input=texts[i:i + batch_size], extra_body=extra_body)
+        vectors.extend(d.embedding for d in sorted(response.data, key=lambda d: d.index))
+        tokens += getattr(response.usage, "prompt_tokens", 0) or 0
+    return vectors, tokens
 
 
 def get_pricing(model: str | None = None) -> dict:

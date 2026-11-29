@@ -91,6 +91,9 @@ def generate_jsonata(
     # Add reasoning effort for reasoning models
     if model_config["provider"] == "openai" and "gpt-5" in model_config["model_id"]:
         kwargs["reasoning_effort"] = LLM_REASONING_EFFORT
+    # v2 (Gateway): every model receives the same reasoning effort
+    if model_config["provider"] == "gateway":
+        kwargs["reasoning_effort"] = LLM_REASONING_EFFORT
 
     if trace:
         kwargs["trace"] = trace

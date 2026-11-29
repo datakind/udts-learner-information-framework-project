@@ -474,6 +474,95 @@ class BGEEmbeddingMapper(EmbeddingMapper):
         )
 
 
+class PromptedEmbeddingMapper(EmbeddingMapper):
+    """Sentence-transformers model encoded with its documented prompts (v2 suite).
+
+    Source fields are queries (prompt "query"), LIF fields are documents
+    (prompt "document"), as defined in each model's config_sentence_transformers.json.
+    This is the same asymmetric encoding v1 applied to BGE. Embeddings are
+    L2-normalized, so the dot product is cosine similarity.
+    """
+
+    QUERY_PROMPT = "query"
+    DOCUMENT_PROMPT = "document"
+
+    def __init__(self, model_name: str):
+        super().__init__()
+        self.model = SentenceTransformer(model_name)
+        prompts = getattr(self.model, "prompts", {}) or {}
+        missing = {self.QUERY_PROMPT, self.DOCUMENT_PROMPT} - set(prompts)
+        if missing:
+            raise ValueError(f"{model_name} has no {sorted(missing)} prompt(s); found {sorted(prompts)}")
+        self.target_embeddings: np.ndarray | None = None
+
+    def _encode(self, texts: list[str], prompt_name: str) -> np.ndarray:
+        return self.model.encode(
+            texts,
+            prompt_name=prompt_name,
+            convert_to_numpy=True,
+            normalize_embeddings=True,
+            show_progress_bar=False,
+        )
+
+    def index_targets(self, lif_fields: list[LIFField]) -> None:
+        super().index_targets(lif_fields)
+        self.target_embeddings = self._encode(self.target_texts, self.DOCUMENT_PROMPT)
+
+    def predict(
+        self,
+        source: SourceField,
+        threshold: float = 0.7,
+        top_k: int = 5
+    ) -> EmbeddingPrediction:
+        source_text = self._source_field_to_text(source.name, source.description)
+        source_emb = self._encode([source_text], self.QUERY_PROMPT)[0]
+        similarities = np.dot(self.target_embeddings, source_emb)
+
+        top_indices = np.argsort(similarities)[-top_k:][::-1]
+        top_scores = [(self.target_keys[i], float(similarities[i])) for i in top_indices]
+
+        best_key, best_score = top_scores[0]
+        predicted = best_key if best_score >= threshold else None
+
+        return EmbeddingPrediction(
+            source_field=source.name,
+            predicted_target=predicted,
+            similarity_score=best_score,
+            all_scores=top_scores
+        )
+
+
+class GatewayEmbeddingMapper(PromptedEmbeddingMapper):
+    """Remote embedding model via Vercel AI Gateway (ZDR, pinned host).
+
+    Applies the same query/document prompts that sentence-transformers applies
+    locally (copied from the model's config_sentence_transformers.json) and
+    L2-normalizes the returned vectors.
+    """
+
+    PROMPTS = {
+        "alibaba/qwen3-embedding-8b": {
+            "query": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:",
+            "document": "",
+        },
+    }
+
+    def __init__(self, model_name: str):
+        EmbeddingMapper.__init__(self)
+        self.model_name = model_name
+        self.prompts = self.PROMPTS[model_name]
+        self.target_embeddings: np.ndarray | None = None
+        self.tokens_used = 0
+
+    def _encode(self, texts: list[str], prompt_name: str) -> np.ndarray:
+        from lib.ai import embed_texts
+        prefix = self.prompts[prompt_name]
+        vectors, tokens = embed_texts([prefix + t for t in texts], self.model_name)
+        self.tokens_used += tokens
+        arr = np.asarray(vectors, dtype=np.float32)
+        return arr / np.linalg.norm(arr, axis=1, keepdims=True)
+
+
 def create_embedding_mapper(model_id: str) -> EmbeddingMapper:
     """Factory function to create embedding mapper by model ID.
 
@@ -486,6 +575,14 @@ def create_embedding_mapper(model_id: str) -> EmbeddingMapper:
     from .config import EMBEDDING_MODELS
 
     config = EMBEDDING_MODELS[model_id]
+
+    # v2 suite: dispatch on the configured loader
+    if config.loader == "static":
+        return StaticEmbeddingMapper(config.model_name)
+    if config.loader == "prompted":
+        return PromptedEmbeddingMapper(config.model_name)
+    if config.loader == "gateway":
+        return GatewayEmbeddingMapper(config.model_name)
 
     if model_id == "E-01":
         return FuzzyMatcher()
