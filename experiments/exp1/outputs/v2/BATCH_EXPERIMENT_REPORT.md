@@ -1,6 +1,6 @@
 # Batch Mapping Experiment Report
 
-**Summary:** Batch mapping (all fields in one API call) reduces cost by 93% to 98% (14x to 59x) relative to standard field-by-field mapping on PDP. Batch F0.5 is equal to or higher than standard F0.5 for 5 of 7 models on PDP and for 5 of 7 models on CDTL; GPT-6 Luna (PDP), GPT-6.2 Sol (CDTL) and Gemini 3.8 Flash (both schemas) score lower in batch mode. Gemini 3.1 Pro batch achieves the highest F0.5 on PDP (0.895) and on CDTL (0.714). All values in this report use the Gold-B reference.
+**Summary:** Batch mapping (all fields in one API call) reduces cost by 93% to 98% (14x to 59x) relative to standard field-by-field mapping on PDP. Batch F0.5 is equal to or higher than standard F0.5 for 6 of 8 models on PDP and for 6 of 8 models on CDTL; GPT-6 Luna (PDP), GPT-6.2 Sol (CDTL) and Gemini 3.8 Flash (both schemas) score lower in batch mode. Gemini 3.1 Pro batch achieves the highest F0.5 on PDP (0.895) and on CDTL (0.714). All values in this report use the Gold-B reference.
 
 ---
 
@@ -60,10 +60,10 @@ Each subsection reports PDP values. The CDTL line under each table reports the C
 
 | Variant | F0.5 | Precision | Recall | Cost |
 |---------|------|-----------|--------|------|
-| Batch | 0.873 | 0.906 | 0.763 | $0.027 |
-| Standard | [PENDING: L-01 PDP standard Gold-B F0.5] | [PENDING: L-01 PDP standard Gold-B precision] | [PENDING: L-01 PDP standard Gold-B recall] | [PENDING: L-01 PDP standard final cost] |
+| **Batch** | **0.873** | **0.906** | 0.763 | **$0.027** |
+| Standard | 0.780 | 0.784 | 0.763 | $1.33 |
 
-**Result:** [PENDING: L-01 standard vs batch comparison, both schemas]. CDTL: batch 0.670; standard [PENDING: L-01 CDTL standard Gold-B F0.5].
+**Batch higher:** +12.0% F0.5, +15.6% precision, 50x cheaper. CDTL: batch 0.670 vs standard 0.641 (+4.4%).
 
 ### GLM-5.3-Flash (L-02)
 
@@ -134,10 +134,11 @@ Each subsection reports PDP values. The CDTL line under each table reports the C
 
 ### 1. Batch Effect Varies by Model and Schema
 
-Batch F0.5 relative to standard F0.5, for the 7 models with complete standard runs:
+Batch F0.5 relative to standard F0.5, for the 8 models:
 
 | Model | PDP Change | CDTL Change |
 |-------|------------|-------------|
+| Qwen 3.8 27B | +12.0% | +4.4% |
 | GLM-5.3-Flash | +11.5% | +9.7% |
 | Claude Haiku 5.5 | +0.4% | +0.6% |
 | GPT-6 Luna | -8.9% | +24.2% |
@@ -146,7 +147,7 @@ Batch F0.5 relative to standard F0.5, for the 7 models with complete standard ru
 | Gemini 3.1 Pro | +21.5% | +12.1% |
 | GPT-6.2 Sol | +1.0% | -5.6% |
 
-Four models score higher or equal in batch mode on both schemas: GLM-5.3-Flash, Claude Haiku 5.5, Claude Sonnet 5.5 and Gemini 3.1 Pro. Gemini 3.8 Flash scores lower in batch mode on both schemas. GPT-6 Luna and GPT-6.2 Sol change direction between schemas. Qwen 3.8 27B is [PENDING: L-01 standard Gold-B metrics].
+Five models score higher or equal in batch mode on both schemas: Qwen 3.8 27B, GLM-5.3-Flash, Claude Haiku 5.5, Claude Sonnet 5.5 and Gemini 3.1 Pro. Gemini 3.8 Flash scores lower in batch mode on both schemas. GPT-6 Luna and GPT-6.2 Sol change direction between schemas.
 
 ### 2. Cost Reduction
 
@@ -159,13 +160,13 @@ Four models score higher or equal in batch mode on both schemas: GLM-5.3-Flash, 
 | Claude Sonnet 5.5 | 98.3% ($7.55 → $0.128) |
 | Gemini 3.1 Pro | 97.1% ($3.91 → $0.114) |
 | GPT-6.2 Sol | 98.3% ($4.29 → $0.074) |
-| Qwen 3.8 27B | [PENDING: L-01 PDP standard final cost] |
+| Qwen 3.8 27B | 98.0% ($1.33 → $0.027) |
 
 On CDTL, the reduction ranges from 93.4% (GLM-5.3-Flash) to 98.2% (GPT-6 Luna, GPT-6.2 Sol). Batch runs use 108x to 114x fewer input tokens than standard runs.
 
 ### 3. Batch Mode Is Not Uniformly Better
 
-Batch mode raises or holds F0.5 for 5 of 7 models on each schema (Claude Haiku 5.5 changes by less than 1% on both). Both OpenAI models (GPT-6 Luna, GPT-6.2 Sol) score lower in batch mode on one schema each. Batch mode does not improve accuracy for every model.
+Batch mode raises or holds F0.5 for 6 of 8 models on each schema (Claude Haiku 5.5 changes by less than 1% on both). Both OpenAI models (GPT-6 Luna, GPT-6.2 Sol) score lower in batch mode on one schema each. Batch mode does not improve accuracy for every model.
 
 ### 4. Gemini Models Diverge
 
@@ -199,7 +200,7 @@ Type classification accuracy is 100.0% for all models on PDP. Transform accuracy
 ## Recommendations
 
 ### Use Batch Mode For:
-1. **GLM-5.3-Flash, Claude Haiku 5.5, Claude Sonnet 5.5 and Gemini 3.1 Pro:** batch F0.5 is equal to or higher than standard F0.5 on both schemas
+1. **Qwen 3.8 27B, GLM-5.3-Flash, Claude Haiku 5.5, Claude Sonnet 5.5 and Gemini 3.1 Pro:** batch F0.5 is equal to or higher than standard F0.5 on both schemas
 2. **Cost-sensitive applications:** batch runs cost 14x to 59x less than standard runs on PDP
 3. **Prototyping:** every PDP batch run costs $0.128 or less
 4. **Production with GLM-5.3-Flash or Claude Haiku 5.5:** $0.005 and $0.009 per PDP run

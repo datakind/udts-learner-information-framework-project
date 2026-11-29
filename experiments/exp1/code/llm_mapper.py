@@ -17,6 +17,37 @@ sys.path.insert(0, str(PROJECT_ROOT))
 
 from lib.ai import generate_text, TraceMetadata, flush_traces
 
+import os
+from concurrent.futures import ThreadPoolExecutor, as_completed
+
+# Field-level concurrency for standard and T2S runs. Each field is an independent
+# API call, so running them in parallel does not change the method; results are
+# returned in input order. Set LLM_CONCURRENCY=1 for sequential execution.
+LLM_CONCURRENCY = int(os.getenv("LLM_CONCURRENCY", "16"))
+
+
+def _map_parallel(items, call, label, progress_callback=None):
+    """Run call(item, index) for every item with LLM_CONCURRENCY workers.
+
+    Returns (results, exceptions) as lists aligned with items; a failed call
+    leaves None in results and the exception in exceptions.
+    """
+    results = [None] * len(items)
+    exceptions = [None] * len(items)
+    done = 0
+    with ThreadPoolExecutor(max_workers=max(1, LLM_CONCURRENCY)) as pool:
+        futures = {pool.submit(call, item, i): i for i, item in enumerate(items)}
+        for fut in as_completed(futures):
+            i = futures[fut]
+            try:
+                results[i] = fut.result()
+            except Exception as e:  # recorded per field, as in the sequential loop
+                exceptions[i] = e
+            done += 1
+            if progress_callback:
+                progress_callback(done, len(items), label(items[i]))
+    return results, exceptions
+
 from .config import (
     SYSTEM_PROMPT, USER_PROMPT_TEMPLATE, PROMPT_VERSION,
     T2S_SYSTEM_PROMPT, T2S_USER_PROMPT_TEMPLATE, T2S_PROMPT_VERSION,
@@ -223,18 +254,18 @@ class LLMMapper:
         total_output = 0
         total_cached = 0
 
-        for i, source in enumerate(sources):
-            if progress_callback:
-                progress_callback(i + 1, len(sources), source.name)
+        results, exceptions = _map_parallel(
+            sources, lambda source, i: self.predict(source, {"run_id": run_id, "index": i}),
+            lambda source: source.name, progress_callback)
 
-            try:
-                pred = self.predict(source, {"run_id": run_id, "index": i})
+        for source, pred, e in zip(sources, results, exceptions):
+            if e is None:
                 predictions.append(pred)
                 total_cost += pred.cost_usd
                 total_input += pred.input_tokens
                 total_output += pred.output_tokens
                 total_cached += pred.cached_tokens
-            except Exception as e:
+            else:
                 errors.append(f"Error mapping {source.name}: {str(e)}")
                 predictions.append(LLMPrediction(
                     source_field=source.name,
@@ -500,18 +531,18 @@ class T2SLLMMapper:
         total_output = 0
         total_cached = 0
 
-        for i, target in enumerate(targets):
-            if progress_callback:
-                progress_callback(i + 1, len(targets), target.key)
+        results, exceptions = _map_parallel(
+            targets, lambda target, i: self.predict(target, {"run_id": run_id, "index": i}),
+            lambda target: target.key, progress_callback)
 
-            try:
-                pred = self.predict(target, {"run_id": run_id, "index": i})
+        for target, pred, e in zip(targets, results, exceptions):
+            if e is None:
                 predictions.append(pred)
                 total_cost += pred.cost_usd
                 total_input += pred.input_tokens
                 total_output += pred.output_tokens
                 total_cached += pred.cached_tokens
-            except Exception as e:
+            else:
                 errors.append(f"Error mapping {target.key}: {str(e)}")
                 predictions.append(T2SLLMPrediction(
                     target_field=target.key,

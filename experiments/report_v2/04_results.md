@@ -245,7 +245,16 @@ All seven other CDTL intervals overlap Gemini 3.1 Pro's (0.61-0.80). No CDTL mod
 
 ### Why CDTL Is Harder
 
-**Vocabulary Overlap:** CDTL uses terms like "Competency," "Credential," "Assessment," and "Course" extensively. These same terms appear throughout the LIF target schema. The AI finds many "close matches" that are not quite right. [PENDING: v2 examples of CDTL near-misses, from Appendix C]
+**Vocabulary Overlap:** CDTL uses terms like "Competency," "Credential," "Assessment," and "Course" extensively. These same terms appear throughout the LIF target schema. The AI finds many "close matches" that the reference does not accept. Some proposals were made by every model:
+
+| CDTL Field | AI Proposed | Models Proposing | Gold-B |
+|------------|-------------|------------------|--------|
+| `Credential.credentialStatusType` | `Credential.status` | 8 of 8 | No match |
+| `AssessmentProfile.LifeCycleStatusType` | `Assessment.status` | 8 of 8 | No match |
+| `DurationProfile.minimumDuration` | `Credential.Requirements.minimumDuration` | 8 of 8 | No match |
+| `Competency.codedNotation` | `CompetencyFramework.Competency.code` | 8 of 8 | No match |
+
+When all eight models agree on a target that the reference rejects, the case is either a near-miss caused by shared vocabulary or a mapping the reference omits. This study did not adjudicate these cases; they are counted as false positives, which lowers every model's CDTL precision equally.
 
 **Higher Stakes:** With a 71% positive rate (vs. 27% for PDP), there are more mappings to find but also more opportunities for false positives.
 
@@ -337,20 +346,30 @@ Transform detection works across all tiers (94% or more on PDP, 78% or more on C
 
 ### Summary
 
-[PENDING: multi-run pilot results for Qwen 3.8 27B and GLM-5.3-Flash, 6 runs each, PDP standard mode]
+Running the same experiment multiple times produces similar results. Single runs are representative for comparing models with clearly different scores; differences of a few hundredths between similar models are within run-to-run variation.
 
 ### Multi-Run Pilot Results
 
-We ran Qwen 3.8 27B six times and GLM-5.3-Flash six times under identical conditions:
+We ran Qwen 3.8 27B six times and GLM-5.3-Flash six times under identical conditions (PDP, standard mode, Gold-B):
 
-| Model | Runs | Precision CV | Recall CV | F0.5 CV | MCC CV |
-|-------|------|--------------|-----------|---------|--------|
-| Qwen 3.8 27B | 6 | [PENDING] | [PENDING] | [PENDING] | [PENDING] |
-| GLM-5.3-Flash | 6 | [PENDING] | [PENDING] | [PENDING] | [PENDING] |
+| Model | Runs | Precision CV | Recall CV | F0.5 CV | MCC CV | F0.5 Range |
+|-------|------|--------------|-----------|---------|--------|------------|
+| Qwen 3.8 27B | 6 | 4.1% | 1.4% | 3.5% | 2.5% | 0.72-0.80 |
+| GLM-5.3-Flash | 6 | 2.9% | 1.9% | 2.3% | 2.0% | 0.73-0.77 |
+
+**CV (Coefficient of Variation) < 5%** for all metrics indicates good reproducibility.
 
 ### Key Observations
 
-[PENDING]
+1. **True positive counts are stable:** Qwen 3.8 27B found 28 or 29 correct mappings in every run; GLM-5.3-Flash found 29 or 30.
+
+2. **Variance comes from borderline cases:** The differences between runs are mostly in false positives (7-11 for Qwen, 9-12 for GLM), on fields where the model is uncertain whether a mapping exists.
+
+3. **Temperature 0.0 does not guarantee identical outputs:** Even with no sampling randomness requested, server-side effects and internal reasoning produce small run-to-run differences.
+
+4. **Run-to-run variation is comparable to the gaps between leading models:** The F0.5 ranges of the two models overlap (0.72-0.80 and 0.73-0.77). The 95% confidence intervals in Section 3.2 lead to the same conclusion.
+
+**Practical implication:** A single run is representative for broad comparisons, such as Tier 1 against Tier 2. For close comparisons between models, use several runs or report confidence intervals.
 
 *Variance analysis: see Appendix G*
 
@@ -443,6 +462,26 @@ No model failed on field names containing special characters (such as `@`), the 
 
 ### Expression Quality
 
-[PENDING: v2 expression examples, from Appendix I]
+When expressions succeeded, they were concise and used the approved functions. Examples from Claude Haiku 5.5:
+
+**Simple transforms** used custom functions appropriately:
+```jsonata
+country ? $countryToISO(country) : null
+```
+
+**Date parsing** combined length checks with substring extraction:
+```jsonata
+$length(date_of_birth) = 8 ? $substring(date_of_birth, 0, 4) & '-' &
+  $substring(date_of_birth, 4, 2) & '-' & $substring(date_of_birth, 6, 2) : null
+```
+
+**Enum mappings** used built-in `$lookup`, with backtick quoting for special-character field names (GPT-6.2 Sol):
+```jsonata
+$lookup({"Certificate":"Certificate","AssociateDegree":"Associate",
+         "BachelorDegree":"Bachelor","MasterDegree":"Master",
+         "DoctoralDegree":"Doctorate"}, Credential.`@type` ?? "") ?? null
+```
+
+The two Claude Sonnet 5.5 syntax failures used an `as $d` variable binding, which is not JSONata syntax (JSONata uses `:=`).
 
 *Detailed transform analysis: see Appendix I*

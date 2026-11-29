@@ -158,13 +158,15 @@ Source: `/Users/olivier/DEV/datakind/DataKind-EduSchema/ed-schema/experiments/ex
 
 | Model | Runs | Precision CV | Recall CV | F0.5 CV | MCC CV | TP values |
 |---|---|---|---|---|---|---|
-| Qwen 3.8 27B | 2 | 1.9% | 0.0% | 1.5% | 0.2% | 29 |
+| Qwen 3.8 27B | 6 | 4.1% | 1.4% | 3.5% | 2.5% | 28, 29 |
 | GLM-5.3-Flash | 6 | 2.9% | 1.9% | 2.3% | 2.0% | 29, 30 |
 
 ## Appendix H: target-to-source vs source-to-target, PDP (gold)
 
 | Model | Dir | Precision | Recall | F0.5 | MCC | Hall | TP | FP | FN | TN |
 |---|---|---|---|---|---|---|---|---|---|---|
+| Qwen 3.8 27B | S2T | 0.649 | 0.828 | 0.678 | 0.714 | 0 | 24 | 13 | 2 | 102 |
+| Qwen 3.8 27B | T2S | 0.411 | 0.793 | 0.455 | 0.589 | 0 | 23 | 33 | 2 | 463 |
 | GLM-5.3-Flash | S2T | 0.615 | 0.828 | 0.649 | 0.666 | 0 | 24 | 15 | 3 | 99 |
 | GLM-5.3-Flash | T2S | 0.333 | 0.793 | 0.377 | 0.522 | 0 | 23 | 46 | 2 | 450 |
 
@@ -206,11 +208,16 @@ Source: `/Users/olivier/DEV/datakind/DataKind-EduSchema/ed-schema/experiments/ex
 | L-03_cdtl_20261129-131614 | Claude Haiku 5.5 | 0.62 | 0.67 | 0.77 | $0.395 |
 | L-02_pdp_20261129-132038 | GLM-5.3-Flash | 0.68 | 0.77 | 0.78 | $0.065 |
 | L-02_pdp_20261129-132454 | GLM-5.3-Flash | 0.68 | 0.77 | 0.78 | $0.065 |
+| L-01_t2s_pdp_20261129-132835 | Qwen 3.8 27B | 0.45 | n/a | n/a | $1.93 |
 | L-02_t2s_pdp_20261129-132835 | GLM-5.3-Flash | 0.38 | n/a | n/a | $0.112 |
 | L-02_pdp_20261129-132950 | GLM-5.3-Flash | 0.63 | 0.73 | 0.75 | $0.065 |
 | L-02_pdp_20261129-133558 | GLM-5.3-Flash | 0.66 | 0.76 | 0.82 | $0.065 |
 | L-01_pdp_20261129-133744 | Qwen 3.8 27B | 0.69 | 0.80 | 0.86 | $1.32 |
 | L-02_pdp_20261129-134104 | GLM-5.3-Flash | 0.66 | 0.76 | 0.79 | $0.063 |
+| L-01_pdp_20261129-135605 | Qwen 3.8 27B | 0.62 | 0.72 | 0.80 | $1.33 |
+| L-01_pdp_20261129-141620 | Qwen 3.8 27B | 0.66 | 0.76 | 0.79 | $1.08 |
+| L-01_pdp_20261129-142217 | Qwen 3.8 27B | 0.65 | 0.75 | 0.83 | $1.01 |
+| L-01_pdp_20261129-142220 | Qwen 3.8 27B | 0.68 | 0.78 | 0.84 | $0.335 |
 
 ## 3.7 Experiment 2, combined (56 transforms)
 
@@ -249,5 +256,5 @@ Source: `/Users/olivier/DEV/datakind/DataKind-EduSchema/ed-schema/experiments/ex
 
 ## Totals
 
-Exp1 completed runs: 51. Exp1 total LLM cost: $40.09. Exp2 total cost: $0.48.
+Exp1 completed runs: 56. Exp1 total LLM cost: $45.77. Exp2 total cost: $0.48.
 

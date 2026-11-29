@@ -20,7 +20,7 @@
 |:--|:--|
 | **Author:** | Olivier Mills (Baobab Tech) |
 | **Client:** | DataKind |
-| **Date:** | [PENDING: publication date] |
+| **Date:** | November 29, 2026 |
 | **Version:** | 2.0 |
 
 
@@ -264,7 +264,7 @@ We designed these experiments around six hypotheses, stated here in plain langua
 - **Target schema:** LIF (521 fields)
 - **Methods:** 6 traditional text-matching methods, 8 AI language models
 - **Variants:** Standard (field-by-field) and batch (all fields at once) processing, plus target-to-source direction for two models (Appendix H)
-- **Total experiment runs:** [PENDING: final count] completed runs with full evaluation
+- **Total experiment runs:** 56 completed runs with full evaluation (16 batch, 26 standard-mode LLM runs including the multi-run pilot, 12 Tier 1 runs, 2 target-to-source runs)
 
 **Experiment 2 (Transform Expression Generation):**
 - **Transform mappings:** 56 total (12 PDP, 44 CDTL)
@@ -857,7 +857,16 @@ All seven other CDTL intervals overlap Gemini 3.1 Pro's (0.61-0.80). No CDTL mod
 
 ### Why CDTL Is Harder
 
-**Vocabulary Overlap:** CDTL uses terms like "Competency," "Credential," "Assessment," and "Course" extensively. These same terms appear throughout the LIF target schema. The AI finds many "close matches" that are not quite right. [PENDING: v2 examples of CDTL near-misses, from Appendix C]
+**Vocabulary Overlap:** CDTL uses terms like "Competency," "Credential," "Assessment," and "Course" extensively. These same terms appear throughout the LIF target schema. The AI finds many "close matches" that the reference does not accept. Some proposals were made by every model:
+
+| CDTL Field | AI Proposed | Models Proposing | Gold-B |
+|------------|-------------|------------------|--------|
+| `Credential.credentialStatusType` | `Credential.status` | 8 of 8 | No match |
+| `AssessmentProfile.LifeCycleStatusType` | `Assessment.status` | 8 of 8 | No match |
+| `DurationProfile.minimumDuration` | `Credential.Requirements.minimumDuration` | 8 of 8 | No match |
+| `Competency.codedNotation` | `CompetencyFramework.Competency.code` | 8 of 8 | No match |
+
+When all eight models agree on a target that the reference rejects, the case is either a near-miss caused by shared vocabulary or a mapping the reference omits. This study did not adjudicate these cases; they are counted as false positives, which lowers every model's CDTL precision equally.
 
 **Higher Stakes:** With a 71% positive rate (vs. 27% for PDP), there are more mappings to find but also more opportunities for false positives.
 
@@ -949,20 +958,30 @@ Transform detection works across all tiers (94% or more on PDP, 78% or more on C
 
 ### Summary
 
-[PENDING: multi-run pilot results for Qwen 3.8 27B and GLM-5.3-Flash, 6 runs each, PDP standard mode]
+Running the same experiment multiple times produces similar results. Single runs are representative for comparing models with clearly different scores; differences of a few hundredths between similar models are within run-to-run variation.
 
 ### Multi-Run Pilot Results
 
-We ran Qwen 3.8 27B six times and GLM-5.3-Flash six times under identical conditions:
+We ran Qwen 3.8 27B six times and GLM-5.3-Flash six times under identical conditions (PDP, standard mode, Gold-B):
 
-| Model | Runs | Precision CV | Recall CV | F0.5 CV | MCC CV |
-|-------|------|--------------|-----------|---------|--------|
-| Qwen 3.8 27B | 6 | [PENDING] | [PENDING] | [PENDING] | [PENDING] |
-| GLM-5.3-Flash | 6 | [PENDING] | [PENDING] | [PENDING] | [PENDING] |
+| Model | Runs | Precision CV | Recall CV | F0.5 CV | MCC CV | F0.5 Range |
+|-------|------|--------------|-----------|---------|--------|------------|
+| Qwen 3.8 27B | 6 | 4.1% | 1.4% | 3.5% | 2.5% | 0.72-0.80 |
+| GLM-5.3-Flash | 6 | 2.9% | 1.9% | 2.3% | 2.0% | 0.73-0.77 |
+
+**CV (Coefficient of Variation) < 5%** for all metrics indicates good reproducibility.
 
 ### Key Observations
 
-[PENDING]
+1. **True positive counts are stable:** Qwen 3.8 27B found 28 or 29 correct mappings in every run; GLM-5.3-Flash found 29 or 30.
+
+2. **Variance comes from borderline cases:** The differences between runs are mostly in false positives (7-11 for Qwen, 9-12 for GLM), on fields where the model is uncertain whether a mapping exists.
+
+3. **Temperature 0.0 does not guarantee identical outputs:** Even with no sampling randomness requested, server-side effects and internal reasoning produce small run-to-run differences.
+
+4. **Run-to-run variation is comparable to the gaps between leading models:** The F0.5 ranges of the two models overlap (0.72-0.80 and 0.73-0.77). The 95% confidence intervals in Section 3.2 lead to the same conclusion.
+
+**Practical implication:** A single run is representative for broad comparisons, such as Tier 1 against Tier 2. For close comparisons between models, use several runs or report confidence intervals.
 
 *Variance analysis: see Appendix G*
 
@@ -1055,7 +1074,27 @@ No model failed on field names containing special characters (such as `@`), the 
 
 ### Expression Quality
 
-[PENDING: v2 expression examples, from Appendix I]
+When expressions succeeded, they were concise and used the approved functions. Examples from Claude Haiku 5.5:
+
+**Simple transforms** used custom functions appropriately:
+```jsonata
+country ? $countryToISO(country) : null
+```
+
+**Date parsing** combined length checks with substring extraction:
+```jsonata
+$length(date_of_birth) = 8 ? $substring(date_of_birth, 0, 4) & '-' &
+  $substring(date_of_birth, 4, 2) & '-' & $substring(date_of_birth, 6, 2) : null
+```
+
+**Enum mappings** used built-in `$lookup`, with backtick quoting for special-character field names (GPT-6.2 Sol):
+```jsonata
+$lookup({"Certificate":"Certificate","AssociateDegree":"Associate",
+         "BachelorDegree":"Bachelor","MasterDegree":"Master",
+         "DoctoralDegree":"Doctorate"}, Credential.`@type` ?? "") ?? null
+```
+
+The two Claude Sonnet 5.5 syntax failures used an `as $d` variable binding, which is not JSONata syntax (JSONata uses `:=`).
 
 *Detailed transform analysis: see Appendix I*
 
@@ -1098,7 +1137,7 @@ All methods, both traditional and AI, share a common failure mode: proposing map
 
 Consider a field like `time_to_credential` in PDP. There is no corresponding field in LIF; it should be marked "no match." However, EmbeddingGemma 2 proposes `Credential.Requirements.minimumDuration` with a similarity of 0.80, and blink-8M proposes `Credential.name`. The connection is plausible enough to fool automated methods.
 
-AI models over-match less often, but they still do. On PDP in batch mode, the eight models proposed between 2 and 31 incorrect mappings per run. [PENDING: one verified LLM over-matching example from Appendix C]
+AI models over-match less often, but they still do. On PDP in batch mode, the eight models proposed between 2 and 31 incorrect mappings per run. Examples: GPT-6 Luna and Gemini 3.8 Flash mapped `section_id` to `Course.identifier`; GLM-5.3-Flash and GPT-6 Luna mapped `grade` to `Course.resultType`; Gemini 3.8 Flash mapped `math_placement` to `Assessment.AssessmentPerformanceLevel.label`. Gold-B marks all three source fields as having no LIF equivalent.
 
 ### The Human Review Implication
 
@@ -1213,6 +1252,7 @@ Even Gold-B contains judgment calls:
 
 - Some mappings are debatable (e.g., does `country` map to `countryCode` or `residenceCountry`?)
 - The silver quality analysis (Appendix E) documents cases where AI and human experts disagreed
+- On CDTL, all eight models agreed on several targets that Gold-B marks as "no match" (Section 3.4), which suggests the reference may omit some valid mappings
 
 We cannot claim our ground truth is definitively correct, only that it represents careful expert judgment.
 
@@ -1492,7 +1532,7 @@ Based on our findings, we recommend **against** the following approaches:
 
 ## Summary of Findings
 
-These experiments compared methods for automatically mapping education data schemas (Experiment 1) and generating transformation expressions (Experiment 2), using the models available in November 2026. After [PENDING: final run count] experiment runs across two schemas (PDP and CDTL), we reached six main conclusions:
+These experiments compared methods for automatically mapping education data schemas (Experiment 1) and generating transformation expressions (Experiment 2), using the models available in November 2026. After 64 experiment runs across two schemas (PDP and CDTL), we reached six main conclusions:
 
 **1. AI language models represent a genuine capability leap over traditional methods.**
 
@@ -1588,9 +1628,9 @@ The Interactive HTML Report (`experiments/exp1/outputs/v2/report.html`) provides
 
 ---
 
-*Report completed [PENDING: date]*
+*Report completed November 29, 2026*
 *Experiments conducted November 29, 2026*
-*Total experiment runs: [PENDING] ([PENDING] mapping + 8 transform)*
+*Total experiment runs: 64 (56 mapping + 8 transform)*
 *Experiment 1: 280 fields evaluated (141 PDP + 139 CDTL)*
 *Experiment 2: 224 transform generations (56 transforms × 4 models)*
 

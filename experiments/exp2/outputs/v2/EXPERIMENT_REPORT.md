@@ -114,7 +114,7 @@ Execution testing against sample data was not performed in v2. This remains for 
 
 **Result: QUALITATIVELY YES, with one exception**
 
-All 448 predictions include an explanation. Claude Sonnet 5.5 returned the explanation text `placeholder` with a confidence value of 1 (on a 1 to 5 scale) for its 2 PDP expressions that failed syntax validation. The low confidence value coincided with the invalid output in both cases.
+All 224 predictions include an explanation. Claude Sonnet 5.5 returned the explanation text `placeholder` with a confidence value of 1 (on a 1 to 5 scale) for its 2 PDP expressions that failed syntax validation. The low confidence value coincided with the invalid output in both cases.
 
 ---
 

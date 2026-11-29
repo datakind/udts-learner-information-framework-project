@@ -4,7 +4,8 @@
 # Jobs: exp1 T2S (L-01, L-02 PDP, as v1 Appendix H), exp1 batch (16) and standard (16, of which L-01/L-02 PDP standard run
 # 6 times each for the multi-run pilot), exp1 Tier 1 (6 methods x 2 schemas),
 # exp2 (4 models x 2 schemas). All LLM calls go through Vercel AI Gateway with
-# ZDR and a pinned host (lib/ai.py).
+# ZDR and a pinned host (lib/ai.py). Within each standard or T2S run, field
+# calls run in parallel (LLM_CONCURRENCY, default 16; see llm_mapper.py).
 #
 # Usage: scripts/run_v2_suite.sh [--skip-existing]
 #   --skip-existing  skip jobs whose model/variant/schema already has a
@@ -52,9 +53,12 @@ for schema in pdp cdtl; do
     fi
 
     if [ "$schema" = pdp ] && { [ "$m" = L-01 ] || [ "$m" = L-02 ]; }; then
-      # Multi-run pilot: sequential repeats (run IDs are per-second timestamps)
-      launch "exp1_${m}_standard_${schema}_pilot" bash -c \
-        "for i in \$(seq 1 $PILOT_RUNS); do echo \"== pilot run \$i\"; $E1 --llm $m --schema $schema || exit 1; sleep 2; done"
+      # Multi-run pilot: repeats run in parallel, started 2 s apart because
+      # run IDs are per-second timestamps
+      for i in $(seq 1 $PILOT_RUNS); do
+        launch "exp1_${m}_standard_${schema}_pilot_run${i}" $E1 --llm "$m" --schema "$schema"
+        sleep 2
+      done
     elif [ $SKIP_EXISTING -eq 1 ] && exists_exp1 "$m" standard "$schema"; then
       echo "skip exp1 $m standard $schema"
     else

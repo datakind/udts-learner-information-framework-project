@@ -2,7 +2,7 @@
 
 ## Summary of Findings
 
-These experiments compared methods for automatically mapping education data schemas (Experiment 1) and generating transformation expressions (Experiment 2), using the models available in November 2026. After [PENDING: final run count] experiment runs across two schemas (PDP and CDTL), we reached six main conclusions:
+These experiments compared methods for automatically mapping education data schemas (Experiment 1) and generating transformation expressions (Experiment 2), using the models available in November 2026. After 64 experiment runs across two schemas (PDP and CDTL), we reached six main conclusions:
 
 **1. AI language models represent a genuine capability leap over traditional methods.**
 
@@ -98,8 +98,8 @@ The Interactive HTML Report (`experiments/exp1/outputs/v2/report.html`) provides
 
 ---
 
-*Report completed [PENDING: date]*
+*Report completed November 29, 2026*
 *Experiments conducted November 29, 2026*
-*Total experiment runs: [PENDING] ([PENDING] mapping + 8 transform)*
+*Total experiment runs: 64 (56 mapping + 8 transform)*
 *Experiment 1: 280 fields evaluated (141 PDP + 139 CDTL)*
 *Experiment 2: 224 transform generations (56 transforms × 4 models)*

@@ -20,5 +20,5 @@
 |:--|:--|
 | **Author:** | Olivier Mills (Baobab Tech) |
 | **Client:** | DataKind |
-| **Date:** | [PENDING: publication date] |
+| **Date:** | November 29, 2026 |
 | **Version:** | 2.0 |

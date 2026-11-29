@@ -604,7 +604,7 @@ For every method with false positives, the median margin of its false positives 
 ---
 
 # Appendix C: Tier 2/3 Analysis
-**Summary:** In batch mode, Gemini 3.1 Pro (Tier 3) achieved the highest F0.5 on both schemas (PDP 0.895, CDTL 0.714), and Qwen 3.8 27B (Tier 2) reached 0.873 on PDP at 23% of the Gemini 3.1 Pro cost. Batch mode cost 14 to 59 times less than standard mode and produced equal or higher F0.5 in 10 of 14 model and schema pairs. CDTL is the harder schema (best F0.5 0.714); each CDTL batch run produced between 0 and 5 hallucinations, and no single model family is required for CDTL.
+**Summary:** In batch mode, Gemini 3.1 Pro (Tier 3) achieved the highest F0.5 on both schemas (PDP 0.895, CDTL 0.714), and Qwen 3.8 27B (Tier 2) reached 0.873 on PDP at 23% of the Gemini 3.1 Pro cost. Batch mode cost 14 to 59 times less than standard mode and produced equal or higher F0.5 in 12 of 16 model and schema pairs. CDTL is the harder schema (best F0.5 0.714); each CDTL batch run produced between 0 and 5 hallucinations, and no single model family is required for CDTL.
 
 **Reference:** Gold-B (Enhanced with Human Expert Verification). PDP: 38 mappings (12 transforms), CDTL: 99 mappings (44 transforms).
 
@@ -632,7 +632,7 @@ All LLMs were called through the Vercel AI Gateway with zero data retention and 
 | L-07 | Gemini 3.1 Pro | Google (vertex) | $3.91 | $0.114 |
 | L-08 | GPT-6.2 Sol | OpenAI (openai) | $4.29 | $0.074 |
 
-*Note: The L-01 standard PDP cost is recorded for a completed run whose Gold-B metrics are not yet available. The gateway model identifier for L-07 is `google/gemini-3.1-pro-preview`.*
+*Note: The gateway model identifier for L-07 is `google/gemini-3.1-pro-preview`.*
 
 ---
 
@@ -659,10 +659,10 @@ All LLMs were called through the Vercel AI Gateway with zero data retention and 
 | Claude Sonnet 5.5 | 3 | 0.789 | 78.9% | **78.9%** | **0.816** | 30 | 8 | 0 | $7.55 |
 | GPT-6.2 Sol | 3 | 0.787 | 80.0% | 73.7% | 0.751 | 28 | 7 | 0 | $4.29 |
 | Claude Haiku 5.5 | 2 | 0.787 | 80.0% | 73.7% | 0.786 | 28 | 7 | 0 | $0.39 |
+| Qwen 3.8 27B | 2 | 0.780 | 78.4% | 76.3% | 0.793 | 29 | 8 | 0 | $1.33 |
 | GLM-5.3-Flash | 2 | 0.747 | 74.4% | 76.3% | 0.744 | 29 | 10 | 0 | $0.072 |
 | Gemini 3.1 Pro | 3 | 0.737 | 73.7% | 73.7% | 0.739 | 28 | 10 | 0 | $3.91 |
 | Gemini 3.8 Flash | 2 | 0.732 | 72.5% | 76.3% | 0.768 | 29 | 11 | 0 | $1.23 |
-| Qwen 3.8 27B | 2 | [PENDING: L-01 PDP standard Gold-B metrics] | [PENDING] | [PENDING] | [PENDING] | [PENDING] | [PENDING] | [PENDING] | $1.33 |
 
 ### CDTL Schema - Batch Mode (Gold-B Reference)
 
@@ -685,12 +685,10 @@ All LLMs were called through the Vercel AI Gateway with zero data retention and 
 | Claude Haiku 5.5 | 2 | 0.668 | 67.4% | **64.6%** | **0.333** | 64 | 31 | 1 | $0.39 |
 | Gemini 3.8 Flash | 2 | 0.664 | 67.8% | 61.6% | 0.261 | 61 | 29 | 0 | $1.16 |
 | Claude Sonnet 5.5 | 3 | 0.652 | 65.3% | **64.6%** | 0.308 | 64 | 34 | 0 | $7.44 |
+| Qwen 3.8 27B | 2 | 0.641 | 64.0% | **64.6%** | 0.323 | 64 | 36 | 1 | $1.34 |
 | Gemini 3.1 Pro | 3 | 0.637 | 65.2% | 58.6% | 0.224 | 58 | 31 | 0 | $3.70 |
 | GLM-5.3-Flash | 2 | 0.549 | 55.2% | 53.5% | 0.123 | 53 | 43 | 4 | $0.069 |
 | GPT-6 Luna | 2 | 0.542 | 55.8% | 48.5% | 0.121 | 48 | 38 | 0 | $0.22 |
-| Qwen 3.8 27B | 2 | [PENDING: L-01 CDTL standard Gold-B metrics] | [PENDING] | [PENDING] | [PENDING] | [PENDING] | [PENDING] | [PENDING] | $1.34 |
-
-*Note: The L-01 (Qwen 3.8 27B) standard runs for both schemas are recorded as completed with costs, but their Gold-B metrics are not yet in the database. A repeat L-01 PDP standard run is in progress. All other standard and batch runs are complete.*
 
 ---
 
@@ -698,14 +696,12 @@ All LLMs were called through the Vercel AI Gateway with zero data retention and 
 
 ### 1. Batch Mode Versus Standard Mode
 
-Batch mapping (all fields in one API call) cost 14.1 to 58.8 times less than standard mode (92.9% to 98.3% savings) across the 14 model and schema pairs with both variants evaluated. Batch F0.5 was equal to or higher than standard F0.5 in 10 of these 14 pairs.
+Batch mapping (all fields in one API call) cost 14.1 to 58.8 times less than standard mode (92.9% to 98.3% savings) across the 16 model and schema pairs with both variants evaluated. Batch F0.5 was equal to or higher than standard F0.5 in 12 of these 16 pairs.
 
 | Schema | Best Batch Model | Batch F0.5 | Best Standard Model | Std F0.5 | Cost Savings (Best Batch Model) |
 |--------|------------------|------------|---------------------|----------|---------------------------------|
 | **PDP** | Gemini 3.1 Pro | 0.895 | GPT-6 Luna | 0.844 | 97.1% ($3.91 to $0.114) |
 | **CDTL** | Gemini 3.1 Pro | 0.714 | GPT-6.2 Sol | 0.675 | 97.0% ($3.70 to $0.111) |
-
-*Best standard model excludes L-01 (Qwen 3.8 27B), whose standard metrics are [PENDING: L-01 standard Gold-B metrics].*
 
 **Observed effects of batch mode:**
 - Gemini 3.1 Pro gained the most F0.5 on PDP in batch mode: +0.158 (0.737 to 0.895). It gained +0.077 on CDTL (0.637 to 0.714).
@@ -727,7 +723,7 @@ Batch mapping (all fields in one API call) cost 14.1 to 58.8 times less than sta
 - Technical vocabulary overlaps with LIF entity names (Competency, Credential, Assessment, Course).
 - A higher positive rate means more source fields require a target, and each proposed target can be wrong.
 - CDTL fields frequently map to nested LIF paths; 5 of the 8 CDTL batch hallucinations are truncated parent paths of a valid target (Section 3).
-- All evaluated PDP runs produced zero hallucinations; 5 of 15 evaluated CDTL runs produced at least one.
+- All evaluated PDP runs produced zero hallucinations; 6 of 16 evaluated CDTL runs produced at least one.
 
 ### 3. Model Reliability by Schema
 
@@ -789,7 +785,7 @@ All LLMs achieve 95.0% to 100% type classification accuracy in batch mode:
 | GPT-6 Luna | 100% | 97.1% |
 | Gemini 3.8 Flash | 100% | 100% |
 
-*Gold-B Tier 2 metrics, evaluated on correctly paired fields only. Standard-mode runs range from 100% (all PDP runs) to 95.3% (GPT-6.2 Sol, CDTL).*
+*Gold-B Tier 2 metrics, evaluated on correctly paired fields only. Standard-mode runs range from 100% (all PDP runs) to 95.1% (Qwen 3.8 27B, CDTL).*
 
 **Verdict on H4:** Refuted. Every Tier 2 model reaches at least 97.1% type accuracy on both schemas in batch mode.
 
@@ -848,17 +844,17 @@ In PDP batch mode, GPT-6.2 Sol flagged 1.6 transforms per true transform (recall
 
 ### What Works
 
-1. **Batch mode** - 14 to 59 times cheaper; equal or higher F0.5 in 10 of 14 model and schema pairs
+1. **Batch mode** - 14 to 59 times cheaper; equal or higher F0.5 in 12 of 16 model and schema pairs
 2. **Tier 2 LLMs** - T1→T2 F0.5 gain on PDP is +0.421; T2→T3 is +0.022
 3. **Any evaluated model family for CDTL** - every CDTL batch run has 5 or fewer hallucinations (at most 5.5% of proposals)
-4. **Single runs** - GLM-5.3-Flash PDP standard F0.5 CV = 1.9% over 3 runs; [PENDING: remaining multi-run pilot runs]
+4. **Single runs** - F0.5 CV over 6 PDP standard runs is 3.5% for Qwen 3.8 27B and 2.3% for GLM-5.3-Flash
 
 ### What Does Not Work
 
 - **Gemini 3.8 Flash batch** - Lowest batch precision on both schemas (PDP 49.2%, CDTL 57.7%), and lower F0.5 than its own standard mode
 - **GPT-6.2 Sol batch for transform detection** - Flags 1.6 transforms per true transform on PDP
 - **Larger models alone** - GPT-6.2 Sol (Tier 3) scores below Qwen 3.8 27B and GLM-5.3-Flash (Tier 2) on PDP batch F0.5
-- **Standard mode** - 14 to 59 times more expensive; higher F0.5 than batch in only 4 of 14 model and schema pairs
+- **Standard mode** - 14 to 59 times more expensive; higher F0.5 than batch in only 4 of 16 model and schema pairs
 
 ---
 
@@ -882,7 +878,7 @@ In PDP batch mode, GPT-6.2 Sol flagged 1.6 transforms per true transform (recall
 ---
 
 # Appendix D: Batch Mode Analysis
-**Summary:** Batch mapping (all fields in one API call) reduces cost by 93% to 98% (14x to 59x) relative to standard field-by-field mapping on PDP. Batch F0.5 is equal to or higher than standard F0.5 for 5 of 7 models on PDP and for 5 of 7 models on CDTL; GPT-6 Luna (PDP), GPT-6.2 Sol (CDTL) and Gemini 3.8 Flash (both schemas) score lower in batch mode. Gemini 3.1 Pro batch achieves the highest F0.5 on PDP (0.895) and on CDTL (0.714). All values in this report use the Gold-B reference.
+**Summary:** Batch mapping (all fields in one API call) reduces cost by 93% to 98% (14x to 59x) relative to standard field-by-field mapping on PDP. Batch F0.5 is equal to or higher than standard F0.5 for 6 of 8 models on PDP and for 6 of 8 models on CDTL; GPT-6 Luna (PDP), GPT-6.2 Sol (CDTL) and Gemini 3.8 Flash (both schemas) score lower in batch mode. Gemini 3.1 Pro batch achieves the highest F0.5 on PDP (0.895) and on CDTL (0.714). All values in this report use the Gold-B reference.
 
 ---
 
@@ -942,10 +938,10 @@ Each subsection reports PDP values. The CDTL line under each table reports the C
 
 | Variant | F0.5 | Precision | Recall | Cost |
 |---------|------|-----------|--------|------|
-| Batch | 0.873 | 0.906 | 0.763 | $0.027 |
-| Standard | [PENDING: L-01 PDP standard Gold-B F0.5] | [PENDING: L-01 PDP standard Gold-B precision] | [PENDING: L-01 PDP standard Gold-B recall] | [PENDING: L-01 PDP standard final cost] |
+| **Batch** | **0.873** | **0.906** | 0.763 | **$0.027** |
+| Standard | 0.780 | 0.784 | 0.763 | $1.33 |
 
-**Result:** [PENDING: L-01 standard vs batch comparison, both schemas]. CDTL: batch 0.670; standard [PENDING: L-01 CDTL standard Gold-B F0.5].
+**Batch higher:** +12.0% F0.5, +15.6% precision, 50x cheaper. CDTL: batch 0.670 vs standard 0.641 (+4.4%).
 
 ### GLM-5.3-Flash (L-02)
 
@@ -1016,10 +1012,11 @@ Each subsection reports PDP values. The CDTL line under each table reports the C
 
 ### 1. Batch Effect Varies by Model and Schema
 
-Batch F0.5 relative to standard F0.5, for the 7 models with complete standard runs:
+Batch F0.5 relative to standard F0.5, for the 8 models:
 
 | Model | PDP Change | CDTL Change |
 |-------|------------|-------------|
+| Qwen 3.8 27B | +12.0% | +4.4% |
 | GLM-5.3-Flash | +11.5% | +9.7% |
 | Claude Haiku 5.5 | +0.4% | +0.6% |
 | GPT-6 Luna | -8.9% | +24.2% |
@@ -1028,7 +1025,7 @@ Batch F0.5 relative to standard F0.5, for the 7 models with complete standard ru
 | Gemini 3.1 Pro | +21.5% | +12.1% |
 | GPT-6.2 Sol | +1.0% | -5.6% |
 
-Four models score higher or equal in batch mode on both schemas: GLM-5.3-Flash, Claude Haiku 5.5, Claude Sonnet 5.5 and Gemini 3.1 Pro. Gemini 3.8 Flash scores lower in batch mode on both schemas. GPT-6 Luna and GPT-6.2 Sol change direction between schemas. Qwen 3.8 27B is [PENDING: L-01 standard Gold-B metrics].
+Five models score higher or equal in batch mode on both schemas: Qwen 3.8 27B, GLM-5.3-Flash, Claude Haiku 5.5, Claude Sonnet 5.5 and Gemini 3.1 Pro. Gemini 3.8 Flash scores lower in batch mode on both schemas. GPT-6 Luna and GPT-6.2 Sol change direction between schemas.
 
 ### 2. Cost Reduction
 
@@ -1041,13 +1038,13 @@ Four models score higher or equal in batch mode on both schemas: GLM-5.3-Flash, 
 | Claude Sonnet 5.5 | 98.3% ($7.55 → $0.128) |
 | Gemini 3.1 Pro | 97.1% ($3.91 → $0.114) |
 | GPT-6.2 Sol | 98.3% ($4.29 → $0.074) |
-| Qwen 3.8 27B | [PENDING: L-01 PDP standard final cost] |
+| Qwen 3.8 27B | 98.0% ($1.33 → $0.027) |
 
 On CDTL, the reduction ranges from 93.4% (GLM-5.3-Flash) to 98.2% (GPT-6 Luna, GPT-6.2 Sol). Batch runs use 108x to 114x fewer input tokens than standard runs.
 
 ### 3. Batch Mode Is Not Uniformly Better
 
-Batch mode raises or holds F0.5 for 5 of 7 models on each schema (Claude Haiku 5.5 changes by less than 1% on both). Both OpenAI models (GPT-6 Luna, GPT-6.2 Sol) score lower in batch mode on one schema each. Batch mode does not improve accuracy for every model.
+Batch mode raises or holds F0.5 for 6 of 8 models on each schema (Claude Haiku 5.5 changes by less than 1% on both). Both OpenAI models (GPT-6 Luna, GPT-6.2 Sol) score lower in batch mode on one schema each. Batch mode does not improve accuracy for every model.
 
 ### 4. Gemini Models Diverge
 
@@ -1081,7 +1078,7 @@ Type classification accuracy is 100.0% for all models on PDP. Transform accuracy
 ## Recommendations
 
 ### Use Batch Mode For:
-1. **GLM-5.3-Flash, Claude Haiku 5.5, Claude Sonnet 5.5 and Gemini 3.1 Pro:** batch F0.5 is equal to or higher than standard F0.5 on both schemas
+1. **Qwen 3.8 27B, GLM-5.3-Flash, Claude Haiku 5.5, Claude Sonnet 5.5 and Gemini 3.1 Pro:** batch F0.5 is equal to or higher than standard F0.5 on both schemas
 2. **Cost-sensitive applications:** batch runs cost 14x to 59x less than standard runs on PDP
 3. **Prototyping:** every PDP batch run costs $0.128 or less
 4. **Production with GLM-5.3-Flash or Claude Haiku 5.5:** $0.005 and $0.009 per PDP run
@@ -1322,8 +1319,6 @@ When generating silver data for CDTL-like schemas:
 
 **Reference:** Gold-B (Silver + human expert verification/corrections)
 
-**Pending:** Qwen 3.8 27B (L-01) standard-mode Tier 2 metrics are not yet recorded in the v2 database for either schema.
-
 ---
 
 ## Ground Truth: Fields Requiring Transforms
@@ -1383,6 +1378,7 @@ Tier 2 metrics are computed only on source fields whose pairing is correct (corr
 | Gemini 3.8 Flash | batch | 99.1% | 92.3% | 100% | 12 TP, 1 FP, 0 FN; 116 pairings evaluated |
 | Claude Sonnet 5.5 | standard | 98.5% | 100% | 81.8% | 9 TP, 0 FP, 2 FN |
 | Gemini 3.8 Flash | standard | 98.5% | 100% | 81.8% | 9 TP, 0 FP, 2 FN |
+| Qwen 3.8 27B | standard | 98.5% | 100% | 80.0% | 8 TP, 0 FP, 2 FN |
 | Gemini 3.1 Pro | batch | 97.8% | 100% | 62.5% | 5 TP, 0 FP, 3 FN |
 | GPT-6.2 Sol | standard | 97.7% | 100% | 66.7% | 6 TP, 0 FP, 3 FN |
 | GPT-6 Luna | standard | 97.7% | 100% | 57.1% | 4 TP, 0 FP, 3 FN |
@@ -1391,7 +1387,6 @@ Tier 2 metrics are computed only on source fields whose pairing is correct (corr
 | GPT-6.2 Sol | batch | 96.3% | 61.5% | 100% | 8 TP, 5 FP, 0 FN |
 | Claude Haiku 5.5 | standard | 96.2% | 63.6% | 87.5% | 7 TP, 4 FP, 1 FN |
 | GLM-5.3-Flash | batch | 94.1% | 58.3% | 70.0% | 7 TP, 5 FP, 3 FN |
-| Qwen 3.8 27B | standard | [PENDING: L-01 PDP standard goldb Tier 2 metrics] | [PENDING] | [PENDING] | Run in progress |
 
 GLM-5.3-Flash standard figures are from run `L-02_pdp_20261129-131612`. Two further completed GLM-5.3-Flash PDP standard runs record transform accuracy of 96.2% and 97.0%, precision of 75.0% and 77.8%, and recall of 66.7% and 77.8%.
 
@@ -1410,11 +1405,11 @@ GLM-5.3-Flash standard figures are from run `L-02_pdp_20261129-131612`. Two furt
 | GPT-6 Luna | standard | 82.8% | **100%** | 25.0% | No false positives |
 | Gemini 3.8 Flash | batch | 82.2% | **100%** | 51.3% | No false positives |
 | Claude Sonnet 5.5 | standard | 81.9% | **100%** | 36.7% | No false positives |
+| Qwen 3.8 27B | standard | 81.4% | 92.3% | 40.0% | |
 | GLM-5.3-Flash | batch | 80.4% | 85.7% | 40.0% | |
 | Claude Sonnet 5.5 | batch | 78.8% | **100%** | 35.9% | No false positives |
 | Gemini 3.8 Flash | standard | 78.4% | **100%** | 21.4% | No false positives |
 | Gemini 3.1 Pro | standard | 78.0% | **100%** | 12.0% | Lowest recall |
-| Qwen 3.8 27B | standard | [PENDING: L-01 CDTL standard goldb Tier 2 metrics] | [PENDING] | [PENDING] | Not yet evaluated |
 
 ---
 
@@ -1422,9 +1417,9 @@ GLM-5.3-Flash standard figures are from run `L-02_pdp_20261129-131612`. Two furt
 
 ### 1. PDP Transform Detection
 
-All 15 evaluated PDP configurations achieve at least 94.1% transform accuracy:
+All 16 evaluated PDP configurations achieve at least 94.1% transform accuracy:
 - **Claude Haiku 5.5, GPT-6 Luna and Claude Sonnet 5.5** achieve 100% accuracy, precision and recall in batch mode.
-- **Claude Sonnet 5.5, Gemini 3.8 Flash, Gemini 3.1 Pro, GPT-6 Luna and GPT-6.2 Sol** record zero false positives in standard mode.
+- **Claude Sonnet 5.5, Gemini 3.8 Flash, Gemini 3.1 Pro, GPT-6 Luna, GPT-6.2 Sol and Qwen 3.8 27B** record zero false positives in standard mode.
 - The lowest PDP accuracy is GLM-5.3-Flash batch (94.1%).
 
 ### 2. CDTL Transform Detection
@@ -1496,13 +1491,200 @@ The 12 verified PDP transform fields fall into these groups:
 - Investigate the batch-mode precision drop on PDP for GPT-6.2 Sol and GLM-5.3-Flash.
 - Investigate transform flags on incorrectly paired fields (Gemini 3.8 Flash batch, PDP: 20 fields).
 - Evaluate transform description quality (not only binary detection).
-- Complete Tier 2 evaluation for Qwen 3.8 27B standard mode.
 
 ---
 
 *Report generated November 29, 2026*
 *Data source: experiments/exp1/outputs/v2/experiment.db with Gold-B reference*
 *Ground truth: data/reference/{pdp,cdtl}_goldb_eval.json*
+
+
+---
+
+# Appendix G: Variance Analysis
+**Date:** 2026-11-29
+**Models Tested:** L-01 (Qwen 3.8 27B), L-02 (GLM-5.3-Flash)
+**Schema:** PDP (standard mode)
+**Reference:** Gold-B
+
+## Purpose
+
+LLMs exhibit non-deterministic behavior even at temperature=0.0 due to GPU floating-point rounding variations, server-side batching effects, and internal sampling in reasoning models. This pilot measures actual variance to determine if single runs are representative.
+
+Each model ran six times on the same input, prompt and serving host. For Qwen 3.8 27B, runs 1-4 sent field calls one at a time and runs 5-6 sent them 16 at a time; each call is independent, so the two procedures are equivalent. All GLM-5.3-Flash runs sent field calls one at a time.
+
+## Results
+
+### L-01: Qwen 3.8 27B (6 runs)
+
+| Metric | Mean | Std | CV% | 95% CI | Min | Max |
+|--------|------|-----|-----|--------|-----|-----|
+| Precision | 0.766 | 0.032 | 4.13% | [0.733, 0.800] | 0.718 | 0.806 |
+| Recall | 0.759 | 0.011 | 1.42% | [0.747, 0.770] | 0.737 | 0.763 |
+| F0.5 | 0.765 | 0.027 | 3.52% | [0.736, 0.793] | 0.722 | 0.797 |
+| MCC | 0.774 | 0.019 | 2.47% | [0.754, 0.794] | 0.744 | 0.793 |
+| Accuracy | 0.914 | 0.008 | 0.91% | [0.905, 0.922] | 0.901 | 0.922 |
+
+**Confusion Matrix across runs:**
+- TP: [29, 29, 28, 29, 29, 29]
+- FP: [8, 7, 11, 9, 10, 8]
+- FN: [3, 4, 3, 4, 2, 4]
+- TN: [101, 101, 99, 99, 100, 100]
+
+**Cost per run:** $1.325, $1.324, $1.330, $1.078, $1.007, $0.335
+
+### L-02: GLM-5.3-Flash (6 runs)
+
+| Metric | Mean | Std | CV% | 95% CI | Min | Max |
+|--------|------|-----|-----|--------|-----|-----|
+| Precision | 0.754 | 0.022 | 2.86% | [0.731, 0.776] | 0.714 | 0.769 |
+| Recall | 0.776 | 0.014 | 1.86% | [0.761, 0.791] | 0.763 | 0.789 |
+| F0.5 | 0.758 | 0.017 | 2.30% | [0.740, 0.776] | 0.728 | 0.773 |
+| MCC | 0.767 | 0.016 | 2.03% | [0.751, 0.783] | 0.744 | 0.782 |
+| Accuracy | 0.909 | 0.007 | 0.77% | [0.902, 0.916] | 0.901 | 0.915 |
+
+**Confusion Matrix across runs:**
+- TP: [29, 30, 30, 30, 29, 29]
+- FP: [10, 9, 9, 12, 9, 9]
+- FN: [4, 3, 3, 2, 3, 4]
+- TN: [98, 99, 99, 97, 100, 99]
+
+**Cost per run:** $0.072, $0.065, $0.065, $0.065, $0.065, $0.063
+
+## Findings
+
+### 1. Variance is Low (CV < 5%)
+
+Both models show a coefficient of variation under 5% for all metrics:
+- **L-01:** CV ranges from 0.91% (Accuracy) to 4.13% (Precision)
+- **L-02:** CV ranges from 0.77% (Accuracy) to 2.86% (Precision)
+
+CV < 5% indicates **low variance**; 3-5 runs are sufficient where repeated runs are needed.
+
+### 2. TP is Stable
+
+- L-01: TP = [28, 29] across six runs (28 to 29)
+- L-02: TP = [29, 30] across six runs (29 to 30)
+
+The models identify nearly the same correct mappings in every run.
+
+### 3. Variance Comes from Borderline Cases
+
+The variation appears mainly in the false-positive count (L-01: 7 to 11; L-02: 9 to 12). The models are uncertain about the same borderline "no match" cases across runs. This suggests:
+- Core mapping logic is stable
+- Uncertainty exists for fields near the decision boundary
+
+### 4. Single-Run Differences Between Similar Models Are Not Meaningful
+
+The F0.5 ranges of the two models overlap: L-01 0.722 to 0.797, L-02 0.728 to 0.773. A difference of 0.03-0.05 between two models in a single run can arise from run-to-run variation alone.
+
+### 5. Cost Varies More Than Accuracy
+
+L-01 cost per run fell from $1.33 to $0.34 across the six runs while F0.5 stayed within its range. Every run sent the same 1.73 million input tokens. The serving host billed none of them at a cached rate in runs 1-3, then 0.44 million (run 4), 0.55 million (run 5) and 1.73 million (run 6), when identical prompts were sent close together. L-02 cost was stable ($0.063 to $0.072). Single-run cost figures for standard mode therefore depend on provider caching.
+
+## Recommendations
+
+1. **Single runs are representative** for comparative analysis between models with clearly different scores
+2. **For close comparisons** (F0.5 within about 0.05), use 3-5 runs or report confidence intervals
+3. **CV < 1%** threshold not met, but < 5% is acceptable for this use case
+4. **No need for 10+ runs** unless higher precision is required
+
+## Interpretation for Main Results
+
+The variance observed does not change the main conclusions:
+- The gap between Tier 1 and Tier 2 (about 0.4 in F0.5) is an order of magnitude larger than the observed run-to-run variation (standard deviation about 0.02-0.03)
+- Rankings among the top models, which differ by 0.02-0.07 in F0.5, are within the range that run-to-run variation and sample size can produce (see the confidence intervals in Section 3.2)
+
+## Cost
+
+- L-01: $6.40 for six runs
+- L-02: $0.40 for six runs
+- **Total pilot cost:** $6.79
+
+
+---
+
+# Appendix H: T2S Experiment
+**Date:** 2026-11-29
+**Models Tested:** L-01 (Qwen 3.8 27B), L-02 (GLM-5.3-Flash)
+**Schema:** PDP
+**Reference:** Gold (29 PDP mappings). T2S runs are scored against the Gold reference only, as in the original T2S experiment; the source-to-target rows below use the same reference for a like-for-like comparison.
+
+## Hypothesis
+
+The T2S direction (LIF target → find PDP source) should have higher precision than S2T (PDP source → find LIF target) because:
+- Smaller search space: 141 PDP fields vs 521 LIF fields
+- Recognition task vs generation task
+- Fewer field names to memorize (lower hallucination risk)
+
+## Results
+
+| Model | Dir | Precision | Recall | F0.5 | MCC | Hall | TP | FP | FN | TN |
+|-------|-----|-----------|--------|------|-----|------|----|----|----|----|
+| Qwen 3.8 27B | **S2T** | **0.649** | **0.828** | **0.678** | **0.714** | 0 | 24 | 13 | 2 | 102 |
+| Qwen 3.8 27B | T2S | 0.411 | 0.793 | 0.455 | 0.589 | 0 | 23 | 33 | 2 | 463 |
+| GLM-5.3-Flash | **S2T** | **0.615** | **0.828** | **0.649** | **0.666** | 0 | 24 | 15 | 3 | 99 |
+| GLM-5.3-Flash | T2S | 0.333 | 0.793 | 0.377 | 0.522 | 0 | 23 | 46 | 2 | 450 |
+
+*S2T rows are each model's first standard-mode PDP run. Both directions use field-by-field (standard) mode.*
+
+## Finding
+
+**T2S has lower precision than S2T for both models. The hypothesis is not supported.**
+
+- Precision falls from 0.649 to 0.411 for Qwen 3.8 27B and from 0.615 to 0.333 for GLM-5.3-Flash.
+- Recall is nearly unchanged (0.828 vs 0.793): both directions find almost the same real mappings.
+- The difference comes from false positives: T2S produces 33 (Qwen) and 46 (GLM) false positives, against 13 and 15 in S2T.
+
+### Why?
+
+- **T2S class imbalance is severe:** Only 5.6% of LIF targets have sources (29/521)
+- **Models propose sources for targets that have none:** each false positive is a LIF field for which the model found a plausible but incorrect PDP source
+- **FP count increases:** 33-46 in T2S vs 13-15 in S2T
+
+### Class Imbalance Comparison
+
+| Direction | Total Fields | Gold Positives | Positive Rate |
+|-----------|--------------|----------------|---------------|
+| S2T | 141 | 29 | 20.6% |
+| T2S | 521 | 29 | 5.6% |
+
+The T2S direction asks the model to answer "NO_MATCH" for 94.4% of inputs. Both models answer NO_MATCH correctly for most of them (450-463 correct NO_MATCH answers), but the remaining errors outnumber the S2T errors.
+
+## What T2S Does Well
+
+- **Zero hallucinations** for both models: every proposed source is a real PDP field
+- **High TN count:** 463 (Qwen) and 450 (GLM) unmapped targets correctly identified
+- **High No-Match Precision:** 99.6% for both models when predicting NO_MATCH
+
+## Cost
+
+| Model | S2T Cost | T2S Cost | T2S Calls |
+|-------|----------|----------|-----------|
+| Qwen 3.8 27B | $1.33 | $1.93 | 521 |
+| GLM-5.3-Flash | $0.07 | $0.11 | 521 |
+
+T2S makes 521 calls (one per LIF target) against 141 for S2T, so it costs more per run.
+
+## Conclusion
+
+The **S2T direction (current approach) is better** for this task.
+
+The T2S direction suffers from severe class imbalance. The models do not reliably answer "NO_MATCH" for the large majority of LIF fields that have no PDP source.
+
+## Potential Improvements for T2S
+
+If T2S were to be revisited:
+1. **Calibrate the prompt** to emphasize that most targets have NO source
+2. **Two-stage approach:** First filter to likely-mapped targets, then find sources
+3. **Ensemble:** Use T2S for verification of S2T predictions only (not standalone)
+
+## Run IDs
+
+- `L-01_pdp_20261129-131613` (S2T)
+- `L-01_t2s_pdp_20261129-132835` (T2S)
+- `L-02_pdp_20261129-131612` (S2T)
+- `L-02_t2s_pdp_20261129-132835` (T2S)
 
 
 ---
@@ -1622,7 +1804,7 @@ Execution testing against sample data was not performed in v2. This remains for 
 
 **Result: QUALITATIVELY YES, with one exception**
 
-All 448 predictions include an explanation. Claude Sonnet 5.5 returned the explanation text `placeholder` with a confidence value of 1 (on a 1 to 5 scale) for its 2 PDP expressions that failed syntax validation. The low confidence value coincided with the invalid output in both cases.
+All 224 predictions include an explanation. Claude Sonnet 5.5 returned the explanation text `placeholder` with a confidence value of 1 (on a 1 to 5 scale) for its 2 PDP expressions that failed syntax validation. The low confidence value coincided with the invalid output in both cases.
 
 ---
 

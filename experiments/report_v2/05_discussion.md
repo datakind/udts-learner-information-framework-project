@@ -36,7 +36,7 @@ All methods, both traditional and AI, share a common failure mode: proposing map
 
 Consider a field like `time_to_credential` in PDP. There is no corresponding field in LIF; it should be marked "no match." However, EmbeddingGemma 2 proposes `Credential.Requirements.minimumDuration` with a similarity of 0.80, and blink-8M proposes `Credential.name`. The connection is plausible enough to fool automated methods.
 
-AI models over-match less often, but they still do. On PDP in batch mode, the eight models proposed between 2 and 31 incorrect mappings per run. [PENDING: one verified LLM over-matching example from Appendix C]
+AI models over-match less often, but they still do. On PDP in batch mode, the eight models proposed between 2 and 31 incorrect mappings per run. Examples: GPT-6 Luna and Gemini 3.8 Flash mapped `section_id` to `Course.identifier`; GLM-5.3-Flash and GPT-6 Luna mapped `grade` to `Course.resultType`; Gemini 3.8 Flash mapped `math_placement` to `Assessment.AssessmentPerformanceLevel.label`. Gold-B marks all three source fields as having no LIF equivalent.
 
 ### The Human Review Implication
 
@@ -151,6 +151,7 @@ Even Gold-B contains judgment calls:
 
 - Some mappings are debatable (e.g., does `country` map to `countryCode` or `residenceCountry`?)
 - The silver quality analysis (Appendix E) documents cases where AI and human experts disagreed
+- On CDTL, all eight models agreed on several targets that Gold-B marks as "no match" (Section 3.4), which suggests the reference may omit some valid mappings
 
 We cannot claim our ground truth is definitively correct, only that it represents careful expert judgment.
 

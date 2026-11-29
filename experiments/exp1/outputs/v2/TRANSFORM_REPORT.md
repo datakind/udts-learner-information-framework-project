@@ -4,8 +4,6 @@
 
 **Reference:** Gold-B (Silver + human expert verification/corrections)
 
-**Pending:** Qwen 3.8 27B (L-01) standard-mode Tier 2 metrics are not yet recorded in the v2 database for either schema.
-
 ---
 
 ## Ground Truth: Fields Requiring Transforms
@@ -65,6 +63,7 @@ Tier 2 metrics are computed only on source fields whose pairing is correct (corr
 | Gemini 3.8 Flash | batch | 99.1% | 92.3% | 100% | 12 TP, 1 FP, 0 FN; 116 pairings evaluated |
 | Claude Sonnet 5.5 | standard | 98.5% | 100% | 81.8% | 9 TP, 0 FP, 2 FN |
 | Gemini 3.8 Flash | standard | 98.5% | 100% | 81.8% | 9 TP, 0 FP, 2 FN |
+| Qwen 3.8 27B | standard | 98.5% | 100% | 80.0% | 8 TP, 0 FP, 2 FN |
 | Gemini 3.1 Pro | batch | 97.8% | 100% | 62.5% | 5 TP, 0 FP, 3 FN |
 | GPT-6.2 Sol | standard | 97.7% | 100% | 66.7% | 6 TP, 0 FP, 3 FN |
 | GPT-6 Luna | standard | 97.7% | 100% | 57.1% | 4 TP, 0 FP, 3 FN |
@@ -73,7 +72,6 @@ Tier 2 metrics are computed only on source fields whose pairing is correct (corr
 | GPT-6.2 Sol | batch | 96.3% | 61.5% | 100% | 8 TP, 5 FP, 0 FN |
 | Claude Haiku 5.5 | standard | 96.2% | 63.6% | 87.5% | 7 TP, 4 FP, 1 FN |
 | GLM-5.3-Flash | batch | 94.1% | 58.3% | 70.0% | 7 TP, 5 FP, 3 FN |
-| Qwen 3.8 27B | standard | [PENDING: L-01 PDP standard goldb Tier 2 metrics] | [PENDING] | [PENDING] | Run in progress |
 
 GLM-5.3-Flash standard figures are from run `L-02_pdp_20261129-131612`. Two further completed GLM-5.3-Flash PDP standard runs record transform accuracy of 96.2% and 97.0%, precision of 75.0% and 77.8%, and recall of 66.7% and 77.8%.
 
@@ -92,11 +90,11 @@ GLM-5.3-Flash standard figures are from run `L-02_pdp_20261129-131612`. Two furt
 | GPT-6 Luna | standard | 82.8% | **100%** | 25.0% | No false positives |
 | Gemini 3.8 Flash | batch | 82.2% | **100%** | 51.3% | No false positives |
 | Claude Sonnet 5.5 | standard | 81.9% | **100%** | 36.7% | No false positives |
+| Qwen 3.8 27B | standard | 81.4% | 92.3% | 40.0% | |
 | GLM-5.3-Flash | batch | 80.4% | 85.7% | 40.0% | |
 | Claude Sonnet 5.5 | batch | 78.8% | **100%** | 35.9% | No false positives |
 | Gemini 3.8 Flash | standard | 78.4% | **100%** | 21.4% | No false positives |
 | Gemini 3.1 Pro | standard | 78.0% | **100%** | 12.0% | Lowest recall |
-| Qwen 3.8 27B | standard | [PENDING: L-01 CDTL standard goldb Tier 2 metrics] | [PENDING] | [PENDING] | Not yet evaluated |
 
 ---
 
@@ -104,9 +102,9 @@ GLM-5.3-Flash standard figures are from run `L-02_pdp_20261129-131612`. Two furt
 
 ### 1. PDP Transform Detection
 
-All 15 evaluated PDP configurations achieve at least 94.1% transform accuracy:
+All 16 evaluated PDP configurations achieve at least 94.1% transform accuracy:
 - **Claude Haiku 5.5, GPT-6 Luna and Claude Sonnet 5.5** achieve 100% accuracy, precision and recall in batch mode.
-- **Claude Sonnet 5.5, Gemini 3.8 Flash, Gemini 3.1 Pro, GPT-6 Luna and GPT-6.2 Sol** record zero false positives in standard mode.
+- **Claude Sonnet 5.5, Gemini 3.8 Flash, Gemini 3.1 Pro, GPT-6 Luna, GPT-6.2 Sol and Qwen 3.8 27B** record zero false positives in standard mode.
 - The lowest PDP accuracy is GLM-5.3-Flash batch (94.1%).
 
 ### 2. CDTL Transform Detection
@@ -178,7 +176,6 @@ The 12 verified PDP transform fields fall into these groups:
 - Investigate the batch-mode precision drop on PDP for GPT-6.2 Sol and GLM-5.3-Flash.
 - Investigate transform flags on incorrectly paired fields (Gemini 3.8 Flash batch, PDP: 20 fields).
 - Evaluate transform description quality (not only binary detection).
-- Complete Tier 2 evaluation for Qwen 3.8 27B standard mode.
 
 ---
 

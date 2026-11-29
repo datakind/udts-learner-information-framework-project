@@ -80,7 +80,7 @@ We designed these experiments around six hypotheses, stated here in plain langua
 - **Target schema:** LIF (521 fields)
 - **Methods:** 6 traditional text-matching methods, 8 AI language models
 - **Variants:** Standard (field-by-field) and batch (all fields at once) processing, plus target-to-source direction for two models (Appendix H)
-- **Total experiment runs:** [PENDING: final count] completed runs with full evaluation
+- **Total experiment runs:** 56 completed runs with full evaluation (16 batch, 26 standard-mode LLM runs including the multi-run pilot, 12 Tier 1 runs, 2 target-to-source runs)
 
 **Experiment 2 (Transform Expression Generation):**
 - **Transform mappings:** 56 total (12 PDP, 44 CDTL)
